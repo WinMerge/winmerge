@@ -502,13 +502,16 @@ CrystalLineParser::ParseLineFSharp (unsigned dwCookie, const tchar_t *pszChars, 
           bool bClosed = false;
           if (dwCookie & COOKIE_RAWSTRING)
             {
-              for (; I < nLength; I++)
-                if (pszChars[I] == '"' && I + 2 < nLength && pszChars[I + 1] == '"' && pszChars[I + 2] == '"')
-                  {
-                    I += 3;
-                    bClosed = true;
-                    break;
-                  }
+              while (I < nLength && !bClosed)
+                {
+                  if (pszChars[I] == '"' && I + 2 < nLength && pszChars[I + 1] == '"' && pszChars[I + 2] == '"')
+                    {
+                      I += 3;
+                      bClosed = true;
+                    }
+                  else
+                    I++;
+                }
             }
           else
             {
