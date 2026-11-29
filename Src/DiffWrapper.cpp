@@ -939,7 +939,7 @@ bool CDiffWrapper::RunFileDiff()
 				m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
 			else if (bin_flag12 != -1)
 				m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
-			else if (bin_flag12 != -1)
+			else if (bin_flag02 != -1)
 				m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
 		}
 		else
