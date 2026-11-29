@@ -148,7 +148,10 @@ STDMETHODIMP CWinMergeScript::get_PluginEvent(BSTR *pVal)
 
 STDMETHODIMP CWinMergeScript::get_PluginDescription(BSTR *pVal)
 {
-	*pVal = SysAllocString(L"Ignore fields - list from plugin name/argument");
+	*pVal = SysAllocString(
+		L"Ignores fields separated by commas.\r\n"
+		L"Usage: IgnoreFieldsComma RANGES\r\n"
+		L"  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). ");
 	return S_OK;
 }
 

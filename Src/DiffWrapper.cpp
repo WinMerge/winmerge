@@ -41,7 +41,6 @@
 #include "SyntaxParserRegistry.h"
 #include "SyntaxParserHelper.h"
 #include "TableProps.h"
-#include "TempFile.h"
 
 using Poco::Exception;
 
@@ -195,6 +194,39 @@ void CDiffWrapper::GetAligner(AligningInfo * aligner) const
 		else
 			aligner->ClearPluginPipeline();
 	}
+}
+
+// Returns false if aligning is not possible; the caller then falls back to
+// the non-aligned result. No message box here: this runs in worker threads.
+bool CDiffWrapper::PrepareAlignedCopies(AligningInfo& infoAligner, const String transformed[3], int nFiles,
+	const String& filtedFilenames, const std::optional<TableProps>* tableProps /*[3] or nullptr*/,
+	AlignedCopies& out)
+{
+	PluginPipelineContext pipelineContext;
+	pipelineContext.filteredFilenames = filtedFilenames;
+	for (int i = 0; i < nFiles; ++i)
+	{
+		out.path[i] = out.temp[i].Create(_T("WinMergeAlign"));
+		if (out.path[i].empty())
+			return false;
+		try
+		{
+			TFile(transformed[i].c_str()).copyTo(out.path[i]);
+		}
+		catch (const std::exception&)
+		{
+			return false;
+		}
+		pipelineContext.variables = { out.path[i] };
+		if (tableProps != nullptr)
+			pipelineContext.tableProps = tableProps[i];
+		if (!infoAligner.Aligning(i, out.path[i], true, pipelineContext))
+		{
+			RootLogger::Error(strutils::format(_T("Aligning '%s' failed"), transformed[i]));
+			return false;
+		}
+	}
+	return true;
 }
 
 /**
@@ -1180,43 +1212,18 @@ bool CDiffWrapper::RunFileDiff()
 
 	// Keep the prediffed files (P) intact. Aligner plugins operate on private
 	// copies (A), which are used only for deriving line correspondence.
-	TempFile alignTemp[3];
-	String strFileAlign[3];
+	AlignedCopies aligned;
 	bool bAlignerActive = m_bPluginsEnabled && m_bUseDiffList && m_infoAligner &&
-		!m_infoAligner->GetPluginPipeline().empty();
-	if (bAlignerActive)
+		!m_infoAligner->GetPluginPipeline().empty() && PrepareAlignedCopies(*m_infoAligner, strFileTemp, aFiles.GetSize(), m_sToFindPrediffer, m_tableProps, aligned);
+	if (!bAlignerActive && aligned.failedIndex >= 0)
 	{
-		for (file = 0; file < aFiles.GetSize(); file++)
-		{
-			strFileAlign[file] = alignTemp[file].Create(_T("WinMergeAlign"));
-			if (strFileAlign[file].empty())
-			{
-				bAlignerActive = false;
-				break;
-			}
-			try
-			{
-				TFile(strFileTemp[file].c_str()).copyTo(strFileAlign[file]);
-			}
-			catch (const std::exception&)
-			{
-				bAlignerActive = false;
-				break;
-			}
-			pipelineContext.variables = { strFileAlign[file] };
-			pipelineContext.tableProps = m_tableProps[file];
-			if (!m_infoAligner->Aligning(file, strFileAlign[file], true, pipelineContext))
-			{
-				String sError = strutils::format_string2(
-					_("Error aligning '%1' with '%2'. Aligner disabled."),
-					strFileTemp[file].c_str(), m_infoAligner->GetPluginPipeline().c_str());
-				AppErrorMessageBox(sError);
-				// don't use any more this aligner
-				m_infoAligner->ClearPluginPipeline();
-				bAlignerActive = false;
-				break;
-			}
-		}
+		String sError = strutils::format_string2(
+			_("Error aligning '%1' with '%2'. Aligner disabled."),
+			strFileTemp[file].c_str(), m_infoAligner->GetPluginPipeline().c_str());
+		AppErrorMessageBox(sError);
+		// don't use any more this aligner
+		m_infoAligner->ClearPluginPipeline();
+		bAlignerActive = false;
 	}
 
 	struct change *script = nullptr;
@@ -1262,7 +1269,7 @@ bool CDiffWrapper::RunFileDiff()
 		if (bAlignerActive && m_bUseDiffList && bin_flag == 0)
 		{
 			struct change* convScript = nullptr;
-			bAlignerActive = BuildAlignedScript(strFileAlign[0], strFileAlign[1], aFiles[0], aFiles[1], diffdata, script, convScript);
+			bAlignerActive = BuildAlignedScript(aligned.path[0], aligned.path[1], aFiles[0], aFiles[1], diffdata, script, convScript);
 			if (bAlignerActive)
 			{
 				FreeDiffUtilsScript(script);
@@ -1305,9 +1312,9 @@ bool CDiffWrapper::RunFileDiff()
 		{
 			struct change* convScript10 = nullptr, *convScript12 = nullptr, *convScript02 = nullptr;
 			bAlignerActive =
-				BuildAlignedScript(strFileAlign[1], strFileAlign[0], aFiles[1], aFiles[0], diffdata10, script10, convScript10) &&
-				BuildAlignedScript(strFileAlign[1], strFileAlign[2], aFiles[1], aFiles[2], diffdata12, script12, convScript12) &&
-				BuildAlignedScript(strFileAlign[0], strFileAlign[2], aFiles[0], aFiles[2], diffdata02, script02, convScript02);
+				BuildAlignedScript(aligned.path[1], aligned.path[0], aFiles[1], aFiles[0], diffdata10, script10, convScript10) &&
+				BuildAlignedScript(aligned.path[1], aligned.path[2], aFiles[1], aFiles[2], diffdata12, script12, convScript12) &&
+				BuildAlignedScript(aligned.path[0], aligned.path[2], aFiles[0], aFiles[2], diffdata02, script02, convScript02);
 			if (bAlignerActive)
 			{
 				FreeDiffUtilsScript(script10);
@@ -1394,7 +1401,7 @@ bool CDiffWrapper::RunFileDiff()
 				m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
 			else if (bin_flag12 != -1)
 				m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
-			else if (bin_flag12 != -1)
+			else if (bin_flag02 != -1)
 				m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
 		}
 		else
