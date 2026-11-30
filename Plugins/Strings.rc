@@ -107,7 +107,8 @@ BEGIN
     IDS_PLUGIN_MENU_CAPTION44 "Ignore Accents"
     IDS_PLUGIN_MENU_CAPTION45 "Ignore All Whitespace"
     IDS_PLUGIN_MENU_CAPTION46 "Ignore Case"
-    IDS_PLUGIN_MENU_CAPTION47 "Avoid Matching Blank Lines"
+    IDS_PLUGIN_MENU_CAPTION47 "Ignore Numbers"
+    IDS_PLUGIN_MENU_CAPTION48 "Avoid Matching Blank Lines"
 END
 
 STRINGTABLE

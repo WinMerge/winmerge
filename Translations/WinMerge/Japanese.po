@@ -9764,57 +9764,62 @@ msgid "Ignore All Whitespace"
 msgstr "すべての空白文字を無視"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR5
-#: Strings.rc:109 Strings.rc:299
+#: Strings.rc:109 Strings.rc:300
 msgid "Ignore Case"
 msgstr "大文字小文字の違いを無視"
 
 #. IDS_PLUGIN_MENU_CAPTION47
 #: Strings.rc:110
+msgid "Ignore Numbers"
+msgstr "数字を無視"
+
+#. IDS_PLUGIN_MENU_CAPTION48
+#: Strings.rc:111
 msgid "Avoid Matching Blank Lines"
 msgstr "空行の対応付けを回避"
 
 #. IDS_PLUGIN_DESCRIPTION1
-#: Strings.rc:115
+#: Strings.rc:116
 msgid "Make characters uppercase"
 msgstr "テキストを大文字に変換します"
 
 #. IDS_PLUGIN_DESCRIPTION2
-#: Strings.rc:120
+#: Strings.rc:121
 msgid "Make characters lowercase"
 msgstr "テキストを小文字に変換します"
 
 #. IDS_PLUGIN_DESCRIPTION3
-#: Strings.rc:121
+#: Strings.rc:122
 msgid "Remove duplicate lines"
 msgstr "重複行を削除します"
 
 #. IDS_PLUGIN_DESCRIPTION4
-#: Strings.rc:122
+#: Strings.rc:123
 msgid "Count duplicate lines"
 msgstr "重複行をカウントします"
 
 #. IDS_PLUGIN_DESCRIPTION5
-#: Strings.rc:123
+#: Strings.rc:124
 msgid "Sort lines ascending"
 msgstr "行を昇順にソートします"
 
 #. IDS_PLUGIN_DESCRIPTION6
-#: Strings.rc:124
+#: Strings.rc:125
 msgid "Sort lines descending"
 msgstr "行を降順にソートします"
 
 #. IDS_PLUGIN_DESCRIPTION7
-#: Strings.rc:125
+#: Strings.rc:126
 msgid "Reverse columns"
 msgstr "列を逆順にします"
 
 #. IDS_PLUGIN_DESCRIPTION8
-#: Strings.rc:126
+#: Strings.rc:127
 msgid "Reverse lines"
 msgstr "行を逆順にします"
 
 #. IDS_PLUGIN_DESCRIPTION9
-#: Strings.rc:127
+#: Strings.rc:128
 msgid ""
 "Replace text.\r\n"
 "Usage: Replace [-i] [-e] FIND REPLACE\r\n"
@@ -9834,7 +9839,7 @@ msgstr ""
 "  -e - 指定したテキストを正規表現として扱います\r\n"
 "  -s - 置換フィルタに登録されているパターンを使用して置換します"
 
-#: Strings.rc:129
+#: Strings.rc:130
 #, c-format
 msgid ""
 "Apply filter. \r\n"
@@ -9845,7 +9850,7 @@ msgstr ""
 "使い方: ExecFilterCommand COMMAND\r\n"
 "  COMMAND - 実行するコマンド。コマンド内の %1 はファイル名に置き換わります。"
 
-#: Strings.rc:131
+#: Strings.rc:132
 msgid ""
 "Tokenize. \r\n"
 "Usage: Tokenize PATTERNS\r\n"
@@ -9856,11 +9861,11 @@ msgstr ""
 "  PATTERNS - トークン分割に使用する正規表現 (例: [^\\w]+)"
 
 #. IDS_PLUGIN_DESCRIPTION12
-#: Strings.rc:132
+#: Strings.rc:133
 msgid "Trim spaces"
 msgstr "行頭行末の空白を削除します"
 
-#: Strings.rc:134
+#: Strings.rc:135
 msgid ""
 "Select columns.\r\n"
 "Usage: SelectColumns RANGES\r\n"
@@ -9888,7 +9893,7 @@ msgstr ""
 "  -e - パターン マッチングに PATTERNS を使用します\r\n"
 "  -F - 固定文字列を使用します"
 
-#: Strings.rc:136
+#: Strings.rc:137
 msgid ""
 "Select lines.\r\n"
 "Usage: SelectLines RANGES\r\n"
@@ -9914,7 +9919,7 @@ msgstr ""
 "  -e - パターン マッチングに PATTERNS を使用します\r\n"
 "  -F - 固定文字列を使用します"
 
-#: Strings.rc:142
+#: Strings.rc:143
 msgid ""
 "HTML Prettier (tidy-html5).\r\n"
 "Arguments: tidy command line options."
@@ -9922,7 +9927,7 @@ msgstr ""
 "tidy-html5 を使用して HTML ファイルを整形します。\r\n"
 "引数: tidy コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:144
+#: Strings.rc:145
 msgid ""
 "JSON Prettier (jq).\r\n"
 "Arguments: jq filter/command line options."
@@ -9930,7 +9935,7 @@ msgstr ""
 "jq コマンドを使用して JSON ファイルを整形します。\r\n"
 "引数: フィルターまたは jq コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:146
+#: Strings.rc:147
 msgid ""
 "XML Prettier (tidy-html5).\r\n"
 "Arguments: tidy command line options."
@@ -9938,7 +9943,7 @@ msgstr ""
 "tidy-html5 を使用して XML ファイルを整形します。\r\n"
 "引数: tidy コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:148
+#: Strings.rc:149
 msgid ""
 "YAML Prettier (yq).\r\n"
 "Arguments: yq filter/command line options."
@@ -9946,7 +9951,7 @@ msgstr ""
 "yq コマンドを使用して YAML ファイルを整形します。\r\n"
 "引数: フィルターまたは yq コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:150
+#: Strings.rc:151
 msgid ""
 "PO Prettier (gettext msgcat).\r\n"
 "Arguments: msgcat command line options."
@@ -9954,7 +9959,7 @@ msgstr ""
 "gettext msgcat コマンドを使用して PO ファイルを整形します。\r\n"
 "引数: msgcat コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:152
+#: Strings.rc:153
 msgid ""
 "Graphviz Previewer.\r\n"
 "Arguments: dot command line options."
@@ -9962,7 +9967,7 @@ msgstr ""
 "Graphviz ファイルを画像化して表示します。\r\n"
 "引数: dot コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:154
+#: Strings.rc:155
 msgid ""
 "Markdown Previewer.\r\n"
 "Arguments: md2html command line options."
@@ -9970,7 +9975,7 @@ msgstr ""
 "Markdown ファイルをHTMLに変換して表示します。\r\n"
 "引数: md2html コマンドに渡すコマンドラインオプション。"
 
-#: Strings.rc:156
+#: Strings.rc:157
 msgid ""
 "PlantUML Previewer.\r\n"
 "Arguments: plantuml.jar command line options."
@@ -9978,7 +9983,7 @@ msgstr ""
 "PlantUML ファイルを画像に変換して表示します。\r\n"
 "引数: plantuml.jar コマンドに渡すコマンドラインオプション。"
 
-#: Strings.rc:158
+#: Strings.rc:159
 msgid ""
 "CSV Querier (q).\r\n"
 "Arguments: SQL statement/q command line options."
@@ -9986,7 +9991,7 @@ msgstr ""
 "q コマンドを使用して CSV ファイルからデータを抽出します。\r\n"
 "引数: SQL文または q コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:160
+#: Strings.rc:161
 msgid ""
 "TSV Querier (q).\r\n"
 "Arguments: SQL statement/q command line options."
@@ -9994,7 +9999,7 @@ msgstr ""
 "q コマンドを使用して TSV ファイルからデータを抽出します。\r\n"
 "引数: SQL文または q コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:162
+#: Strings.rc:163
 msgid ""
 "JSON Querier (jq).\r\n"
 "Arguments: jq filter/command line options."
@@ -10002,7 +10007,7 @@ msgstr ""
 "jq コマンドを使用して JSON ファイルからデータを抽出します。\r\n"
 "引数: フィルターまたは jq コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:168
+#: Strings.rc:169
 msgid ""
 "YAML Querier (yq).\r\n"
 "Arguments: yq filter/command line options."
@@ -10010,7 +10015,7 @@ msgstr ""
 "yq コマンドを使用して YAML ファイルからデータを抽出します。\r\n"
 "引数: フィルターまたは yq コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:170
+#: Strings.rc:171
 msgid ""
 "HTML Validator (tidy-html5).\r\n"
 "Arguments: tidy command line options."
@@ -10018,7 +10023,7 @@ msgstr ""
 "tidy-html5 を使用して HTML ファイルを検証します。\r\n"
 "引数: tidy コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:172
+#: Strings.rc:173
 msgid ""
 "PO Validator (gettext msgfmt).\r\n"
 "Arguments: msgfmt command line options."
@@ -10026,7 +10031,7 @@ msgstr ""
 "gettext msgfmt コマンドを使用して PO ファイルを検証します。\r\n"
 "引数: msgfmt コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:174
+#: Strings.rc:175
 msgid ""
 "JVM bytecode disassembler (javap).\r\n"
 "Arguments: javap command line options."
@@ -10034,7 +10039,7 @@ msgstr ""
 "javap を使用して JVM バイトコードを逆アセンブルします。\r\n"
 "引数: javap コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:176
+#: Strings.rc:177
 msgid ""
 "IL disassembler (ildasm).\r\n"
 "Arguments: ildasm command line options."
@@ -10042,7 +10047,7 @@ msgstr ""
 "ildasm を使用して IL コードを逆アセンブルします。\r\n"
 "引数: ildasm コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:178
+#: Strings.rc:179
 msgid ""
 "Native code disassembler (dumpbin).\r\n"
 "Arguments: dumpbin command line options."
@@ -10050,7 +10055,7 @@ msgstr ""
 "dumpbin を使用してネイティブ コードを逆アセンブルします。\r\n"
 "引数: dumpbin コマンドに渡すコマンドライン オプション。"
 
-#: Strings.rc:180
+#: Strings.rc:181
 msgid ""
 "Content extractor (Apache Tika).\r\n"
 "Arguments: tika-app.jar command line options."
@@ -10059,57 +10064,57 @@ msgstr ""
 "引数: tika-app.jar に渡すコマンドライン オプション。"
 
 #. IDS_PLUGIN_DESCRIPTION41
-#: Strings.rc:181
+#: Strings.rc:182
 msgid "Apply patch (GNU patch)"
 msgstr "GNU patch を使用してパッチを適用します。"
 
 #. IDS_PLUGIN_DESCRIPTION42
-#: Strings.rc:182
+#: Strings.rc:183
 msgid "Display MS Excel text content"
 msgstr "MS Excel ファイルの内容を表示します。"
 
 #. IDS_PLUGIN_DESCRIPTION43
-#: Strings.rc:183
+#: Strings.rc:184
 msgid "Display MS PowerPoint text content"
 msgstr "MS PowerPoint ファイルの内容を表示します。"
 
 #. IDS_PLUGIN_DESCRIPTION44
-#: Strings.rc:184
+#: Strings.rc:185
 msgid "Display MS Visio text content"
 msgstr "MS Visio ファイルの内容を表示します。"
 
 #. IDS_PLUGIN_DESCRIPTION45
-#: Strings.rc:185
+#: Strings.rc:186
 msgid "Display MS Word text content"
 msgstr "MS Word ファイルの内容を表示します。"
 
-#: Strings.rc:187
+#: Strings.rc:188
 msgid "Ignores characters in specified columns.\r\nUsage: IgnoreColumns RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr "指定した列の文字を無視します。\r\n使い方: IgnoreColumns RANGES\r\n  RANGES - カンマ区切りの列範囲 (例: 3,10-20,32-33)。"
 
-#: Strings.rc:189
+#: Strings.rc:190
 msgid "Ignore C, C++, PHP, and JavaScript comments (//... and /* ... */)."
 msgstr "C、C++、PHP または JavaScript ファイルのコメント (//... と /* ... */) を無視します。"
 
-#: Strings.rc:191
+#: Strings.rc:192
 msgid "Ignores fields separated by commas.\r\nUsage: IgnoreFieldsComma RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr "カンマで区切られたフィールドを無視します。\r\n使い方: IgnoreFieldsComma RANGES\r\n  RANGES - カンマ区切りの列範囲 (例: 3,10-20,32-33)。"
 
-#: Strings.rc:193
+#: Strings.rc:194
 msgid "Ignore leading line numbers (e.g., NC, BASIC)."
 msgstr "このプラグインは、テキストファイル（例：NCファイルやBASICファイル）の先頭にある行番号を無視します。"
 
 #. IDS_PLUGIN_DESCRIPTION50
-#: Strings.rc:194
+#: Strings.rc:195
 msgid "Prediff Line Filter"
 msgstr "比較前処理置換フィルター"
 
 #. IDS_PLUGIN_DESCRIPTION51
-#: Strings.rc:195
+#: Strings.rc:196
 msgid "Date and time insertion"
 msgstr "日付または時刻の挿入機能"
 
-#: Strings.rc:197
+#: Strings.rc:198
 msgid ""
 "HTTP URL Scheme Handler (curl).\r\n"
 "Arguments: curl command line options."
@@ -10117,7 +10122,7 @@ msgstr ""
 "curl を使用して HTTP URL スキーマを処理します。\r\n"
 "引数: curl コマンドに渡すコマンドライン オプション"
 
-#: Strings.rc:203
+#: Strings.rc:204
 msgid ""
 "Windows Registry URL Scheme Handler.\r\n"
 "Arguments: reg.exe command line options."
@@ -10126,17 +10131,17 @@ msgstr ""
 "引数: reg.exe コマンドに渡すコマンドライン オプション"
 
 #. IDS_PLUGIN_DESCRIPTION54
-#: Strings.rc:204
+#: Strings.rc:205
 msgid "Basic text functions"
 msgstr "基本的なテキスト処理"
 
 #. IDS_PLUGIN_DESCRIPTION55
-#: Strings.rc:205
+#: Strings.rc:206
 msgid "AI-assisted text conversion"
 msgstr "AIによるテキスト変換機能"
 
 #. IDS_PLUGIN_DESCRIPTION56
-#: Strings.rc:206
+#: Strings.rc:207
 msgid ""
 "Text converter (OpenAI-compatible API).\r\n"
 "Usage: AIConvertText PROMPT"
@@ -10145,12 +10150,12 @@ msgstr ""
 "使い方: AIConvertText PROMPT"
 
 #. IDS_PLUGIN_DESCRIPTION57
-#: Strings.rc:207
+#: Strings.rc:208
 msgid "Unescape and display escaped Java properties files."
 msgstr "エスケープされたJavaプロパティファイルをエスケープ解除して表示します。"
 
 #. IDS_PLUGIN_DESCRIPTION58
-#: Strings.rc:208
+#: Strings.rc:209
 msgid ""
 "Java decompiler (CFR).\r\n"
 "Decompiles .class files into readable Java source code.\r\n"
@@ -10160,7 +10165,7 @@ msgstr ""
 ".class ファイルを読みやすい Java ソースコードにデコンパイルします。\r\n"
 "引数: CFR のコマンドラインオプション"
 
-#: Strings.rc:210
+#: Strings.rc:211
 msgid ""
 "Clipboard URL Scheme Handler (cliphcat).\r\n"
 "Arguments: cliphcat command line options."
@@ -10169,87 +10174,87 @@ msgstr ""
 "引数: cliphcat コマンドに渡すコマンドライン オプション"
 
 #. IDS_PLUGIN_DESCRIPTION60
-#: Strings.rc:211
+#: Strings.rc:212
 msgid "Ignore accents and diacritical marks"
 msgstr "アクセント記号と発音区別符号を無視します"
 
 #. IDS_PLUGIN_DESCRIPTION61
-#: Strings.rc:212
+#: Strings.rc:213
 msgid "Ignore all whitespace characters including spaces and tabs"
 msgstr "スペースやタブを含むすべての空白文字を無視します"
 
 #. IDS_PLUGIN_DESCRIPTION62
-#: Strings.rc:213
+#: Strings.rc:214
 msgid "Ignore differences between uppercase and lowercase letters"
 msgstr "大文字と小文字の違いを無視します"
 
 #. IDS_PLUGIN_DESCRIPTION63
-#: Strings.rc:214
+#: Strings.rc:215
 msgid "Avoid matching blank lines"
 msgstr "空行同士が対応付けられるのを回避します"
 
-#: Strings.rc:216
+#: Strings.rc:217
 msgid "Ignores fields separated by tabs.\r\nUsage: IgnoreFieldsTab RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). "
 msgstr "タブで区切られたフィールドを無視します。\r\n使い方: IgnoreFieldsTab RANGES\r\n  RANGES - カンマ区切りの列範囲 (例: 3,10-20,32-33)。"
 
-#: Strings.rc:222
+#: Strings.rc:223
 msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSExcelFiles.sct WinMerge プラグインオプション"
 
-#: Strings.rc:224
+#: Strings.rc:225
 msgid "Extract workbook data to multiple files"
 msgstr "ワークブックの情報を複数ファイルに展開する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR3
-#: Strings.rc:225
+#: Strings.rc:226
 msgid "Update external references (links)"
 msgstr "比較時、外部参照(リンク)を更新する"
 
 #. IDS_PLUGIN_COMPAREMSPOWERPOINTFILES_STR3
-#: Strings.rc:226 Strings.rc:249 Strings.rc:266
+#: Strings.rc:227 Strings.rc:250 Strings.rc:267
 msgid "Compare document properties"
 msgstr "ドキュメントプロパティを比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR5
-#: Strings.rc:227
+#: Strings.rc:228
 msgid "Compare names"
 msgstr "名前の定義を比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR6
-#: Strings.rc:228
+#: Strings.rc:229
 msgid "Compare cell values"
 msgstr "各セルの値を比較する"
 
-#: Strings.rc:230
+#: Strings.rc:231
 msgid "Compare worksheets as image (very slow)"
 msgstr "ワークシートを画像化して比較する (処理時間増大)"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR8
-#: Strings.rc:231
+#: Strings.rc:232
 msgid " - Image split size: "
 msgstr " - 画像分割サイズ: "
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR9
-#: Strings.rc:232
+#: Strings.rc:233
 msgid "Compare worksheets as HTML"
 msgstr "ワークシートをHTMLとして保存して比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR10
-#: Strings.rc:233
+#: Strings.rc:234
 msgid "Compare formulas"
 msgstr "数式を比較する"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR4
-#: Strings.rc:234 Strings.rc:254 Strings.rc:273 Strings.rc:286
+#: Strings.rc:235 Strings.rc:255 Strings.rc:274 Strings.rc:287
 msgid "Compare texts in shapes"
 msgstr "図形内のテキストを比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR12
-#: Strings.rc:235
+#: Strings.rc:236
 msgid "Compare headers and footers"
 msgstr "ヘッダーとフッターを比較する"
 
-#: Strings.rc:237 Strings.rc:257 Strings.rc:277 Strings.rc:289
+#: Strings.rc:238 Strings.rc:258 Strings.rc:278 Strings.rc:290
 msgid ""
 "Cannot get Macros.\r\n"
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
@@ -10259,109 +10264,109 @@ msgstr ""
 "WinMergeでこの機能を使用するには、「VBA プロジェクトへのアクセスを信頼する」をオンにする必要があります。"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
-#: Strings.rc:238
+#: Strings.rc:239
 msgid "Replace line breaks in formulas with spaces"
 msgstr "数式内の改行を空白に置換する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR15
-#: Strings.rc:239
+#: Strings.rc:240
 msgid "Include sheet order number in filename"
 msgstr "ファイル名にシート番号を含める"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR5
-#: Strings.rc:244 Strings.rc:255 Strings.rc:275 Strings.rc:287
+#: Strings.rc:245 Strings.rc:256 Strings.rc:276 Strings.rc:288
 msgid "Compare VBA macros"
 msgstr "VBA マクロを比較する"
 
-#: Strings.rc:246
+#: Strings.rc:247
 msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSWordFiles.sct WinMerge プラグインオプション"
 
-#: Strings.rc:248
+#: Strings.rc:249
 msgid "Extract document data to multiple files"
 msgstr "ドキュメントの情報を複数ファイルに展開する"
 
 #. IDS_PLUGIN_COMPAREMSWORDFILES_STR4
-#: Strings.rc:250
+#: Strings.rc:251
 msgid "Compare bookmarks"
 msgstr "ブックマークの定義を比較する"
 
 #. IDS_PLUGIN_COMPAREMSWORDFILES_STR5
-#: Strings.rc:251
+#: Strings.rc:252
 msgid "Compare text contents of documents"
 msgstr "ドキュメント内のテキスト部を比較する"
 
-#: Strings.rc:253
+#: Strings.rc:254
 msgid "Compare documents as HTML file (very slow)"
 msgstr "ドキュメントをHTMLファイル化して比較する (処理時間増大)"
 
-#: Strings.rc:263
+#: Strings.rc:264
 msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSPowerPointFiles.sct WinMerge プラグインオプション"
 
-#: Strings.rc:265
+#: Strings.rc:266
 msgid "Extract slide data to multiple files"
 msgstr "スライドの情報を複数ファイルに展開する"
 
-#: Strings.rc:268
+#: Strings.rc:269
 msgid "Compare slides as image (very slow)"
 msgstr "スライドを画像化して比較する (処理時間増大)"
 
 #. IDS_PLUGIN_COMPAREMSPOWERPOINTFILES_STR6
-#: Strings.rc:274
+#: Strings.rc:275
 msgid "Compare texts in notes page"
 msgstr "ノート内のテキストを比較する"
 
-#: Strings.rc:283
+#: Strings.rc:284
 msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSVisioFiles.sct WinMerge プラグインオプション"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
-#: Strings.rc:284
+#: Strings.rc:285
 msgid "Extract page data to multiple files"
 msgstr "ページの情報を複数ファイルに展開する"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR3
-#: Strings.rc:285
+#: Strings.rc:286
 msgid "Compare pages as image (very slow)"
 msgstr "ページを画像化して比較する (処理時間増大)"
 
-#: Strings.rc:295
+#: Strings.rc:296
 msgid "PrediffLineFilter.sct WinMerge Plugin Options"
 msgstr "PrediffLineFilter.sct WinMerge プラグインオプション"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
-#: Strings.rc:297
+#: Strings.rc:298
 msgid "Delete"
 msgstr "削除"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR4
-#: Strings.rc:298
+#: Strings.rc:299
 msgid "Enabled"
 msgstr "有効"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR6
-#: Strings.rc:300
+#: Strings.rc:301
 msgid "Use RegExp"
 msgstr "正規表現を使用"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR7
-#: Strings.rc:301
+#: Strings.rc:302
 msgid "Find what"
 msgstr "検索文字列"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR8
-#: Strings.rc:302
+#: Strings.rc:303
 msgid "Replace with"
 msgstr "置換後の文字列"
 
 #. IDS_PLUGIN_IGNORE_STR1
-#: Strings.rc:307
+#: Strings.rc:308
 msgid "Settings"
 msgstr "設定"
 
 #. IDS_PLUGIN_IGNORE_STR2
-#: Strings.rc:308
+#: Strings.rc:309
 msgid ""
 "Column Ranges to Ignore:\n"
 "e.g.) 3,10-20,32-33\n"
@@ -10369,7 +10374,7 @@ msgstr ""
 "無視する列番号\n"
 "例)  3,10-20,32-33\n"
 
-#: Strings.rc:314
+#: Strings.rc:315
 #, c-format
 msgid "Enter filename for patch '%1'"
 msgstr ""
@@ -10377,16 +10382,16 @@ msgstr ""
 "(※ 指定したファイルを一時フォルダにコピーし、一時フォルダ側のファイルにパッチを適用します)"
 
 #. IDS_PLUGIN_APPLYPATCH_STR2
-#: Strings.rc:315
+#: Strings.rc:316
 #, c-format
 msgid "File '%1' does not exist"
 msgstr "ファイル '%1' は存在しません"
 
-#: Strings.rc:317
+#: Strings.rc:318
 msgid "Enter command line arguments for patch"
 msgstr "patch コマンドへ渡す引数を指定してください"
 
-#: Strings.rc:319
+#: Strings.rc:320
 #, c-format
 msgid "Enter folder name for patch '%1'"
 msgstr ""
@@ -10394,24 +10399,24 @@ msgstr ""
 "(※ 指定したフォルダ内のファイルを一時フォルダにコピーし、一時フォルダ側のファイルにパッチを適用します)"
 
 #. IDS_PLUGIN_APPLYPATCH_STR5
-#: Strings.rc:324
+#: Strings.rc:325
 #, c-format
 msgid "Folder '%1' does not exist"
 msgstr "フォルダー'%1' は存在しません"
 
-#: Strings.rc:326
+#: Strings.rc:327
 msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "絶対パスが含まれているパッチファイルに '-p0' オプションが指定されました。このまま実行するとパッチが一時ファイルではなく、元ファイルに適用されてしまう可能性があるため、中止します。"
 
-#: Strings.rc:332
+#: Strings.rc:333
 msgid "AI.sct WinMerge Plugin Options"
 msgstr "AI.sct WinMerge プラグイン オプション"
 
-#: Strings.rc:334
+#: Strings.rc:335
 msgid "Enter prompt"
 msgstr "プロンプトを入力してください"
 
-#: Strings.rc:336
+#: Strings.rc:337
 #, c-format
 msgid ""
 "Enter API key.\r\n"
@@ -10422,38 +10427,38 @@ msgstr ""
 " ※ 選択されたプロバイダーによっては登録が必要であり、料金がかかります。\r\n"
 " ※ API キーは環境変数 %1 に保存されます。"
 
-#: Strings.rc:338
+#: Strings.rc:339
 msgid "Environment variable name for API key"
 msgstr "API キーを格納する環境変数名"
 
-#: Strings.rc:340
+#: Strings.rc:341
 msgid "API key"
 msgstr "API キー"
 
-#: Strings.rc:342
+#: Strings.rc:343
 msgid "Temperature"
 msgstr "Temperature"
 
-#: Strings.rc:344
+#: Strings.rc:345
 msgid "Maximum length"
 msgstr "Maximum length"
 
-#: Strings.rc:346
+#: Strings.rc:347
 msgid "Model"
 msgstr "モデル"
 
-#: Strings.rc:348
+#: Strings.rc:349
 msgid "API key changed. Restart to apply."
 msgstr "APIキーが変更されました。 変更を適用するには、WinMerge を再起動してください。"
 
-#: Strings.rc:350
+#: Strings.rc:351
 msgid "Provider"
 msgstr "プロバイダ"
 
-#: Strings.rc:352
+#: Strings.rc:353
 msgid "Base URL"
 msgstr "ベースURL"
 
-#: Strings.rc:354
+#: Strings.rc:355
 msgid "(pick a preset to fill in the field above)"
 msgstr "(上のフィールドに設定するプリセットを選択)"

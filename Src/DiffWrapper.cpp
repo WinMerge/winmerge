@@ -1205,7 +1205,7 @@ bool CDiffWrapper::RunFileDiff()
 					_("Error prediffing '%1' with '%2'. Prediffing disabled."),
 					strFileTemp[file].c_str(),
 					m_infoPrediffer->GetPluginPipeline().c_str());
-				AppErrorMessageBox(sError);
+				RootLogger::Error(sError);
 				// don't use any more this prediffer
 				m_infoPrediffer->ClearPluginPipeline();
 			}
@@ -1222,7 +1222,7 @@ bool CDiffWrapper::RunFileDiff()
 		String sError = strutils::format_string2(
 			_("Error aligning '%1' with '%2'. Aligner disabled."),
 			strFileTemp[file].c_str(), m_infoAligner->GetPluginPipeline().c_str());
-		AppErrorMessageBox(sError);
+		RootLogger::Error(sError);
 		// don't use any more this aligner
 		m_infoAligner->ClearPluginPipeline();
 		bAlignerActive = false;
