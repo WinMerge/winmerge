@@ -206,6 +206,7 @@ bool CDiffWrapper::PrepareAlignedCopies(AligningInfo& infoAligner, const String 
 	pipelineContext.filteredFilenames = filtedFilenames;
 	for (int i = 0; i < nFiles; ++i)
 	{
+		out.failedIndex = i;
 		out.path[i] = out.temp[i].Create(_T("WinMergeAlign"));
 		if (out.path[i].empty())
 			return false;
@@ -226,6 +227,7 @@ bool CDiffWrapper::PrepareAlignedCopies(AligningInfo& infoAligner, const String 
 			return false;
 		}
 	}
+	out.failedIndex = -1;
 	return true;
 }
 

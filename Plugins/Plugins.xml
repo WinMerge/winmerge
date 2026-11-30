@@ -268,7 +268,7 @@
     <file-filters value="\.nomatch$"/>
     <is-automatic value="false"/>
     <extended-properties value="MenuCaption=Ignore Accents;GenerateAligner"/>
-    <pipeline value="le:normalizeUnicode(regexReplace(normalizeUnicode(Line, &quot;NFD&quot;), &quot;[\x{0300}-\x{036F}]&quot;, &quot;&quot;), &quot;NFC&quot;)"/>
+    <pipeline value="le:normalizeUnicode(regexReplace(normalizeUnicode(Line, &quot;NFD&quot;), &quot;(\p{Latin}|\p{Greek})\K\p{M}+&quot;, &quot;&quot;), &quot;NFC&quot;)"/>
   </plugin>
   <plugin name="IgnoreAllWhitespace">
     <event value="ALIAS_PREDIFF"/>
@@ -286,9 +286,17 @@
     <extended-properties value="MenuCaption=Ignore Case;GenerateAligner"/>
     <pipeline value="le:toLower(Line)"/>
   </plugin>
+  <plugin name="IgnoreNumbers">
+    <event value="ALIAS_PREDIFF"/>
+    <description value="Ignore numeric characters"/>
+    <file-filters value="\.nomatch$"/>
+    <is-automatic value="false"/>
+    <extended-properties value="MenuCaption=Ignore Numbers;GenerateAligner"/>
+    <pipeline value="le:regexReplace(Line, &quot;\p{N}+&quot;, &quot;&quot;)"/>
+  </plugin>
   <plugin name="PreventBlankLineMatch">
     <event value="ALIAS_ALIGN"/>
-    <description value="Avoid matching blank lines at different positions"/>
+    <description value="Avoid matching blank lines"/>
     <file-filters value="\.nomatch$"/>
     <is-automatic value="false"/>
     <extended-properties value="MenuCaption=Avoid Matching Blank Lines"/>

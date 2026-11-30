@@ -4127,7 +4127,7 @@ void CMainFrame::OnUpdatePluginName(CCmdUI* pCmdUI)
 		case IMergeDoc::Text:
 		case IMergeDoc::Table:
 			buttons.push_back({ strutils::strip_hot_key(_("&Prediffer")) });
-			buttons.push_back({ strutils::strip_hot_key(_("&Aligner")) });
+			buttons.push_back({ strutils::strip_hot_key(_("Ali&gner")) });
 			break;
 		}
 	}
