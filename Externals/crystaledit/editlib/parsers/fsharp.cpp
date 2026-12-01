@@ -233,9 +233,23 @@ IsUserKeyword (const tchar_t *pszChars, int nLength)
 
 //  Verbatim string @"...": "" is the only escape
 #define COOKIE_VERBATIM COOKIE_EXT_USER1
-//  Nesting depth of (* *) comments is kept in COOKIE_SET_EXT_COMMENT_DEPTH bits
-static constexpr unsigned COOKIE_FS_DEPTH_MASK = 0x0F000000;
-static constexpr unsigned COOKIE_FS_MAX_DEPTH = 15;
+//  Nesting depth of (* *) comments: the top 8 bits (the shared COOKIE_*_EXT_COMMENT_DEPTH
+//  macros hold only 4, and F# comments can nest deeper)
+static constexpr unsigned COOKIE_FS_DEPTH_SHIFT = 24;
+static constexpr unsigned COOKIE_FS_DEPTH_MASK = 0xFF000000;
+static constexpr unsigned COOKIE_FS_MAX_DEPTH = 255;
+
+static unsigned
+GetCommentDepth (unsigned dwCookie)
+{
+  return (dwCookie & COOKIE_FS_DEPTH_MASK) >> COOKIE_FS_DEPTH_SHIFT;
+}
+
+static void
+SetCommentDepth (unsigned &dwCookie, unsigned depth)
+{
+  dwCookie = (dwCookie & ~COOKIE_FS_DEPTH_MASK) | (depth << COOKIE_FS_DEPTH_SHIFT);
+}
 static constexpr unsigned COOKIE_FS_MULTILINE = COOKIE_EXT_COMMENT | COOKIE_STRING | COOKIE_VERBATIM | COOKIE_RAWSTRING | COOKIE_FS_DEPTH_MASK;
 
 namespace
@@ -453,7 +467,7 @@ CrystalLineParser::ParseLineFSharp (unsigned dwCookie, const tchar_t *pszChars, 
       if (dwCookie & COOKIE_EXT_COMMENT)
         {
           DEFINE_BLOCK (I, COLORINDEX_COMMENT);
-          unsigned depth = COOKIE_GET_EXT_COMMENT_DEPTH (dwCookie);
+          unsigned depth = GetCommentDepth (dwCookie);
           while (I < nLength)
             {
               const tchar_t c = pszChars[I];
@@ -491,7 +505,7 @@ CrystalLineParser::ParseLineFSharp (unsigned dwCookie, const tchar_t *pszChars, 
                 }
               I++;
             }
-          COOKIE_SET_EXT_COMMENT_DEPTH (dwCookie, depth);
+          SetCommentDepth (dwCookie, depth);
           continue;
         }
 
@@ -567,7 +581,7 @@ CrystalLineParser::ParseLineFSharp (unsigned dwCookie, const tchar_t *pszChars, 
         {
           DEFINE_BLOCK (I, COLORINDEX_COMMENT);
           dwCookie |= COOKIE_EXT_COMMENT;
-          COOKIE_SET_EXT_COMMENT_DEPTH (dwCookie, 0);
+          SetCommentDepth (dwCookie, 0);
           I += 2;
           continue;
         }

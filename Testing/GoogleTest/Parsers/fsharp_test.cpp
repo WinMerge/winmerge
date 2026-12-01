@@ -130,6 +130,20 @@ TEST(FSharpParser, BlockComments)
 	EXPECT_EQ(0u, c.Cookie(4) & COOKIE_EXT_COMMENT);
 }
 
+TEST(FSharpParser, DeeplyNestedBlockComments)
+{
+	// 20 levels, more than 4 cookie bits hold, carried across lines
+	std::basic_string<tchar_t> open, close;
+	for (int i = 0; i < 20; ++i)
+		open += _T("(* ");
+	for (int i = 0; i < 19; ++i)
+		close += _T("*) ");
+	FSharpColors c({ open, close + _T("still comment"), _T("*) let x = 1") });
+	EXPECT_EQ(COLORINDEX_COMMENT, c.Of(1, _T("still comment")));
+	EXPECT_EQ(COLORINDEX_KEYWORD, c.Of(2, _T("let")));
+	EXPECT_EQ(0u, c.Cookie(2) & COOKIE_EXT_COMMENT);
+}
+
 TEST(FSharpParser, Strings)
 {
 	FSharpColors c({
@@ -160,6 +174,8 @@ TEST(FSharpParser, Strings)
 TEST(FSharpParser, Numbers)
 {
 	EXPECT_EQ(COLORINDEX_NUMBER, ColorOf(_T("let n = 1_000_000L"), _T("1_000_000L")));
+	EXPECT_EQ(COLORINDEX_NUMBER, ColorOf(_T("let n = 1_000_000"), _T("1_000_000")));
+	EXPECT_EQ(COLORINDEX_NUMBER, ColorOf(_T("let n = 0xFF_FF"), _T("0xFF_FF")));
 	EXPECT_EQ(COLORINDEX_NUMBER, ColorOf(_T("let n = 0x1Fuy"), _T("0x1Fuy")));
 	EXPECT_EQ(COLORINDEX_NUMBER, ColorOf(_T("let n = 1.5e-3f"), _T("1.5e-3f")));
 	EXPECT_EQ(COLORINDEX_NUMBER, ColorOf(_T("for i in 1..10 do ()"), _T("1")));
@@ -177,6 +193,7 @@ TEST(FSharpParser, Directives)
 TEST(FSharpParser, FunctionNames)
 {
 	EXPECT_EQ(COLORINDEX_FUNCNAME, ColorOf(_T("let add x y = x + y"), _T("add")));
+	EXPECT_EQ(COLORINDEX_FUNCNAME, ColorOf(_T("let _add x y = x + y"), _T("_add")));
 	EXPECT_EQ(COLORINDEX_FUNCNAME, ColorOf(_T("let rec inline private go () = ()"), _T("go")));
 	EXPECT_EQ(COLORINDEX_FUNCNAME, ColorOf(_T("let map<'T> (f: 'T -> 'T) = f"), _T("map")));
 	EXPECT_EQ(COLORINDEX_FUNCNAME, ColorOf(_T("let ``my test`` () = ()"), _T("``my test``")));
