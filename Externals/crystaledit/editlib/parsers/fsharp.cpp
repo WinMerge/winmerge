@@ -272,12 +272,12 @@ namespace
 
   inline bool IsIdentStart (tchar_t c)
   {
-    return xisalpha (c) != 0;
+    return xisalpha (c) != 0 || c == '_';
   }
 
   inline bool IsIdentChar (tchar_t c)
   {
-    return xisalnum (c) != 0 || c == '\'';
+    return xisalnum (c) != 0 || c == '\'' || c == '_';
   }
 
   inline bool IsDigit (tchar_t c)
@@ -299,7 +299,8 @@ namespace
 
   inline bool IsWord (const tchar_t *pszChars, int nLength, const tchar_t *pszWord)
   {
-    return tc::tcsncmp (pszChars, pszWord, nLength) == 0 && pszWord[nLength] == 0;
+    return tc::tcslen (pszWord) == nLength
+        && tc::tcsncmp (pszChars, pszWord, nLength) == 0;
   }
 
   inline int SkipSpaces (const tchar_t *pszChars, int nLength, int I)
