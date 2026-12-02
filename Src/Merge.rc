@@ -5359,6 +5359,7 @@ BEGIN
     IDS_COLDESC_BINARY      "Shows an asterisk (*) if the file is binary."
     IDS_COLDESC_UNPACKER    "Unpacker plugin name or pipeline."
     IDS_COLDESC_PREDIFFER   "Prediffer plugin name or pipeline."
+    IDS_COLDESC_ALIGNER     "Aligner plugin name or pipeline."
 END
 
 // DIRECTORY DIFFING : GENERATE REPORT

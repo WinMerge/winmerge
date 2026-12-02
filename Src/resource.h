@@ -2057,6 +2057,7 @@
 #define IDS_COLDESC_BINARY              41946
 #define IDS_COLDESC_UNPACKER            41947
 #define IDS_COLDESC_PREDIFFER           41948
+#define IDS_COLDESC_ALIGNER             41949
 #define IDS_PRPCAT_SYSTEM               41950
 #define IDS_PRPCAT_AUDIO                41951
 #define IDS_PRPCAT_CALENDAR             41952
