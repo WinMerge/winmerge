@@ -422,7 +422,7 @@ void CSelectPluginDlg::OnSelchangePluginName()
 					auto parseResult = PluginForFile::ParsePluginPipeline(pluginPipeline, errorMessage);
 					if (parseResult.empty())
 						parseResult.push_back(PluginForFile::PluginPipelineItem{ targetFlags, name, {}, '\0' });
-					if (auto* pPluginItem = PluginForFile::GetPluginPipelineItemPtr(parseResult.front()))
+					if (auto* pPluginItem = PluginForFile::GetPluginPipelineItemPtr(parseResult.back()))
 					{
 						pPluginItem->name = name;
 						pPluginItem->targetFlags = targetFlags;
