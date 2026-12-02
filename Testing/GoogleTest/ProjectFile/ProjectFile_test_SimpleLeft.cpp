@@ -142,6 +142,19 @@ TEST_F(SimpleLeftTest, GetFilter)
 }
 
 /**
+ * @brief Make sure unpacker is not get.
+ */
+TEST_F(SimpleLeftTest, GetUnpacker)
+{
+	// We don't have a unpacker
+	bool bHasUnpacker = m_pProjectFileItem->HasUnpacker();
+	ASSERT_TRUE(bHasUnpacker == false);
+
+	String unpacker = m_pProjectFileItem->GetUnpacker();
+	ASSERT_TRUE(unpacker.empty());
+}
+
+/**
  * @brief Make sure prediffer is not get.
  */
 TEST_F(SimpleLeftTest, GetPrediffer)
@@ -155,16 +168,16 @@ TEST_F(SimpleLeftTest, GetPrediffer)
 }
 
 /**
- * @brief Make sure unpacker is not get.
+ * @brief Make sure aligner is not get.
  */
-TEST_F(SimpleLeftTest, GetUnpacker)
+TEST_F(SimpleLeftTest, GetAligner)
 {
-	// We don't have a unpacker
-	bool bHasUnpacker = m_pProjectFileItem->HasUnpacker();
-	ASSERT_TRUE(bHasUnpacker == false);
+	// We don't have a aligner
+	bool bHasAligner = m_pProjectFileItem->HasAligner();
+	ASSERT_TRUE(bHasAligner == false);
 
-	String unpacker = m_pProjectFileItem->GetUnpacker();
-	ASSERT_TRUE(unpacker.empty());
+	String aligner = m_pProjectFileItem->GetAligner();
+	ASSERT_TRUE(aligner.empty());
 }
 
 }

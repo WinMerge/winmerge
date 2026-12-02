@@ -56,8 +56,8 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 	struct change *script12 = nullptr;
 	struct change *script02 = nullptr;
 	DiffFileData diffdata10, diffdata12, diffdata02;
-	String filepathUnpacked[3];
-	String filepathTransformed[3];
+	std::array<String, 3> filepathUnpacked;
+	std::array<String, 3> filepathTransformed;
 	int codepage = 0;
 
 	// For user chosen plugins, define bAutomaticUnpacker as false and use the chosen infoHandler

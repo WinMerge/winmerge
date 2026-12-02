@@ -213,7 +213,7 @@ public:
 	void SetFilterCommentsSourceDef(const String& ext);
 	void SetCodepage(int codepage) { m_codepage = codepage; }
 	void EnablePlugins(bool enable);
-	static bool PrepareAlignedCopies(AligningInfo& info, const String transformed[3], int nFiles,
+	static bool PrepareAlignedCopies(AligningInfo& info, const std::array<String, 3>& transformed, int nFiles,
 		const String& filteredFilenames, const std::optional<TableProps>* tableProps /*[3] or nullptr*/,
 		AlignedCopies& out);
 	bool BuildAlignedScript(const String& file1, const String& file2, const String& displayFile1, const String& displayFile2,

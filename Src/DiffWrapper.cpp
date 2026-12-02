@@ -198,7 +198,7 @@ void CDiffWrapper::GetAligner(AligningInfo * aligner) const
 
 // Returns false if aligning is not possible; the caller then falls back to
 // the non-aligned result. No message box here: this runs in worker threads.
-bool CDiffWrapper::PrepareAlignedCopies(AligningInfo& infoAligner, const String transformed[3], int nFiles,
+bool CDiffWrapper::PrepareAlignedCopies(AligningInfo& infoAligner, const std::array<String, 3>& transformed, int nFiles,
 	const String& filtedFilenames, const std::optional<TableProps>* tableProps /*[3] or nullptr*/,
 	AlignedCopies& out)
 {
@@ -1174,8 +1174,8 @@ bool CDiffWrapper::RunFileDiff()
 		aFiles[file] = paths::ToWindowsPath(aFiles[file]);
 
 	bool bRet = true;
-	String strFileTemp[3];
-	std::copy(m_files.begin(), m_files.end(), strFileTemp);
+	std::array<String, 3> strFileTemp;
+	std::copy(m_files.begin(), m_files.end(), strFileTemp.begin());
 	
 	m_options.SetToDiffUtils();
 
@@ -1221,7 +1221,7 @@ bool CDiffWrapper::RunFileDiff()
 	{
 		String sError = strutils::format_string2(
 			_("Error aligning '%1' with '%2'. Aligner disabled."),
-			strFileTemp[file].c_str(), m_infoAligner->GetPluginPipeline().c_str());
+			strFileTemp[aligned.failedIndex].c_str(), m_infoAligner->GetPluginPipeline().c_str());
 		RootLogger::Error(sError);
 		// don't use any more this aligner
 		m_infoAligner->ClearPluginPipeline();

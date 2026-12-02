@@ -1544,6 +1544,7 @@ struct FieldInfo
 // Compile-time constant array - zero runtime initialization cost
 static constexpr FieldInfo fieldTable[] = {
 	// name, funcForDir, funcForLine, allowPrefix, forceGlobalSide
+	{"aligner", AlignerField, nullptr, false, true},
 	{"attributes", AttributesField, nullptr, true, false},
 	{"attrstr", AttrStrField, nullptr, true, false},
 	{"basename", BaseNameField, nullptr, true, false},
@@ -1589,7 +1590,6 @@ static constexpr FieldInfo fieldTable[] = {
 	{"moved", FileMovedField, LineMovedField, true, false},
 	{"name", NameField, nullptr, true, false},
 	{"prediffer", PredifferField, nullptr, false, true},
-	{"aligner", AlignerField, nullptr, false, true},
 	{"recursivefiles", RecursiveFilesField, nullptr, true, false},
 	{"recursiveitems", RecursiveItemsField, nullptr, true, false},
 	{"recursivetotalsize", RecursiveTotalSizeField, nullptr, true, false},

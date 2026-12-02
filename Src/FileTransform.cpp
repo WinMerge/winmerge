@@ -1467,7 +1467,10 @@ bool AligningInfo::Aligning(int target, String& filepath, bool bMayOverwrite, co
 		}
 		else
 		{
-			handled = plugin::InvokePrediffBuffer(*bufferData.GetDataBufferUnicode(), bufferData.GetNChanged(), piScript);
+			BSTR* data = bufferData.GetDataBufferUnicode();
+			if (data == nullptr)
+				return false;
+			handled = plugin::InvokePrediffBuffer(*data, bufferData.GetNChanged(), piScript);
 			if (handled)
 				bufferData.ValidateNewBuffer();
 		}

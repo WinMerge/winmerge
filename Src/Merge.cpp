@@ -1465,7 +1465,7 @@ static bool ConfirmOpeningProjectWithPluginArguments(const ProjectFile& project)
 	String pluginPipelines;
 	for (const auto& item : project.Items())
 	{
-		for (const auto& pluginPipeline : { item.GetUnpacker(), item.GetPrediffer() })
+		for (const auto& pluginPipeline : { item.GetUnpacker(), item.GetPrediffer(), item.GetAligner() })
 		{
 			if (ContainsPluginArguments(pluginPipeline))
 			{
