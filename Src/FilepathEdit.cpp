@@ -532,11 +532,20 @@ void CFilepathEdit::OnContextMenuSelected(UINT nID)
 	}
 	case ID_EDITOR_SELECT_FILE:
 	{
-		CString text;
-		GetWindowText(text);
-		if (!text.IsEmpty() && text[0] == '*')
-			text = text.Right(text.GetLength() - 2);
-		String dir = paths::GetParentPath(static_cast<const tchar_t*>(text));
+		String dir;
+		if (!m_sFilepath.empty())
+		{
+			// the displayed text may be a custom caption or a compacted path: use the real path
+			dir = paths::GetParentPath(m_sFilepath);
+		}
+		else
+		{
+			CString text;
+			GetWindowText(text);
+			if (!text.IsEmpty() && text[0] == '*')
+				text = text.Right(text.GetLength() - 2);
+			dir = paths::GetParentPath(static_cast<const tchar_t*>(text));
+		}
 		bool selected = false;
 		if (m_bEnabledFileSelection)
 			selected = SelectFile(m_hWnd, m_sFilepath, true, dir.c_str());
