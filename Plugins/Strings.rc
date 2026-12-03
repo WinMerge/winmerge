@@ -215,6 +215,7 @@ BEGIN
     IDS_PLUGIN_DESCRIPTION63 "Avoid matching blank lines"
     IDS_PLUGIN_DESCRIPTION64
                             "Ignores fields separated by tabs.\r\nUsage: IgnoreFieldsTab RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). "
+    IDS_PLUGIN_DESCRIPTION65 "Ignore numeric characters"
 END
 
 STRINGTABLE

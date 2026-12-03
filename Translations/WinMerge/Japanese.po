@@ -9769,7 +9769,7 @@ msgid "Ignore All Whitespace"
 msgstr "すべての空白文字を無視"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR5
-#: Strings.rc:109 Strings.rc:300
+#: Strings.rc:109 Strings.rc:301
 msgid "Ignore Case"
 msgstr "大文字小文字の違いを無視"
 
@@ -10202,64 +10202,69 @@ msgstr "空行同士が対応付けられるのを回避します"
 msgid "Ignores fields separated by tabs.\r\nUsage: IgnoreFieldsTab RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). "
 msgstr "タブで区切られたフィールドを無視します。\r\n使い方: IgnoreFieldsTab RANGES\r\n  RANGES - カンマ区切りの列範囲 (例: 3,10-20,32-33)。"
 
-#: Strings.rc:223
+#. IDS_PLUGIN_DESCRIPTION65
+#: Strings.rc:218
+msgid "Ignore numeric characters"
+msgstr "数字を無視します"
+
+#: Strings.rc:224
 msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSExcelFiles.sct WinMerge プラグインオプション"
 
-#: Strings.rc:225
+#: Strings.rc:226
 msgid "Extract workbook data to multiple files"
 msgstr "ワークブックの情報を複数ファイルに展開する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR3
-#: Strings.rc:226
+#: Strings.rc:227
 msgid "Update external references (links)"
 msgstr "比較時、外部参照(リンク)を更新する"
 
 #. IDS_PLUGIN_COMPAREMSPOWERPOINTFILES_STR3
-#: Strings.rc:227 Strings.rc:250 Strings.rc:267
+#: Strings.rc:228 Strings.rc:251 Strings.rc:268
 msgid "Compare document properties"
 msgstr "ドキュメントプロパティを比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR5
-#: Strings.rc:228
+#: Strings.rc:229
 msgid "Compare names"
 msgstr "名前の定義を比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR6
-#: Strings.rc:229
+#: Strings.rc:230
 msgid "Compare cell values"
 msgstr "各セルの値を比較する"
 
-#: Strings.rc:231
+#: Strings.rc:232
 msgid "Compare worksheets as image (very slow)"
 msgstr "ワークシートを画像化して比較する (処理時間増大)"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR8
-#: Strings.rc:232
+#: Strings.rc:233
 msgid " - Image split size: "
 msgstr " - 画像分割サイズ: "
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR9
-#: Strings.rc:233
+#: Strings.rc:234
 msgid "Compare worksheets as HTML"
 msgstr "ワークシートをHTMLとして保存して比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR10
-#: Strings.rc:234
+#: Strings.rc:235
 msgid "Compare formulas"
 msgstr "数式を比較する"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR4
-#: Strings.rc:235 Strings.rc:255 Strings.rc:274 Strings.rc:287
+#: Strings.rc:236 Strings.rc:256 Strings.rc:275 Strings.rc:288
 msgid "Compare texts in shapes"
 msgstr "図形内のテキストを比較する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR12
-#: Strings.rc:236
+#: Strings.rc:237
 msgid "Compare headers and footers"
 msgstr "ヘッダーとフッターを比較する"
 
-#: Strings.rc:238 Strings.rc:258 Strings.rc:278 Strings.rc:290
+#: Strings.rc:239 Strings.rc:259 Strings.rc:279 Strings.rc:291
 msgid ""
 "Cannot get Macros.\r\n"
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
@@ -10269,109 +10274,109 @@ msgstr ""
 "WinMergeでこの機能を使用するには、「VBA プロジェクトへのアクセスを信頼する」をオンにする必要があります。"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
-#: Strings.rc:239
+#: Strings.rc:240
 msgid "Replace line breaks in formulas with spaces"
 msgstr "数式内の改行を空白に置換する"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR15
-#: Strings.rc:240
+#: Strings.rc:241
 msgid "Include sheet order number in filename"
 msgstr "ファイル名にシート番号を含める"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR5
-#: Strings.rc:245 Strings.rc:256 Strings.rc:276 Strings.rc:288
+#: Strings.rc:246 Strings.rc:257 Strings.rc:277 Strings.rc:289
 msgid "Compare VBA macros"
 msgstr "VBA マクロを比較する"
 
-#: Strings.rc:247
+#: Strings.rc:248
 msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSWordFiles.sct WinMerge プラグインオプション"
 
-#: Strings.rc:249
+#: Strings.rc:250
 msgid "Extract document data to multiple files"
 msgstr "ドキュメントの情報を複数ファイルに展開する"
 
 #. IDS_PLUGIN_COMPAREMSWORDFILES_STR4
-#: Strings.rc:251
+#: Strings.rc:252
 msgid "Compare bookmarks"
 msgstr "ブックマークの定義を比較する"
 
 #. IDS_PLUGIN_COMPAREMSWORDFILES_STR5
-#: Strings.rc:252
+#: Strings.rc:253
 msgid "Compare text contents of documents"
 msgstr "ドキュメント内のテキスト部を比較する"
 
-#: Strings.rc:254
+#: Strings.rc:255
 msgid "Compare documents as HTML file (very slow)"
 msgstr "ドキュメントをHTMLファイル化して比較する (処理時間増大)"
 
-#: Strings.rc:264
+#: Strings.rc:265
 msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSPowerPointFiles.sct WinMerge プラグインオプション"
 
-#: Strings.rc:266
+#: Strings.rc:267
 msgid "Extract slide data to multiple files"
 msgstr "スライドの情報を複数ファイルに展開する"
 
-#: Strings.rc:269
+#: Strings.rc:270
 msgid "Compare slides as image (very slow)"
 msgstr "スライドを画像化して比較する (処理時間増大)"
 
 #. IDS_PLUGIN_COMPAREMSPOWERPOINTFILES_STR6
-#: Strings.rc:275
+#: Strings.rc:276
 msgid "Compare texts in notes page"
 msgstr "ノート内のテキストを比較する"
 
-#: Strings.rc:284
+#: Strings.rc:285
 msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
 msgstr "CompareMSVisioFiles.sct WinMerge プラグインオプション"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
-#: Strings.rc:285
+#: Strings.rc:286
 msgid "Extract page data to multiple files"
 msgstr "ページの情報を複数ファイルに展開する"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR3
-#: Strings.rc:286
+#: Strings.rc:287
 msgid "Compare pages as image (very slow)"
 msgstr "ページを画像化して比較する (処理時間増大)"
 
-#: Strings.rc:296
+#: Strings.rc:297
 msgid "PrediffLineFilter.sct WinMerge Plugin Options"
 msgstr "PrediffLineFilter.sct WinMerge プラグインオプション"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
-#: Strings.rc:298
+#: Strings.rc:299
 msgid "Delete"
 msgstr "削除"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR4
-#: Strings.rc:299
+#: Strings.rc:300
 msgid "Enabled"
 msgstr "有効"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR6
-#: Strings.rc:301
+#: Strings.rc:302
 msgid "Use RegExp"
 msgstr "正規表現を使用"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR7
-#: Strings.rc:302
+#: Strings.rc:303
 msgid "Find what"
 msgstr "検索文字列"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR8
-#: Strings.rc:303
+#: Strings.rc:304
 msgid "Replace with"
 msgstr "置換後の文字列"
 
 #. IDS_PLUGIN_IGNORE_STR1
-#: Strings.rc:308
+#: Strings.rc:309
 msgid "Settings"
 msgstr "設定"
 
 #. IDS_PLUGIN_IGNORE_STR2
-#: Strings.rc:309
+#: Strings.rc:310
 msgid ""
 "Column Ranges to Ignore:\n"
 "e.g.) 3,10-20,32-33\n"
@@ -10379,7 +10384,7 @@ msgstr ""
 "無視する列番号\n"
 "例)  3,10-20,32-33\n"
 
-#: Strings.rc:315
+#: Strings.rc:316
 #, c-format
 msgid "Enter filename for patch '%1'"
 msgstr ""
@@ -10387,16 +10392,16 @@ msgstr ""
 "(※ 指定したファイルを一時フォルダにコピーし、一時フォルダ側のファイルにパッチを適用します)"
 
 #. IDS_PLUGIN_APPLYPATCH_STR2
-#: Strings.rc:316
+#: Strings.rc:317
 #, c-format
 msgid "File '%1' does not exist"
 msgstr "ファイル '%1' は存在しません"
 
-#: Strings.rc:318
+#: Strings.rc:319
 msgid "Enter command line arguments for patch"
 msgstr "patch コマンドへ渡す引数を指定してください"
 
-#: Strings.rc:320
+#: Strings.rc:321
 #, c-format
 msgid "Enter folder name for patch '%1'"
 msgstr ""
@@ -10404,24 +10409,24 @@ msgstr ""
 "(※ 指定したフォルダ内のファイルを一時フォルダにコピーし、一時フォルダ側のファイルにパッチを適用します)"
 
 #. IDS_PLUGIN_APPLYPATCH_STR5
-#: Strings.rc:325
+#: Strings.rc:326
 #, c-format
 msgid "Folder '%1' does not exist"
 msgstr "フォルダー'%1' は存在しません"
 
-#: Strings.rc:327
+#: Strings.rc:328
 msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "絶対パスが含まれているパッチファイルに '-p0' オプションが指定されました。このまま実行するとパッチが一時ファイルではなく、元ファイルに適用されてしまう可能性があるため、中止します。"
 
-#: Strings.rc:333
+#: Strings.rc:334
 msgid "AI.sct WinMerge Plugin Options"
 msgstr "AI.sct WinMerge プラグイン オプション"
 
-#: Strings.rc:335
+#: Strings.rc:336
 msgid "Enter prompt"
 msgstr "プロンプトを入力してください"
 
-#: Strings.rc:337
+#: Strings.rc:338
 #, c-format
 msgid ""
 "Enter API key.\r\n"
@@ -10432,38 +10437,38 @@ msgstr ""
 " ※ 選択されたプロバイダーによっては登録が必要であり、料金がかかります。\r\n"
 " ※ API キーは環境変数 %1 に保存されます。"
 
-#: Strings.rc:339
+#: Strings.rc:340
 msgid "Environment variable name for API key"
 msgstr "API キーを格納する環境変数名"
 
-#: Strings.rc:341
+#: Strings.rc:342
 msgid "API key"
 msgstr "API キー"
 
-#: Strings.rc:343
+#: Strings.rc:344
 msgid "Temperature"
 msgstr "Temperature"
 
-#: Strings.rc:345
+#: Strings.rc:346
 msgid "Maximum length"
 msgstr "Maximum length"
 
-#: Strings.rc:347
+#: Strings.rc:348
 msgid "Model"
 msgstr "モデル"
 
-#: Strings.rc:349
+#: Strings.rc:350
 msgid "API key changed. Restart to apply."
 msgstr "APIキーが変更されました。 変更を適用するには、WinMerge を再起動してください。"
 
-#: Strings.rc:351
+#: Strings.rc:352
 msgid "Provider"
 msgstr "プロバイダ"
 
-#: Strings.rc:353
+#: Strings.rc:354
 msgid "Base URL"
 msgstr "ベースURL"
 
-#: Strings.rc:355
+#: Strings.rc:356
 msgid "(pick a preset to fill in the field above)"
 msgstr "(上のフィールドに設定するプリセットを選択)"
