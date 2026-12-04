@@ -9634,3 +9634,7 @@ msgstr ""
 msgid "(pick a preset to fill in the field above)"
 msgstr ""
 
+#: Strings.rc:346
+msgid "Reasoning effort"
+msgstr ""
+

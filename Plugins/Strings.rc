@@ -342,6 +342,8 @@ BEGIN
                             "Base URL"
     IDS_PLUGIN_EDITORADDIN_STR12
                             "(pick a preset to fill in the field above)"
+    IDS_PLUGIN_EDITORADDIN_STR13
+                            "Reasoning effort"
 END
 
 #endif    // English (United States) resources
