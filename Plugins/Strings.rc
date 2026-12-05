@@ -104,6 +104,11 @@ BEGIN
     IDS_PLUGIN_MENU_CAPTION41 "Convert Text with AI..."
     IDS_PLUGIN_MENU_CAPTION42 "Unescape Java properties files"
     IDS_PLUGIN_MENU_CAPTION43 "Decompile Java (CFR)"
+    IDS_PLUGIN_MENU_CAPTION44 "Ignore Accents"
+    IDS_PLUGIN_MENU_CAPTION45 "Ignore All Whitespace"
+    IDS_PLUGIN_MENU_CAPTION46 "Ignore Case"
+    IDS_PLUGIN_MENU_CAPTION47 "Ignore Numbers"
+    IDS_PLUGIN_MENU_CAPTION48 "Avoid Matching Blank Lines"
 END
 
 STRINGTABLE
@@ -180,11 +185,11 @@ BEGIN
     IDS_PLUGIN_DESCRIPTION44 "Display MS Visio text content"
     IDS_PLUGIN_DESCRIPTION45 "Display MS Word text content"
     IDS_PLUGIN_DESCRIPTION46 
-                            "Ignore columns - list from plugin name/argument"
+                            "Ignores characters in specified columns.\r\nUsage: IgnoreColumns RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
     IDS_PLUGIN_DESCRIPTION47 
                             "Ignore C, C++, PHP, and JavaScript comments (//... and /* ... */)."
     IDS_PLUGIN_DESCRIPTION48 
-                            "Ignore fields - list from plugin name/argument"
+                            "Ignores fields separated by commas.\r\nUsage: IgnoreFieldsComma RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
     IDS_PLUGIN_DESCRIPTION49 
 			    "Ignore leading line numbers (e.g., NC, BASIC)."
     IDS_PLUGIN_DESCRIPTION50 "Prediff Line Filter"
@@ -204,6 +209,13 @@ BEGIN
     IDS_PLUGIN_DESCRIPTION58 "Java decompiler (CFR).\r\nDecompiles .class files into readable Java source code.\r\nArguments: CFR command line options."
     IDS_PLUGIN_DESCRIPTION59 
                             "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command line options."
+    IDS_PLUGIN_DESCRIPTION60 "Ignore accents and diacritical marks"
+    IDS_PLUGIN_DESCRIPTION61 "Ignore all whitespace characters including spaces and tabs"
+    IDS_PLUGIN_DESCRIPTION62 "Ignore differences between uppercase and lowercase letters"
+    IDS_PLUGIN_DESCRIPTION63 "Avoid matching blank lines"
+    IDS_PLUGIN_DESCRIPTION64
+                            "Ignores fields separated by tabs.\r\nUsage: IgnoreFieldsTab RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). "
+    IDS_PLUGIN_DESCRIPTION65 "Ignore numeric characters"
 END
 
 STRINGTABLE

@@ -61,8 +61,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,1,7
- PRODUCTVERSION 1,0,1,7
+ FILEVERSION 1,0,1,8
+ PRODUCTVERSION 1,0,1,8
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -78,12 +78,12 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "FileDescription", "IgnoreColumns Module"
-            VALUE "FileVersion", "1.0.1.7"
+            VALUE "FileVersion", "1.0.1.8"
             VALUE "InternalName", "IgnoreColumns"
-            VALUE "LegalCopyright", "Copyright 2003-2025"
+            VALUE "LegalCopyright", "Copyright 2003-2026"
             VALUE "OriginalFilename", "IgnoreColumns.DLL"
             VALUE "ProductName", "IgnoreColumns Module"
-            VALUE "ProductVersion", "1.0.1.7"
+            VALUE "ProductVersion", "1.0.1.8"
         END
     END
     BLOCK "VarFileInfo"

@@ -148,7 +148,8 @@ STDMETHODIMP CWinMergeScript::get_PluginEvent(BSTR *pVal)
 
 STDMETHODIMP CWinMergeScript::get_PluginDescription(BSTR *pVal)
 {
-	*pVal = SysAllocString(L"Ignore fields - list from plugin name/argument");
+	*pVal = SysAllocString(
+		L"Ignores fields separated by commas.\r\nUsage: IgnoreFieldsComma RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33).");
 	return S_OK;
 }
 
@@ -178,7 +179,7 @@ STDMETHODIMP CWinMergeScript::put_PluginArguments(BSTR val)
 
 STDMETHODIMP CWinMergeScript::get_PluginExtendedProperties(BSTR *pVal)
 {
-	*pVal = SysAllocString(L"MenuCaption=Ignore CSV Fields");
+	*pVal = SysAllocString(L"MenuCaption=Ignore CSV Fields;GenerateAligner");
 	return S_OK;
 }
 

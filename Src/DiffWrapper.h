@@ -18,12 +18,14 @@
 #include "UnicodeString.h"
 #include "FileTransform.h"
 #include "TextDefinition.h"
+#include "TempFile.h"
 #include "ITextBuffer.h"
 #include "ISyntaxParser.h"
 #include "TableProps.h"
 
 class CDiffContext;
 class PrediffingInfo;
+class AligningInfo;
 struct DiffFileData;
 class PathContext;
 struct file_data;
@@ -157,6 +159,13 @@ struct PostFilterContext
 	std::unique_ptr<LangServices::ITextBuffer> m_pTextBuffer[3]; /**< Text buffer for parser access */
 };
 
+struct AlignedCopies
+{
+	TempFile temp[3];
+	String path[3];
+	int failedIndex = -1;   // set when PrepareAlignedCopies() fails
+};
+
 /**
  * @brief Wrapper class for diffengine (diffutils and ByteComparator).
  * Diffwappre class is used to run selected diffengine. For folder compare
@@ -178,6 +187,8 @@ public:
 	void SetTextForAutomaticPrediff(const String &text);
 	void SetPrediffer(const PrediffingInfo * prediffer = nullptr);
 	void GetPrediffer(PrediffingInfo * prediffer) const;
+	void SetAligner(const AligningInfo * aligner = nullptr);
+	void GetAligner(AligningInfo * aligner) const;
 	void SetTableProps(int pane, const TableProps& tableProps) { m_tableProps[pane] = tableProps; };
 	void SetPatchOptions(const PATCHOPTIONS *options);
 	void SetDetectMovedBlocks(bool bDetectMovedBlocks);
@@ -202,19 +213,25 @@ public:
 	void SetFilterCommentsSourceDef(const String& ext);
 	void SetCodepage(int codepage) { m_codepage = codepage; }
 	void EnablePlugins(bool enable);
+	static bool PrepareAlignedCopies(AligningInfo& info, const std::array<String, 3>& transformed, int nFiles,
+		const String& filteredFilenames, const std::optional<TableProps>* tableProps /*[3] or nullptr*/,
+		AlignedCopies& out);
+	bool BuildAlignedScript(const String& file1, const String& file2, const String& displayFile1, const String& displayFile2,
+		const DiffFileData& diffData, const struct change* pScript, struct change*& converted);
 	int PostFilter(PostFilterContext& ctxt, change* thisob, const file_data* file_data_ary) const;
 	bool Diff2Files(struct change ** diffs, DiffFileData *diffData,
-		int * bin_status, int * bin_file) const;
-
-protected:
-	String FormatSwitchString() const;
+		int * bin_status, int * bin_file, bool detect_moved_block) const;
 	void LoadWinMergeDiffsFromDiffUtilsScript(struct change * script, const file_data * inf);
-	std::vector<DiffRangeInfo> InsertMovedBlocks3Way();
-	void WritePatchFile(struct change * script, file_data * inf);
-public:
 	void LoadWinMergeDiffsFromDiffUtilsScript3(
 		struct change * script10, struct change * script12, struct change * script02,
 		const file_data * inf10, const file_data * inf12, const file_data * inf02);
+
+protected:
+	String FormatSwitchString() const;
+	struct change* BuildScriptFromAlignedScript(struct change* alignScript, const file_data* alignInf, const file_data* prediffInf);
+	std::vector<DiffRangeInfo> InsertMovedBlocks3Way();
+	void WritePatchFile(struct change * script, file_data * inf);
+public:
 	static bool IsIdenticalOrIgnorable(struct change* script);
 	static void FreeDiffUtilsScript(struct change * & script);
 	bool RegExpFilter(std::string& lines) const;
@@ -234,6 +251,7 @@ private:
 	bool m_bPathsAreTemp; /**< Are compared paths temporary? */
 	/// prediffer info are stored only for MergeDoc
 	std::unique_ptr<PrediffingInfo> m_infoPrediffer;
+	std::unique_ptr<AligningInfo> m_infoAligner;
 	std::optional<TableProps> m_tableProps[3]; /**< Table properties for table compare */
 	/// prediffer info are stored only for MergeDoc
 	String m_sToFindPrediffer;
