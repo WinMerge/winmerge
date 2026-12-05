@@ -195,27 +195,27 @@ copy Plugins\Commands\DownloadFiles.bat "%DISTDIR%\%PLATFORMH%zip-version\WinMer
 
 rem Patch
 echo Copy Patch...
-robocopy Build\msys2 "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\msys2" /E /XF lemon*.* re2c*.* /XD lemon*.* re2c*.* > NUL
+robocopy Build\%PLATFORM%\Release\Commands\msys2 "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\msys2" /E /XF lemon*.* re2c*.* /XD lemon*.* re2c*.* > NUL
 
 rem Copy cliphcat...
 echo Copy cliphcat...
-copy Build\cliphcat\cliphcat.exe "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\cliphcat\cliphcat.exe" > NUL
-copy Build\cliphcat\LICENSE "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\cliphcat\" > NUL
+copy Build\%PLATFORM%\Release\Commands\cliphcat\cliphcat.exe "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\cliphcat\cliphcat.exe" > NUL
+copy Build\%PLATFORM%\Release\Commands\cliphcat\LICENSE "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\cliphcat\" > NUL
 
 rem Copy jq...
 echo Copy jq...
-copy Build\jq\jq-windows-i386.exe "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\jq\jq.exe" > NUL
-copy Build\jq\jq-jq-1.8.1\COPYING "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\jq\" > NUL
+copy Build\%PLATFORM%\Release\Commands\jq\jq.exe "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\jq\jq.exe" > NUL
+copy Build\%PLATFORM%\Release\Commands\jq\COPYING "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\jq\" > NUL
 
 rem Copy tidy-html5...
 echo Copy tidy-html5...
-copy Build\tidy-html5\bin\tidy.* "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\tidy-html5\" > NUL
-copy Build\tidy-html5\tidy-html5-5.4.0\README\LICENSE.md "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\tidy-html5\" > NUL
+copy Build\%PLATFORM%\Release\Commands\tidy-html5\tidy.* "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\tidy-html5\" > NUL
+copy Build\%PLATFORM%\Release\Commands\tidy-html5\LICENSE.md "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\tidy-html5\" > NUL
 
 rem Copy md4c...
 echo Copy md4c...
-copy Build\md4c\mingw32\bin\*.* "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\md4c\" > NUL
-copy Build\md4c\mingw32\share\licenses\md4c\LICENSE.md "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\md4c\" > NUL
+copy Build\%PLATFORM%\Release\Commands\md4c\*.* "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\md4c\" > NUL
+copy Build\%PLATFORM%\Release\Commands\md4c\LICENSE.md "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Commands\md4c\" > NUL
 
 rem Plugin.xml
 copy Plugins\Plugins.xml "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\MergePlugins\" > NUL
