@@ -29,6 +29,9 @@ Localization:
 * Arabic:
   Downzen team <https://downzen.com>
 
+* Azerbaijani
+  Jamal Ali
+
 * Basque:
   Xabier Aramendi <Azpidatziak@gmail.com>
 
@@ -51,6 +54,7 @@ Localization:
   YFdyh000 <yfdyh000 at gmail.com>
   CharlesMengCA <CharlesMeng at outlook.com>
   Yin Gang <zenith.yin at gmail.com>
+  zuoyuanchun
 
 * Traditional Chinese:
   Koko <kokokoko@giga.net.tw>
@@ -116,6 +120,9 @@ Localization:
   Mihalicza József <jmihalicza@gmail.com>
   Egyed Ferenc <efi99 at freemail.hu>
   boglarkla
+
+* Indonesian:
+  Yoruxyv
 
 * Italian:
   Andrea Decorte <deco1985@hotmail.com>
@@ -316,6 +323,7 @@ Other Contributors (code, ideas, testing..):
 * Anthony Lee Stark
 * Gaurav Pasi
 * Ikkoru
+* regular-hopper-user
 
 WinMerge includes code from:
 * Jared Breland <jbreland@legroom.net> (Installer's modpath script)

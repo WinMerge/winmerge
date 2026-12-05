@@ -316,6 +316,9 @@ inline const String OPT_FILTER_USERPATH {_T("Settings/UserFilterPath"s)};
 inline const String OPT_FILEFILTER_SHARED {_T("Settings/Filters/Shared"s)};
 inline const String OPT_USERDATA_LOCATION {_T("Settings/UserDataLocation"s)};
 
+// Merge Result Pane
+inline const String OPT_MERGE_RESULT_PANE_ENABLED {_T("Settings/MergeResultPaneEnabled"s)};
+
 /// Substitution Filters
 inline const String OPT_SUBSTITUTION_FILTERS_ENABLED {_T("Settings/SubstitutionFiltersEnabled"s)};
 
@@ -330,6 +333,7 @@ inline const String OPT_PATCHCREATOR_CONTEXT_LINES {_T("PatchCreator/ContextLine
 inline const String OPT_PATCHCREATOR_OPEN_TO_EDITOR {_T("PatchCreator/OpenToEditor"s)};
 inline const String OPT_PATCHCREATOR_INCLUDE_CMD_LINE {_T("PatchCreator/IncludeCmdLine"s)};
 inline const String OPT_PATCHCREATOR_COPY_TO_CLIPBOARD {_T("PatchCreator/CopyToClipboard"s)};
+inline const String OPT_PATCHCREATOR_APPEND_FILE {_T("PatchCreator/AppendFile"s)};
 
 // Plugins
 inline const String OPT_PLUGINS_ENABLED {_T("Settings/PluginsEnabled"s)};
@@ -348,6 +352,8 @@ inline const String OPT_TABBAR_AUTO_MAXWIDTH {_T("Settings/TabBarAutoMaxWidth"s)
 
 // MRU
 inline const String OPT_MRU_MAX {_T("Settings/MRUMax"s)};
+// Open view: the recent comparison list is expanded (collapsed by default)
+inline const String OPT_SHOW_RECENT_COMPARES {_T("Settings/ShowRecentCompares"s)};
 
 // Experimentals
 inline const String OPT_MOUSE_HOOK_ENABLED {_T("Settings/MouseHookEnabled"s)};

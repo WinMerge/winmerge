@@ -70,7 +70,6 @@
 #include "stringdiffs.h"
 #include "MergeCmdLineInfo.h"
 #include "OptionsFont.h"
-#include "JumpList.h"
 #include "DropHandler.h"
 #include "LanguageSelect.h"
 #include "Bitmap.h"
@@ -93,6 +92,7 @@
 #include "DiffImageListUtils.h"
 #include "PluginMenu.h"
 #include "TableProps.h"
+#include "ToolbarButtons.h"
 #include <Poco/Logger.h>
 #include <Poco/AsyncChannel.h>
 #include <Poco/SimpleFileChannel.h>
@@ -109,9 +109,6 @@ using boost::end;
 #define new DEBUG_NEW
 #endif
 
-static constexpr int TOOLBAR_IMAGE_COUNT = 26;
-
-static void LoadToolbarImageList(int newImageWidth, HBITMAP hBitmap, CImageList& ImgList);
 static CPtrList &GetDocList(CMultiDocTemplate *pTemplate);
 template<class DocClass>
 DocClass * GetMergeDocForDiff(CMultiDocTemplate *pTemplate, IDirDoc *pDirDoc, int nFiles, IMergeDoc::DocumentType documentType, bool bMakeVisible = true);
@@ -121,6 +118,7 @@ DocClass * GetMergeDocForDiff(CMultiDocTemplate *pTemplate, IDirDoc *pDirDoc, in
  */
 const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 	{ ID_FILE_OPENCONFLICT,			IDB_FILE_OPENCONFLICT,			CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW,					IDB_FILE_NEW,					CMainFrame::MENU_ALL },
 	{ ID_FILE_NEW_TABLE,			IDB_FILE_NEW_TABLE,				CMainFrame::MENU_ALL },
 	{ ID_FILE_NEW_HEX,				IDB_FILE_NEW_HEX,				CMainFrame::MENU_ALL },
 	{ ID_FILE_NEW_IMAGE,			IDB_FILE_NEW_IMAGE,				CMainFrame::MENU_ALL },
@@ -132,9 +130,13 @@ const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 	{ ID_FILE_NEW3_IMAGE,			IDB_FILE_NEW3_IMAGE,			CMainFrame::MENU_ALL },
 	{ ID_FILE_NEW3_WEBPAGE,			IDB_FILE_NEW3_WEBPAGE,			CMainFrame::MENU_ALL },
 	{ ID_FILE_NEW3_FOLDER,			IDB_FILE_NEW_FOLDER,			CMainFrame::MENU_ALL },
+	{ ID_FILE_OPEN,					IDB_FILE_OPEN,					CMainFrame::MENU_ALL },
+	{ ID_FILE_SAVE,					IDB_FILE_SAVE,					CMainFrame::MENU_ALL },
 	{ ID_EDIT_COPY,					IDB_EDIT_COPY,					CMainFrame::MENU_ALL },
 	{ ID_EDIT_CUT,					IDB_EDIT_CUT,					CMainFrame::MENU_ALL },
 	{ ID_EDIT_PASTE,				IDB_EDIT_PASTE,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_UNDO,					IDB_EDIT_UNDO,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_REDO,					IDB_EDIT_REDO,					CMainFrame::MENU_ALL },
 	{ ID_EDIT_FIND,					IDB_EDIT_SEARCH,				CMainFrame::MENU_ALL },
 	{ ID_WINDOW_CASCADE,			IDB_WINDOW_CASCADE,				CMainFrame::MENU_ALL },
 	{ ID_WINDOW_TILE_HORZ,			IDB_WINDOW_HORIZONTAL,			CMainFrame::MENU_ALL },
@@ -151,6 +153,23 @@ const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 	{ ID_TOOLS_CUSTOMIZECOLUMNS,	IDB_TOOLS_COLUMNS,				CMainFrame::MENU_ALL },
 	{ ID_TOOLS_GENERATEPATCH,		IDB_TOOLS_GENERATEPATCH,		CMainFrame::MENU_ALL },
 	{ ID_PLUGINS_LIST,				IDB_PLUGINS_LIST,				CMainFrame::MENU_ALL },
+	{ ID_SELECTLINEDIFF,			IDB_SELECTLINEDIFF,				CMainFrame::MENU_ALL },
+	{ ID_CURDIFF,					IDB_CURDIFF,					CMainFrame::MENU_ALL },
+	{ ID_FIRSTDIFF,					IDB_FIRSTDIFF,					CMainFrame::MENU_ALL },
+	{ ID_LASTDIFF,					IDB_LASTTDIFF,					CMainFrame::MENU_ALL },
+	{ ID_NEXTDIFF,					IDB_NEXTDIFF,					CMainFrame::MENU_ALL },
+	{ ID_PREVDIFF,					IDB_PREVDIFF,					CMainFrame::MENU_ALL },
+	{ ID_NEXTCONFLICT,				IDB_NEXTCONFLICT,				CMainFrame::MENU_ALL },
+	{ ID_PREVCONFLICT,				IDB_PREVCONFLICT,				CMainFrame::MENU_ALL },
+	{ ID_L2R,						IDB_L2R,						CMainFrame::MENU_ALL },
+	{ ID_R2L,						IDB_R2L,						CMainFrame::MENU_ALL },
+	{ ID_L2RNEXT,					IDB_L2RNEXT,					CMainFrame::MENU_ALL },
+	{ ID_R2LNEXT,					IDB_R2LNEXT,					CMainFrame::MENU_ALL },
+	{ ID_ALL_LEFT,					IDB_ALL_LEFT,					CMainFrame::MENU_ALL },
+	{ ID_ALL_RIGHT,					IDB_ALL_RIGHT,					CMainFrame::MENU_ALL },
+	{ ID_AUTO_MERGE,				IDB_AUTO_MERGE,					CMainFrame::MENU_ALL },
+	{ ID_OPTIONS,					IDB_OPTIONS,					CMainFrame::MENU_ALL },
+	{ ID_REFRESH,					IDB_REFRESH,					CMainFrame::MENU_ALL },
 	{ ID_FILE_PRINT,				IDB_FILE_PRINT,					CMainFrame::MENU_FILECMP },
 	{ ID_TOOLS_GENERATEREPORT,		IDB_TOOLS_GENERATEREPORT,		CMainFrame::MENU_FILECMP },
 	{ ID_TOOLS_GENERATEARCHIVE,		IDB_TOOLS_GENERATEARCHIVE,		CMainFrame::MENU_FILECMP },
@@ -520,9 +539,9 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	const int lpx = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
 	auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
 	m_wndStatusBar.SetPaneInfo(0, 0, SBPS_STRETCH | SBPS_NOBORDERS, 0);
-	m_wndStatusBar.SetPaneInfo(1, ID_STATUS_PLUGIN, SBPS_CLICKABLE, pointToPixel(285));
-	m_wndStatusBar.SetPaneInfo(2, ID_STATUS_MERGINGMODE, SBPS_CLICKABLE, pointToPixel(15)); 
-	m_wndStatusBar.SetPaneInfo(3, ID_STATUS_DIFFNUM, 0, pointToPixel(112)); 
+	m_wndStatusBar.SetPaneInfo(1, ID_STATUS_PLUGIN, SBPS_CLICKABLE | SBPS_AUTOWIDTH, pointToPixel(285));
+	m_wndStatusBar.SetPaneInfo(2, ID_STATUS_MERGINGMODE, SBPS_CLICKABLE | SBPS_AUTOWIDTH, pointToPixel(15));
+	m_wndStatusBar.SetPaneInfo(3, ID_STATUS_DIFFNUM, SBPS_AUTOWIDTH, pointToPixel(50));
 
 	if (!GetOptionsMgr()->GetBool(OPT_SHOW_STATUSBAR))
 		__super::ShowControlBar(&m_wndStatusBar, false, 0);
@@ -588,16 +607,15 @@ void CMainFrame::OnDestroy(void)
 HMENU CMainFrame::NewMenu(int view, int ID)
 {
 	int menu_view;
-	if (m_pMenus[view] == nullptr)
-	{
-		m_pMenus[view].reset(new BCMenu());
-		if (m_pMenus[view] == nullptr)
-			return nullptr;
-	}
+	auto pMenu = std::make_unique<BCMenu>();
+	if (pMenu == nullptr)
+		return nullptr;
 
 	switch (view)
 	{
 	case MENU_MERGEVIEW:
+	case MENU_MERGEVIEW_RESULTVIEW_2WAY:
+	case MENU_MERGEVIEW_RESULTVIEW_3WAY:
 	case MENU_HEXMERGEVIEW:
 	case MENU_IMGMERGEVIEW:
 	case MENU_WEBPAGEDIFFVIEW:
@@ -612,38 +630,65 @@ HMENU CMainFrame::NewMenu(int view, int ID)
 		break;
 	};
 
-	if (!m_pMenus[view]->LoadMenu(ID))
+	if (!pMenu->LoadMenu(ID))
 	{
 		ASSERT(false);
 		return nullptr;
 	}
 
+	if (view == MENU_MERGEVIEW_RESULTVIEW_2WAY)
+	{
+		if (m_pMergeResult2WayMenu == nullptr)
+		{
+			m_pMergeResult2WayMenu.reset(new BCMenu);
+			m_pMergeResult2WayMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_MERGERESULT_2WAY));
+		}
+		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pMergeResult2WayMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_MERGERESULT_MENU).c_str()));
+	}
+
+	if (view == MENU_MERGEVIEW_RESULTVIEW_3WAY)
+	{
+		if (m_pMergeResult3WayMenu == nullptr)
+		{
+			m_pMergeResult3WayMenu.reset(new BCMenu);
+			m_pMergeResult3WayMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_MERGERESULT_3WAY));
+		}
+		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pMergeResult3WayMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_MERGERESULT_MENU).c_str()));
+	}
+
 	if (view == MENU_IMGMERGEVIEW)
 	{
-		m_pImageMenu.reset(new BCMenu);
-		m_pImageMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_IMGMERGEVIEW));
-		m_pMenus[view]->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pImageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_IMAGE_MENU).c_str())); 
+		if (m_pImageMenu == nullptr)
+		{
+			m_pImageMenu.reset(new BCMenu);
+			m_pImageMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_IMGMERGEVIEW));
+		}
+		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pImageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_IMAGE_MENU).c_str()));
 	}
 
 	if (view == MENU_WEBPAGEDIFFVIEW)
 	{
-		m_pWebPageMenu.reset(new BCMenu);
-		m_pWebPageMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_WEBPAGEDIFFVIEW));
-		m_pMenus[view]->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pWebPageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_WEBPAGE_MENU).c_str())); 
+		if (m_pWebPageMenu == nullptr)
+		{
+			m_pWebPageMenu.reset(new BCMenu);
+			m_pWebPageMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_WEBPAGEDIFFVIEW));
+		}
+		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pWebPageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_WEBPAGE_MENU).c_str()));
 	}
 
 	// Load bitmaps to menuitems
 	for (auto& menu_icon: m_MenuIcons)
 	{
 		if (menu_view == (menu_icon.menusToApply & menu_view))
-			m_pMenus[view]->ModifyODMenu(nullptr, menu_icon.menuitemID, menu_icon.iconResID);
+			pMenu->ModifyODMenu(nullptr, menu_icon.menuitemID, menu_icon.iconResID);
 	}
 
-	m_pMenus[view]->LoadToolbar(IDR_MAINFRAME, &m_wndToolBar);
+	I18n::TranslateMenu(pMenu->m_hMenu);
 
-	I18n::TranslateMenu(m_pMenus[view]->m_hMenu);
-
-	return (m_pMenus[view]->Detach());
+	const HMENU hMenu = pMenu->GetSafeHmenu();
+	m_pMenus[view] = pMenu.get();
+	m_ownedMenus.push_back(std::move(pMenu));
+	return hMenu;
 
 }
 /** 
@@ -661,7 +706,20 @@ HMENU CMainFrame::NewDefaultMenu(int ID /*=0*/)
  */
 HMENU CMainFrame::NewMergeViewMenu()
 {
-	return NewMenu( MENU_MERGEVIEW, IDR_MERGEDOCTYPE);
+	m_hMenuMergeView = NewMenu(MENU_MERGEVIEW, IDR_MERGEDOCTYPE);
+	return m_hMenuMergeView;
+}
+
+HMENU CMainFrame::NewMergeViewResultView2WayMenu()
+{
+	m_hMenuMergeViewResult2Way = NewMenu(MENU_MERGEVIEW_RESULTVIEW_2WAY, IDR_MERGEDOCTYPE);
+	return m_hMenuMergeViewResult2Way;
+}
+
+HMENU CMainFrame::NewMergeViewResultView3WayMenu()
+{
+	m_hMenuMergeViewResult3Way = NewMenu(MENU_MERGEVIEW_RESULTVIEW_3WAY, IDR_MERGEDOCTYPE);
+	return m_hMenuMergeViewResult3Way;
 }
 
 /**
@@ -1112,6 +1170,10 @@ bool CMainFrame::ShowTextOrTableMergeDoc(std::optional<bool> table, IDirDoc * pD
 	if (pOpenParams && !pOpenParams->m_fileExt.empty())
 		pMergeDoc->SetTextType(pOpenParams->m_fileExt);
 
+	bool bShowMergeResultPane = false;
+	bool bAutoMerge = false;
+	int nMergeBasePane = 1;
+
 	for (int pane = 0; pane < nFiles; pane++)
 	{
 		if (dwFlags)
@@ -1122,21 +1184,35 @@ bool CMainFrame::ShowTextOrTableMergeDoc(std::optional<bool> table, IDirDoc * pD
 				pMergeDoc->m_ptBuf[pane]->SetModified(true);
 				pMergeDoc->UpdateHeaderPath(pane);
 			}
-			if (dwFlags[pane] & FFILEOPEN_AUTOMERGE)
+			if (nFiles == 3 && ((dwFlags[pane] & FFILEOPEN_AUTOMERGE) || (dwFlags[pane] & FFILEOPEN_SETFOCUS)))
 			{
-				pMergeDoc->DoAutoMerge(pane);
+				nMergeBasePane = 2 - pane;
+				bAutoMerge = (dwFlags[pane] & FFILEOPEN_AUTOMERGE) != 0;
+				bShowMergeResultPane = GetOptionsMgr()->GetBool(OPT_MERGE_RESULT_PANE_ENABLED);
 			}
 		}
 	}
 
+	if (pOpenParams && !pOpenParams->m_strSaveAsPath.empty())
+	{
+		const String& strSaveAsPath = pOpenParams->m_strSaveAsPath;
+		if (GetOptionsMgr()->GetBool(OPT_MERGE_RESULT_PANE_ENABLED))
+			pMergeDoc->SetMergeResultSavePath(strSaveAsPath);
+		else
+			pMergeDoc->SetSaveAsPath(strSaveAsPath);
+		if (!bShowMergeResultPane)
+			bShowMergeResultPane = GetOptionsMgr()->GetBool(OPT_MERGE_RESULT_PANE_ENABLED);
+	}
 	pMergeDoc->MoveOnLoad(
 		GetActivePaneFromFlags(nFiles, dwFlags),
 		pOpenParams ? pOpenParams->m_line : -1,
 		true,
 		pOpenParams ? pOpenParams->m_char: -1);
 
-	if (pOpenParams && !pOpenParams->m_strSaveAsPath.empty())
-		pMergeDoc->SetSaveAsPath(pOpenParams->m_strSaveAsPath);
+	if (bShowMergeResultPane)
+		pMergeDoc->StartMergeSession(nFiles == 2 ? 0 : nMergeBasePane, bAutoMerge, false);
+	else if (bAutoMerge)
+		pMergeDoc->DoAutoMerge(2 - nMergeBasePane);
 
 	if (!sReportFile.empty())
 		GenerateDocumentReport({ pMergeDoc }, sReportFile);
@@ -1294,6 +1370,7 @@ bool CMainFrame::ShowDirDoc(IDirDoc * pDirDoc, int nFiles, const FileLocation fi
 	auto guard = make_scope_exit([&bOldArchiveEnable, &bOldArchiveProbeType]() {
 			GetOptionsMgr()->SaveOption(OPT_ARCHIVE_ENABLE, bOldArchiveEnable);
 			GetOptionsMgr()->SaveOption(OPT_ARCHIVE_PROBETYPE, bOldArchiveProbeType);
+			Merge7zInitFlags();
 		});
 
 	Merge7zFormatMergePluginScope scope(infoUnpacker);
@@ -1617,7 +1694,7 @@ static bool AddToRecentDocs(const PathContext& paths,
 	Concurrent::CreateTask([params, title](){
 			if (SUCCEEDED(CoInitialize(nullptr)))
 			{
-				JumpList::AddToRecentDocs(_T(""), params, title, params, _T(""), 0);
+				MruHelper::AddRecentCompare({ title, params }, GetOptionsMgr()->GetInt(OPT_MRU_MAX));
 				CoUninitialize();
 			}
 			return 0;
@@ -2819,6 +2896,8 @@ LRESULT CMainFrame::OnCopyData(WPARAM wParam, LPARAM lParam)
 
 LRESULT CMainFrame::OnUser1(WPARAM wParam, LPARAM lParam)
 {
+	UNREFERENCED_PARAMETER(wParam);
+	UNREFERENCED_PARAMETER(lParam);
 	IMergeDoc* pMergeDoc = GetActiveIMergeDoc();
 	if (pMergeDoc)
 		pMergeDoc->CheckFileChanged();
@@ -3068,8 +3147,7 @@ BOOL CMainFrame::CreateToolbar()
 	m_wndMenuBar.SetMDIButtonVisibility(static_cast<MDIButtonVisibility>(GetOptionsMgr()->GetInt(OPT_MDI_BUTTON_VISIBILITY)));
 
 	// Remove TBSTYLE_TOOLTIPS if you don't want tooltips
-	if (!m_wndToolBar.CreateEx(this, TBSTYLE_FLAT | TBSTYLE_TRANSPARENT | TBSTYLE_TOOLTIPS) ||
-		!m_wndToolBar.LoadToolBar(IDR_MAINFRAME))
+	if (!m_wndToolBar.CreateEx(this, TBSTYLE_FLAT | TBSTYLE_TRANSPARENT | TBSTYLE_TOOLTIPS))
 	{
 		return FALSE;
 	}
@@ -3085,20 +3163,11 @@ BOOL CMainFrame::CreateToolbar()
 		CBRS_FLYBY | CBRS_SIZE_DYNAMIC);
 	m_wndToolBar.GetToolBarCtrl().SetExtendedStyle(TBSTYLE_EX_DRAWDDARROWS);
 
+	LoadToolbarImages();
+	UpdateToolbar();
+
 	m_wndReBar.AddBar(&m_wndMenuBar);
 	m_wndReBar.AddBar(&m_wndToolBar, nullptr, nullptr, RBBS_GRIPPERALWAYS | RBBS_FIXEDBMP | RBBS_BREAK);
-
-	LoadToolbarImages();
-
-	UINT nID, nStyle;
-	for (auto cmd : { ID_OPTIONS, ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE })
-	{
-		int iImage;
-		int index = m_wndToolBar.GetToolBarCtrl().CommandToIndex(cmd);
-		m_wndToolBar.GetButtonInfo(index, nID, nStyle, iImage);
-		nStyle |= TBSTYLE_DROPDOWN;
-		m_wndToolBar.SetButtonInfo(index, nID, nStyle, iImage);
-	}
 
 	if (!GetOptionsMgr()->GetBool(OPT_SHOW_TOOLBAR))
 	{
@@ -3117,6 +3186,15 @@ BOOL CMainFrame::CreateToolbar()
 	return TRUE;
 }
 
+CSize CMainFrame::GetToolbarButtonSize() const
+{
+	const int toolbarUnit = MulDiv(8, GetSystemMetrics(SM_CXSMICON), 16);
+	const int imageSize = toolbarUnit *
+		(2 + std::clamp(GetOptionsMgr()->GetInt(OPT_TOOLBAR_SIZE),
+			0, ID_TOOLBAR_HUGE - ID_TOOLBAR_SMALL));
+	return CSize(imageSize + toolbarUnit, imageSize + toolbarUnit);
+}
+
 /** @brief Load toolbar images from the resource. */
 void CMainFrame::LoadToolbarImages()
 {
@@ -3125,7 +3203,7 @@ void CMainFrame::LoadToolbarImages()
 		(2 + std::clamp(GetOptionsMgr()->GetInt(OPT_TOOLBAR_SIZE), 0, ID_TOOLBAR_HUGE - ID_TOOLBAR_SMALL));
 	CToolBarCtrl& BarCtrl = m_wndToolBar.GetToolBarCtrl();
 	CImageList imgEnabled, imgDisabled;
-	if (!LoadPngResourceToImageList(AfxGetInstanceHandle(), IDR_TOOLBAR_ENABLED32_PNG, TOOLBAR_IMAGE_COUNT,
+	if (!LoadPngResourceToImageList(AfxGetInstanceHandle(), IDR_TOOLBAR_ENABLED32_PNG, ToolbarButtons::GetToolbarImageCount(),
 		toolbarNewImgSize, toolbarNewImgSize - 1, imgEnabled, &imgDisabled))
 	{
 		TRACE(_T("LoadToolbarImages: failed to load toolbar resource %u\n"), IDR_TOOLBAR_ENABLED32_PNG);
@@ -3139,15 +3217,92 @@ void CMainFrame::LoadToolbarImages()
 	imgEnabled.Detach();
 	imgDisabled.Detach();
 
-	const int toolbarPadding = MulDiv(8, cxSMICON, 16);
-	CSize sizeButton = CSize(toolbarNewImgSize + toolbarPadding, toolbarNewImgSize + toolbarPadding);
+	const CSize sizeButton = GetToolbarButtonSize();
 	BarCtrl.SetButtonSize(sizeButton);
+}
 
-	// resize the rebar.
-	REBARBANDINFO rbbi = { sizeof REBARBANDINFO };
+void CMainFrame::UpdateToolbarBandSize()
+{
+	const CSize sizeButton = GetToolbarButtonSize();
+	REBARBANDINFO rbbi{ sizeof rbbi };
 	rbbi.fMask = RBBIM_CHILDSIZE;
 	rbbi.cyMinChild = sizeButton.cy;
 	m_wndReBar.GetReBarCtrl().SetBandInfo(1, &rbbi);
+}
+
+std::vector<UINT> CMainFrame::GetToolbarButtons()
+{
+	auto* pFrame = GetActiveFrame();
+	if (!pFrame || GetWindowsManager().GetChildCount() == 0)
+		return ToolbarButtons::GetToolbarButtons(FRAME_NONE, 0, false, false);
+	int nFiles = 0;
+	FRAMETYPE frame = GetFrameType(pFrame);
+	bool bHasDirDoc = false;
+	bool bHasMergeResultPane = false;
+	if (auto* pMergeDoc = GetActiveIMergeDoc())
+	{
+		nFiles = pMergeDoc->GetFileCount();
+		bHasDirDoc = pMergeDoc->GetDirDoc() != nullptr;
+		if (auto* pMergeDoc2 = dynamic_cast<CMergeDoc*>(pMergeDoc))
+			bHasMergeResultPane = pMergeDoc2->IsMergeResultPaneVisible();
+	}
+	return ToolbarButtons::GetToolbarButtons(frame, nFiles, bHasDirDoc, bHasMergeResultPane);
+}
+
+void CMainFrame::UpdateToolbar()
+{
+	auto toolbarIcons = GetToolbarButtons();
+	int toolbarIconCount = static_cast<int>(toolbarIcons.size());
+
+	if (m_toolbarButtons == toolbarIcons)
+		return;
+
+	CToolBarCtrl& barCtrl = m_wndToolBar.GetToolBarCtrl();
+
+	barCtrl.SetRedraw(FALSE);
+
+	// Remove all existing buttons
+	int buttonCount = barCtrl.GetButtonCount();
+	while (buttonCount > 0)
+		barCtrl.DeleteButton(--buttonCount);
+
+	// Add buttons with correct image indices
+	std::vector<TBBUTTON> buttons(toolbarIconCount);
+	for (int i = 0; i < toolbarIconCount; i++)
+	{
+		TBBUTTON& btn = buttons[i];
+		UINT cmdID = toolbarIcons[i];
+		if (cmdID == 0)
+		{
+			// Separator - create a button with specific separator properties
+			btn.idCommand = 0;
+			btn.fsState = TBSTATE_ENABLED;
+			btn.fsStyle = TBSTYLE_SEP;
+			btn.iBitmap = 0;
+		}
+		else
+		{
+			// Get the image index for this command
+			btn.idCommand = cmdID;
+			btn.iBitmap = ToolbarButtons::GetToolbarImageIndex(cmdID);
+			btn.fsState = TBSTATE_ENABLED;
+			btn.fsStyle = TBSTYLE_BUTTON;
+
+			// Check if this button should have dropdown style
+			if (cmdID == ID_OPTIONS || cmdID == ID_FILE_NEW || 
+				cmdID == ID_FILE_OPEN || cmdID == ID_FILE_SAVE)
+			{
+				btn.fsStyle |= TBSTYLE_DROPDOWN;
+			}
+		}
+	}
+	barCtrl.AddButtons(static_cast<int>(buttons.size()), buttons.data());
+	// Required to keep this in sync with MFC's internal button count (m_nCount)
+	m_wndToolBar.m_nCount = static_cast<int>(toolbarIconCount);
+
+	barCtrl.SetRedraw(TRUE);
+
+	m_toolbarButtons = std::move(toolbarIcons);
 }
 
 /**
@@ -3175,6 +3330,7 @@ void CMainFrame::OnToolbarSize(UINT id)
 		GetOptionsMgr()->SaveOption(OPT_TOOLBAR_SIZE, id - ID_TOOLBAR_SMALL);
 
 		LoadToolbarImages();
+		UpdateToolbarBandSize();
 
 		__super::ShowControlBar(&m_wndToolBar, true, 0);
 	}
@@ -3424,8 +3580,8 @@ bool CMainFrame::DoOpenConflict(const String& conflictFile, const String strDesc
 
 	if (success)
 	{
-		// Open two parsed files to WinMerge, telling WinMerge to
-		// save over original file (given as third filename).
+		// Open parsed conflict sides. The result pane, when requested, saves
+		// its merged text over the original conflict file.
 		OpenTextFileParams openParams;
 		openParams.m_strSaveAsPath = conflictFile;
 		if (!threeWay)
@@ -3433,7 +3589,8 @@ bool CMainFrame::DoOpenConflict(const String& conflictFile, const String strDesc
 			String strDesc2[2] = { 
 				(strDesc && !strDesc[0].empty()) ? strDesc[0] : _("Theirs File"),
 				(strDesc && !strDesc[2].empty()) ? strDesc[2] : _("Mine File") };
-			fileopenflags_t dwFlags[2] = {FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_NOMRU | FFILEOPEN_MODIFIED};
+			fileopenflags_t dwFlags[2] = {FFILEOPEN_READONLY | FFILEOPEN_NOMRU,
+				GetOptionsMgr()->GetBool(OPT_MERGE_RESULT_PANE_ENABLED) ? FFILEOPEN_READONLY | FFILEOPEN_NOMRU | FFILEOPEN_SETFOCUS : FFILEOPEN_NOMRU | FFILEOPEN_MODIFIED};
 			PathContext tmpPathContext(revFile, workFile);
 			conflictCompared = DoFileOrFolderOpen(&tmpPathContext, dwFlags, strDesc2, L"", nullptr, nullptr, nullptr, 0, &openParams);
 		}
@@ -3444,7 +3601,8 @@ bool CMainFrame::DoOpenConflict(const String& conflictFile, const String strDesc
 				(strDesc && !strDesc[1].empty()) ? strDesc[1] : _("Theirs File"),
 				(strDesc && !strDesc[2].empty()) ? strDesc[2] : _("Mine File") };
 			PathContext tmpPathContext(baseFile, revFile, workFile);
-			fileopenflags_t dwFlags[3] = {FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_NOMRU | FFILEOPEN_MODIFIED};
+			fileopenflags_t dwFlags[3] = {FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_READONLY | FFILEOPEN_NOMRU, 
+				GetOptionsMgr()->GetBool(OPT_MERGE_RESULT_PANE_ENABLED) ? FFILEOPEN_READONLY | FFILEOPEN_NOMRU | FFILEOPEN_SETFOCUS : FFILEOPEN_NOMRU | FFILEOPEN_MODIFIED};
 			conflictCompared = DoFileOrFolderOpen(&tmpPathContext, dwFlags, strDesc3, L"", nullptr, nullptr, nullptr, 0, &openParams);
 		}
 	}
@@ -3757,13 +3915,21 @@ LRESULT CMainFrame::OnMDIButtonContextMenu(WPARAM wParam, LPARAM lParam)
 
 void CMainFrame::OnMRUs(UINT nID)
 {
-	std::vector<JumpList::Item> mrus = JumpList::GetRecentDocs(GetOptionsMgr()->GetInt(OPT_MRU_MAX));
+	std::vector<MruHelper::RecentCompare> mrus = MruHelper::GetRecentCompares(GetOptionsMgr()->GetInt(OPT_MRU_MAX));
 	const size_t idx = static_cast<size_t>(nID) - ID_MRU_FIRST;
 	if (idx < mrus.size())
-	{
-		MergeCmdLineInfo cmdInfo((_T("\"") + mrus[idx].path + _T("\" ") + mrus[idx].params).c_str());
-		theApp.ParseArgsAndDoOpen(cmdInfo, this);
-	}
+		OpenRecentCompare(mrus[idx].params);
+}
+
+/**
+ * @brief Open a comparison of the recent comparison list (MruHelper::GetRecentCompares)
+ * @param [in] params Command line parameters of the entry (without the program name)
+ */
+void CMainFrame::OpenRecentCompare(const String& params)
+{
+	// The first token is the program name, which MergeCmdLineInfo skips
+	MergeCmdLineInfo cmdInfo((_T("WinMergeU.exe ") + params).c_str());
+	theApp.ParseArgsAndDoOpen(cmdInfo, this);
 }
 
 void CMainFrame::OnUpdateNoMRUs(CCmdUI* pCmdUI)
@@ -3779,7 +3945,10 @@ void CMainFrame::OnUpdateNoMRUs(CCmdUI* pCmdUI)
 	while (i --)
 		::DeleteMenu(hMenu, 0, MF_BYPOSITION);
 
-	std::vector<JumpList::Item> mrus = JumpList::GetRecentDocs(GetOptionsMgr()->GetInt(OPT_MRU_MAX));
+	std::vector<MruHelper::RecentCompare> mrus = MruHelper::GetRecentCompares(GetOptionsMgr()->GetInt(OPT_MRU_MAX));
+	// Menu IDs are limited to ID_MRU_FIRST..ID_MRU_LAST (OPT_MRU_MAX allows more items)
+	if (mrus.size() > ID_MRU_LAST - ID_MRU_FIRST + 1)
+		mrus.resize(ID_MRU_LAST - ID_MRU_FIRST + 1);
 
 	if (mrus.size() == 0)
 	{
@@ -4023,14 +4192,19 @@ void CMainFrame::ReloadMenu()
 	CMainFrame * pMainFrame = dynamic_cast<CMainFrame *> ((CFrameWnd*)pApp->m_pMainWnd);
 	HMENU hNewDefaultMenu = pMainFrame->NewDefaultMenu(idMenu);
 	HMENU hNewMergeMenu = pMainFrame->NewMergeViewMenu();
+	HMENU hNewMergeResult2WayMenu = pMainFrame->NewMergeViewResultView2WayMenu();
+	HMENU hNewMergeResult3WayMenu = pMainFrame->NewMergeViewResultView3WayMenu();
 	HMENU hNewImgMergeMenu = pMainFrame->NewImgMergeViewMenu();
 	HMENU hNewWebPageDiffMenu = pMainFrame->NewWebPageDiffViewMenu();
 	HMENU hNewDirMenu = pMainFrame->NewDirViewMenu();
-	if (hNewDefaultMenu != nullptr && hNewMergeMenu != nullptr && hNewDirMenu != nullptr)
+	if (hNewDefaultMenu != nullptr && hNewMergeMenu != nullptr && hNewMergeResult2WayMenu != nullptr &&
+		hNewMergeResult3WayMenu != nullptr && hNewDirMenu != nullptr)
 	{
 		// Note : for Windows98 compatibility, use FromHandle and not Attach/Detach
 		CMenu * pNewDefaultMenu = CMenu::FromHandle(hNewDefaultMenu);
 		CMenu * pNewMergeMenu = CMenu::FromHandle(hNewMergeMenu);
+		CMenu * pNewMergeResult2WayMenu = CMenu::FromHandle(hNewMergeResult2WayMenu);
+		CMenu * pNewMergeResult3WayMenu = CMenu::FromHandle(hNewMergeResult3WayMenu);
 		CMenu * pNewImgMergeMenu = CMenu::FromHandle(hNewImgMergeMenu);
 		CMenu * pNewWebPageDiffMenu = CMenu::FromHandle(hNewWebPageDiffMenu);
 		CMenu * pNewDirMenu = CMenu::FromHandle(hNewDirMenu);
@@ -4039,7 +4213,13 @@ void CMainFrame::ReloadMenu()
 		while (pFrame != nullptr)
 		{
 			if (pFrame->IsKindOf(RUNTIME_CLASS(CMergeEditFrame)))
-				static_cast<CMergeEditFrame *>(pFrame)->SetSharedMenu(hNewMergeMenu);
+			{
+				CMergeDoc *pDoc = dynamic_cast<CMergeDoc *>(static_cast<CFrameWnd*>(pFrame)->GetActiveDocument());
+				HMENU hMenu = hNewMergeMenu;
+				if (pDoc != nullptr && pDoc->GetMergeResultBuildState())
+					hMenu = pDoc->GetFileCount() == 2 ? hNewMergeResult2WayMenu : hNewMergeResult3WayMenu;
+				static_cast<CMergeEditFrame *>(pFrame)->SetSharedMenu(hMenu);
+			}
 			if (pFrame->IsKindOf(RUNTIME_CLASS(CHexMergeFrame)))
 				static_cast<CHexMergeFrame *>(pFrame)->SetSharedMenu(hNewMergeMenu);
 			if (pFrame->IsKindOf(RUNTIME_CLASS(CImgMergeFrame)))
@@ -4057,7 +4237,13 @@ void CMainFrame::ReloadMenu()
 		if (pActiveFrame != nullptr)
 		{
 			if (pActiveFrame->IsKindOf(RUNTIME_CLASS(CMergeEditFrame)))
-				pMainFrame->MDISetMenu(pNewMergeMenu, nullptr);
+			{
+				CMergeDoc *pDoc = dynamic_cast<CMergeDoc *>(pActiveFrame->GetActiveDocument());
+				CMenu *pMenu = pNewMergeMenu;
+				if (pDoc != nullptr && pDoc->GetMergeResultBuildState())
+					pMenu = pDoc->GetFileCount() == 2 ? pNewMergeResult2WayMenu : pNewMergeResult3WayMenu;
+				pMainFrame->MDISetMenu(pMenu, nullptr);
+			}
 			else if (pActiveFrame->IsKindOf(RUNTIME_CLASS(CHexMergeFrame)))
 				pMainFrame->MDISetMenu(pNewMergeMenu, nullptr);
 			else if (pActiveFrame->IsKindOf(RUNTIME_CLASS(CImgMergeFrame)))
@@ -4090,6 +4276,53 @@ void CMainFrame::ReloadMenu()
 		pApp->GetDirTemplate()->m_hMenuShared = hNewDirMenu;
 
 		// force redrawing the menu bar
+		pMainFrame->DrawMenuBar();
+	}
+}
+
+/**
+ * @brief Update only the shared menu for a text comparison frame.
+ */
+void CMainFrame::UpdateMergeViewMenu(CMergeEditFrame* pFrame)
+{
+	if (pFrame == nullptr)
+		return;
+
+	CMergeApp* pApp = dynamic_cast<CMergeApp*>(AfxGetApp());
+	CMainFrame* pMainFrame = pApp != nullptr ? dynamic_cast<CMainFrame*>(pApp->m_pMainWnd) : nullptr;
+	if (pMainFrame == nullptr)
+		return;
+
+	CMergeDoc* pDoc = pFrame->GetMergeDoc();
+	int view = MENU_MERGEVIEW;
+	if (pDoc != nullptr && pDoc->GetMergeResultBuildState())
+		view = pDoc->GetFileCount() == 2 ? MENU_MERGEVIEW_RESULTVIEW_2WAY : MENU_MERGEVIEW_RESULTVIEW_3WAY;
+
+	HMENU& hCachedMenu = view == MENU_MERGEVIEW_RESULTVIEW_2WAY ? pMainFrame->m_hMenuMergeViewResult2Way :
+		view == MENU_MERGEVIEW_RESULTVIEW_3WAY ? pMainFrame->m_hMenuMergeViewResult3Way : pMainFrame->m_hMenuMergeView;
+	if (hCachedMenu == nullptr)
+	{
+		switch (view)
+		{
+		case MENU_MERGEVIEW_RESULTVIEW_2WAY:
+			pMainFrame->NewMergeViewResultView2WayMenu();
+			break;
+		case MENU_MERGEVIEW_RESULTVIEW_3WAY:
+			pMainFrame->NewMergeViewResultView3WayMenu();
+			break;
+		default:
+			pMainFrame->NewMergeViewMenu();
+			break;
+		}
+	}
+	const HMENU hMenu = hCachedMenu;
+	if (hMenu == nullptr)
+		return;
+
+	pFrame->SetSharedMenu(hMenu);
+	if (pMainFrame->GetActiveFrame() == pFrame)
+	{
+		pMainFrame->MDISetMenu(CMenu::FromHandle(hMenu), nullptr);
 		pMainFrame->DrawMenuBar();
 	}
 }

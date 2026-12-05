@@ -926,6 +926,9 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
+    <ClCompile Include="MergeResultBar.cpp" />
+    <ClCompile Include="MergeResultContainer.cpp" />
+    <ClCompile Include="MergeResultTextBuffer.cpp" />
     <ClCompile Include="MergeTextFormatter.cpp">
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
@@ -1032,6 +1035,7 @@
     <ClInclude Include="FilterConditionDlg.h" />
     <ClInclude Include="FilterHelperMenuBase.h" />
     <ClInclude Include="FilterMenuHelpers.h" />
+    <ClInclude Include="FrameType.h" />
     <ClInclude Include="MatchInsideDlg.h" />
     <ClInclude Include="FilterErrorMessages.h" />
     <ClInclude Include="FiltersPropertySheet.h" />
@@ -1039,7 +1043,12 @@
     <ClInclude Include="LineFilterBar.h" />
     <ClInclude Include="LineFilterHelper.h" />
     <ClInclude Include="LineFilterHelperMenu.h" />
+    <ClInclude Include="MergeDiffNavigation.h" />
+    <ClInclude Include="MergeConflictNavigation.h" />
     <ClInclude Include="MergeLogger.h" />
+    <ClInclude Include="MergeResultBar.h" />
+    <ClInclude Include="MergeResultContainer.h" />
+    <ClInclude Include="MergeResultTextBuffer.h" />
     <ClInclude Include="MergeTextFormatter.h" />
     <ClInclude Include="MruHelper.h" />
     <ClInclude Include="I18n.h" />
@@ -1049,6 +1058,9 @@
     </ClInclude>
     <ClCompile Include="MenuBar.cpp" />
     <ClCompile Include="MergeDocDiffCopy.cpp" />
+    <ClCompile Include="MergeDocResultPane.cpp" />
+    <ClCompile Include="MergeResultStatusBar.cpp" />
+    <ClCompile Include="MergeResultView.cpp" />
     <ClCompile Include="MouseHook.cpp" />
     <ClCompile Include="MyColorDialog.cpp" />
     <ClCompile Include="MyFontDialog.cpp" />
@@ -1323,6 +1335,7 @@
     <ClCompile Include="MergeDocLineDiffs.cpp" />
     <ClCompile Include="MergeEditView.cpp" />
     <ClCompile Include="Common\MessageBoxDialog.cpp" />
+    <ClCompile Include="Common\PopupList.cpp" />
     <ClCompile Include="MovedBlocks.cpp">
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -1524,6 +1537,7 @@
     </ClCompile>
     <ClCompile Include="TestMain.cpp" />
     <ClCompile Include="TitleBarHelper.cpp" />
+    <ClCompile Include="ToolbarButtons.cpp" />
     <ClCompile Include="TrDialogs.cpp" />
     <ClCompile Include="Common\varprop.cpp">
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -1646,6 +1660,9 @@
     <ClInclude Include="DiffTextBuffer.h" />
     <ClInclude Include="DiffThread.h" />
     <ClInclude Include="DiffViewBar.h" />
+    <ClInclude Include="MergeResultPane.h" />
+    <ClInclude Include="MergeResultStatusBar.h" />
+    <ClInclude Include="MergeResultView.h" />
     <ClInclude Include="DiffWrapper.h" />
     <ClInclude Include="DirCmpReport.h" />
     <ClInclude Include="DirCmpReportDlg.h" />
@@ -1712,6 +1729,7 @@
     <ClInclude Include="MergeEditView.h" />
     <ClInclude Include="MergeLineFlags.h" />
     <ClInclude Include="Common\MessageBoxDialog.h" />
+    <ClInclude Include="Common\PopupList.h" />
     <ClInclude Include="MovedLines.h" />
     <ClInclude Include="Common\multiformatText.h" />
     <ClInclude Include="OpenDoc.h" />
@@ -1787,6 +1805,7 @@
     <ClInclude Include="Common\UnicodeString.h" />
     <ClInclude Include="Common\UniFile.h" />
     <ClInclude Include="TitleBarHelper.h" />
+    <ClInclude Include="ToolbarButtons.h" />
     <ClInclude Include="TrDialogs.h" />
     <ClInclude Include="Common\varprop.h" />
     <ClInclude Include="Common\VersionInfo.h" />

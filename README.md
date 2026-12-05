@@ -10,7 +10,7 @@ WinMerge has been actively developed since 2000.
 [![CI](https://github.com/WinMerge/winmerge/workflows/CI/badge.svg)](https://github.com/WinMerge/winmerge/actions)
 [![sourceforge.net downloads](https://img.shields.io/sourceforge/dt/winmerge)](https://sourceforge.net/projects/winmerge/files/)
 [![GitHub Releases](https://img.shields.io/github/downloads/winmerge/winmerge/total.svg)](https://github.com/WinMerge/winmerge/releases/latest)
-[![Translation status](https://img.shields.io/badge/translations-39-green)](https://github.com/WinMerge/winmerge/blob/master/Translations/TranslationsStatus.md)
+[![Translation status](https://img.shields.io/badge/translations-41-green)](https://github.com/WinMerge/winmerge/blob/master/Translations/TranslationsStatus.md)
 
 ---
 
@@ -165,3 +165,5 @@ BuildAll.vs2022.cmd [x86|x64|ARM64]
 # or
 BuildAll.vs2017.cmd [x86|x64|ARM|ARM64]
 ```
+
+The manual is maintained in the `Docs/Manual` submodule. Its generated CHM files are downloaded by `DownloadDeps.cmd`; to rebuild them locally, run `BuildManual.cmd`. Before the first manual release is published, run `BuildManual.cmd` before `BuildAll.cmd` to create the CHM files locally.

@@ -1,193 +1,207 @@
 # Translations Status
 
-Status from **2026-08-28**:
+Status from **2026-11-27**:
+
+Last Update is the date of the latest Git commit affecting each file (or its PO metadata when Git history is unavailable).
 
 ## WinMerge
 
 | Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |
 |:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|
-| Arabic               |  1818 |        893 |     0 |          925 |     49 % |  2019-12-30 |
-| Basque               |  1818 |        639 |     0 |         1179 |     35 % |  2013-02-03 |
-| Brazilian            |  1818 |       1818 |     0 |            0 |    100 % |  2026-08-24 |
-| Bulgarian            |  1818 |       1172 |     0 |          646 |     64 % |  2025-10-27 |
-| Catalan              |  1818 |       1324 |     0 |          494 |     72 % |             |
-| ChineseSimplified    |  1818 |       1818 |     0 |            0 |    100 % |             |
-| ChineseTraditional   |  1818 |       1801 |     0 |           17 |     99 % |  2026-08-03 |
-| Corsican             |  1818 |       1780 |     0 |           38 |     97 % |  2026-06-21 |
-| Croatian             |  1818 |        630 |     1 |         1187 |     34 % |  2009-02-13 |
-| Czech                |  1818 |        608 |     0 |         1210 |     33 % |             |
-| Danish               |  1818 |        639 |     0 |         1179 |     35 % |  2013-01-13 |
-| Dutch                |  1818 |       1394 |     0 |          424 |     76 % |  2018-09-06 |
-| English              |  1818 |       1818 |     0 |            0 |    100 % |  2026-08-25 |
-| Finnish              |  1818 |       1178 |     0 |          640 |     64 % |             |
-| French               |  1818 |       1812 |     0 |            6 |     99 % |  2026-08-22 |
-| Galician             |  1818 |       1313 |     0 |          505 |     72 % |  2023-11-24 |
-| German               |  1818 |       1818 |     0 |            0 |    100 % |  2026-08-25 |
-| Greek                |  1818 |        607 |     0 |         1211 |     33 % |             |
-| Hebrew               |  1818 |       1305 |     0 |          513 |     71 % |             |
-| Hungarian            |  1818 |       1804 |     0 |           14 |     99 % |  2021-03-15 |
-| Italian              |  1818 |       1818 |     0 |            0 |    100 % |  2026-08-25 |
-| Japanese             |  1818 |       1815 |     0 |            3 |     99 % |  2026-05-25 |
-| Korean               |  1818 |       1812 |     0 |            6 |     99 % |  2026-08-20 |
-| Lithuanian           |  1818 |       1818 |     0 |            0 |    100 % |  2026-08-25 |
-| Norwegian            |  1818 |        731 |     0 |         1087 |     40 % |             |
-| Persian              |  1818 |        642 |     0 |         1176 |     35 % |  2013-08-15 |
-| Polish               |  1818 |       1806 |     0 |           12 |     99 % |  2026-08-25 |
-| Portuguese           |  1818 |       1780 |     0 |           38 |     97 % |  2026-06-14 |
-| Romanian             |  1818 |       1297 |     0 |          521 |     71 % |  2023-11-07 |
-| Russian              |  1818 |       1818 |     0 |            0 |    100 % |  2026-08-27 |
-| Serbian              |  1818 |        632 |     0 |         1186 |     34 % |             |
-| Sinhala              |  1818 |        560 |    58 |         1200 |     33 % |  2010-12-12 |
-| Slovak               |  1818 |       1181 |     0 |          637 |     64 % |  2022-02-17 |
-| Slovenian            |  1818 |       1315 |     0 |          503 |     72 % |  2024-01-28 |
-| Spanish              |  1818 |       1780 |     0 |           38 |     97 % |  2026-06-21 |
-| Swedish              |  1818 |       1601 |     0 |          217 |     88 % |  2025-09-27 |
-| Tamil                |  1818 |       1430 |     0 |          388 |     78 % |  2025-06-11 |
-| Turkish              |  1818 |       1818 |     0 |            0 |    100 % |  2026-08-25 |
-| Ukrainian            |  1818 |       1638 |     0 |          180 |     90 % |  2026-01-09 |
-| Vietnamese           |  1818 |       1638 |     0 |          180 |     90 % |  2026-01-07 |
+| Arabic               |  1900 |        892 |     0 |         1008 |     46 % |  2026-11-03 |
+| Azerbaijani          |  1900 |       1820 |     0 |           80 |     95 % |  2026-11-03 |
+| Basque               |  1900 |        639 |     0 |         1261 |     33 % |  2026-11-03 |
+| Brazilian            |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-05 |
+| Bulgarian            |  1900 |       1171 |     0 |          729 |     61 % |  2026-11-03 |
+| Catalan              |  1900 |       1321 |     0 |          579 |     69 % |  2026-11-03 |
+| ChineseSimplified    |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-04 |
+| ChineseTraditional   |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-07 |
+| Corsican             |  1900 |       1856 |     0 |           44 |     97 % |  2026-11-03 |
+| Croatian             |  1900 |        630 |     1 |         1269 |     33 % |  2026-11-03 |
+| Czech                |  1900 |        608 |     0 |         1292 |     32 % |  2026-11-03 |
+| Danish               |  1900 |        639 |     0 |         1261 |     33 % |  2026-11-03 |
+| Dutch                |  1900 |       1391 |     0 |          509 |     73 % |  2026-11-03 |
+| English              |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-03 |
+| Finnish              |  1900 |       1175 |     0 |          725 |     61 % |  2026-11-03 |
+| French               |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-05 |
+| Galician             |  1900 |       1310 |     0 |          590 |     68 % |  2026-11-03 |
+| German               |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-04 |
+| Greek                |  1900 |        607 |     0 |         1293 |     31 % |  2026-11-03 |
+| Hebrew               |  1900 |       1303 |     0 |          597 |     68 % |  2026-11-03 |
+| Hungarian            |  1900 |       1832 |     0 |           68 |     96 % |  2026-11-04 |
+| Indonesian           |  1900 |       1820 |     0 |           80 |     95 % |  2026-11-03 |
+| Italian              |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-03 |
+| Japanese             |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-03 |
+| Korean               |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-05 |
+| Lithuanian           |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-03 |
+| Norwegian            |  1900 |        731 |     0 |         1169 |     38 % |  2026-11-03 |
+| Persian              |  1900 |        642 |     0 |         1258 |     33 % |  2026-11-03 |
+| Polish               |  1900 |       1897 |     0 |            3 |     99 % |  2026-11-03 |
+| Portuguese           |  1900 |       1777 |     0 |          123 |     93 % |  2026-11-03 |
+| Romanian             |  1900 |       1294 |     0 |          606 |     68 % |  2026-11-03 |
+| Russian              |  1900 |       1820 |     0 |           80 |     95 % |  2026-11-03 |
+| Serbian              |  1900 |        632 |     0 |         1268 |     33 % |  2026-11-03 |
+| Sinhala              |  1900 |        560 |    58 |         1282 |     32 % |  2026-11-03 |
+| Slovak               |  1900 |       1178 |     0 |          722 |     62 % |  2026-11-03 |
+| Slovenian            |  1900 |       1312 |     0 |          588 |     69 % |  2026-11-03 |
+| Spanish              |  1900 |       1890 |     0 |           10 |     99 % |  2026-11-03 |
+| Swedish              |  1900 |       1598 |     0 |          302 |     84 % |  2026-11-03 |
+| Tamil                |  1900 |       1427 |     0 |          473 |     75 % |  2026-11-03 |
+| Turkish              |  1900 |       1900 |     0 |            0 |    100 % |  2026-11-04 |
+| Ukrainian            |  1900 |       1635 |     0 |          265 |     86 % |  2026-11-03 |
+| Vietnamese           |  1900 |       1635 |     0 |          265 |     86 % |  2026-11-03 |
 
 ## ShellExtension
 
 | Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |
 |:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|
-| Arabic               |    10 |          2 |     0 |            8 |     20 % |             |
-| Basque               |    10 |          3 |     0 |            7 |     30 % |             |
-| Brazilian            |    10 |         10 |     0 |            0 |    100 % |             |
-| Bulgarian            |    10 |         10 |     0 |            0 |    100 % |             |
-| Catalan              |    10 |          9 |     0 |            1 |     90 % |             |
-| ChineseSimplified    |    10 |         10 |     0 |            0 |    100 % |             |
-| ChineseTraditional   |    10 |         10 |     0 |            0 |    100 % |             |
-| Corsican             |    10 |         10 |     0 |            0 |    100 % |  2023-03-12 |
-| Croatian             |    10 |          3 |     0 |            7 |     30 % |             |
-| Czech                |    10 |          3 |     0 |            7 |     30 % |             |
-| Danish               |    10 |          3 |     0 |            7 |     30 % |             |
-| Dutch                |    10 |          9 |     0 |            1 |     90 % |  2021-01-28 |
+| Arabic               |    10 |          2 |     0 |            8 |     20 % |  2025-03-23 |
+| Azerbaijani          |    10 |          2 |     0 |            8 |     20 % |  2026-09-09 |
+| Basque               |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Brazilian            |    10 |         10 |     0 |            0 |    100 % |  2025-12-13 |
+| Bulgarian            |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Catalan              |    10 |          9 |     0 |            1 |     90 % |  2025-03-23 |
+| ChineseSimplified    |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| ChineseTraditional   |    10 |         10 |     0 |            0 |    100 % |  2025-10-28 |
+| Corsican             |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Croatian             |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Czech                |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Danish               |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Dutch                |    10 |          9 |     0 |            1 |     90 % |  2025-03-23 |
 | English              |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
-| Finnish              |    10 |          3 |     0 |            7 |     30 % |             |
-| French               |    10 |         10 |     0 |            0 |    100 % |  2025-04-30 |
-| Galician             |    10 |         10 |     0 |            0 |    100 % |  2023-11-03 |
-| German               |    10 |         10 |     0 |            0 |    100 % |  2023-02-20 |
-| Greek                |    10 |          3 |     0 |            7 |     30 % |             |
-| Hebrew               |    10 |         10 |     0 |            0 |    100 % |             |
-| Hungarian            |    10 |         10 |     0 |            0 |    100 % |             |
-| Italian              |    10 |         10 |     0 |            0 |    100 % |  2024-03-09 |
-| Japanese             |    10 |         10 |     0 |            0 |    100 % |             |
-| Korean               |    10 |         10 |     0 |            0 |    100 % |             |
-| Lithuanian           |    10 |         10 |     0 |            0 |    100 % |  2024-05-07 |
-| Norwegian            |    10 |          2 |     0 |            8 |     20 % |             |
-| Persian              |    10 |          3 |     0 |            7 |     30 % |             |
-| Polish               |    10 |         10 |     0 |            0 |    100 % |             |
-| Portuguese           |    10 |         10 |     0 |            0 |    100 % |  2023-02-28 |
-| Romanian             |    10 |         10 |     0 |            0 |    100 % |  2023-11-06 |
-| Russian              |    10 |         10 |     0 |            0 |    100 % |  2023-04-27 |
-| Serbian              |    10 |          3 |     0 |            7 |     30 % |             |
-| Sinhala              |    10 |          2 |     0 |            8 |     20 % |             |
-| Slovak               |    10 |          3 |     0 |            7 |     30 % |             |
-| Slovenian            |    10 |         10 |     0 |            0 |    100 % |  2023-07-27 |
-| Spanish              |    10 |         10 |     0 |            0 |    100 % |  2023-11-03 |
-| Swedish              |    10 |         10 |     0 |            0 |    100 % |             |
-| Tamil                |    10 |         10 |     0 |            0 |    100 % |             |
-| Turkish              |    10 |         10 |     0 |            0 |    100 % |  2023-07-06 |
-| Ukrainian            |    10 |          9 |     0 |            1 |     90 % |             |
-| Vietnamese           |    10 |          2 |     0 |            8 |     20 % |             |
+| Finnish              |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| French               |    10 |         10 |     0 |            0 |    100 % |  2025-05-01 |
+| Galician             |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| German               |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Greek                |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Hebrew               |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Hungarian            |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Indonesian           |    10 |          2 |     0 |            8 |     20 % |  2026-09-16 |
+| Italian              |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Japanese             |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Korean               |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Lithuanian           |    10 |         10 |     0 |            0 |    100 % |  2026-06-30 |
+| Norwegian            |    10 |          2 |     0 |            8 |     20 % |  2025-03-23 |
+| Persian              |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Polish               |    10 |         10 |     0 |            0 |    100 % |  2026-10-25 |
+| Portuguese           |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Romanian             |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Russian              |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Serbian              |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Sinhala              |    10 |          2 |     0 |            8 |     20 % |  2025-03-23 |
+| Slovak               |    10 |          3 |     0 |            7 |     30 % |  2025-03-23 |
+| Slovenian            |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Spanish              |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Swedish              |    10 |         10 |     0 |            0 |    100 % |  2025-05-11 |
+| Tamil                |    10 |         10 |     0 |            0 |    100 % |  2025-06-12 |
+| Turkish              |    10 |         10 |     0 |            0 |    100 % |  2025-03-23 |
+| Ukrainian            |    10 |          9 |     0 |            1 |     90 % |  2025-03-23 |
+| Vietnamese           |    10 |          2 |     0 |            8 |     20 % |  2026-01-22 |
 
 ## InnoSetup
 
+Counts show populated keys in the WinMerge-specific `.islu` files compared with `English.islu`; they do not measure the bundled Inno Setup translations or translation quality.
+
 | Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |
 |:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|
-| Arabic               |     - |          - |     - |            - |        - |             |
-| Basque               |     - |          - |     - |            - |        - |             |
-| Brazilian            |     - |          - |     - |            - |        - |             |
-| Bulgarian            |     - |          - |     - |            - |        - |             |
-| Catalan              |     - |          - |     - |            - |        - |             |
-| ChineseSimplified    |     - |          - |     - |            - |        - |             |
-| ChineseTraditional   |     - |          - |     - |            - |        - |             |
-| Corsican             |     - |          - |     - |            - |        - |             |
-| Croatian             |     - |          - |     - |            - |        - |             |
-| Czech                |     - |          - |     - |            - |        - |             |
-| Danish               |     - |          - |     - |            - |        - |             |
-| Dutch                |     - |          - |     - |            - |        - |             |
-| English              |     - |          - |     - |            - |        - |             |
-| Finnish              |     - |          - |     - |            - |        - |             |
-| French               |     - |          - |     - |            - |        - |             |
-| Galician             |     - |          - |     - |            - |        - |             |
-| German               |     - |          - |     - |            - |        - |             |
-| Greek                |     - |          - |     - |            - |        - |             |
-| Hebrew               |     - |          - |     - |            - |        - |             |
-| Hungarian            |     - |          - |     - |            - |        - |             |
-| Italian              |     - |          - |     - |            - |        - |             |
-| Japanese             |     - |          - |     - |            - |        - |             |
-| Korean               |     - |          - |     - |            - |        - |             |
-| Lithuanian           |     - |          - |     - |            - |        - |             |
-| Norwegian            |     - |          - |     - |            - |        - |             |
-| Persian              |     - |          - |     - |            - |        - |             |
-| Polish               |     - |          - |     - |            - |        - |             |
-| Portuguese           |     - |          - |     - |            - |        - |             |
-| Romanian             |     - |          - |     - |            - |        - |             |
-| Russian              |     - |          - |     - |            - |        - |             |
-| Serbian              |     - |          - |     - |            - |        - |             |
-| Sinhala              |     - |          - |     - |            - |        - |             |
-| Slovak               |     - |          - |     - |            - |        - |             |
-| Slovenian            |     - |          - |     - |            - |        - |             |
-| Spanish              |     - |          - |     - |            - |        - |             |
-| Swedish              |     - |          - |     - |            - |        - |             |
-| Tamil                |     - |          - |     - |            - |        - |             |
-| Turkish              |     - |          - |     - |            - |        - |             |
-| Ukrainian            |     - |          - |     - |            - |        - |             |
-| Vietnamese           |     - |          - |     - |            - |        - |             |
+| Arabic               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Azerbaijani          |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Basque               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Brazilian            |    72 |         72 |     0 |            0 |    100 % |  2026-10-06 |
+| Bulgarian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Catalan              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| ChineseSimplified    |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| ChineseTraditional   |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Corsican             |    72 |         72 |     0 |            0 |    100 % |  2026-10-07 |
+| Croatian             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Czech                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Danish               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Dutch                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| English              |    72 |         72 |     0 |            0 |    100 % |  2026-10-04 |
+| Finnish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| French               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Galician             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| German               |    72 |         72 |     0 |            0 |    100 % |  2026-10-10 |
+| Greek                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Hebrew               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Hungarian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Indonesian           |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Italian              |    72 |         72 |     0 |            0 |    100 % |  2026-10-05 |
+| Japanese             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Korean               |    72 |         72 |     0 |            0 |    100 % |  2026-10-19 |
+| Lithuanian           |    72 |         72 |     0 |            0 |    100 % |  2026-10-05 |
+| Norwegian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Persian              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Polish               |    72 |         72 |     0 |            0 |    100 % |  2026-10-25 |
+| Portuguese           |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Romanian             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Russian              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Serbian              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Sinhala              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Slovak               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Slovenian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Spanish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Swedish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Tamil                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Turkish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Ukrainian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
+| Vietnamese           |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
 
 ## Docs/Readme
 
+Each ReadMe counts as one document. Identical English copies are untranslated; any content difference is considered translated. UTF-8 BOM and line endings are ignored. This does not measure translation completeness or quality.
+
 | Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |
 |:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|
-| Arabic               |     - |          - |     - |            - |        - |             |
-| Basque               |     - |          - |     - |            - |        - |             |
-| Brazilian            |     - |          - |     - |            - |        - |             |
-| Bulgarian            |     - |          - |     - |            - |        - |             |
-| Catalan              |     - |          - |     - |            - |        - |             |
-| ChineseSimplified    |     - |          - |     - |            - |        - |             |
-| ChineseTraditional   |     - |          - |     - |            - |        - |             |
-| Corsican             |     - |          - |     - |            - |        - |             |
-| Croatian             |     - |          - |     - |            - |        - |             |
-| Czech                |     - |          - |     - |            - |        - |             |
-| Danish               |     - |          - |     - |            - |        - |             |
-| Dutch                |     - |          - |     - |            - |        - |             |
-| English              |     - |          - |     - |            - |        - |             |
-| Finnish              |     - |          - |     - |            - |        - |             |
-| French               |     - |          - |     - |            - |        - |             |
-| Galician             |     - |          - |     - |            - |        - |             |
-| German               |     - |          - |     - |            - |        - |             |
-| Greek                |     - |          - |     - |            - |        - |             |
-| Hebrew               |     - |          - |     - |            - |        - |             |
-| Hungarian            |     - |          - |     - |            - |        - |             |
-| Italian              |     - |          - |     - |            - |        - |             |
-| Japanese             |     - |          - |     - |            - |        - |             |
-| Korean               |     - |          - |     - |            - |        - |             |
-| Lithuanian           |     - |          - |     - |            - |        - |             |
-| Norwegian            |     - |          - |     - |            - |        - |             |
-| Persian              |     - |          - |     - |            - |        - |             |
-| Polish               |     - |          - |     - |            - |        - |             |
-| Portuguese           |     - |          - |     - |            - |        - |             |
-| Romanian             |     - |          - |     - |            - |        - |             |
-| Russian              |     - |          - |     - |            - |        - |             |
-| Serbian              |     - |          - |     - |            - |        - |             |
-| Sinhala              |     - |          - |     - |            - |        - |             |
-| Slovak               |     - |          - |     - |            - |        - |             |
-| Slovenian            |     - |          - |     - |            - |        - |             |
-| Spanish              |     - |          - |     - |            - |        - |             |
-| Swedish              |     - |          - |     - |            - |        - |             |
-| Tamil                |     - |          - |     - |            - |        - |             |
-| Turkish              |     - |          - |     - |            - |        - |             |
-| Ukrainian            |     - |          - |     - |            - |        - |             |
-| Vietnamese           |     - |          - |     - |            - |        - |             |
+| Arabic               |     1 |          0 |     0 |            1 |      0 % |  2026-10-24 |
+| Azerbaijani          |     1 |          0 |     0 |            1 |      0 % |  2026-10-24 |
+| Basque               |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Brazilian            |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Bulgarian            |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Catalan              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| ChineseSimplified    |     1 |          1 |     0 |            0 |    100 % |  2023-12-29 |
+| ChineseTraditional   |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Corsican             |     1 |          1 |     0 |            0 |    100 % |  2024-01-16 |
+| Croatian             |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Czech                |     1 |          0 |     0 |            1 |      0 % |  2026-10-24 |
+| Danish               |     1 |          0 |     0 |            1 |      0 % |  2026-10-24 |
+| Dutch                |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| English              |     1 |          1 |     0 |            0 |    100 % |  2023-02-18 |
+| Finnish              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| French               |     1 |          1 |     0 |            0 |    100 % |  2026-11-05 |
+| Galician             |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| German               |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Greek                |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Hebrew               |     1 |          1 |     0 |            0 |    100 % |  2025-03-13 |
+| Hungarian            |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Indonesian           |     1 |          0 |     0 |            1 |      0 % |  2026-10-24 |
+| Italian              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Japanese             |     1 |          1 |     0 |            0 |    100 % |  2023-12-29 |
+| Korean               |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Lithuanian           |     1 |          1 |     0 |            0 |    100 % |  2026-11-03 |
+| Norwegian            |     1 |          0 |     0 |            1 |      0 % |  2026-10-24 |
+| Persian              |     1 |          0 |     0 |            1 |      0 % |  2026-10-24 |
+| Polish               |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Portuguese           |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Romanian             |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Russian              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Serbian              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Sinhala              |     1 |          0 |     0 |            1 |      0 % |  2023-12-29 |
+| Slovak               |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Slovenian            |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Spanish              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Swedish              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Tamil                |     1 |          0 |     0 |            1 |      0 % |  2023-12-29 |
+| Turkish              |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Ukrainian            |     1 |          1 |     0 |            0 |    100 % |  2026-10-24 |
+| Vietnamese           |     1 |          0 |     0 |            1 |      0 % |  2026-01-22 |
 
 ## Translators
 
 ### WinMerge
 
  * Arabic
-   - [Downzen team](mailto:https://downzen.com)
+   - [Downzen team](https://downzen.com)
 
  * Basque
    - [Xabier Aramendi](mailto:azpidatziak%20at%20gmail.com)
@@ -215,12 +229,14 @@ Status from **2026-08-28**:
    - [CharlesMengCA](mailto:CharlesMeng%20at%20outlook.com)
    - [YFdyh000](mailto:yfdyh000%20at%20gmail.com)
    - [Yin Gang](mailto:zenith.yin%20at%20gmail.com)
+   - [zuoyuanchun](mailto:zuoyuanchun%20at%20gmail.com)
 
  * ChineseTraditional
    - [Koko](mailto:kokokoko%20at%20giga.net.tw)
    - [wck3](mailto:wck3171%20at%20pchome.com.tw)
    - [Calvin Lin](mailto:ylin77%20at%20gmail.com)
    - [Enfeng Tsao](mailto:admin%20at%20siderealart.me)
+   - [昇](mailto:love80312@gmail.com)
 
  * Corsican
    - [Patriccollu di Santa Maria è Sichè](mailto:patriccollu%20at%20gmail.com) *Maintainer*
@@ -302,7 +318,7 @@ Status from **2026-08-28**:
 
  * Norwegian
    - [Hans Fredrik Nordhaug](mailto:hansfn%20at%20users.sourceforge.net)
-   - [FreewareTips](mailto:http://home.c2i.net/freewaretips/)
+   - [FreewareTips](http://home.c2i.net/freewaretips/)
 
  * Persian
    - [Abolfazl Rostamzadeh](mailto:a.rostamzadeh%20at%20gmail.com)
@@ -312,7 +328,7 @@ Status from **2026-08-28**:
    - [Skiff](mailto:skiffatsf%20at%20users.sourceforge.net)
    - [Michał Trzebiatowski](mailto:hippie_1968%20at%20hotmail.com)
    - Mirosław Żylewicz
-   - Michał Lipok
+   - [Michał Lipok](https://github.com/mlipok)
 
  * Portuguese
    - Nelson Simão
@@ -324,7 +340,7 @@ Status from **2026-08-28**:
    - Daniel Dumitriu (drdcd)
 
  * Russian
-   - [wvxwxvw](mailto:https://github.com/wvxwxvw)
+   - [wvxwxvw](https://github.com/wvxwxvw)
    - [Dmitriy Rublev](mailto:kaktebyavirubit%20at%20gmail.com)
    - [Valerij Romanovskij](mailto:valerik-roma%20at%20mail.ru)
    - [Dmitriy S. Aleshkowskiy](mailto:wwarlock%20at%20mail.ru)
@@ -362,7 +378,7 @@ Status from **2026-08-28**:
    - Sweden12
 
  * Tamil
-   - [தமிழ்நேரம்](mailto:https://TamilNeram.github.io)
+   - [தமிழ்நேரம்](https://TamilNeram.github.io)
 
  * Turkish
    - [Afyonlu](mailto:afyonlu@users.sourceforge.net)
@@ -417,7 +433,7 @@ Status from **2026-08-28**:
    - [Jadran Rudec](mailto:jrudec%20at%20gmail.com)
 
  * Tamil
-   - [தமிழ்நேரம்](mailto:https://TamilNeram.github.io) *Maintainer*
+   - [தமிழ்நேரம்](https://TamilNeram.github.io) *Maintainer*
 
  * Turkish
    - [Afyonlu](mailto:afyonlu@users.sourceforge.net)
