@@ -112,6 +112,7 @@ private :
     bool m_bTopMargin;
     bool m_bSelMargin;
     bool m_bViewLineNumbers;
+    int  m_nGhostLineStyle;
     int  m_nLineNumberUsedAsHeaders;
     DWORD m_dwFlags;
 
@@ -629,7 +630,7 @@ public:
     virtual CString GetHTMLStyles ();
     std::vector<LangServices::TEXTBLOCK> GetTextBlocks(int nLineIndex);
 protected:
-    virtual CString GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd);
+    virtual CString GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd, bool ghostLine);
 
     //BEGIN SW
     // helpers for incremental search
@@ -708,6 +709,8 @@ public :
     void SetRevisionMarkWidth(int width) { m_nRevMarkWidth = width; };
     bool GetViewLineNumbers() const { return m_bViewLineNumbers; }
     void SetViewLineNumbers(bool bViewLineNumbers);
+    int  GetGhostLineStyle() const { return m_nGhostLineStyle; }
+    void SetGhostLineStyle(int nStyle) { m_nGhostLineStyle = nStyle; }
     int  GetLineUsedAsHeaders () const { return m_nLineNumberUsedAsHeaders; }
     void SetLineUsedAsHeaders(int nLineNumberUsedAsHeaders) { m_nLineNumberUsedAsHeaders = nLineNumberUsedAsHeaders; }
     void GetFont (LOGFONT & lf) const { lf = m_lfBaseFont; }

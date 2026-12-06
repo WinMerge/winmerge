@@ -1082,8 +1082,6 @@ static void SetReportOptions(CFileCmpReport::Options& options)
 {
 	if (sReportFile.empty())
 		return;
-	CDC dc;
-	dc.CreateDC(_T("DISPLAY"), nullptr, nullptr, nullptr);
 	String sError;
 	CFileCmpReport::Options options;
 	SetReportOptions(options);

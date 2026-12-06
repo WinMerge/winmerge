@@ -34,6 +34,7 @@ struct COLORSETTINGS
 	CEColor	clrSelWordDiff;		/**< Selected word difference color */
 	CEColor	clrSelWordDiffDeleted;	/**< Selected word difference deleted color */
 	CEColor	clrSelWordDiffText;	/**< Selected word difference text color */
+	int	nDeletedLineStyle;		/**< Ghost line style */
 };
 
 class COptionsMgr;

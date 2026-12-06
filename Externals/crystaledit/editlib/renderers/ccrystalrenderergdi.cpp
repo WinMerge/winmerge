@@ -135,6 +135,35 @@ void CCrystalRendererGDI::FillSolidRectangle(const CRect &rc, CEColor color)
 	m_pDC->FillSolidRect(&rc, color);
 }
 
+void CCrystalRendererGDI::DrawHatch(const CRect &rc, CEColor hatchColor, CPoint ptOrigin, int step)
+{
+	if (step < 4)
+		step = 4;
+	const int nSaved = m_pDC->SaveDC();
+	m_pDC->IntersectClipRect(&rc);
+	const int penWidth = (std::max)(1, step / 8);
+	CPen pen(PS_SOLID, penWidth, hatchColor);
+	CPen *pOldPen = m_pDC->SelectObject(&pen);
+	const int originSum = ptOrigin.x + ptOrigin.y;
+	const int start = rc.left + rc.top;
+	const int rem = ((start - originSum) % step + step) % step;
+	int c = start - rem;
+	if (c < start)
+		c += step;
+	for (; c <= rc.right + rc.bottom; c += step)
+	{
+		const int y0 = (std::max)(rc.top, c - rc.right);
+		const int y1 = (std::min)(rc.bottom, c - rc.left);
+		if (y0 <= y1)
+		{
+			m_pDC->MoveTo(c - y1, y1);
+			m_pDC->LineTo(c - y0 + 1, y0 - 1);
+		}
+	}
+	m_pDC->SelectObject(pOldPen);
+	m_pDC->RestoreDC(nSaved);
+}
+
 void CCrystalRendererGDI::DrawRoundRectangle(int left, int top, int right, int bottom, int width, int height)
 {
 	CBrush brush;
