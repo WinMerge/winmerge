@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2023-03-13 09:30-0300\n"
-"PO-Revision-Date: 2026-11-04 10:20-0300\n"
+"PO-Revision-Date: 2026-12-05 23:20-0300\n"
 "Last-Translator: Marcello <marcello.mco@gmail.com>\n"
 "Language-Team: Felipe\n"
 "Language: pt_BR\n"
@@ -9641,3 +9641,7 @@ msgstr "URL Base"
 #: Strings.rc:344
 msgid "(pick a preset to fill in the field above)"
 msgstr "(escolha um valor predeterminado para preeencher no campo acima)"
+
+#: Strings.rc:346
+msgid "Reasoning effort"
+msgstr "Esforço de raciocínio"
