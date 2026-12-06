@@ -3425,7 +3425,6 @@ void CMergeEditView::RefreshOptions()
 		SetInsertTabs(false);
 
 	SetSelectionMargin(GetOptionsMgr()->GetBool(OPT_VIEW_FILEMARGIN));
-	SetGhostLineStyle(m_cachedColors.nDeletedLineStyle);
 	SetTopMargin(GetOptionsMgr()->GetBool(
 		GetDocument()->m_ptBuf[m_nThisPane]->GetTableEditing() ? OPT_VIEW_TOPMARGIN_TABLE : OPT_VIEW_TOPMARGIN));
 	SetLineUsedAsHeaders(GetOptionsMgr()->GetInt(OPT_LINE_NUMBER_USED_AS_HEADERS));
@@ -3456,6 +3455,8 @@ void CMergeEditView::RefreshOptions()
 		GetDocument()->IsMixedEOL(m_nThisPane));
 
 	Options::DiffColors::Load(GetOptionsMgr(), m_cachedColors);
+
+	SetGhostLineStyle(m_cachedColors.nDeletedLineStyle);
 }
 
 void CMergeEditView::OnScripts(UINT nID)
