@@ -3425,6 +3425,7 @@ void CMergeEditView::RefreshOptions()
 		SetInsertTabs(false);
 
 	SetSelectionMargin(GetOptionsMgr()->GetBool(OPT_VIEW_FILEMARGIN));
+	SetGhostLineStyle(m_cachedColors.nDeletedLineStyle);
 	SetTopMargin(GetOptionsMgr()->GetBool(
 		GetDocument()->m_ptBuf[m_nThisPane]->GetTableEditing() ? OPT_VIEW_TOPMARGIN_TABLE : OPT_VIEW_TOPMARGIN));
 	SetLineUsedAsHeaders(GetOptionsMgr()->GetInt(OPT_LINE_NUMBER_USED_AS_HEADERS));
@@ -4127,6 +4128,7 @@ void CMergeEditView::DocumentsLoaded()
 		OPT_WORDWRAP_TABLE : OPT_WORDWRAP));
 	SetViewLineNumbers(GetOptionsMgr()->GetBool(OPT_VIEW_LINENUMBERS));
 	SetSelectionMargin(GetOptionsMgr()->GetBool(OPT_VIEW_FILEMARGIN));
+	SetGhostLineStyle(m_cachedColors.nDeletedLineStyle);
 
 	// Enable Backspace at beginning of line
 	SetDisableBSAtSOL(false);
