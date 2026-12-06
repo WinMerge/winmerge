@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-03 20:48+0100\n"
+"POT-Creation-Date: 2026-11-03 11:36+0000\n"
+"PO-Revision-Date: 2026-12-06 11:50+0100\n"
 "Last-Translator: René Nicolaus <translation at havoc.de>\n"
 "Language-Team: German <winmerge-translate@lists.sourceforge.net>\n"
 "Language: de\n"
@@ -27,7 +27,6 @@ msgstr ""
 
 #. LANGUAGE, SUBLANGUAGE
 #: Merge.rc:26 Merge.rc:59 Merge.rc:6025
-#, c-format
 msgid "LANG_ENGLISH, SUBLANG_ENGLISH_US"
 msgstr "LANG_GERMAN, SUBLANG_GERMAN"
 
@@ -58,37 +57,31 @@ msgstr "A&utomatisch mischen\tStrg+Alt+M"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_UNDO
 #: Merge.rc:85 Merge.rc:109 Merge.rc:773
-#, c-format
 msgid "&Undo\tCtrl+Z"
 msgstr "&Rückgängig\tStrg+Z"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_REDO
 #: Merge.rc:86 Merge.rc:110 Merge.rc:774
-#, c-format
 msgid "&Redo\tCtrl+Y"
 msgstr "&Wiederherstellen\tStrg+Y"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_CUT
 #: Merge.rc:88 Merge.rc:112 Merge.rc:776
-#, c-format
 msgid "Cu&t\tCtrl+X"
 msgstr "Auss&chneiden\tStrg+X"
 
 #. IDR_POPUP_OUTPUTVIEW, ID_EDIT_COPY
 #: Merge.rc:89 Merge.rc:113 Merge.rc:777 Merge.rc:1472
-#, c-format
 msgid "&Copy\tCtrl+C"
 msgstr "&Kopieren\tStrg+C"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_PASTE
 #: Merge.rc:90 Merge.rc:114 Merge.rc:445 Merge.rc:778
-#, c-format
 msgid "&Paste\tCtrl+V"
 msgstr "&Einfügen\tStrg+V"
 
 #. IDR_POPUP_OUTPUTVIEW, ID_EDIT_SELECT_ALL
 #: Merge.rc:91 Merge.rc:115 Merge.rc:556 Merge.rc:781 Merge.rc:1473
-#, c-format
 msgid "Select &All\tCtrl+A"
 msgstr "&Alles markieren\tStrg+A"
 
@@ -201,26 +194,29 @@ msgstr "Ausgewählte Zeile(n) von links kopieren"
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_1ST
 #: Merge.rc:183
 msgid "Copy Selected Diff (Left) to Clipboard\tCtrl+&1"
-msgstr "Ausgewählten Unterschied (Links) in die Zwischenablage kopieren Strg+&1"
+msgstr ""
+"Ausgewählten Unterschied (Links) in die Zwischenablage kopieren Strg+&1"
 
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_2ND
 #: Merge.rc:184
 msgid "Copy Selected Diff (Right) to Clipboard\tCtrl+&2"
-msgstr "Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&2"
+msgstr ""
+"Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&2"
 
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_2ND_3WAY
 #: Merge.rc:185
 msgid "Copy Selected Diff (Middle) to Clipboard\tCtrl+&2"
-msgstr "Ausgewählten Unterschied (Mitte) in die Zwischenablage kopieren Strg+&2"
+msgstr ""
+"Ausgewählten Unterschied (Mitte) in die Zwischenablage kopieren Strg+&2"
 
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_3RD
 #: Merge.rc:186
 msgid "Copy Selected Diff (Right) to Clipboard\tCtrl+&3"
-msgstr "Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&3"
+msgstr ""
+"Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&3"
 
 #. IDR_MERGEDOCTYPE, ID_SELECTLINEDIFF
 #: Merge.rc:188 Merge.rc:780
-#, c-format
 msgid "Select Line &Difference\tF4"
 msgstr "Zeilen&unterschied markieren\tF4"
 
@@ -246,37 +242,31 @@ msgstr "Diese Änderung zu den Ersetzungsfiltern hinzuf&ügen"
 
 #. IDR_POPUP_MERGEVIEW, ID_EDIT_UNDO
 #: Merge.rc:196
-#, c-format
 msgid "&Undo"
 msgstr "&Rückgängig"
 
 #. IDR_POPUP_MERGEVIEW, ID_EDIT_REDO
 #: Merge.rc:197
-#, c-format
 msgid "&Redo"
 msgstr "&Wiederherstellen"
 
 #. IDR_POPUP_MERGEVIEW, ID_EDIT_CUT
 #: Merge.rc:199
-#, c-format
 msgid "Cu&t"
 msgstr "Auss&chneiden"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:200 Merge.rc:1058
-#, c-format
 msgid "&Copy"
 msgstr "&Kopieren"
 
 #. IDR_POPUP_MERGEVIEW, ID_EDIT_PASTE
 #: Merge.rc:201
-#, c-format
 msgid "&Paste"
 msgstr "&Einfügen"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:203 Merge.rc:987 Merge.rc:994
-#, c-format
 msgid "&Scripts"
 msgstr "&Skripte"
 
@@ -284,7 +274,6 @@ msgstr "&Skripte"
 #: Merge.rc:205 Merge.rc:438 Merge.rc:549 Merge.rc:761 Merge.rc:766
 #: Merge.rc:977 Merge.rc:989 Merge.rc:996 Merge.rc:1055 Merge.rc:1303
 #: Merge.rc:5551
-#, c-format
 msgid "< Empty >"
 msgstr "< Leer >"
 
@@ -301,7 +290,8 @@ msgstr "Zu &Definition wechseln\tF12"
 #. IDR_POPUP_MERGEVIEW, ID_GOTO_MOVED_LINE_LM
 #: Merge.rc:210
 msgid "Go to Moved Line Between Left and Middle\tCtrl+Shift+G"
-msgstr "Zur verschobenen Zeile zwischen &Links und Mitte gehen\tStrg+Umschalt+G"
+msgstr ""
+"Zur verschobenen Zeile zwischen &Links und Mitte gehen\tStrg+Umschalt+G"
 
 #. IDR_POPUP_MERGEVIEW, ID_GOTO_MOVED_LINE_MR
 #: Merge.rc:211
@@ -310,7 +300,6 @@ msgstr "Zur verschobenen Zeile zwischen &Mitte und Rechts gehen\tStrg+Alt+G"
 
 #. IDR_POPUP_MERGEVIEW
 #: Merge.rc:213
-#, c-format
 msgid "Op&en"
 msgstr "Ö&ffnen"
 
@@ -396,19 +385,16 @@ msgstr "&Datum und Uhrzeit..."
 
 #. IDR_POPUP_WEBPAGEDIFFVIEW, ID_WEB_VIEWDIFFERENCES
 #: Merge.rc:252 Merge.rc:369
-#, c-format
 msgid "View &Differences"
 msgstr "&Unterschiede anzeigen"
 
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:253
-#, c-format
 msgid "Diff &Block Size"
 msgstr "Unterschiedliche &Blockgröße"
 
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:262
-#, c-format
 msgid "&Ignore Color Difference"
 msgstr "Farbunterschiede &ignorieren (Color Distance Threshold)"
 
@@ -420,7 +406,6 @@ msgstr "&Einfügen/Löschen-Erkennung"
 #. IDR_MERGEDOCTYPE, ID_TOOLBAR_NONE
 #: Merge.rc:274 Merge.rc:307 Merge.rc:314 Merge.rc:458 Merge.rc:609
 #: Merge.rc:859
-#, c-format
 msgid "&None"
 msgstr "K&eine"
 
@@ -436,19 +421,16 @@ msgstr "&Horizontal"
 
 #. IDR_POPUP_IMG_CTXT, ID_IMG_CURPANE_PREVPAGE
 #: Merge.rc:279 Merge.rc:287 Merge.rc:1360
-#, c-format
 msgid "&Previous Page"
 msgstr "&Vorherige Seite"
 
 #. IDS_PREVIEWBAR_NEXTPAGE
 #: Merge.rc:280 Merge.rc:288 Merge.rc:1361 Merge.rc:5870
-#, c-format
 msgid "&Next Page"
 msgstr "&Nächste Seite"
 
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:281
-#, c-format
 msgid "&Active Pane"
 msgstr "&Aktiver Ausschnitt"
 
@@ -474,61 +456,51 @@ msgstr "H&orizontal spiegeln"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:291 Merge.rc:807
-#, c-format
 msgid "&Zoom"
 msgstr "&Zoom"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_ZOOMIN
 #: Merge.rc:300 Merge.rc:809
-#, c-format
 msgid "Zoom &In\tCtrl++"
 msgstr "Ver&größern\tStrg++"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_ZOOMOUT
 #: Merge.rc:301 Merge.rc:810
-#, c-format
 msgid "Zoom &Out\tCtrl+-"
 msgstr "Ver&kleinern\tStrg+-"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_ZOOMNORMAL, Zoom to normal
 #: Merge.rc:303 Merge.rc:812
-#, c-format
 msgid "&Normal\tCtrl+*"
 msgstr "&Normal\tStrg+*"
 
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:305
-#, c-format
 msgid "&Overlay"
 msgstr "&Überlagerung"
 
 #. IDR_POPUP_IMGMERGEVIEW, ID_IMG_OVERLAY_ALPHABLEND
 #: Merge.rc:309
-#, c-format
 msgid "&Alpha Blend"
 msgstr "&Alpha Blending"
 
 #. IDR_POPUP_IMGMERGEVIEW, ID_IMG_OVERLAY_ALPHABLEND_ANIM
 #: Merge.rc:310
-#, c-format
 msgid "Alpha &Blend Animation"
 msgstr "Alpha &Blending Animation"
 
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:312
-#, c-format
 msgid "Dragging &Mode"
 msgstr "Ziehen-&Modus"
 
 #. IDR_POPUP_IMG_CTXT, ID_IMG_DRAGGINGMODE_MOVE
 #: Merge.rc:315 Merge.rc:1070 Merge.rc:1363
-#, c-format
 msgid "&Move"
 msgstr "&Verschieben"
 
 #. IDR_POPUP_IMG_CTXT, ID_IMG_DRAGGINGMODE_ADJUST_OFFSET
 #: Merge.rc:316 Merge.rc:1364
-#, c-format
 msgid "&Adjust Offset"
 msgstr "Ver&satz einstellen"
 
@@ -549,7 +521,6 @@ msgstr "&Rechteck auswählen"
 
 #. IDR_POPUP_IMGMERGEVIEW, ID_IMG_USEBACKCOLOR
 #: Merge.rc:321
-#, c-format
 msgid "&Set Background Color"
 msgstr "&Hintergrundfarbe setzen"
 
@@ -675,13 +646,11 @@ msgstr "&Alle Profile"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:408 Merge.rc:511 Merge.rc:688
-#, c-format
 msgid "&File"
 msgstr "&Datei"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:410 Merge.rc:513 Merge.rc:690
-#, c-format
 msgid "&New"
 msgstr "&Neu"
 
@@ -689,7 +658,6 @@ msgstr "&Neu"
 #: Merge.rc:412 Merge.rc:421 Merge.rc:515 Merge.rc:524 Merge.rc:692
 #: Merge.rc:701 Merge.rc:755 Merge.rc:1049 Merge.rc:1277 Merge.rc:1290
 #: Merge.rc:2030
-#, c-format
 msgid "&Text"
 msgstr "&Text"
 
@@ -702,7 +670,6 @@ msgstr "T&abelle"
 #. IDR_POPUP_COMPARE, ID_MERGE_COMPARE_HEX
 #: Merge.rc:414 Merge.rc:423 Merge.rc:517 Merge.rc:526 Merge.rc:694
 #: Merge.rc:703 Merge.rc:757 Merge.rc:1051 Merge.rc:1279 Merge.rc:1292
-#, c-format
 msgid "&Binary"
 msgstr "&Binär"
 
@@ -710,7 +677,6 @@ msgstr "&Binär"
 #: Merge.rc:415 Merge.rc:424 Merge.rc:518 Merge.rc:527 Merge.rc:695
 #: Merge.rc:704 Merge.rc:758 Merge.rc:1052 Merge.rc:1280 Merge.rc:1293
 #: Merge.rc:5666
-#, c-format
 msgid "&Image"
 msgstr "Bil&d"
 
@@ -728,13 +694,11 @@ msgstr "&Ordner"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:419 Merge.rc:522 Merge.rc:699
-#, c-format
 msgid "New (&3 panes)"
 msgstr "Neu (&3 Ausschnitte)"
 
 #. IDR_MERGEDOCTYPE, ID_FILE_OPEN
 #: Merge.rc:428 Merge.rc:531 Merge.rc:708
-#, c-format
 msgid "&Open...\tCtrl+O"
 msgstr "Ö&ffnen...\tStrg+O"
 
@@ -750,25 +714,21 @@ msgstr "Z&wischenablage öffnen"
 
 #. IDR_POPUP_PROJECT, ID_FILE_OPENPROJECT
 #: Merge.rc:432 Merge.rc:535 Merge.rc:712 Merge.rc:1319
-#, c-format
 msgid "Open Pro&ject...\tCtrl+J"
 msgstr "Pro&jekt öffnen...\tStrg+J"
 
 #. IDD_OPEN, ID_SAVE_PROJECT
 #: Merge.rc:433 Merge.rc:536 Merge.rc:713 Merge.rc:1321 Merge.rc:2337
-#, c-format
 msgid "Sa&ve Project..."
 msgstr "P&rojekt speichern..."
 
 #. IDR_MAINFRAME, ID_FILE_PROJECT_MRU_FIRST
 #: Merge.rc:435
-#, c-format
 msgid "Recent Projects"
 msgstr "Kürzliche Projekte"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:436 Merge.rc:547 Merge.rc:764
-#, c-format
 msgid "Recent F&iles or Folders"
 msgstr "Kürzlich&e Dateien oder Ordner"
 
@@ -779,25 +739,21 @@ msgstr "&Beenden\tStrg+Q"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:443 Merge.rc:554 Merge.rc:771
-#, c-format
 msgid "&Edit"
 msgstr "&Bearbeiten"
 
 #. IDR_MERGEDOCTYPE, ID_OPTIONS
 #: Merge.rc:447 Merge.rc:558 Merge.rc:801
-#, c-format
 msgid "&Options...\tCtrl+,"
 msgstr "Einstellunge&n...\tStrg+,"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:449 Merge.rc:560 Merge.rc:803
-#, c-format
 msgid "&View"
 msgstr "&Ansicht"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:451 Merge.rc:602 Merge.rc:852
-#, c-format
 msgid "Ta&b Bar"
 msgstr "Ta&b-Leiste"
 
@@ -813,13 +769,11 @@ msgstr "&In der Titel-Leiste"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:456 Merge.rc:607 Merge.rc:857
-#, c-format
 msgid "&Toolbar"
 msgstr "&Symbolleiste"
 
 #. IDR_MERGEDOCTYPE, ID_TOOLBAR_SMALL
 #: Merge.rc:459 Merge.rc:610 Merge.rc:860
-#, c-format
 msgid "&Small"
 msgstr "&Klein"
 
@@ -830,13 +784,11 @@ msgstr "&Medium"
 
 #. IDR_MERGEDOCTYPE, ID_TOOLBAR_BIG
 #: Merge.rc:461 Merge.rc:612 Merge.rc:862
-#, c-format
 msgid "&Big"
 msgstr "&Groß"
 
 #. IDR_MERGEDOCTYPE, ID_TOOLBAR_HUGE
 #: Merge.rc:462 Merge.rc:613 Merge.rc:863
-#, c-format
 msgid "&Huge"
 msgstr "&Riesig"
 
@@ -852,73 +804,61 @@ msgstr "Aus&gabeleiste"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_STATUS_BAR
 #: Merge.rc:466 Merge.rc:618 Merge.rc:867
-#, c-format
 msgid "&Status Bar"
 msgstr "S&tatusleiste"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:468 Merge.rc:641 Merge.rc:958
-#, c-format
 msgid "&Tools"
 msgstr "&Tools"
 
 #. IDR_MERGEDOCTYPE, ID_TOOLS_FILTERS
 #: Merge.rc:470 Merge.rc:644 Merge.rc:960
-#, c-format
 msgid "&Filters..."
 msgstr "&Filter..."
 
 #. IDR_MERGEDOCTYPE, ID_TOOLS_GENERATEPATCH
 #: Merge.rc:471 Merge.rc:645 Merge.rc:961
-#, c-format
 msgid "&Generate Patch..."
 msgstr "&Patch generieren..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:473 Merge.rc:648 Merge.rc:965
-#, c-format
 msgid "&Plugins"
 msgstr "&Plugins"
 
 #. IDD_PLUGINS_LIST, IDC_PLUGIN_SETTINGS
 #: Merge.rc:475 Merge.rc:650 Merge.rc:967 Merge.rc:2871 Merge.rc:3360
-#, c-format
 msgid "P&lugin Settings..."
 msgstr "Plu&gin-Einstellungen..."
 
 #. IDR_MERGEDOCTYPE, ID_PREDIFFER_MANUAL
 #: Merge.rc:477 Merge.rc:652 Merge.rc:969
-#, c-format
 msgid "Ma&nual Prediffer"
 msgstr "Man&ueller Prediffer"
 
 #. IDR_MERGEDOCTYPE, ID_PREDIFFER_AUTO
 #: Merge.rc:478 Merge.rc:653 Merge.rc:970
-#, c-format
 msgid "A&utomatic Prediffer"
 msgstr "Au&tomatischer Prediffer"
 
 #. IDR_MERGEDOCTYPE, ID_UNPACK_MANUAL
 #: Merge.rc:480 Merge.rc:655 Merge.rc:972
-#, c-format
 msgid "&Manual Unpacking"
 msgstr "&Manuell entpacken"
 
 #. IDR_MERGEDOCTYPE, ID_UNPACK_AUTO
 #: Merge.rc:481 Merge.rc:656 Merge.rc:973
-#, c-format
 msgid "&Automatic Unpacking"
 msgstr "&Automatisch entpacken"
 
 #. IDR_MERGEDOCTYPE, ID_RELOAD_PLUGINS
 #: Merge.rc:483 Merge.rc:660 Merge.rc:1001
-#, c-format
 msgid "&Reload Plugins"
 msgstr "Plugins &neu laden"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:485 Merge.rc:662 Merge.rc:1003
-#, c-format
 msgid "&Window"
 msgstr "&Fenster"
 
@@ -929,169 +869,141 @@ msgstr "&Schließen\tStrg+W"
 
 #. IDR_MERGEDOCTYPE, ID_WINDOW_CLOSEALL
 #: Merge.rc:488 Merge.rc:665 Merge.rc:1006
-#, c-format
 msgid "Clo&se All"
 msgstr "Alle s&chließen"
 
 #. IDR_MERGEDOCTYPE, ID_NEXT_PANE
 #: Merge.rc:490 Merge.rc:667 Merge.rc:1008
-#, c-format
 msgid "Change &Pane\tF6"
 msgstr "&Ausschnitt wechseln\tF6"
 
 #. IDR_MERGEDOCTYPE, ID_WINDOW_TILE_HORZ
 #: Merge.rc:492 Merge.rc:669 Merge.rc:1012
-#, c-format
 msgid "Tile &Horizontally"
 msgstr "&Untereinander"
 
 #. IDR_MERGEDOCTYPE, ID_WINDOW_TILE_VERT
 #: Merge.rc:493 Merge.rc:670 Merge.rc:1013
-#, c-format
 msgid "Tile &Vertically"
 msgstr "&Nebeneinander"
 
 #. IDR_MERGEDOCTYPE, ID_WINDOW_CASCADE
 #: Merge.rc:494 Merge.rc:671 Merge.rc:1014
-#, c-format
 msgid "&Cascade"
 msgstr "Über&lappend"
 
 #. IDS_MESSAGEBOX_HELP
 #: Merge.rc:496 Merge.rc:673 Merge.rc:1018 Merge.rc:3635 Merge.rc:4654
-#, c-format
 msgid "&Help"
 msgstr "&Hilfe"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
-#, c-format
 msgid "&WinMerge Help\tF1"
 msgstr "&WinMerge-Hilfe\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
-#, c-format
 msgid "R&elease Notes"
 msgstr "&Versionshinweise"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_TRANSLATIONS
 #: Merge.rc:501 Merge.rc:678 Merge.rc:1023
-#, c-format
 msgid "&Translations"
 msgstr "&Übersetzungen"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_GETCONFIG
 #: Merge.rc:502 Merge.rc:679 Merge.rc:1024
-#, c-format
 msgid "C&onfiguration"
 msgstr "&Konfiguration"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_GNULICENSE
 #: Merge.rc:504 Merge.rc:681 Merge.rc:1026
-#, c-format
 msgid "&GNU General Public License"
 msgstr "&GNU General Public License"
 
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
-#, c-format
 msgid "&About WinMerge..."
 msgstr "Ü&ber WinMerge..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
-#, c-format
 msgid "&Read-Only"
 msgstr "Schreibgesch&ützt"
 
 #. IDR_MERGEDOCTYPE, ID_FILE_LEFT_READONLY
 #: Merge.rc:540 Merge.rc:737
-#, c-format
 msgid "L&eft Read-Only"
 msgstr "&Links schreibgeschützt"
 
 #. IDR_MERGEDOCTYPE, ID_FILE_MIDDLE_READONLY
 #: Merge.rc:541 Merge.rc:738
-#, c-format
 msgid "M&iddle Read-Only"
 msgstr "&Mitte schreibgeschützt"
 
 #. IDR_MERGEDOCTYPE, ID_FILE_RIGHT_READONLY
 #: Merge.rc:542 Merge.rc:739
-#, c-format
 msgid "Ri&ght Read-Only"
 msgstr "&Rechts schreibgeschützt"
 
 #. IDD_ENCODINGERROR, IDC_FILEENCODING
 #: Merge.rc:545 Merge.rc:752 Merge.rc:1153 Merge.rc:3498
-#, c-format
 msgid "&File Encoding..."
 msgstr "Dateic&odierung..."
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWIDENTICAL
 #: Merge.rc:562
-#, c-format
 msgid "Show &Identical Items"
 msgstr "&Identische Objekte anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWDIFFERENT
 #: Merge.rc:563
-#, c-format
 msgid "Show &Different Items"
 msgstr "&Unterschiedliche Objekte anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWUNIQUELEFT
 #: Merge.rc:564
-#, c-format
 msgid "Show L&eft Unique Items"
 msgstr "Eindeutige Objekte &links anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWUNIQUEMIDDLE
 #: Merge.rc:565
-#, c-format
 msgid "Show Midd&le Unique Items"
 msgstr "Eindeutige Objekte &Mitte anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWUNIQUERIGHT
 #: Merge.rc:566
-#, c-format
 msgid "Show Ri&ght Unique Items"
 msgstr "Eindeutige Objekte &rechts anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWSKIPPED
 #: Merge.rc:567
-#, c-format
 msgid "Show S&kipped Items"
 msgstr "Übersprun&gene Objekte anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWBINARIES
 #: Merge.rc:568
-#, c-format
 msgid "S&how Binary Files"
 msgstr "Binär&dateien anzeigen"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:569
-#, c-format
 msgid "&3-way Compare"
 msgstr "&3-Wege-Vergleich"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWDIFFERENTLEFTONLY
 #: Merge.rc:571
-#, c-format
 msgid "Show &Left Only Different Items"
 msgstr "Unterschiedliche Objekte &links anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWDIFFERENTMIDDLEONLY
 #: Merge.rc:572
-#, c-format
 msgid "Show &Middle Only Different Items"
 msgstr "Unterschiedliche Objekte &Mitte anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_OPTIONS_SHOWDIFFERENTRIGHTONLY
 #: Merge.rc:573
-#, c-format
 msgid "Show &Right Only Different Items"
 msgstr "Unterschiedliche Objekte &rechts anzeigen"
 
@@ -1112,13 +1024,11 @@ msgstr "Fe&hlende Objekte rechts anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_VIEW_SHOWHIDDENITEMS
 #: Merge.rc:580
-#, c-format
 msgid "Show Hidd&en Items"
 msgstr "Verstec&kte Objekte anzeigen"
 
 #. IDR_DIRDOCTYPE, ID_VIEW_TREEMODE
 #: Merge.rc:582
-#, c-format
 msgid "Tree &Mode"
 msgstr "Baumm&odus"
 
@@ -1144,7 +1054,6 @@ msgstr "&Identische Unterordner"
 
 #. IDR_DIRDOCTYPE, ID_VIEW_COLLAPSE_ALLSUBDIRS
 #: Merge.rc:589
-#, c-format
 msgid "&Collapse All Subfolders"
 msgstr "Alle Unterordner &einklappen"
 
@@ -1155,19 +1064,16 @@ msgstr "L&eere Ordner anzeigen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_SELECTFONT
 #: Merge.rc:592 Merge.rc:805
-#, c-format
 msgid "Select &Font..."
 msgstr "Schrift ausw&ählen..."
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_USEDEFAULTFONT
 #: Merge.rc:593 Merge.rc:806
-#, c-format
 msgid "Use Default Font"
 msgstr "Standardschri&ft verwenden"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:595 Merge.rc:844
-#, c-format
 msgid "Sw&ap Panes"
 msgstr "&Ausschnitte vertauschen"
 
@@ -1193,127 +1099,106 @@ msgstr "Filterleiste a&nzeigen\tStrg+Umschalt+L"
 
 #. IDR_DIRDOCTYPE, ID_VIEW_DIR_STATISTICS
 #: Merge.rc:620
-#, c-format
 msgid "Com&pare Statistics..."
 msgstr "&Vergleichsstatistik..."
 
 #. IDR_MERGEDOCTYPE, ID_REFRESH
 #: Merge.rc:622 Merge.rc:873
-#, c-format
 msgid "Refresh\tF5"
 msgstr "Aktualisieren\tF5"
 
 #. IDR_POPUP_DIRVIEW, ID_RESCAN
 #: Merge.rc:623 Merge.rc:1145
-#, c-format
 msgid "&Refresh Selected\tCtrl+F5"
 msgstr "Ausge&wählte aktualisieren\tStrg+F5"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:625 Merge.rc:875
-#, c-format
 msgid "&Merge"
 msgstr "&Merge"
 
 #. IDR_DIRDOCTYPE, ID_MERGE_COMPARE
 #: Merge.rc:627
-#, c-format
 msgid "Co&mpare\tEnter"
 msgstr "Ver&gleichen\tEnter"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFF
 #: Merge.rc:629 Merge.rc:877
-#, c-format
 msgid "&Next Difference\tAlt+Down"
 msgstr "&Nächster Unterschied\tAlt+Runter"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFF
 #: Merge.rc:630 Merge.rc:878
-#, c-format
 msgid "&Previous Difference\tAlt+Up"
 msgstr "&Vorheriger Unterschied\tAlt+Hoch"
 
 #. IDR_MERGEDOCTYPE, ID_FIRSTDIFF
 #: Merge.rc:632 Merge.rc:883
-#, c-format
 msgid "&First Difference\tAlt+Home"
 msgstr "&Erster Unterschied\tAlt+Pos 1"
 
 #. IDR_MERGEDOCTYPE, ID_CURDIFF
 #: Merge.rc:633 Merge.rc:884
-#, c-format
 msgid "&Current Difference\tAlt+Enter"
 msgstr "&Aktueller Unterschied\tAlt+Enter"
 
 #. IDR_MERGEDOCTYPE, ID_LASTDIFF
 #: Merge.rc:634 Merge.rc:885
-#, c-format
 msgid "&Last Difference\tAlt+End"
 msgstr "&Letzter Unterschied\tAlt+Ende"
 
 #. IDR_MERGEDOCTYPE, ID_L2R
 #: Merge.rc:636 Merge.rc:940
-#, c-format
 msgid "Copy to &Right\tAlt+Right"
 msgstr "Nach &rechts kopieren\tAlt+Rechts"
 
 #. IDR_MERGEDOCTYPE, ID_R2L
 #: Merge.rc:637 Merge.rc:941
-#, c-format
 msgid "Copy to L&eft\tAlt+Left"
 msgstr "Nach l&inks kopieren\tAlt+Links"
 
 #. IDR_DIRDOCTYPE, ID_MERGE_DELETE
 #: Merge.rc:639
-#, c-format
 msgid "&Delete\tDel"
 msgstr "Lös&chen\tEntf"
 
 #. IDR_POPUP_DIRVIEW, ID_TOOLS_CUSTOMIZECOLUMNS
 #: Merge.rc:643 Merge.rc:1157
-#, c-format
 msgid "&Customize Columns..."
 msgstr "&Spalten anpassen..."
 
 #. IDR_MERGEDOCTYPE, ID_TOOLS_GENERATEREPORT
 #: Merge.rc:646 Merge.rc:962
-#, c-format
 msgid "Generate &Report..."
 msgstr "&Bericht generieren..."
 
 #. IDD_ENCODINGERROR, IDC_PLUGIN
 #: Merge.rc:658 Merge.rc:979 Merge.rc:3499
-#, c-format
 msgid "&Edit with Unpacker..."
 msgstr "Mit &Entpacker bearbeiten..."
 
 #. IDR_MERGEDOCTYPE, ID_FILE_SAVE
 #: Merge.rc:715
-#, c-format
 msgid "&Save\tCtrl+S"
 msgstr "&Speichern\tStrg+S"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:716
-#, c-format
 msgid "Sav&e"
 msgstr "S&peichern"
 
 #. IDR_POPUP_SAVE, ID_FILE_SAVE_LEFT
 #: Merge.rc:718 Merge.rc:1329
-#, c-format
 msgid "Save &Left"
 msgstr "&Links speichern"
 
 #. IDR_POPUP_SAVE, ID_FILE_SAVE_MIDDLE
 #: Merge.rc:719 Merge.rc:1330
-#, c-format
 msgid "Save &Middle"
 msgstr "&Mitte speichern"
 
 #. IDR_POPUP_SAVE, ID_FILE_SAVE_RIGHT
 #: Merge.rc:720 Merge.rc:1331
-#, c-format
 msgid "Save &Right"
 msgstr "&Rechts speichern"
 
@@ -1324,25 +1209,21 @@ msgstr "Zusammenführungsergebnis &speichern"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:723
-#, c-format
 msgid "Save &As"
 msgstr "Speichern &unter"
 
 #. IDR_POPUP_SAVE, ID_FILE_SAVEAS_LEFT
 #: Merge.rc:725 Merge.rc:1334
-#, c-format
 msgid "Save &Left As..."
 msgstr "&Links speichern unter..."
 
 #. IDR_POPUP_SAVE, ID_FILE_SAVEAS_MIDDLE
 #: Merge.rc:726 Merge.rc:1335
-#, c-format
 msgid "Save &Middle As..."
 msgstr "&Mitte speichern unter..."
 
 #. IDR_POPUP_SAVE, ID_FILE_SAVEAS_RIGHT
 #: Merge.rc:727 Merge.rc:1336
-#, c-format
 msgid "Save &Right As..."
 msgstr "&Rechts speichern unter..."
 
@@ -1368,13 +1249,11 @@ msgstr "Druck&vorschau..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:742
-#, c-format
 msgid "&Convert Line Endings to"
 msgstr "&Zeilenenden konvertieren nach"
 
 #. IDR_MERGEDOCTYPE, ID_FILE_MERGINGMODE
 #: Merge.rc:749
-#, c-format
 msgid "Mer&ge Mode\tF9"
 msgstr "&Merge-Modus\tF9"
 
@@ -1385,7 +1264,6 @@ msgstr "Neu&laden\tStrg+F5"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:753
-#, c-format
 msgid "Reco&mpare As"
 msgstr "Erneut ver&gleichen als"
 
@@ -1396,121 +1274,101 @@ msgstr "A&rchiv"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_FIND
 #: Merge.rc:783
-#, c-format
 msgid "F&ind...\tCtrl+F"
 msgstr "&Suchen...\tStrg+F"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_REPLACE
 #: Merge.rc:784
-#, c-format
 msgid "Repla&ce...\tCtrl+H"
 msgstr "Erse&tzen...\tStrg+H"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_MARK
 #: Merge.rc:785
-#, c-format
 msgid "&Marker...\tCtrl+Shift+M"
 msgstr "&Markierungen...\tStrg+Umschalt+M"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:787
-#, c-format
 msgid "Advanced"
 msgstr "Erwe&itert"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_COPY_LINENUMBERS
 #: Merge.rc:789
-#, c-format
 msgid "&Copy With Line Numbers\tCtrl+Shift+C"
 msgstr "&Kopieren mit Zeilennummern\tStrg+Umschalt+C"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:791
-#, c-format
 msgid "&Bookmarks"
 msgstr "&Lesezeichen"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_TOGGLE_BOOKMARK
 #: Merge.rc:793
-#, c-format
 msgid "&Toggle Bookmark\tCtrl+F2"
 msgstr "&Lesezeichen ein/aus\tStrg+F2"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_GOTO_NEXT_BOOKMARK
 #: Merge.rc:794
-#, c-format
 msgid "&Next Bookmark\tF2"
 msgstr "&Nächstes Lesezeichen\tF2"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_GOTO_PREV_BOOKMARK
 #: Merge.rc:795
-#, c-format
 msgid "&Previous Bookmark\tShift+F2"
 msgstr "&Vorheriges Lesezeichen\tUmschalt+F2"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_CLEAR_ALL_BOOKMARKS
 #: Merge.rc:796
-#, c-format
 msgid "&Clear All Bookmarks"
 msgstr "&Alle Lesezeichen löschen"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:814
-#, c-format
 msgid "Syntax Highlight"
 msgstr "S&yntaxhervorhebung"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:819
-#, c-format
 msgid "&Diff Context"
 msgstr "&Diff-Kontext"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_DIFFCONTEXT_ALL
 #: Merge.rc:821
-#, c-format
 msgid "&All Lines"
 msgstr "&Alle Zeilen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_CONTEXT_0
 #: Merge.rc:823 Merge.rc:2141
-#, c-format
 msgid "&0 Lines"
 msgstr "&0 Zeilen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_CONTEXT_1
 #: Merge.rc:824 Merge.rc:2142
-#, c-format
 msgid "&1 Line"
 msgstr "&1 Zeile"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_CONTEXT_3
 #: Merge.rc:825 Merge.rc:2143
-#, c-format
 msgid "&3 Lines"
 msgstr "&3 Zeilen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_CONTEXT_5
 #: Merge.rc:826 Merge.rc:2144
-#, c-format
 msgid "&5 Lines"
 msgstr "&5 Zeilen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_CONTEXT_7
 #: Merge.rc:827 Merge.rc:2145
-#, c-format
 msgid "&7 Lines"
 msgstr "&7 Zeilen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_DIFFCONTEXT_9
 #: Merge.rc:828
-#, c-format
 msgid "&9 Lines"
 msgstr "&9 Zeilen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_DIFFCONTEXT_TOGGLE
 #: Merge.rc:830
-#, c-format
 msgid "&Toggle All and 0-9 Lines\tCtrl+D"
 msgstr "Zwischen allen und 0-9 Zeilen &wechseln\tStrg+D"
 
@@ -1521,13 +1379,11 @@ msgstr "Umkehren (unterschiedliche Zeilen verstecken)"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_RESIZE_PANES
 #: Merge.rc:835
-#, c-format
 msgid "&Lock Panes"
 msgstr "Ausschnitte &fixieren"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_WHITESPACE
 #: Merge.rc:836
-#, c-format
 msgid "&View Whitespace"
 msgstr "&Leerzeichen anzeigen"
 
@@ -1538,19 +1394,16 @@ msgstr "Zeilenende anzei&gen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_LINEDIFFS
 #: Merge.rc:838
-#, c-format
 msgid "Vie&w Line Differences"
 msgstr "Zeilenuntersc&hiede anzeigen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_LINENUMBERS
 #: Merge.rc:839
-#, c-format
 msgid "View Line &Numbers"
 msgstr "Zeilennu&mmern anzeigen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_SELMARGIN
 #: Merge.rc:840
-#, c-format
 msgid "View &Margins"
 msgstr "&Ränder anzeigen"
 
@@ -1561,25 +1414,21 @@ msgstr "&Obere Ränder anzeigen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_WORDWRAP
 #: Merge.rc:842
-#, c-format
 msgid "W&rap Lines"
 msgstr "Zeilen &umbrechen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_SPLITVERTICALLY
 #: Merge.rc:850
-#, c-format
 msgid "Split V&ertically"
 msgstr "&Vertikal teilen"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_DETAIL_BAR
 #: Merge.rc:868
-#, c-format
 msgid "Diff &Pane"
 msgstr "U&nterschiedsleiste"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_LOCATION_BAR
 #: Merge.rc:869
-#, c-format
 msgid "Lo&cation Pane"
 msgstr "&Positionsleiste"
 
@@ -1595,91 +1444,76 @@ msgstr "Ausgabeleiste"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTCONFLICT
 #: Merge.rc:880
-#, c-format
 msgid "Ne&xt Conflict\tAlt+Shift+Down"
 msgstr "Nächster &Konflikt\tAlt+Umschalt+Runter"
 
 #. IDR_MERGEDOCTYPE, ID_PREVCONFLICT
 #: Merge.rc:881
-#, c-format
 msgid "Pre&vious Conflict\tAlt+Shift+Up"
 msgstr "Vorheri&ger Konflikt\tAlt+Umschalt+Hoch"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:887
-#, c-format
 msgid "A&dvanced"
 msgstr "Er&weitert"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFLM
 #: Merge.rc:889
-#, c-format
 msgid "Next Difference (Left/Middle)\tAlt+1"
 msgstr "Nächster Unterschied zwischen Links und Mitte\tAlt+1"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFLM
 #: Merge.rc:890
-#, c-format
 msgid "Previous Difference (Left/Middle)\tAlt+Shift+1"
 msgstr "Vorheriger Unterschied zwischen Links und Mitte\tAlt+Umschalt+1"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFLR
 #: Merge.rc:892
-#, c-format
 msgid "Next Difference (Left/Right)\tAlt+2"
 msgstr "Nächster Unterschied zwischen Links und Rechts\tAlt+2"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFLR
 #: Merge.rc:893
-#, c-format
 msgid "Previous Difference (Left/Right)\tAlt+Shift+2"
 msgstr "Vorheriger Unterschied zwischen Links und Rechts\tAlt+Umschalt+2"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFMR
 #: Merge.rc:895
-#, c-format
 msgid "Next Difference (Middle/Right)\tAlt+3"
 msgstr "Nächster Unterschied zwischen Mitte und Rechts\tAlt+3"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFMR
 #: Merge.rc:896
-#, c-format
 msgid "Previous Difference (Middle/Right)\tAlt+Shift+3"
 msgstr "Vorheriger Unterschied zwischen Mitte und Rechts\tAlt+Umschalt+3"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFLO
 #: Merge.rc:898
-#, c-format
 msgid "Next Left-Only Difference\tAlt+7"
 msgstr "Nächster Unterschied nur links\tAlt+7"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFLO
 #: Merge.rc:899
-#, c-format
 msgid "Previous Left-Only Difference\tAlt+Shift+7"
 msgstr "Vorheriger Unterschied nur links\tAlt+Umschalt+7"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFMO
 #: Merge.rc:901
-#, c-format
 msgid "Next Middle-Only Difference\tAlt+8"
 msgstr "Nächster Unterschied nur Mitte\tAlt+8"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFMO
 #: Merge.rc:902
-#, c-format
 msgid "Previous Middle-Only Difference\tAlt+Shift+8"
 msgstr "Vorheriger Unterschied nur Mitte\tAlt+Umschalt+8"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFRO
 #: Merge.rc:904
-#, c-format
 msgid "Next Right-Only Difference\tAlt+9"
 msgstr "Nächster Unterschied nur rechts\tAlt+9"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFRO
 #: Merge.rc:905
-#, c-format
 msgid "Previous Right-Only Difference\tAlt+Shift+9"
 msgstr "Vorheriger Unterschied nur rechts\tAlt+Umschalt+9"
 
@@ -1691,14 +1525,12 @@ msgstr "Von &links kopieren nach"
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_AFFECTS_MIDDLE_BTN
 #: Merge.rc:909 Merge.rc:920 Merge.rc:925 Merge.rc:936 Merge.rc:1085
 #: Merge.rc:2922 Merge.rc:3251
-#, c-format
 msgid "&Middle"
 msgstr "&Mitte"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_AFFECTS_RIGHT_BTN
 #: Merge.rc:910 Merge.rc:915 Merge.rc:926 Merge.rc:931 Merge.rc:1086
 #: Merge.rc:2923 Merge.rc:3253
-#, c-format
 msgid "&Right"
 msgstr "&Rechts"
 
@@ -1710,7 +1542,6 @@ msgstr "Von der &Mitte kopieren nach"
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_AFFECTS_LEFT_BTN
 #: Merge.rc:914 Merge.rc:919 Merge.rc:930 Merge.rc:935 Merge.rc:1084
 #: Merge.rc:2921 Merge.rc:3249
-#, c-format
 msgid "&Left"
 msgstr "&Links"
 
@@ -1736,13 +1567,11 @@ msgstr "Ausgewählte Zeile(n) von r&echts kopieren nach"
 
 #. IDR_MERGEDOCTYPE, ID_COPY_FROM_LEFT
 #: Merge.rc:943
-#, c-format
 msgid "Copy from Left\tAlt+Shift+Right"
 msgstr "Von links kopieren\tAlt+Umschalt+Rechts"
 
 #. IDR_MERGEDOCTYPE, ID_COPY_FROM_RIGHT
 #: Merge.rc:944
-#, c-format
 msgid "Copy from Right\tAlt+Shift+Left"
 msgstr "Von rechts kopieren\tAlt+Umschalt+Links"
 
@@ -1758,13 +1587,11 @@ msgstr "Nach links kopieren und f&ortschreiten\tStrg+Alt+Links"
 
 #. IDR_MERGEDOCTYPE, ID_ALL_RIGHT
 #: Merge.rc:949
-#, c-format
 msgid "Copy &All to Right"
 msgstr "Alles nach rec&hts kopieren"
 
 #. IDR_MERGEDOCTYPE, ID_ALL_LEFT
 #: Merge.rc:950
-#, c-format
 msgid "Cop&y All to Left"
 msgstr "Alles nach links ko&pieren"
 
@@ -1775,13 +1602,11 @@ msgstr "Zusammenführungss&itzung starten"
 
 #. IDR_MERGEDOCTYPE, ID_ADD_SYNCPOINT
 #: Merge.rc:955
-#, c-format
 msgid "Add &Synchronization Point\tAlt+S"
 msgstr "&Synchronisationspunkt hinzufügen\tAlt+S"
 
 #. IDR_MERGEDOCTYPE, ID_CLEAR_SYNCPOINTS
 #: Merge.rc:956
-#, c-format
 msgid "Clear Sync&hronization Points"
 msgstr "S&ynchronisationspunkt entfernen"
 
@@ -1797,7 +1622,6 @@ msgstr "Entpac&ker"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:981
-#, c-format
 msgid "&Prediffer"
 msgstr "&Prediffer"
 
@@ -1823,7 +1647,6 @@ msgstr "&Editor-Skript auswählen..."
 
 #. IDR_MERGEDOCTYPE, ID_WINDOW_SPLIT
 #: Merge.rc:1010
-#, c-format
 msgid "Sp&lit"
 msgstr "&Teilen"
 
@@ -1834,7 +1657,6 @@ msgstr "T&rennlinienposition beibehalten"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE
 #: Merge.rc:1035
-#, c-format
 msgid "Comp&are"
 msgstr "Ver&gleichen"
 
@@ -1855,37 +1677,31 @@ msgstr "Nicht hor&izontal vergleichen..."
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1039
-#, c-format
 msgid "Compare Non-hor&izontally"
 msgstr "Nicht hor&izontal vergleichen"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_LEFT1_LEFT2
 #: Merge.rc:1041
-#, c-format
 msgid "First &Left with Second Left"
 msgstr "Erstes Objekt &links mit zweitem Objekt links"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_RIGHT1_RIGHT2
 #: Merge.rc:1042
-#, c-format
 msgid "First &Right with Second Right"
 msgstr "Erstes Objekt &rechts mit zweitem Objekt rechts"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_LEFT1_RIGHT2
 #: Merge.rc:1043
-#, c-format
 msgid "&First Left with Second Right"
 msgstr "Erstes Objekt links mit zweitem Objekt rechts"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_LEFT2_RIGHT1
 #: Merge.rc:1044
-#, c-format
 msgid "&Second Left with First Right"
 msgstr "Zweites Objekt links mit erstem Objekt rechts"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1047
-#, c-format
 msgid "Co&mpare As"
 msgstr "Vergleichen al&s"
 
@@ -1945,61 +1761,51 @@ msgstr "Rechts nach... (%1 von %2)"
 
 #. IDD_EDIT_MARKER, IDC_EDIT_MARKER_DELETE
 #: Merge.rc:1082 Merge.rc:2397
-#, c-format
 msgid "&Delete"
 msgstr "L&öschen"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_DEL_BOTH
 #: Merge.rc:1087
-#, c-format
 msgid "&Both"
 msgstr "&Beide"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_DEL_ALL
 #: Merge.rc:1088
-#, c-format
 msgid "&All"
 msgstr "&Alle"
 
 #. IDD_EDIT_REPLACE, IDC_EDIT_SCOPE_SELECTION
 #: Merge.rc:1089 Merge.rc:2380
-#, c-format
 msgid "&Selection"
 msgstr "&Auswahl"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_ITEM_RENAME
 #: Merge.rc:1091
-#, c-format
 msgid "Re&name"
 msgstr "&Umbenennen"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_HIDE_FILENAMES
 #: Merge.rc:1092
-#, c-format
 msgid "&Hide Items"
 msgstr "Objekte v&erstecken"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1094
-#, c-format
 msgid "&Open Left"
 msgstr "&Links öffnen"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1101
-#, c-format
 msgid "Open Midd&le"
 msgstr "&Mitte öffnen"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1108
-#, c-format
 msgid "O&pen Right"
 msgstr "&Rechts öffnen"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1116
-#, c-format
 msgid "Cop&y Paths"
 msgstr "&Pfade kopieren"
 
@@ -2035,13 +1841,11 @@ msgstr "Alle (%1 von %2)"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_COPY_FILENAMES
 #: Merge.rc:1124
-#, c-format
 msgid "Copy &Filenames"
 msgstr "&Dateinamen kopieren"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1125
-#, c-format
 msgid "Copy Items to Clip&board"
 msgstr "Objekte in die &Zwischenablage kopieren"
 
@@ -2052,7 +1856,6 @@ msgstr "Alle angezeig&ten Spalten kopieren"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1135
-#, c-format
 msgid "&Zip"
 msgstr "P&acken"
 
@@ -2076,19 +1879,16 @@ msgstr "Unterschiede nach... (%1 von %2)"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_SHELL_CONTEXT_MENU_LEFT
 #: Merge.rc:1147
-#, c-format
 msgid "Left Shell Menu"
 msgstr "Linkes Shell-Menü"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_SHELL_CONTEXT_MENU_MIDDLE
 #: Merge.rc:1148
-#, c-format
 msgid "Middle Shell Menu"
 msgstr "Mittleres Shell-Menü"
 
 #. IDR_POPUP_DIRVIEW, ID_DIR_SHELL_CONTEXT_MENU_RIGHT
 #: Merge.rc:1149
-#, c-format
 msgid "Right Shell Menu"
 msgstr "Rechtes Shell-Menü"
 
@@ -2104,19 +1904,16 @@ msgstr "Alle Shell-Menüs"
 
 #. IDR_POPUP_EDITOR_HEADERBAR, ID_EDITOR_COPY
 #: Merge.rc:1165
-#, c-format
 msgid "Copy"
 msgstr "Kopieren"
 
 #. IDR_POPUP_EDITOR_HEADERBAR, ID_EDITOR_COPY_PATH
 #: Merge.rc:1166
-#, c-format
 msgid "&Copy Full Path"
 msgstr "Vollständigen Pfad kopieren"
 
 #. IDR_POPUP_EDITOR_HEADERBAR, ID_EDITOR_COPY_FILENAME
 #: Merge.rc:1167
-#, c-format
 msgid "Copy &Filename"
 msgstr "Dateinamen kopieren"
 
@@ -2148,25 +1945,21 @@ msgstr "Entpackereinstellungen"
 #. IDS_USERCHOICE_NONE
 #: Merge.rc:1181 Merge.rc:1187 Merge.rc:1931 Merge.rc:1935 Merge.rc:2126
 #: Merge.rc:2130 Merge.rc:5553
-#, c-format
 msgid "<None>"
 msgstr "<Keine>"
 
 #. IDS_USERCHOICE_AUTOMATIC
 #: Merge.rc:1182 Merge.rc:1188 Merge.rc:5554
-#, c-format
 msgid "<Automatic>"
 msgstr "<Automatisch>"
 
 #. IDD_OPEN, IDC_SELECT_PREDIFFER
 #: Merge.rc:1183 Merge.rc:1189 Merge.rc:2328 Merge.rc:2332
-#, c-format
 msgid "&Select..."
 msgstr "Auswählen..."
 
 #. IDR_POPUP_PLUGINS_SETTINGS
 #: Merge.rc:1185
-#, c-format
 msgid "Prediffer Settings"
 msgstr "&Prediffer-Einstellungen"
 
@@ -2182,67 +1975,56 @@ msgstr "Cursor bei &Klick bewegen"
 
 #. IDR_POPUP_LOCATIONBAR, ID_DISPLAY_MOVED_NONE
 #: Merge.rc:1203
-#, c-format
 msgid "&No Moved Blocks"
 msgstr "&Keine verschobenen Blöcke"
 
 #. IDR_POPUP_LOCATIONBAR, ID_DISPLAY_MOVED_ALL
 #: Merge.rc:1204
-#, c-format
 msgid "&All Moved Blocks"
 msgstr "&Alle verschobenen Blöcke"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS
 #: Merge.rc:1212 Merge.rc:1245
-#, c-format
 msgid "W&hitespaces"
 msgstr "&Leerzeichen"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_WHITESPACE_COMPARE
 #: Merge.rc:1214 Merge.rc:1247
-#, c-format
 msgid "Com&pare"
 msgstr "&Vergleichen"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_WHITESPACE_IGNORE
 #: Merge.rc:1215 Merge.rc:1248
-#, c-format
 msgid "I&gnore Changes"
 msgstr "Änderung &ignorieren"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_WHITESPACE_IGNOREALL
 #: Merge.rc:1216 Merge.rc:1249
-#, c-format
 msgid "Ig&nore All"
 msgstr "&Alle ignorieren"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_IGNORE_BLANKLINES
 #: Merge.rc:1218 Merge.rc:1251
-#, c-format
 msgid "Ignore Blan&k Lines"
 msgstr "&Leerzeilen ignorieren"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_IGNORE_CASE
 #: Merge.rc:1219 Merge.rc:1252
-#, c-format
 msgid "Ignore &Case"
 msgstr "&Groß-/Kleinschreibung ignorieren"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_IGNORE_EOL
 #: Merge.rc:1220 Merge.rc:1253
-#, c-format
 msgid "Igno&re EOL Differences (Windows/Unix/Mac)"
 msgstr "&Zeilenumbruchunterschiede (Windows/Unix/Mac) ignorieren"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_IGNORE_CODEPAGE
 #: Merge.rc:1221 Merge.rc:1254
-#, c-format
 msgid "Ignore Codepage &Differences"
 msgstr "&Codeseiten-Unterschiede ignorieren"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_IGNORE_NUMBERS
 #: Merge.rc:1222 Merge.rc:1255
-#, c-format
 msgid "Ignore Num&bers"
 msgstr "&Nummern ignorieren"
 
@@ -2263,49 +2045,41 @@ msgstr "Zeilen&umbrüche ignorieren (als Leerzeichen behandeln)"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_RECURS_CHECK
 #: Merge.rc:1227 Merge.rc:3397
-#, c-format
 msgid "&Include Subfolders"
 msgstr "&Unterordner einbeziehen"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS
 #: Merge.rc:1228 Merge.rc:1260
-#, c-format
 msgid "&Compare Method"
 msgstr "Vergleichs&methode"
 
 #. IDS_COMPMETHOD_FULL_CONTENTS
 #: Merge.rc:1230 Merge.rc:1262 Merge.rc:1458 Merge.rc:4748
-#, c-format
 msgid "Full Contents"
 msgstr "Voller Inhalt"
 
 #. IDS_COMPMETHOD_QUICK_CONTENTS
 #: Merge.rc:1231 Merge.rc:1263 Merge.rc:1459 Merge.rc:4749
-#, c-format
 msgid "Quick Contents"
 msgstr "Schneller Inhalt"
 
 #. IDS_COMPMETHOD_BINARY_CONTENTS
 #: Merge.rc:1232 Merge.rc:1264 Merge.rc:1460 Merge.rc:4750
-#, c-format
 msgid "Binary Contents"
 msgstr "Binärer Inhalt"
 
 #. IDS_COMPMETHOD_MODDATE
 #: Merge.rc:1233 Merge.rc:1265 Merge.rc:1461 Merge.rc:4751
-#, c-format
 msgid "Modified Date"
 msgstr "Änderungsdatum"
 
 #. IDS_COMPMETHOD_DATESIZE
 #: Merge.rc:1234 Merge.rc:1266 Merge.rc:1462 Merge.rc:4752
-#, c-format
 msgid "Modified Date and Size"
 msgstr "Änderungsdatum und Größe"
 
 #. IDS_COMPMETHOD_SIZE
 #: Merge.rc:1235 Merge.rc:1267 Merge.rc:1463 Merge.rc:4753
-#, c-format
 msgid "Size"
 msgstr "Größe"
 
@@ -2316,7 +2090,6 @@ msgstr "Existenz"
 
 #. IDR_POPUP_PROJECT, ID_LOAD_PROJECT
 #: Merge.rc:1320
-#, c-format
 msgid "&Load Project..."
 msgstr "Projekt &laden..."
 
@@ -3107,13 +2880,11 @@ msgstr "Nur Textdateien"
 
 #. IDS_EOL_NONE
 #: Merge.rc:1762 Merge.rc:2013 Merge.rc:5464
-#, c-format
 msgid "None"
 msgstr "Keines"
 
 #. IDS_EOL_MIXED
 #: Merge.rc:1763 Merge.rc:5459
-#, c-format
 msgid "Mixed"
 msgstr "Gemixt"
 
@@ -3225,7 +2996,6 @@ msgstr "Ordner für Regex-Ersetzungslisten öffnen..."
 #. IDD_FILTERS_CONDITION, IDC_CONDITION_MATCHCASE
 #: Merge.rc:1941 Merge.rc:2169 Merge.rc:2356 Merge.rc:2375 Merge.rc:2403
 #: Merge.rc:2962
-#, c-format
 msgid "Match &case"
 msgstr "&Groß-/Kleinschreibung beachten"
 
@@ -3387,14 +3157,12 @@ msgstr "Zeilen&status"
 #. IDS_DIFFERENT
 #: Merge.rc:1999 Merge.rc:2083 Merge.rc:2978 Merge.rc:3148 Merge.rc:3189
 #: Merge.rc:5204
-#, c-format
 msgid "Different"
 msgstr "Unterschiedlich"
 
 #. IDS_IDENTICAL
 #: Merge.rc:2000 Merge.rc:2084 Merge.rc:2977 Merge.rc:3167 Merge.rc:3228
 #: Merge.rc:5194
-#, c-format
 msgid "Identical"
 msgstr "Identisch"
 
@@ -3465,7 +3233,6 @@ msgstr "&Leerraum normalisieren"
 
 #. IDD_EDIT_REPLACE, IDC_EDIT_REPLACE
 #: Merge.rc:2102 Merge.rc:2384
-#, c-format
 msgid "&Replace"
 msgstr "E&rsetzen"
 
@@ -3546,7 +3313,6 @@ msgstr "Kombinieren: &ODER"
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
-#, c-format
 msgid "About WinMerge"
 msgstr "Info über WinMerge"
 
@@ -3560,91 +3326,76 @@ msgstr "Besuchen Sie die WinMerge-Homepage!"
 #: Merge.rc:2874 Merge.rc:2965 Merge.rc:2994 Merge.rc:3010 Merge.rc:3071
 #: Merge.rc:3089 Merge.rc:3107 Merge.rc:3125 Merge.rc:3137 Merge.rc:3301
 #: Merge.rc:3361 Merge.rc:3497 Merge.rc:3539 Merge.rc:3582 Merge.rc:3632
-#, c-format
 msgid "OK"
 msgstr "OK"
 
 #. IDD_ABOUTBOX, IDC_OPEN_CONTRIBUTORS
 #: Merge.rc:2298
-#, c-format
 msgid "Contributors"
 msgstr "Mitwirkende"
 
 #. IDD_OPEN, IDC_FILES_DIRS_GROUP0
 #: Merge.rc:2307
-#, c-format
 msgid "&1st File or Folder"
 msgstr "&1. Datei oder Ordner"
 
 #. IDD_OPEN, IDC_PATH0_READONLY
 #: Merge.rc:2309
-#, c-format
 msgid "Re&ad-only"
 msgstr "Schreibgesch&ützt"
 
 #. IDD_OPEN, IDC_SWAP01_STATIC
 #: Merge.rc:2311
-#, c-format
 msgid "Swap 1st | 2nd"
 msgstr "1. | 2. vertauschen"
 
 #. IDD_ARCHIVE, IDC_ARCHIVE_BROWSE
 #: Merge.rc:2312 Merge.rc:2682 Merge.rc:2790 Merge.rc:3102 Merge.rc:3120
-#, c-format
 msgid "&Browse..."
 msgstr "&Suchen..."
 
 #. IDD_OPEN, IDC_FILES_DIRS_GROUP1
 #: Merge.rc:2313
-#, c-format
 msgid "&2nd File or Folder"
 msgstr "&2. Datei oder Ordner"
 
 #. IDD_OPEN, IDC_PATH1_READONLY
 #: Merge.rc:2315
-#, c-format
 msgid "Rea&d-only"
 msgstr "Schreibgeschü&tzt"
 
 #. IDD_OPEN, IDC_SWAP12_STATIC
 #: Merge.rc:2317
-#, c-format
 msgid "Swap 2nd | 3rd"
 msgstr "2. | 3. vertauschen"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_FILTER_USER_BROWSE
 #: Merge.rc:2318 Merge.rc:2687
-#, c-format
 msgid "B&rowse..."
 msgstr "S&uchen..."
 
 #. IDD_OPEN, IDC_FILES_DIRS_GROUP2
 #: Merge.rc:2319
-#, c-format
 msgid "&3rd File or Folder (Optional)"
 msgstr "&3. Datei oder Ordner (optional)"
 
 #. IDD_OPEN, IDC_PATH2_READONLY
 #: Merge.rc:2321
-#, c-format
 msgid "Read-o&nly"
 msgstr "Schreibgeschüt&zt"
 
 #. IDD_OPEN, IDC_SWAP02_STATIC
 #: Merge.rc:2323
-#, c-format
 msgid "Swap 1st | 3rd"
 msgstr "1. | 3. vertauschen"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_BACKUP_BROWSE
 #: Merge.rc:2324 Merge.rc:3082 Merge.rc:3317
-#, c-format
 msgid "Browse..."
 msgstr "&Suchen..."
 
 #. IDD_OPEN, IDC_FILES_DIRS_GROUP3
 #: Merge.rc:2326
-#, c-format
 msgid " Folder: Filter"
 msgstr " Ordner: Filter"
 
@@ -3660,13 +3411,11 @@ msgstr " Datei: Prediffer-Plugin"
 
 #. IDD_OPEN, IDC_FILES_DIRS_GROUP4
 #: Merge.rc:2334
-#, c-format
 msgid " File: Unpacker Plugin"
 msgstr " Datei: Entpacker-Plugin"
 
 #. IDD_OPEN, IDC_SELECT_UNPACKER
 #: Merge.rc:2336
-#, c-format
 msgid "Se&lect..."
 msgstr "Auswählen..."
 
@@ -3681,19 +3430,16 @@ msgstr "Letzte &Vergleiche anzeigen"
 #: Merge.rc:2928 Merge.rc:2966 Merge.rc:2995 Merge.rc:3011 Merge.rc:3072
 #: Merge.rc:3090 Merge.rc:3108 Merge.rc:3126 Merge.rc:3138 Merge.rc:3302
 #: Merge.rc:3362 Merge.rc:3522 Merge.rc:3540 Merge.rc:3583 Merge.rc:3633
-#, c-format
 msgid "Cancel"
 msgstr "Abbrechen"
 
 #. IDD_OPEN, IDC_OPEN_STATUS
 #: Merge.rc:2343
-#, c-format
 msgid "Status:"
 msgstr "Status:"
 
 #. IDD_PLUGINS_LIST, ID_HELP
 #: Merge.rc:2344 Merge.rc:2454 Merge.rc:3363
-#, c-format
 msgid "Help"
 msgstr "Hilfe"
 
@@ -3704,79 +3450,66 @@ msgstr "Einstellunge&n..."
 
 #. IDD_EDIT_FIND
 #: Merge.rc:2350
-#, c-format
 msgid "Find"
 msgstr "Suchen"
 
 #. IDD_EDIT_MARKER, IDC_STATIC
 #: Merge.rc:2353 Merge.rc:2370 Merge.rc:2398
-#, c-format
 msgid "Fi&nd what:"
 msgstr "&Suchen nach:"
 
 #. IDD_EDIT_MARKER, IDC_EDIT_WHOLE_WORD
 #: Merge.rc:2355 Merge.rc:2374 Merge.rc:2402
-#, c-format
 msgid "Match &whole word only"
 msgstr "&Nur ganze Wörter"
 
 #. IDD_EDIT_MARKER, IDC_EDIT_REGEXP
 #: Merge.rc:2357 Merge.rc:2376 Merge.rc:2404
-#, c-format
 msgid "Regular &expression"
 msgstr "&Reguläre Ausdrücke"
 
 #. IDD_EDIT_FIND, IDC_FINDDLG_DONTWRAP
 #: Merge.rc:2358
-#, c-format
 msgid "D&on't wrap end of file"
 msgstr "Am Dateiende nicht von vorn &beginnen"
 
 #. IDD_EDIT_FIND, IDC_FINDDLG_DONTCLOSE
 #: Merge.rc:2359
-#, c-format
 msgid "&Don't close this dialog"
 msgstr "Dieses &Dialogfenster nicht schließen"
 
 #. IDD_EDIT_REPLACE, IDC_EDIT_SKIP
 #: Merge.rc:2360 Merge.rc:2382
-#, c-format
 msgid "&Find Next"
 msgstr "&Weitersuchen"
 
 #. IDD_EDIT_FIND, IDC_EDIT_FINDPREV
 #: Merge.rc:2361
-#, c-format
 msgid "Find &Prev"
 msgstr "R&ückwärtssuchen"
 
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2367
-#, c-format
 msgid "Replace"
 msgstr "Ersetzen"
 
 #. IDD_EDIT_REPLACE, IDC_STATIC
 #: Merge.rc:2372
-#, c-format
 msgid "Re&place with:"
 msgstr "&Ersetzen durch:"
 
 #. IDD_EDIT_REPLACE, IDC_EDIT_SCOPE_DONT_WRAP
 #: Merge.rc:2377
-#, c-format
 msgid "&Don't wrap at end of file"
 msgstr "Am Dateiende nicht von vorn &beginnen"
 
 #. IDD_EDIT_REPLACE, IDC_STATIC
 #: Merge.rc:2379
-#, c-format
 msgid "Replace in"
 msgstr "Ersetzen in"
 
 #. IDD_EDIT_REPLACE, IDC_EDIT_SCOPE_WHOLE_FILE
 #: Merge.rc:2381
-#, c-format
 msgid "Wh&ole file"
 msgstr "Ganzer &Datei"
 
@@ -3787,43 +3520,36 @@ msgstr "R&ückwärtssuchen"
 
 #. IDD_EDIT_REPLACE, IDC_EDIT_REPLACE_ALL
 #: Merge.rc:2385
-#, c-format
 msgid "Replace &All"
 msgstr "A&lle ersetzen"
 
 #. IDS_OPTIONSPG_MARKERCOLORS
 #: Merge.rc:2391 Merge.rc:4674
-#, c-format
 msgid "Markers"
 msgstr "Markierungen"
 
 #. IDD_EDIT_MARKER, IDC_EDIT_MARKERS_ENABLED
 #: Merge.rc:2394
-#, c-format
 msgid "Enable &markers"
 msgstr "&Markierungen aktivieren"
 
 #. IDD_FILTERS_LINEFILTERS, IDC_LFILTER_ADDBTN
 #: Merge.rc:2396 Merge.rc:2429
-#, c-format
 msgid "New"
 msgstr "Neu"
 
 #. IDD_EDIT_MARKER, IDC_STATIC
 #: Merge.rc:2400
-#, c-format
 msgid "&Background color:"
 msgstr "&Hintergrundfarbe:"
 
 #. IDS_MESSAGEBOX_OK
 #: Merge.rc:2405 Merge.rc:2417 Merge.rc:3263 Merge.rc:3521 Merge.rc:4636
-#, c-format
 msgid "&Ok"
 msgstr "&OK"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:2406 Merge.rc:2902 Merge.rc:3634
-#, c-format
 msgid "&Apply"
 msgstr "An&wenden"
 
@@ -3844,25 +3570,21 @@ msgstr "Zeilenfilter"
 
 #. IDD_FILTERS_LINEFILTERS, IDC_IGNOREREGEXP
 #: Merge.rc:2426
-#, c-format
 msgid "Enable Line Filters"
 msgstr "Zeilenfilter aktivieren"
 
 #. IDD_FILTERS_LINEFILTERS, IDC_STATIC
 #: Merge.rc:2427
-#, c-format
 msgid "Regular Expressions (one per line):"
 msgstr "Reguläre Ausdrücke (einer pro Zeile):"
 
 #. IDD_PLUGINS_LIST, IDC_PLUGIN_EDIT
 #: Merge.rc:2430 Merge.rc:3358
-#, c-format
 msgid "Edit"
 msgstr "Bearbeiten"
 
 #. IDD_PLUGINS_LIST, IDC_PLUGIN_REMOVE
 #: Merge.rc:2431 Merge.rc:2443 Merge.rc:3359
-#, c-format
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -3873,9 +3595,12 @@ msgstr "Ersetzungsfilter"
 
 #. IDD_FILTERS_SUBSTITUTIONFILTERS, IDC_STATIC
 #: Merge.rc:2439
-msgid "Changes to the listed pairs below will be ignored or marked as insignificant. Patches are unaffected."
+msgid ""
+"Changes to the listed pairs below will be ignored or marked as "
+"insignificant. Patches are unaffected."
 msgstr ""
-"Änderungen, die in den Bereichen als die unten aufgeführten Paare erscheinen, werden ignoriert oder als unbedeutend markiert.\n"
+"Änderungen, die in den Bereichen als die unten aufgeführten Paare "
+"erscheinen, werden ignoriert oder als unbedeutend markiert.\n"
 "Patches sind nicht betroffen."
 
 #. IDD_FILTERS_SUBSTITUTIONFILTERS, IDC_IGNORED_SUSBSTITUTIONS_ENABLED
@@ -3895,31 +3620,26 @@ msgstr "Leeren"
 
 #. IDD_PREFERENCES
 #: Merge.rc:2449
-#, c-format
 msgid "Options"
 msgstr "Einstellungen"
 
 #. IDD_PREFERENCES, IDC_TREEOPT_IMPORT
 #: Merge.rc:2458
-#, c-format
 msgid "Import..."
 msgstr "Importieren..."
 
 #. IDD_PREFERENCES, IDC_TREEOPT_EXPORT
 #: Merge.rc:2459
-#, c-format
 msgid "Export..."
 msgstr "Exportieren..."
 
 #. IDS_OPTIONSPG_GENCOMPARE
 #: Merge.rc:2464 Merge.rc:4664 Merge.rc:4667 Merge.rc:4684
-#, c-format
 msgid "General"
 msgstr "Allgemein"
 
 #. IDD_PROPPAGE_GENERAL, IDC_SCROLL_CHECK
 #: Merge.rc:2467
-#, c-format
 msgid "Automatically &scroll to first difference"
 msgstr "&Automatisch zum ersten Unterschied scrollen"
 
@@ -3935,7 +3655,6 @@ msgstr "&Fenster mit 'Esc' schließen:"
 
 #. IDD_PROPPAGE_GENERAL, IDC_VERIFY_OPEN_PATHS
 #: Merge.rc:2473
-#, c-format
 msgid "&Automatically verify paths in Open dialog"
 msgstr "&Pfade im Öffnen-Dialog automatisch überprüfen"
 
@@ -3946,19 +3665,16 @@ msgstr "&Einzelinstanzmodus:"
 
 #. IDD_PROPPAGE_GENERAL, IDC_ASK_MULTIWINDOW_CLOSE
 #: Merge.rc:2477
-#, c-format
 msgid "As&k when closing multiple windows"
 msgstr "&Nachfragen, wenn mehrere Fenster geschlossen werden"
 
 #. IDD_PROPPAGE_GENERAL, IDC_PRESERVE_FILETIME
 #: Merge.rc:2479
-#, c-format
 msgid "&Preserve file time in file compare"
 msgstr "Datei&zeit beim Dateivergleich bewahren"
 
 #. IDD_PROPPAGE_GENERAL, IDC_STARTUP_FOLDER_SELECT
 #: Merge.rc:2481
-#, c-format
 msgid "Show \"Select Files or Folders\" dialog on startup"
 msgstr "&Dialog \"Dateien oder Ordner auswählen\" beim Programmstart anzeigen"
 
@@ -3969,7 +3685,6 @@ msgstr "Dialog \"Dateien oder Ordner auswählen\" mit 'Vergleichen' schließen"
 
 #. IDD_PROPPAGE_GENERAL, IDC_STATIC
 #: Merge.rc:2485
-#, c-format
 msgid "Op&en dialog Auto completion:"
 msgstr "Öffnen-Dialog Auto&vervollständigung:"
 
@@ -3980,7 +3695,6 @@ msgstr "&Geänderte Dateien automatisch neu laden:"
 
 #. IDD_PROPPAGE_GENERAL, IDC_STATIC
 #: Merge.rc:2489
-#, c-format
 msgid "Language:"
 msgstr "&Sprache:"
 
@@ -3989,13 +3703,11 @@ msgstr "&Sprache:"
 #: Merge.rc:2761 Merge.rc:2769 Merge.rc:2807 Merge.rc:2831 Merge.rc:3030
 #: Merge.rc:3041 Merge.rc:3050 Merge.rc:3321 Merge.rc:3356 Merge.rc:3419
 #: Merge.rc:3444 Merge.rc:3458 Merge.rc:3473 Merge.rc:3489
-#, c-format
 msgid "Defaults"
 msgstr "Vorgaben"
 
 #. IDS_OPTIONSPG_COLORS
 #: Merge.rc:2496 Merge.rc:2512 Merge.rc:2639 Merge.rc:2664 Merge.rc:4670
-#, c-format
 msgid "Colors"
 msgstr "Farben"
 
@@ -4031,55 +3743,46 @@ msgstr "&Aktuelles Schema löschen..."
 
 #. IDD_PROPPAGE_COLORS_DIR, IDC_BACKGROUND_COLUMN_LABEL
 #: Merge.rc:2515 Merge.rc:2610 Merge.rc:2630 Merge.rc:2644
-#, c-format
 msgid "Background"
 msgstr "Hintergrund"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2516
-#, c-format
 msgid "Deleted"
 msgstr "Gelöscht"
 
 #. IDS_OPTIONSPG_TEXTCOLORS
 #: Merge.rc:2517 Merge.rc:2579 Merge.rc:2611 Merge.rc:2645 Merge.rc:4672
-#, c-format
 msgid "Text"
 msgstr "Text"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2518
-#, c-format
 msgid "Difference:"
 msgstr "Unterschied:"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2523
-#, c-format
 msgid "Selected Difference:"
 msgstr "Markierter Unterschied:"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2528
-#, c-format
 msgid "Ignored Difference:"
 msgstr "Ignorierter Unterschied:"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2533
-#, c-format
 msgid "Moved:"
 msgstr "Verschoben:"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2538
-#, c-format
 msgid "Selected Moved:"
 msgstr "Verschoben (markiert):"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2543
-#, c-format
 msgid "Same As Next (3 panes):"
 msgstr ""
 "Gleich wie nächster\n"
@@ -4087,140 +3790,117 @@ msgstr ""
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2548
-#, c-format
 msgid "Same As Next (Selected):"
 msgstr "Gleich wie nächster (markiert):"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2553
-#, c-format
 msgid "Word Difference:"
 msgstr "Wortunterschied:"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2558
-#, c-format
 msgid "Selected Word Diff:"
 msgstr "Markierter Wortunterschied:"
 
 #. IDD_INPUTBOX
 #: Merge.rc:2567 Merge.rc:2602 Merge.rc:2623 Merge.rc:3534
-#, c-format
 msgid "Dialog"
 msgstr "Dialog"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2570
-#, c-format
 msgid "Keywords:"
 msgstr "Schlüsselwörter:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2571
-#, c-format
 msgid "Function names:"
 msgstr "Funktionsnamen:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2572
-#, c-format
 msgid "Comments:"
 msgstr "Kommentare:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2573
-#, c-format
 msgid "Numbers:"
 msgstr "Nummern:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2574
-#, c-format
 msgid "Operators:"
 msgstr "Operatoren:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2575
-#, c-format
 msgid "Strings:"
 msgstr "Zeichenketten:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2576
-#, c-format
 msgid "Preprocessor:"
 msgstr "Präprozessor:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2577
-#, c-format
 msgid "User 1:"
 msgstr "Benutzer 1:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2578
-#, c-format
 msgid "User 2:"
 msgstr "Benutzer 2:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_SCOLOR_USER2_BOLD
 #: Merge.rc:2581 Merge.rc:2583 Merge.rc:2585 Merge.rc:2587 Merge.rc:2589
 #: Merge.rc:2591 Merge.rc:2593 Merge.rc:2595 Merge.rc:2597
-#, c-format
 msgid "Bold"
 msgstr "Fett"
 
 #. IDD_PROPPAGE_COLORS_TEXT, IDC_DEFAULT_STANDARD_COLORS
 #: Merge.rc:2605
-#, c-format
 msgid "&Use customized text colors"
 msgstr "&Benutzerdefinierte Textfarben verwenden"
 
 #. IDD_PROPPAGE_COLORS_TEXT, IDC_WHITESPACE_COLOR_LABEL
 #: Merge.rc:2607
-#, c-format
 msgid "Whitespace:"
 msgstr "Leerzeichen:"
 
 #. IDD_PROPPAGE_COLORS_TEXT, IDC_TEXT_COLOR_LABEL
 #: Merge.rc:2608
-#, c-format
 msgid "Regular text:"
 msgstr "Normaler Text:"
 
 #. IDD_PROPPAGE_COLORS_TEXT, IDC_SELECTION_COLOR_LABEL
 #: Merge.rc:2609
-#, c-format
 msgid "Selection:"
 msgstr "Auswahl:"
 
 #. IDD_PROPPAGE_COLORS_DIR, IDC_STATIC
 #: Merge.rc:2617 Merge.rc:2658
-#, c-format
 msgid "Margin:"
 msgstr "Rand:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER0_COLOR_LABEL
 #: Merge.rc:2626
-#, c-format
 msgid "Search Marker:"
 msgstr "Suchmarkierung:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2627
-#, c-format
 msgid "User Defined Marker 1:"
 msgstr "Benutzerdefiniert 1:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER2_COLOR_LABEL
 #: Merge.rc:2628
-#, c-format
 msgid "User Defined Marker 2:"
 msgstr "Benutzerdefiniert 2:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER3_COLOR_LABEL
 #: Merge.rc:2629
-#, c-format
 msgid "User Defined Marker 3:"
 msgstr "Benutzerdefiniert 3:"
 
@@ -4256,19 +3936,16 @@ msgstr "&Benutzerdefinierte Systemfarben verwenden"
 
 #. IDS_PRPCAT_SYSTEM
 #: Merge.rc:2676 Merge.rc:4676 Merge.rc:4677 Merge.rc:5153
-#, c-format
 msgid "System"
 msgstr "System"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_USE_RECYCLE_BIN
 #: Merge.rc:2679
-#, c-format
 msgid "&Use Recycle Bin"
 msgstr "&Gelöschte Dateien in den Papierkorb verschieben"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_STATIC
 #: Merge.rc:2680
-#, c-format
 msgid "&External editor:"
 msgstr "&Externer Editor:"
 
@@ -4279,61 +3956,51 @@ msgstr "Benutzerdaten &speichern in:"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_STATIC
 #: Merge.rc:2685
-#, c-format
 msgid "&Filter folder:"
 msgstr "&Filterordner:"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_STATIC
 #: Merge.rc:2688
-#, c-format
 msgid "Temporary files folder"
 msgstr "Temporärer Dateienordner"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_TMPFOLDER_SYSTEM
 #: Merge.rc:2689
-#, c-format
 msgid "S&ystem temp folder"
 msgstr "&Temporärer Ordner des Systems"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_STATIC
 #: Merge.rc:2690
-#, c-format
 msgid "C&ustom folder:"
 msgstr "&Benutzerdefinierter Ordner:"
 
 #. IDD_GENERATE_PATCH, IDC_DIFF_BROWSE_FILE2
 #: Merge.rc:2692 Merge.rc:2793
-#, c-format
 msgid "Br&owse..."
 msgstr "Su&chen..."
 
 #. IDS_OPTIONSPG_COMPARE
 #: Merge.rc:2698 Merge.rc:4665
-#, c-format
 msgid "Compare"
 msgstr "Vergleichen"
 
 #. IDD_PROPPAGE_COMPARE, IDC_STATIC
 #: Merge.rc:2701
-#, c-format
 msgid "Whitespaces"
 msgstr "Leerzeichen"
 
 #. IDD_PROPPAGE_COMPARE, IDC_WHITESPACE
 #: Merge.rc:2702
-#, c-format
 msgid "&Compare"
 msgstr "&Vergleichen"
 
 #. IDD_PROPPAGE_COMPARE, IDC_WHITE_CHANGE
 #: Merge.rc:2703
-#, c-format
 msgid "&Ignore change"
 msgstr "Änderung &ignorieren"
 
 #. IDD_PROPPAGE_COMPARE, IDC_ALL_WHITE
 #: Merge.rc:2704
-#, c-format
 msgid "I&gnore all"
 msgstr "&Alle ignorieren"
 
@@ -4379,7 +4046,6 @@ msgstr "&Zeilenumbrüche ignorieren (als Leerzeichen behandeln)"
 
 #. IDD_PROPPAGE_COMPARE, IDC_MOVED_BLOCKS
 #: Merge.rc:2717
-#, c-format
 msgid "E&nable moved block detection"
 msgstr "Verschobene &Blöcke erkennen"
 
@@ -4405,13 +4071,11 @@ msgstr "Ignorierte &Unterschiede komplett nicht markieren"
 
 #. IDS_OPTIONSPG_EDITOR
 #: Merge.rc:2729 Merge.rc:4666
-#, c-format
 msgid "Editor"
 msgstr "Editor"
 
 #. IDD_PROPPAGE_EDITOR, IDC_HILITE_CHECK
 #: Merge.rc:2732
-#, c-format
 msgid "&Highlight syntax"
 msgstr "&Syntax hervorheben"
 
@@ -4422,31 +4086,26 @@ msgstr "Hervorhebungs&modus:"
 
 #. IDD_PROPPAGE_EDITOR, IDC_MIXED_EOL
 #: Merge.rc:2735
-#, c-format
 msgid "&Preserve original EOL"
 msgstr "&Ursprüngliche Zeilenende-Zeichen bewahren"
 
 #. IDD_PROPPAGE_EDITOR, IDC_STATIC
 #: Merge.rc:2736
-#, c-format
 msgid "Tabs"
 msgstr "Tabulatoren"
 
 #. IDD_PROPPAGE_EDITOR, IDC_STATIC
 #: Merge.rc:2737
-#, c-format
 msgid "&Tab size:"
 msgstr "&Tabulator-Größe:"
 
 #. IDD_PROPPAGE_EDITOR, IDC_PROP_INSERT_TABS
 #: Merge.rc:2739
-#, c-format
 msgid "&Insert tabs"
 msgstr "Tabulatoren &einfügen"
 
 #. IDD_PROPPAGE_EDITOR, IDC_PROP_INSERT_SPACES
 #: Merge.rc:2740
-#, c-format
 msgid "Insert &spaces"
 msgstr "&Leerzeichen einfügen"
 
@@ -4457,7 +4116,6 @@ msgstr "&Darstellungsmodus:"
 
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_AUTOMRESCAN_CHECK
 #: Merge.rc:2750
-#, c-format
 msgid "&Automatic rescan"
 msgstr "&Automatisch aktualisieren"
 
@@ -4468,55 +4126,52 @@ msgstr "&Kopiergranularität für ausgewählte Unterschiede:"
 
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_LINE_COLORING_GROUP
 #: Merge.rc:2753
-#, c-format
 msgid "Line Difference Coloring"
 msgstr "Zeilenunterschied-Färbung"
 
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_VIEW_LINE_DIFFERENCES
 #: Merge.rc:2754
-#, c-format
 msgid "View line differences"
 msgstr "Ze&ilenunterschied anzeigen"
 
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_EDITOR_CHARLEVEL
 #: Merge.rc:2755
-#, c-format
 msgid "&Character-level"
 msgstr "&Zeichen-Ebene"
 
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_EDITOR_WORDLEVEL
 #: Merge.rc:2756
-#, c-format
 msgid "&Word-level:"
 msgstr "&Wort-Ebene:"
 
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_STATIC
 #: Merge.rc:2758
-#, c-format
 msgid "W&ord break characters:"
 msgstr "W&ortumbruchzeichen:"
 
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_MERGE_RESULT_PANE_ENABLED
 #: Merge.rc:2760
 msgid "&Use Merge Result Pane for 2/3-way merge"
-msgstr "Fensterbereich \"Z&usammenführungsergebnis\" für 2-/3-Wege-Zusammenführungen verwenden"
+msgstr ""
+"Fensterbereich \"Z&usammenführungsergebnis\" für 2-/3-Wege-Zusammenführungen "
+"verwenden"
 
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
-msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
+msgid ""
+"Some messages can be hidden by the user. Press Reset to make all messages "
+"visible again."
 msgstr ""
 "WinMerge erlaubt das Verstecken von einigen häufigen Meldungen.\n"
 "Drücken Sie 'Zurücksetzen', um alle Meldungen wieder sichtbar zu schalten."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
-#, c-format
 msgid "Reset"
 msgstr "Zurücksetzen"
 
 #. IDD_GENERATE_PATCH
 #: Merge.rc:2783
-#, c-format
 msgid "Patch Generator"
 msgstr "Patch-Generator"
 
@@ -4527,91 +4182,76 @@ msgstr "Zu berücksichtigende Vergleiche:"
 
 #. IDD_GENERATE_PATCH, IDC_STATIC
 #: Merge.rc:2788
-#, c-format
 msgid "File&1:"
 msgstr "Datei &1:"
 
 #. IDD_GENERATE_PATCH, IDC_STATIC
 #: Merge.rc:2791
-#, c-format
 msgid "File&2:"
 msgstr "Datei &2:"
 
 #. IDD_GENERATE_PATCH, IDC_DIFF_SWAPFILES
 #: Merge.rc:2794
-#, c-format
 msgid "&Swap"
 msgstr "Ver&tauschen"
 
 #. IDD_ARCHIVE, IDC_ARCHIVE_COPYCLIPBOARD
 #: Merge.rc:2795 Merge.rc:3087 Merge.rc:3103 Merge.rc:3124
-#, c-format
 msgid "&Copy to clipboard"
 msgstr "In die &Zwischenablage kopieren"
 
 #. IDD_GENERATE_PATCH, IDC_DIFF_APPENDFILE
 #: Merge.rc:2796
-#, c-format
 msgid "&Append to existing file"
 msgstr "A&n vorhandene Datei anfügen"
 
 #. IDD_GENERATE_PATCH, IDC_STATIC
 #: Merge.rc:2797
-#, c-format
 msgid "&Result:"
 msgstr "&Ergebnis:"
 
 #. IDD_GENERATE_PATCH, IDC_DIFF_BROWSE_RESULT
 #: Merge.rc:2799
-#, c-format
 msgid "Bro&wse..."
 msgstr "Suc&hen..."
 
 #. IDD_GENERATE_PATCH, IDC_STATIC
 #: Merge.rc:2800
-#, c-format
 msgid "&Format"
 msgstr "&Format"
 
 #. IDD_GENERATE_PATCH, IDC_STATIC
 #: Merge.rc:2801
-#, c-format
 msgid "St&yle:"
 msgstr "Sti&l:"
 
 #. IDD_GENERATE_PATCH, IDC_STATIC
 #: Merge.rc:2803
-#, c-format
 msgid "&Context:"
 msgstr "&Kontext:"
 
 #. IDD_GENERATE_PATCH, IDC_DIFF_INCLCMDLINE
 #: Merge.rc:2805
-#, c-format
 msgid "Inclu&de command line"
 msgstr "&Befehlszeile einfügen"
 
 #. IDD_GENERATE_PATCH, IDC_DIFF_OPENTOEDITOR
 #: Merge.rc:2806
-#, c-format
 msgid "Open in e&xternal editor"
 msgstr "Im e&xternen Editor öffnen"
 
 #. IDD_DIRCOLS
 #: Merge.rc:2823
-#, c-format
 msgid "Display Columns"
 msgstr "Spalten anpassen"
 
 #. IDD_DIRCOLS, IDC_UP
 #: Merge.rc:2827
-#, c-format
 msgid "Move &Up"
 msgstr "Nach &oben"
 
 #. IDD_DIRCOLS, IDC_DOWN
 #: Merge.rc:2828
-#, c-format
 msgid "Move &Down"
 msgstr "Nach &unten"
 
@@ -4642,13 +4282,11 @@ msgstr "&Zieldateien:"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDC_STATIC
 #: Merge.rc:2859 Merge.rc:3552
-#, c-format
 msgid "Extensions list:"
 msgstr "Erweiterungsliste:"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDC_STATIC
 #: Merge.rc:2861 Merge.rc:3554
-#, c-format
 msgid "Description:"
 msgstr "Beschreibung:"
 
@@ -4679,19 +4317,16 @@ msgstr "&Alias..."
 
 #. IDD_DIRCOMP_PROGRESS, IDC_COMPARISON_STOP
 #: Merge.rc:2882
-#, c-format
 msgid "Stop"
 msgstr "Stopp"
 
 #. IDD_DIRCOMP_PROGRESS, IDC_COMPARISON_PAUSE
 #: Merge.rc:2883
-#, c-format
 msgid "Pause"
 msgstr "Pause"
 
 #. IDD_DIRCOMP_PROGRESS, IDC_COMPARISON_CONTINUE
 #: Merge.rc:2884
-#, c-format
 msgid "Continue"
 msgstr "Fortsetzen"
 
@@ -4702,19 +4337,16 @@ msgstr "Anzahl der zu verwendenden &CPU-Kerne:"
 
 #. IDD_DIRCOMP_PROGRESS, IDC_STATIC
 #: Merge.rc:2887
-#, c-format
 msgid "Items total:"
 msgstr "Objekte gesamt:"
 
 #. IDD_DIRCOMP_PROGRESS, IDC_STATIC
 #: Merge.rc:2888
-#, c-format
 msgid "Items compared:"
 msgstr "Objekte verglichen:"
 
 #. IDS_PREVIEWBAR_CLOSE
 #: Merge.rc:2903 Merge.rc:3280 Merge.rc:5876
-#, c-format
 msgid "&Close"
 msgstr "&Schließen"
 
@@ -4725,7 +4357,6 @@ msgstr "Zeile/Unterschied:"
 
 #. IDD_WMGOTO, IDC_STATIC
 #: Merge.rc:2920
-#, c-format
 msgid "File"
 msgstr "Datei"
 
@@ -4736,13 +4367,11 @@ msgstr "Ziel"
 
 #. IDD_WMGOTO, IDC_WMGOTO_TOLINE
 #: Merge.rc:2925
-#, c-format
 msgid "Li&ne"
 msgstr "&Zeile"
 
 #. IDD_WMGOTO, IDC_WMGOTO_TODIFF
 #: Merge.rc:2926
-#, c-format
 msgid "&Difference"
 msgstr "&Unterschied"
 
@@ -4773,25 +4402,21 @@ msgstr "Testen..."
 
 #. IDD_FILTERS_FILEFILTERS, IDC_FILTERFILE_INSTALL
 #: Merge.rc:2942
-#, c-format
 msgid "Install..."
 msgstr "Installieren..."
 
 #. IDD_FILTERS_FILEFILTERS, IDC_FILTERFILE_NEWBTN
 #: Merge.rc:2943
-#, c-format
 msgid "New..."
 msgstr "Neu..."
 
 #. IDD_FILTERS_FILEFILTERS, IDC_FILTERFILE_EDITBTN
 #: Merge.rc:2944
-#, c-format
 msgid "Edit..."
 msgstr "Bearbeiten..."
 
 #. IDD_FILTERS_FILEFILTERS, IDC_FILTERFILE_DELETEBTN
 #: Merge.rc:2945
-#, c-format
 msgid "Delete..."
 msgstr "Löschen..."
 
@@ -4908,41 +4533,39 @@ msgstr "Filter&ende:"
 #. IDD_FILTERS_MATCHINSIDE, IDC_STATIC
 #: Merge.rc:3009
 msgid "Lines between start and end filter matches will be included."
-msgstr "Zeilen zwischen dem Start und dem Ende der Filtertreffer werden berücksichtigt."
+msgstr ""
+"Zeilen zwischen dem Start und dem Ende der Filtertreffer werden "
+"berücksichtigt."
 
 #. IDS_OPTIONSPG_CODEPAGE
 #: Merge.rc:3016 Merge.rc:3245 Merge.rc:4678
-#, c-format
 msgid "Codepage"
 msgstr "Codeseite"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_STATIC
 #: Merge.rc:3019
-#, c-format
 msgid "Default Codepage"
 msgstr "Standard-Codeseite"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_STATIC
 #: Merge.rc:3020
-#, c-format
 msgid "Select the default codepage for non-Unicode files:"
-msgstr "Standard-Codeseite auswählen, die beim Laden von Nicht-Unicode-Dateien verwendet wird:"
+msgstr ""
+"Standard-Codeseite auswählen, die beim Laden von Nicht-Unicode-Dateien "
+"verwendet wird:"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_SYSTEM
 #: Merge.rc:3021
-#, c-format
 msgid "System codepage"
 msgstr "System-Codeseite"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
-#, c-format
 msgid "According to WinMerge User Interface"
 msgstr "Entsprechend der WinMerge-Benutzeroberfläche"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
-#, c-format
 msgid "Custom codepage:"
 msgstr "Benutzerdefiniert:"
 
@@ -4966,114 +4589,97 @@ msgstr ""
 
 #. IDS_OPTIONSPG_ARCHIVE
 #: Merge.rc:3035 Merge.rc:4679
-#, c-format
 msgid "Archive Support"
 msgstr "Archivunterstützung"
 
 #. IDD_PROPPAGE_ARCHIVE, IDC_ARCHIVE_ENABLE
 #: Merge.rc:3038
-#, c-format
 msgid "&Enable archive file support"
 msgstr "&Archivunterstützung aktivieren"
 
 #. IDD_PROPPAGE_ARCHIVE, IDC_ARCHIVE_DETECTTYPE
 #: Merge.rc:3039
-#, c-format
 msgid "&Detect archive type from file signature"
 msgstr "Archiv&typ aus der Dateisignatur ermitteln"
 
 #. IDD_PROPPAGE_PROJECT, IDC_STATIC
 #: Merge.rc:3048
 msgid "Items saved to or restored from the project file:"
-msgstr "In der Projektdatei gespeicherte oder aus ihr wiederhergestellte Elemente:"
+msgstr ""
+"In der Projektdatei gespeicherte oder aus ihr wiederhergestellte Elemente:"
 
 #. IDD_SAVECLOSING
 #: Merge.rc:3055
-#, c-format
 msgid "Save Modified Files?"
 msgstr "Geänderte Dateien speichern?"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_LEFTFRAME
 #: Merge.rc:3058
-#, c-format
 msgid "Left side file"
 msgstr "Linke Datei"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_SAVELEFT
 #: Merge.rc:3060
-#, c-format
 msgid "&Save changes"
 msgstr "Änderungen &speichern"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_DISCARDLEFT
 #: Merge.rc:3061
-#, c-format
 msgid "&Discard changes"
 msgstr "Änderungen &verwerfen"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_MIDDLEFRAME
 #: Merge.rc:3062
-#, c-format
 msgid "Middle side file"
 msgstr "Mittlere Datei"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_SAVEMIDDLE
 #: Merge.rc:3064
-#, c-format
 msgid "Sa&ve changes"
 msgstr "Änderungen sp&eichern"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_DISCARDMIDDLE
 #: Merge.rc:3065
-#, c-format
 msgid "Discard c&hanges"
 msgstr "Änderungen verwe&rfen"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_RIGHTFRAME
 #: Merge.rc:3066
-#, c-format
 msgid "Right side file"
 msgstr "Rechte Datei"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_SAVERIGHT
 #: Merge.rc:3068
-#, c-format
 msgid "S&ave changes"
 msgstr "Änderungen s&peichern"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_DISCARDRIGHT
 #: Merge.rc:3069
-#, c-format
 msgid "Dis&card changes"
 msgstr "Änderungen ver&werfen"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_DISCARDALL
 #: Merge.rc:3070
-#, c-format
 msgid "Disca&rd All"
 msgstr "&Alle verwerfen"
 
 #. IDD_DIRCMP_REPORT
 #: Merge.rc:3077
-#, c-format
 msgid "Folder Compare Report"
 msgstr "Ordnervergleichsbericht"
 
 #. IDD_FILECMP_REPORT, IDC_STATIC
 #: Merge.rc:3080 Merge.rc:3100
-#, c-format
 msgid "Report &file:"
 msgstr "&Berichtsdatei:"
 
 #. IDD_DIRCMP_REPORT, IDC_STATIC
 #: Merge.rc:3083
-#, c-format
 msgid "&Style:"
 msgstr "&Stil:"
 
 #. IDD_DIRCMP_REPORT, IDC_REPORT_INCLUDEFILECMPREPORT
 #: Merge.rc:3085
-#, c-format
 msgid "&Include file compare report"
 msgstr "Dateivergleichsbericht einschließen"
 
@@ -5124,151 +4730,126 @@ msgstr "Pro&jekt einbeziehen"
 
 #. IDD_FILTERS_FILEFILTERS_SHARED
 #: Merge.rc:3131
-#, c-format
 msgid "Shared or Private Filter"
 msgstr "Gemeinsamer oder privater Filter"
 
 #. IDD_FILTERS_FILEFILTERS_SHARED, IDC_STATIC
 #: Merge.rc:3134
-#, c-format
 msgid "What type of filter do you want?"
 msgstr "Welchen Filtertyp möchten Sie erzeugen?"
 
 #. IDD_FILTERS_FILEFILTERS_SHARED, IDC_SHARED
 #: Merge.rc:3135
-#, c-format
 msgid "Shared Filter (for all users)"
 msgstr "Gemeinsamer Filter (für alle Benutzer auf diesem Computer)"
 
 #. IDD_FILTERS_FILEFILTERS_SHARED, IDC_PRIVATE
 #: Merge.rc:3136
-#, c-format
 msgid "Private Filter (current user only)"
 msgstr "Privater Filter (nur für den aktuellen Benutzer)"
 
 #. IDD_COMPARE_STATISTICS3
 #: Merge.rc:3143 Merge.rc:3184
-#, c-format
 msgid "Compare Statistics"
 msgstr "Vergleichsstatistik"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3146 Merge.rc:3187
-#, c-format
 msgid "Folders:"
 msgstr "Ordner:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3147 Merge.rc:3188
-#, c-format
 msgid "Files:"
 msgstr "Dateien:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3153 Merge.rc:3172 Merge.rc:3194 Merge.rc:3233
-#, c-format
 msgid "Binary:"
 msgstr "Binär:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3156 Merge.rc:3197
-#, c-format
 msgid "Unique"
 msgstr "Eindeutig"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3157 Merge.rc:3198
-#, c-format
 msgid "Left:"
 msgstr "Links:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3162 Merge.rc:3208
-#, c-format
 msgid "Right:"
 msgstr "Rechts:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3176 Merge.rc:3237
-#, c-format
 msgid "Total:"
 msgstr "Gesamt:"
 
 #. IDD_COMPARE_STATISTICS3, IDOK
 #: Merge.rc:3179 Merge.rc:3240
-#, c-format
 msgid "Close"
 msgstr "Schließen"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3203
-#, c-format
 msgid "Middle:"
 msgstr "Mitte:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3213
-#, c-format
 msgid "Missing Left:"
 msgstr "Links fehlt:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3218
-#, c-format
 msgid "Missing Middle:"
 msgstr "Mitte fehlt:"
 
 #. IDD_COMPARE_STATISTICS3, IDC_STATIC
 #: Merge.rc:3223
-#, c-format
 msgid "Missing Right:"
 msgstr "Rechts fehlt:"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_AFFECTS_GROUP
 #: Merge.rc:3248
-#, c-format
 msgid "Affects"
 msgstr "Betrifft"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_RIGHT_FILES_LABEL
 #: Merge.rc:3250 Merge.rc:3252 Merge.rc:3254
-#, c-format
 msgid "(Affects)"
 msgstr "(Betrifft)"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_LOADING_GROUP
 #: Merge.rc:3255
-#, c-format
 msgid "Select Codepage for"
 msgstr "Codeseite auswählen für"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_LOAD_FILES_LABEL
 #: Merge.rc:3256
-#, c-format
 msgid "&File Loading:"
 msgstr "&Datei laden:"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_SAVE_FILES_LABEL
 #: Merge.rc:3258
-#, c-format
 msgid "File &Saving:"
 msgstr "Datei &speichern:"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_LOAD_SAVE_SAME_CODEPAGE
 #: Merge.rc:3261
-#, c-format
 msgid "&Use same codepage for both"
 msgstr "&Gleiche Codeseite für beides verwenden"
 
 #. IDS_MESSAGEBOX_CANCEL
 #: Merge.rc:3264 Merge.rc:4637
-#, c-format
 msgid "&Cancel"
 msgstr "&Abbrechen"
 
 #. IDD_FILTERS_FILEFILTERS_TEST
 #: Merge.rc:3269
-#, c-format
 msgid "Test Filter"
 msgstr "Filter testen"
 
@@ -5279,25 +4860,21 @@ msgstr "Filter testen:"
 
 #. IDD_FILTERS_FILEFILTERS_TEST, IDC_PROMPT_LABEL
 #: Merge.rc:3274
-#, c-format
 msgid "&Enter text to test:"
 msgstr "Te&xt zum Testen:"
 
 #. IDD_FILTERS_FILEFILTERS_TEST, IDC_IS_DIRECTORY
 #: Merge.rc:3276
-#, c-format
 msgid "&Folder Name"
 msgstr "&Ordnername"
 
 #. IDD_FILTERS_FILEFILTERS_TEST, IDC_STATIC
 #: Merge.rc:3277
-#, c-format
 msgid "Result:"
 msgstr "Ergebnis:"
 
 #. IDD_FILTERS_FILEFILTERS_TEST, IDC_TEST_BTN
 #: Merge.rc:3279
-#, c-format
 msgid "&Test"
 msgstr "&Testen"
 
@@ -5343,49 +4920,41 @@ msgstr "&Anführungszeichen:"
 
 #. IDS_OPTIONSPG_BACKUPS
 #: Merge.rc:3307 Merge.rc:4681
-#, c-format
 msgid "Backup Files"
 msgstr "Sicherungsdateien"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_STATIC
 #: Merge.rc:3310
-#, c-format
 msgid "Create backup files for:"
 msgstr "Sicherungsdateien erzeugen beim:"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_BACKUP_FOLDERCMP
 #: Merge.rc:3311
-#, c-format
 msgid "&Folder compare"
 msgstr "&Ordnervergleich"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_BACKUP_FILECMP
 #: Merge.rc:3312
-#, c-format
 msgid "Fil&e compare"
 msgstr "&Dateivergleich"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_STATIC
 #: Merge.rc:3313
-#, c-format
 msgid "Create backup files in:"
 msgstr "Sicherungsdateien erzeugen im:"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_BACKUP_ORIGFOLD
 #: Merge.rc:3314
-#, c-format
 msgid "&Original file's folder"
 msgstr "Ordner der &ursprünglichen Datei"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_BACKUP_GLOBALFOLD
 #: Merge.rc:3315
-#, c-format
 msgid "&Global backup folder:"
 msgstr "&Globalen Sicherungsordner:"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_STATIC
 #: Merge.rc:3318
-#, c-format
 msgid "Backup filename:"
 msgstr "Sicherungsdateiname:"
 
@@ -5396,61 +4965,51 @@ msgstr "&Erweiterung .bak anhängen"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_BACKUP_APPEND_TIME
 #: Merge.rc:3320
-#, c-format
 msgid "A&ppend timestamp"
 msgstr "&Zeitstempel anhängen"
 
 #. IDS_CONFIRM_COPY_CAPTION
 #: Merge.rc:3326 Merge.rc:5052
-#, c-format
 msgid "Confirm Copy"
 msgstr "Kopieren bestätigen"
 
 #. IDD_CONFIRM_COPY, IDC_FLDCONFIRM_QUERY
 #: Merge.rc:3330
-#, c-format
 msgid "Are you sure you want to copy XXX items?"
 msgstr "Wollen Sie wirklich XXX Objekte kopieren?"
 
 #. IDD_CONFIRM_COPY, IDC_FLDCONFIRM_FROM_TEXT
 #: Merge.rc:3331
-#, c-format
 msgid "From left"
 msgstr "Von links"
 
 #. IDD_CONFIRM_COPY, IDC_FLDCONFIRM_TO_TEXT
 #: Merge.rc:3333
-#, c-format
 msgid "To right"
 msgstr "Nach rechts"
 
 #. IDS_MESSAGEBOX_DONT_ASK_AGAIN
 #: Merge.rc:3335 Merge.rc:4656
-#, c-format
 msgid "Don't ask this &question again."
 msgstr "Diese &Frage nicht erneut stellen."
 
 #. IDD_CONFIRM_COPY, IDYES
 #: Merge.rc:3337
-#, c-format
 msgid "Yes"
 msgstr "Ja"
 
 #. IDD_CONFIRM_COPY, IDNO
 #: Merge.rc:3338
-#, c-format
 msgid "No"
 msgstr "Nein"
 
 #. IDS_PROJECT_ITEM_PLUGIN
 #: Merge.rc:3343 Merge.rc:4789
-#, c-format
 msgid "Plugins"
 msgstr "Plugins"
 
 #. IDD_PLUGINS_LIST, IDC_PLUGINS_ENABLE
 #: Merge.rc:3346
-#, c-format
 msgid "&Enable plugins"
 msgstr "&Plugins aktivieren"
 
@@ -5476,25 +5035,21 @@ msgstr "&Automatisches Entpacken/Prediffing für das Plugin aktivieren"
 
 #. IDS_OPTIONSPG_SHELL
 #: Merge.rc:3368 Merge.rc:4682
-#, c-format
 msgid "Shell Integration"
 msgstr "Shell-Integration"
 
 #. IDD_PROPPAGE_SHELL, IDC_STATIC
 #: Merge.rc:3371
-#, c-format
 msgid "Explorer"
 msgstr "Explorer"
 
 #. IDD_PROPPAGE_SHELL, IDC_EXPLORER_CONTEXT
 #: Merge.rc:3372
-#, c-format
 msgid "&Add to context menu"
 msgstr "&Zum Kontextmenü hinzufügen"
 
 #. IDD_PROPPAGE_SHELL, IDC_EXPLORER_ADVANCED
 #: Merge.rc:3373
-#, c-format
 msgid "E&nable advanced menu"
 msgstr "&Erweitertes Menü verwenden"
 
@@ -5505,13 +5060,11 @@ msgstr "Menü \"Vergleichen als\" verwenden"
 
 #. IDD_PROPPAGE_SHELL, IDC_REGISTER_SHELLEXTENSION
 #: Merge.rc:3375
-#, c-format
 msgid "&Register Shell Extension"
 msgstr "Shell-Erweiterung registrieren"
 
 #. IDD_PROPPAGE_SHELL, IDC_UNREGISTER_SHELLEXTENSION
 #: Merge.rc:3376
-#, c-format
 msgid "&Unregister Shell Extension"
 msgstr "Shell-Erweiterung nicht registrieren"
 
@@ -5558,13 +5111,11 @@ msgstr "Vergleichs&methode:"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_COMPARE_STOPFIRST
 #: Merge.rc:3393
-#, c-format
 msgid "S&top after first difference"
 msgstr "&Nach dem ersten Unterschied stoppen"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_IGNORE_SMALLTIMEDIFF
 #: Merge.rc:3395
-#, c-format
 msgid "Ign&ore time differences less than 3 seconds"
 msgstr "&Zeitunterschiede kleiner als 3 Sekunden ignorieren"
 
@@ -5575,13 +5126,11 @@ msgstr "Unterordner nach dem Vergleich &automatisch aufklappen:"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_COMPARE_WALKSUBDIRS
 #: Merge.rc:3400
-#, c-format
 msgid "Include &unique subfolders contents"
 msgstr "&Eindeutige Unterordner-Inhalte einbeziehen"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_IGNORE_REPARSEPOINTS
 #: Merge.rc:3402
-#, c-format
 msgid "Ignore &reparse points"
 msgstr "Anal&ysepunkte ignorieren"
 
@@ -5633,31 +5182,26 @@ msgstr "Binär"
 
 #. IDD_PROPPAGE_COMPARE_BINARY, IDC_STATIC
 #: Merge.rc:3452
-#, c-format
 msgid "Binary file &patterns:"
 msgstr "Binärdatei&muster:"
 
 #. IDD_PROPPAGE_COMPARE_BINARY, IDC_STATIC
 #: Merge.rc:3454
-#, c-format
 msgid "Frhed settings"
 msgstr "Frhed-Einstellungen"
 
 #. IDD_PROPPAGE_COMPARE_BINARY, IDC_COMPAREBINARY_VIEWSETTINGS
 #: Merge.rc:3455
-#, c-format
 msgid "View &Settings..."
 msgstr "&Einstellungen..."
 
 #. IDD_PROPPAGE_COMPARE_BINARY, IDC_COMPAREBINARY_BINARYMODE
 #: Merge.rc:3456
-#, c-format
 msgid "&Binary Mode..."
 msgstr "&Binärmodus..."
 
 #. IDD_PROPPAGE_COMPARE_BINARY, IDC_COMPAREBINARY_CHARACTERSET
 #: Merge.rc:3457
-#, c-format
 msgid "&Character Set..."
 msgstr "&Zeichensatz..."
 
@@ -5668,7 +5212,6 @@ msgstr "Bild"
 
 #. IDD_PROPPAGE_COMPARE_IMAGE, IDC_STATIC
 #: Merge.rc:3466
-#, c-format
 msgid "Image file &patterns:"
 msgstr "&Bilddateimuster:"
 
@@ -5714,13 +5257,11 @@ msgstr "&Separate Benutzerdatenordner für jeden Bereich"
 
 #. IDD_ENCODINGERROR, IDC_HEXVIEW
 #: Merge.rc:3500
-#, c-format
 msgid "&Hex View"
 msgstr "&Hex-Ansicht"
 
 #. IDD_SELECT_FILES_OR_FOLDERS
 #: Merge.rc:3505
-#, c-format
 msgid "Select Files or Folders"
 msgstr "Dateien oder Ordner auswählen"
 
@@ -5836,43 +5377,36 @@ msgstr "<A>Weitere Schriftarten anzeigen</A>"
 
 #. ID_INDICATOR_EXT
 #: Merge.rc:4582
-#, c-format
 msgid "EXT"
 msgstr "Erw"
 
 #. ID_INDICATOR_CAPS
 #: Merge.rc:4583
-#, c-format
 msgid "CAP"
 msgstr "Fest"
 
 #. ID_INDICATOR_NUM
 #: Merge.rc:4584
-#, c-format
 msgid "NUM"
 msgstr "Num"
 
 #. ID_INDICATOR_SCRL
 #: Merge.rc:4585
-#, c-format
 msgid "SCRL"
 msgstr "RF"
 
 #. ID_INDICATOR_OVR
 #: Merge.rc:4586
-#, c-format
 msgid "OVR"
 msgstr "Üb"
 
 #. ID_INDICATOR_REC
 #: Merge.rc:4587
-#, c-format
 msgid "REC"
 msgstr "MA"
 
 #. ID_FILE_NEW
 #: Merge.rc:4593
-#, c-format
 msgid ""
 "\n"
 "New Documents (Ctrl+N)"
@@ -5882,7 +5416,6 @@ msgstr ""
 
 #. ID_FILE_OPEN
 #: Merge.rc:4594
-#, c-format
 msgid ""
 "\n"
 "Open (Ctrl+O)"
@@ -5892,7 +5425,6 @@ msgstr ""
 
 #. ID_FILE_SAVE
 #: Merge.rc:4595
-#, c-format
 msgid ""
 "\n"
 "Save (Ctrl+S)"
@@ -5912,13 +5444,11 @@ msgstr "Unbekannter Fehler beim Versuch, die Projektdatei zu speichern."
 
 #. IDS_PROJFILE_LOAD_SUCCESS
 #: Merge.rc:4607
-#, c-format
 msgid "Project file loaded."
 msgstr "Projektdatei erfolgreich geladen."
 
 #. IDS_PROJFILE_SAVE_SUCCESS
 #: Merge.rc:4608
-#, c-format
 msgid "Project file saved."
 msgstr "Projektdatei erfolgreich gespeichert."
 
@@ -5936,13 +5466,13 @@ msgstr ""
 "Diese Projektdatei enthält Plugins mit benutzerdefinierten Argumenten:\n"
 "\n"
 "%1\n"
-"Diese Argumente können das Verhalten der Plugins beeinflussen oder externe Programme ausführen.\n"
+"Diese Argumente können das Verhalten der Plugins beeinflussen oder externe "
+"Programme ausführen.\n"
 "\n"
 "Möchten Sie diese Projektdatei öffnen?"
 
 #. ID_EDIT_UNDO
 #: Merge.rc:4615
-#, c-format
 msgid ""
 "\n"
 "Undo (Ctrl+Z)"
@@ -5952,7 +5482,6 @@ msgstr ""
 
 #. ID_EDIT_REDO
 #: Merge.rc:4616
-#, c-format
 msgid ""
 "\n"
 "Redo (Ctrl+Y)"
@@ -5962,7 +5491,6 @@ msgstr ""
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:4623
-#, c-format
 msgid ""
 "\n"
 "FileCompare\n"
@@ -5982,7 +5510,6 @@ msgstr ""
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
-#, c-format
 msgid ""
 "\n"
 "FolderCompare\n"
@@ -6002,85 +5529,82 @@ msgstr ""
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
-#, c-format
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
-msgstr "WinMerge kommt mit ABSOLUT KEINER GARANTIE. Es ist freie Software und Sie können sie unter bestimmten Bedingungen weiter vertreiben. Für Details sehen Sie sich die GNU General Public License unter dem Hilfe-Menü an."
+msgid ""
+"WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
+"redistributed under the conditions of the GNU General Public License - see "
+"the Help menu for details."
+msgstr ""
+"WinMerge kommt mit ABSOLUT KEINER GARANTIE. Es ist freie Software und Sie "
+"können sie unter bestimmten Bedingungen weiter vertreiben. Für Details sehen "
+"Sie sich die GNU General Public License unter dem Hilfe-Menü an."
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4638
-#, c-format
 msgid "&Abort"
 msgstr "&Abbrechen"
 
 #. IDS_MESSAGEBOX_RETRY
 #: Merge.rc:4639
-#, c-format
 msgid "&Retry"
 msgstr "&Wiederholen"
 
 #. IDS_MESSAGEBOX_IGNORE
 #: Merge.rc:4640
-#, c-format
 msgid "&Ignore"
 msgstr "&Ignorieren"
 
 #. IDS_MESSAGEBOX_IGNOREALL
 #: Merge.rc:4641
-#, c-format
 msgid "Ignore &all"
 msgstr "&Alle ignorieren"
 
 #. IDS_MESSAGEBOX_YES
 #: Merge.rc:4642
-#, c-format
 msgid "&Yes"
 msgstr "&Ja"
 
 #. IDS_MESSAGEBOX_YES_TO_ALL
 #: Merge.rc:4648
-#, c-format
 msgid "Yes to &all"
 msgstr "Ja für &alle"
 
 #. IDS_MESSAGEBOX_NO
 #: Merge.rc:4649
-#, c-format
 msgid "&No"
 msgstr "&Nein"
 
 #. IDS_MESSAGEBOX_NO_TO_ALL
 #: Merge.rc:4650
-#, c-format
 msgid "No to a&ll"
 msgstr "Nein für a&lle"
 
 #. IDS_MESSAGEBOX_CONTINUE
 #: Merge.rc:4651
-#, c-format
 msgid "&Continue"
 msgstr "&Fortsetzen"
 
 #. IDS_MESSAGEBOX_SKIP
 #: Merge.rc:4652
-#, c-format
 msgid "&Skip"
 msgstr "Über&springen"
 
 #. IDS_MESSAGEBOX_SKIPALL
 #: Merge.rc:4653
-#, c-format
 msgid "Skip &all"
 msgstr "&Alle überspringen"
 
 #. IDS_MESSAGEBOX_DONT_DISPLAY_AGAIN
 #: Merge.rc:4655
-#, c-format
 msgid "Don't display this &message again."
 msgstr "Diese &Meldung nicht erneut anzeigen."
 
 #: Merge.rc:4658
-msgid "To make this message box visible, press Reset on the Message Boxes page in Options."
-msgstr "Um diese Meldung wieder sichtbar zu schalten, betätigen Sie die Schaltfläche 'Zurücksetzen' unter Einstellungen/Meldungen."
+msgid ""
+"To make this message box visible, press Reset on the Message Boxes page in "
+"Options."
+msgstr ""
+"Um diese Meldung wieder sichtbar zu schalten, betätigen Sie die Schaltfläche "
+"'Zurücksetzen' unter Einstellungen/Meldungen."
 
 #. IDS_OPTIONSPG_EDITOR_COMPAREMERGE
 #: Merge.rc:4668
@@ -6089,7 +5613,6 @@ msgstr "Vergleichen/Zusammenführen"
 
 #. IDS_OPTIONSPG_SYNTAXCOLORS
 #: Merge.rc:4669 Merge.rc:4673
-#, c-format
 msgid "Syntax"
 msgstr "Syntax"
 
@@ -6110,7 +5633,6 @@ msgstr "Projekt"
 
 #. IDS_COLHDR_NSDIFFS
 #: Merge.rc:4683 Merge.rc:5136
-#, c-format
 msgid "Differences"
 msgstr "Unterschiede"
 
@@ -6121,31 +5643,26 @@ msgstr "Meldungen"
 
 #. IDS_TO
 #: Merge.rc:4700
-#, c-format
 msgid "To:"
 msgstr "Nach:"
 
 #. IDS_FROM_LEFT
 #: Merge.rc:4701
-#, c-format
 msgid "From left:"
 msgstr "Von links:"
 
 #. IDS_TO_LEFT
 #: Merge.rc:4702
-#, c-format
 msgid "To left:"
 msgstr "Nach links:"
 
 #. IDS_FROM_RIGHT
 #: Merge.rc:4703
-#, c-format
 msgid "From right:"
 msgstr "Von rechts:"
 
 #. IDS_TO_RIGHT
 #: Merge.rc:4704
-#, c-format
 msgid "To right:"
 msgstr "Nach rechts:"
 
@@ -6173,7 +5690,6 @@ msgstr "Eigenschaften (%1)"
 
 #. IDS_MESSAGE_BOX_ARE_RESET
 #: Merge.rc:4719
-#, c-format
 msgid "All message boxes are now displayed again."
 msgstr "Alle Meldungen werden wieder angezeigt."
 
@@ -6181,65 +5697,67 @@ msgstr "Alle Meldungen werden wieder angezeigt."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Der Wert im Feld Tabulator-Größe ist nicht im Bereich, den WinMerge akzeptiert.\n"
+"Der Wert im Feld Tabulator-Größe ist nicht im Bereich, den WinMerge "
+"akzeptiert.\n"
 "\n"
 "Bitte benutzen Sie Werte von 1 - %1."
 
 #. IDS_PROJECT_OPEN
 #: Merge.rc:4727 Merge.rc:4784
-#, c-format
 msgid "Open"
 msgstr "Öffnen"
 
 #. IDS_PROGRAMFILES
 #: Merge.rc:4728
-#, c-format
 msgid "Programs|*.exe;*.bat;*.cmd|All Files (*.*)|*.*||"
 msgstr "Programme|*.exe;*.bat;*.cmd|Alle Dateien (*.*)|*.*||"
 
 #. IDS_ALLFILES
 #: Merge.rc:4729
-#, c-format
 msgid "All Files (*.*)|*.*||"
 msgstr "Alle Dateien (*.*)|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-#, c-format
 msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
 msgstr "WinMerge-Projektdatei (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
-#, c-format
 msgid "Options files (*.ini)|*.ini|All Files (*.*)|*.*||"
 msgstr "Einstellungsdateien (*.ini)|*.ini|Alle Dateien (*.*)|*.*||"
 
 #. IDS_REPLACELIST_FILES
 #: Merge.rc:4733
 msgid "Tab-Separated Values (*.tsv;*.txt)|*.tsv;*.txt|All Files (*.*)|*.*||"
-msgstr "Tabulator-getrennte Werte (*.tsv;*.txt)|*.tsv;*.txt|Alle Dateien (*.*)|*.*||"
+msgstr ""
+"Tabulator-getrennte Werte (*.tsv;*.txt)|*.tsv;*.txt|Alle Dateien (*.*)|*.*||"
 
 #. IDS_ARCHIVEFILES
 #: Merge.rc:4734
-msgid "ZIP Files (*.zip)|*.zip|7z Files (*.7z)|*.7z|TAR Files (*.tar)|*.tar|All Files (*.*)|*.*||"
-msgstr "ZIP-Dateien (*.zip)|*.zip|7z-Dateien (*.7z)|*.7z|TAR-Dateien (*.tar)|*.tar|Alle Dateien (*.*)|*.*||"
+msgid ""
+"ZIP Files (*.zip)|*.zip|7z Files (*.7z)|*.7z|TAR Files (*.tar)|*.tar|All "
+"Files (*.*)|*.*||"
+msgstr ""
+"ZIP-Dateien (*.zip)|*.zip|7z-Dateien (*.7z)|*.7z|TAR-Dateien (*.tar)|*.tar|"
+"Alle Dateien (*.*)|*.*||"
 
 #. IDS_TEXT_REPORT_FILES
 #: Merge.rc:4740
-#, c-format
-msgid "Text Files (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|All Files (*.*)|*.*||"
-msgstr "Textdateien (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|Alle Dateien (*.*)|*.*||"
+msgid ""
+"Text Files (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|All Files (*.*)|"
+"*.*||"
+msgstr ""
+"Textdateien (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|Alle Dateien "
+"(*.*)|*.*||"
 
 #. IDS_HTML_REPORT_FILES
 #: Merge.rc:4741
-#, c-format
 msgid "HTML Files (*.htm,*.html)|*.htm;*.html|All Files (*.*)|*.*||"
 msgstr "HTML-Dateien (*.htm,*.html)|*.htm;*.html|Alle Dateien (*.*)|*.*||"
 
 #. IDS_XML_REPORT_FILES
 #: Merge.rc:4742
-#, c-format
 msgid "XML Files (*.xml)|*.xml|All Files (*.*)|*.*||"
 msgstr "XML-Dateien (*.xml)|*.xml|Alle Dateien (*.*)|*.*||"
 
@@ -6270,7 +5788,6 @@ msgstr "Dateityp"
 
 #. IDS_COLHDR_EXTENSION
 #: Merge.rc:4770 Merge.rc:5090
-#, c-format
 msgid "Extension"
 msgstr "Erweiterung"
 
@@ -6316,43 +5833,36 @@ msgstr "Ausgeblendete Objekte"
 
 #. IDS_PLUGINSLIST_NAME
 #: Merge.rc:4797 Merge.rc:5471
-#, c-format
 msgid "Name"
 msgstr "Name"
 
 #. IDS_FILTERFILE_PATHTITLE
 #: Merge.rc:4798
-#, c-format
 msgid "Location"
 msgstr "Pfad"
 
 #. IDS_FILTER_TITLE
 #: Merge.rc:4799
-#, c-format
 msgid "Filters"
 msgstr "Filter"
 
 #. IDS_FILTER_PREFIX
 #: Merge.rc:4800
-#, c-format
 msgid "[F] "
 msgstr "[F] "
 
 #. IDS_PLUGINSLIST_DESC
 #: Merge.rc:4801 Merge.rc:5473
-#, c-format
 msgid "Description"
 msgstr "Beschreibung"
 
 #. IDS_FILEFILTER_SAVENEW
 #: Merge.rc:4802
-#, c-format
 msgid "Select Filename for New Filter"
 msgstr "Dateinamen für neuen Filter auswählen"
 
 #. IDS_FILEFILTER_FILEMASK
 #: Merge.rc:4803
-#, c-format
 msgid "File Filters (*.flt)|*.flt|All Files (*.*)|*.*||"
 msgstr "Dateifilter (*.flt)|*.flt|Alle Dateien (*.*)|*.*||"
 
@@ -6383,7 +5893,6 @@ msgstr ""
 "Bitte stellen Sie sicher, dass der Ordner existiert und beschreibbar ist."
 
 #: Merge.rc:4809
-#, c-format
 msgid ""
 "User's filter folder is not defined!\n"
 "\n"
@@ -6408,12 +5917,10 @@ msgstr ""
 
 #. IDS_FILEFILTER_INSTALL
 #: Merge.rc:4812
-#, c-format
 msgid "Locate Filter File to Install"
 msgstr "Zu installierenden Filter auswählen"
 
 #: Merge.rc:4814
-#, c-format
 msgid ""
 "Installing filter file failed.\n"
 "\n"
@@ -6425,13 +5932,11 @@ msgstr ""
 
 #. IDS_FILEFILTER_OVERWRITE
 #: Merge.rc:4815
-#, c-format
 msgid "Filter file exists. Overwrite?"
 msgstr "Filterdatei existiert bereits. Existierenden Filter überschreiben?"
 
 #. IDS_FILTERLINE_REGEXP
 #: Merge.rc:4821
-#, c-format
 msgid "Regular expression"
 msgstr "Regulärer Ausdruck"
 
@@ -6442,37 +5947,34 @@ msgid ""
 "\n"
 "Select 'No' to refresh later."
 msgstr ""
-"Filter wurden aktualisiert. Wollen Sie alle geöffneten Ordnervergleiche aktualisieren?\n"
+"Filter wurden aktualisiert. Wollen Sie alle geöffneten Ordnervergleiche "
+"aktualisieren?\n"
 "\n"
-"Wenn Sie jetzt nicht alle Vergleiche aktualisieren möchten, können Sie 'Nein' wählen und die Vergleiche später aktualisieren."
+"Wenn Sie jetzt nicht alle Vergleiche aktualisieren möchten, können Sie "
+"'Nein' wählen und die Vergleiche später aktualisieren."
 
 #. IDS_DIRECTORY_WINDOW_TITLE
 #: Merge.rc:4833
-#, c-format
 msgid "Folder Comparison Results"
 msgstr "Ordnervergleichsergebnisse"
 
 #. IDS_FILE_COMPARISON_TITLE
 #: Merge.rc:4834
-#, c-format
 msgid "File Comparison"
 msgstr "Dateivergleich"
 
 #. IDS_EMPTY_LEFT_FILE
 #: Merge.rc:4835
-#, c-format
 msgid "Untitled Left"
 msgstr "Unbenannt links"
 
 #. IDS_EMPTY_MIDDLE_FILE
 #: Merge.rc:4836
-#, c-format
 msgid "Untitled Middle"
 msgstr "Unbenannt Mitte"
 
 #. IDS_EMPTY_RIGHT_FILE
 #: Merge.rc:4837
-#, c-format
 msgid "Untitled Right"
 msgstr "Unbenannt rechts"
 
@@ -6483,13 +5985,11 @@ msgstr "Basisdatei"
 
 #. IDS_CONFLICT_THEIRS_FILE
 #: Merge.rc:4839
-#, c-format
 msgid "Theirs File"
 msgstr "Deren Datei"
 
 #. IDS_CONFLICT_MINE_FILE
 #: Merge.rc:4840
-#, c-format
 msgid "Mine File"
 msgstr "Meine Datei"
 
@@ -6542,7 +6042,6 @@ msgstr "%1 Unterschiede gefunden"
 
 #. IDS_1_DIFF_FOUND
 #: Merge.rc:4854
-#, c-format
 msgid "1 Difference Found"
 msgstr "1 Unterschied gefunden"
 
@@ -6571,7 +6070,6 @@ msgstr "1 Fehler gefunden"
 
 #. IDS_STATUSBAR_READONLY, Abbreviation from "Read Only"
 #: Merge.rc:4859
-#, c-format
 msgid "RO"
 msgstr "RO"
 
@@ -6589,7 +6087,6 @@ msgstr "Objekte: %1"
 
 #. IDS_DIRVIEW_STATUS_COMPARING
 #: Merge.rc:4867
-#, c-format
 msgid "Comparing items..."
 msgstr "Objekte vergleichen..."
 
@@ -6606,65 +6103,54 @@ msgstr "Wählen Sie zwei Dateien oder Ordner zum Vergleichen aus."
 
 #. IDS_DIRSEL_TAG
 #: Merge.rc:4875
-#, c-format
 msgid "Folder Selection"
 msgstr "Ordnerauswahl"
 
 #. IDS_OPEN_FILESDIRS
 #: Merge.rc:4876
-#, c-format
 msgid "Select two (or three) folders/files to compare."
 msgstr "Wählen Sie zwei (oder drei) Dateien oder Ordner zum Vergleichen aus."
 
 #. IDS_OPEN_LEFTINVALID
 #: Merge.rc:4877
-#, c-format
 msgid "Left (1st) path is invalid!"
 msgstr "Linker (1.) Pfad ist ungültig!"
 
 #. IDS_OPEN_MIDDLEINVALID
 #: Merge.rc:4878
-#, c-format
 msgid "Middle (2nd) path is invalid!"
 msgstr "Mittlerer (2.) Pfad ist ungültig!"
 
 #. IDS_OPEN_RIGHTINVALID2
 #: Merge.rc:4879
-#, c-format
 msgid "Right (2nd) path is invalid!"
 msgstr "Rechter (2.) Pfad ist ungültig!"
 
 #. IDS_OPEN_RIGHTINVALID3
 #: Merge.rc:4880
-#, c-format
 msgid "Right (3rd) path is invalid!"
 msgstr "Rechter (3.) Pfad ist ungültig!"
 
 #. IDS_OPEN_BOTHINVALID
 #: Merge.rc:4881
-#, c-format
 msgid "Both paths are invalid!"
 msgstr "Beide Pfade sind ungültig!"
 
 #: Merge.rc:4883
-#, c-format
 msgid "Left (1st) and Middle (2nd) paths are invalid!"
 msgstr "Linker (1.) und mittlerer (2.) Pfad sind ungültig!"
 
 #. IDS_OPEN_LEFTRIGHTINVALID
 #: Merge.rc:4884
-#, c-format
 msgid "Left (1st) and Right (3rd) paths are invalid!"
 msgstr "Linker (1.) und rechter (3.) Pfad sind ungültig!"
 
 #: Merge.rc:4886
-#, c-format
 msgid "Middle (2nd) and Right (3rd) paths are invalid!"
 msgstr "Mittlerer (2.) und rechter (3.) Pfad sind ungültig!"
 
 #. IDS_OPEN_ALLINVALID
 #: Merge.rc:4887
-#, c-format
 msgid "All paths are invalid!"
 msgstr "Alle Pfade sind ungültig!"
 
@@ -6675,7 +6161,6 @@ msgstr "Nur für Dateivergleiche aktiviert"
 
 #. IDS_OPEN_MISMATCH
 #: Merge.rc:4889
-#, c-format
 msgid "Cannot compare file and folder!"
 msgstr "Datei und Ordner können nicht verglichen werden!"
 
@@ -6749,7 +6234,6 @@ msgstr ""
 
 #. IDS_ERROR_CONF_RESOLVE
 #: Merge.rc:4905
-#, c-format
 msgid "Failed to parse conflict file."
 msgstr "Fehler beim Analysieren der Konfliktdatei."
 
@@ -6776,7 +6260,6 @@ msgstr ""
 
 #. IDS_SAVE_AS_TITLE
 #: Merge.rc:4913
-#, c-format
 msgid "Save As"
 msgstr "Speichern unter"
 
@@ -6790,11 +6273,12 @@ msgstr "Änderungen in %1 speichern?"
 #: Merge.rc:4915
 #, c-format
 msgid "%1 is read-only. Override? Or 'No' to save as new filename?"
-msgstr "%1 ist als schreibgeschützt markiert. Möchten Sie die schreibgeschützte Datei überschreiben? (Nicht unter neuem Dateinamen speichern.)"
+msgstr ""
+"%1 ist als schreibgeschützt markiert. Möchten Sie die schreibgeschützte "
+"Datei überschreiben? (Nicht unter neuem Dateinamen speichern.)"
 
 #. IDS_ERROR_BACKUP
 #: Merge.rc:4916
-#, c-format
 msgid "Error backing up file"
 msgstr "Fehler beim Erstellen einer Sicherheitskopie"
 
@@ -6855,7 +6339,8 @@ msgid ""
 "\n"
 "Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kann Ihre Änderungen der linken Datei nicht zurück in '%1' packen.\n"
+"Plugin '%2' kann Ihre Änderungen der linken Datei nicht zurück in '%1' "
+"packen.\n"
 "\n"
 "Die ursprüngliche Datei wird nicht geändert.\n"
 "\n"
@@ -6868,7 +6353,8 @@ msgid ""
 "\n"
 "Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kann Ihre Änderungen der mittleren Datei nicht zurück in '%1' packen.\n"
+"Plugin '%2' kann Ihre Änderungen der mittleren Datei nicht zurück in '%1' "
+"packen.\n"
 "\n"
 "Die ursprüngliche Datei wird nicht geändert.\n"
 "\n"
@@ -6881,7 +6367,8 @@ msgid ""
 "\n"
 "Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kann Ihre Änderungen der rechten Datei nicht zurück in '%1' packen.\n"
+"Plugin '%2' kann Ihre Änderungen der rechten Datei nicht zurück in '%1' "
+"packen.\n"
 "\n"
 "Die ursprüngliche Datei wird nicht geändert.\n"
 "\n"
@@ -6911,7 +6398,8 @@ msgid ""
 "is read-only. Override?"
 msgstr ""
 "%1\n"
-"ist als schreibgeschützt markiert. Möchten Sie das schreibgeschützte Objekt überschreiben?"
+"ist als schreibgeschützt markiert. Möchten Sie das schreibgeschützte Objekt "
+"überschreiben?"
 
 #. IDS_FILECHANGED_RESCAN
 #: Merge.rc:4938
@@ -6931,19 +6419,16 @@ msgstr ""
 
 #. IDS_SAVE_LEFT_AS
 #: Merge.rc:4939
-#, c-format
 msgid "Save Left File As"
 msgstr "Linke Datei speichern unter"
 
 #. IDS_SAVE_MIDDLE_AS
 #: Merge.rc:4940
-#, c-format
 msgid "Save Middle File As"
 msgstr "Mittlere Datei speichern unter"
 
 #. IDS_SAVE_RIGHT_AS
 #: Merge.rc:4941
-#, c-format
 msgid "Save Right File As"
 msgstr "Rechte Datei speichern unter"
 
@@ -6957,11 +6442,11 @@ msgid ""
 msgstr ""
 "Die Datei\n"
 "%1\n"
-"ist verloren gegangen. Bitte speichern Sie eine Kopie der Datei, um fortzufahren."
+"ist verloren gegangen. Bitte speichern Sie eine Kopie der Datei, um "
+"fortzufahren."
 
 #. IDS_VIEWS_OUTOFSYNC
 #: Merge.rc:4952
-#, c-format
 msgid ""
 "Cannot merge unsynched documents.\n"
 "\n"
@@ -6973,13 +6458,18 @@ msgstr ""
 
 #: Merge.rc:4954
 msgid ""
-"Merging/copying differences that contain hidden lines is not currently supported.\n"
+"Merging/copying differences that contain hidden lines is not currently "
+"supported.\n"
 "\n"
-"Please clear the display filter or adjust the filter settings to show all lines before merging."
+"Please clear the display filter or adjust the filter settings to show all "
+"lines before merging."
 msgstr ""
-"Das Zusammenführen/Kopieren von Unterschieden, die ausgeblendete Zeilen enthalten, wird derzeit nicht unterstützt.\n"
+"Das Zusammenführen/Kopieren von Unterschieden, die ausgeblendete Zeilen "
+"enthalten, wird derzeit nicht unterstützt.\n"
 "\n"
-"Bitte deaktivieren Sie den Anzeigefilter oder passen Sie die Filtereinstellungen so an, dass alle Zeilen angezeigt werden, bevor Sie die Unterschiede zusammenführen."
+"Bitte deaktivieren Sie den Anzeigefilter oder passen Sie die "
+"Filtereinstellungen so an, dass alle Zeilen angezeigt werden, bevor Sie die "
+"Unterschiede zusammenführen."
 
 #. IDS_BREAK_ON_WHITESPACE
 #: Merge.rc:4959
@@ -7139,19 +6629,16 @@ msgstr "Alle (%1)"
 
 #. IDS_SELECT_DEST_LEFT
 #: Merge.rc:5032
-#, c-format
 msgid "Left Side - Select Destination Folder:"
 msgstr "Linke Seite - Zielordner auswählen:"
 
 #. IDS_SELECT_DEST_MIDDLE
 #: Merge.rc:5033
-#, c-format
 msgid "Middle Side - Select Destination Folder:"
 msgstr "Mitte - Zielordner auswählen:"
 
 #. IDS_SELECT_DEST_RIGHT
 #: Merge.rc:5034
-#, c-format
 msgid "Right Side - Select Destination Folder:"
 msgstr "Rechte Seite - Zielordner auswählen:"
 
@@ -7224,19 +6711,20 @@ msgstr "Wollen Sie wirklich %d Objekte verschieben?"
 
 #. IDS_CONFIRM_MOVE_CAPTION
 #: Merge.rc:5053
-#, c-format
 msgid "Confirm Move"
 msgstr "Verschieben bestätigen"
 
 #: Merge.rc:5055
-#, c-format
 msgid "Close the folder comparison window?"
-msgstr "Sie schließen gerade das Fenster, in dem Ordner verglichen werden. Möchten Sie das Fenster wirklich schließen?"
+msgstr ""
+"Sie schließen gerade das Fenster, in dem Ordner verglichen werden. Möchten "
+"Sie das Fenster wirklich schließen?"
 
 #: Merge.rc:5057
 msgid "Close the folder comparison window, which took a long time?"
 msgstr ""
-"Sie sind im Begriff ein Vergleichsfenster zu schließen, das mit einem erheblichen Zeitaufwand erstellt wurde.\n"
+"Sie sind im Begriff ein Vergleichsfenster zu schließen, das mit einem "
+"erheblichen Zeitaufwand erstellt wurde.\n"
 "\n"
 "Möchten Sie wirklich fortfahren?"
 
@@ -7253,7 +6741,6 @@ msgstr "Konnte externen Editor nicht ausführen: %1"
 
 #. IDS_UNKNOWN_ARCHIVE_FORMAT
 #: Merge.rc:5070
-#, c-format
 msgid "Unknown archive format"
 msgstr "Unbekanntes Archivformat"
 
@@ -7267,7 +6754,6 @@ msgstr ""
 
 #. IDS_COLHDR_FILENAME
 #: Merge.rc:5078
-#, c-format
 msgid "Filename"
 msgstr "Dateiname"
 
@@ -7312,25 +6798,21 @@ msgstr "Rechter Ordner"
 
 #. IDS_COLHDR_RESULT
 #: Merge.rc:5086
-#, c-format
 msgid "Comparison Result"
 msgstr "Vergleichsergebnis"
 
 #. IDS_COLHDR_LTIMEM
 #: Merge.rc:5087
-#, c-format
 msgid "Left Date"
 msgstr "Linkes Datum"
 
 #. IDS_COLHDR_RTIMEM
 #: Merge.rc:5088
-#, c-format
 msgid "Right Date"
 msgstr "Rechtes Datum"
 
 #. IDS_COLHDR_MTIMEM
 #: Merge.rc:5089
-#, c-format
 msgid "Middle Date"
 msgstr "Mittleres Datum"
 
@@ -7351,139 +6833,116 @@ msgstr "Rechte Dateiendung"
 
 #. IDS_COLHDR_LSIZE
 #: Merge.rc:5094
-#, c-format
 msgid "Left Size"
 msgstr "Linke Größe"
 
 #. IDS_COLHDR_RSIZE
 #: Merge.rc:5095
-#, c-format
 msgid "Right Size"
 msgstr "Rechte Größe"
 
 #. IDS_COLHDR_MSIZE
 #: Merge.rc:5100
-#, c-format
 msgid "Middle Size"
 msgstr "Mittlere Größe"
 
 #. IDS_COLHDR_RSIZE_SHORT
 #: Merge.rc:5101
-#, c-format
 msgid "Right Size (Short)"
 msgstr "Rechte Größe (kurz)"
 
 #. IDS_COLHDR_LSIZE_SHORT
 #: Merge.rc:5102
-#, c-format
 msgid "Left Size (Short)"
 msgstr "Linke Größe (kurz)"
 
 #. IDS_COLHDR_MSIZE_SHORT
 #: Merge.rc:5103
-#, c-format
 msgid "Middle Size (Short)"
 msgstr "Mittlere Größe (kurz)"
 
 #. IDS_COLHDR_LTIMEC
 #: Merge.rc:5109
-#, c-format
 msgid "Left Creation Time"
 msgstr "Linkes Erstellungsdatum"
 
 #. IDS_COLHDR_RTIMEC
 #: Merge.rc:5110
-#, c-format
 msgid "Right Creation Time"
 msgstr "Rechtes Erstellungsdatum"
 
 #. IDS_COLHDR_MTIMEC
 #: Merge.rc:5111
-#, c-format
 msgid "Middle Creation Time"
 msgstr "Mittleres Erstellungsdatum"
 
 #. IDS_COLHDR_NEWER
 #: Merge.rc:5112
-#, c-format
 msgid "Newer File"
 msgstr "Neuere Datei"
 
 #. IDS_COLHDR_LVERSION
 #: Merge.rc:5113
-#, c-format
 msgid "Left File Version"
 msgstr "Linke Dateiversion"
 
 #. IDS_COLHDR_RVERSION
 #: Merge.rc:5114
-#, c-format
 msgid "Right File Version"
 msgstr "Rechte Dateiversion"
 
 #. IDS_COLHDR_MVERSION
 #: Merge.rc:5115
-#, c-format
 msgid "Middle File Version"
 msgstr "Mittlere Dateiversion"
 
 #. IDS_COLHDR_RESULT_ABBR
 #: Merge.rc:5116
-#, c-format
 msgid "Short Result"
 msgstr "Kurzes Ergebnis"
 
 #. IDS_COLHDR_LATTRIBUTES
 #: Merge.rc:5117
-#, c-format
 msgid "Left Attributes"
 msgstr "Linke Attribute"
 
 #. IDS_COLHDR_RATTRIBUTES
 #: Merge.rc:5118
-#, c-format
 msgid "Right Attributes"
 msgstr "Rechte Attribute"
 
 #. IDS_COLHDR_MATTRIBUTES
 #: Merge.rc:5119
-#, c-format
 msgid "Middle Attributes"
 msgstr "Mittlere Attribute"
 
 #. IDS_COLHDR_LEOL_TYPE
 #: Merge.rc:5124
-#, c-format
 msgid "Left EOL"
 msgstr "Linkes Zeilenende"
 
 #. IDS_COLHDR_MEOL_TYPE
 #: Merge.rc:5125
-#, c-format
 msgid "Middle EOL"
 msgstr "Mittleres Zeilenende"
 
 #. IDS_COLHDR_REOL_TYPE
 #: Merge.rc:5126
-#, c-format
 msgid "Right EOL"
 msgstr "Rechtes Zeilenende"
 
 #. IDS_COLHDR_LENCODING
 #: Merge.rc:5132
-#, c-format
 msgid "Left Encoding"
 msgstr "Linke Codierung"
 
 #. IDS_COLHDR_RENCODING
 #: Merge.rc:5133
-#, c-format
 msgid "Right Encoding"
 msgstr "Rechte Codierung"
 
 #. IDS_COLHDR_MENCODING
 #: Merge.rc:5134
-#, c-format
 msgid "Middle Encoding"
 msgstr "Mittlere Codierung"
 
@@ -7500,13 +6959,11 @@ msgstr "Binär"
 
 #. IDS_PLUGINS_TYPE_UNPACKER
 #: Merge.rc:5138 Merge.rc:5474
-#, c-format
 msgid "Unpacker"
 msgstr "Entpacker"
 
 #. IDS_PLUGIN_TYPE4
 #: Merge.rc:5139 Merge.rc:5475 Merge.rc:5813
-#, c-format
 msgid "Prediffer"
 msgstr "Prediffer"
 
@@ -7652,25 +7109,21 @@ msgstr "Hash"
 
 #. IDS_CANT_COMPARE_FILES
 #: Merge.rc:5181
-#, c-format
 msgid "Unable to compare files"
 msgstr "Dateien können nicht verglichen werden"
 
 #. IDS_ABORTED_ITEM
 #: Merge.rc:5182
-#, c-format
 msgid "Item aborted"
 msgstr "Objekt abgebrochen"
 
 #. IDS_FILE_SKIPPED
 #: Merge.rc:5183
-#, c-format
 msgid "File skipped"
 msgstr "Datei übersprungen"
 
 #. IDS_DIR_SKIPPED
 #: Merge.rc:5184
-#, c-format
 msgid "Folder skipped"
 msgstr "Ordner übersprungen"
 
@@ -7700,73 +7153,61 @@ msgstr "Existiert nicht in %1"
 
 #. IDS_BIN_FILES_SAME
 #: Merge.rc:5189
-#, c-format
 msgid "Binary files are identical"
 msgstr "Binärdateien sind identisch"
 
 #. IDS_BIN_FILES_DIFF
 #: Merge.rc:5195
-#, c-format
 msgid "Binary files are different"
 msgstr "Binärdateien sind unterschiedlich"
 
 #. IDS_FILES_ARE_DIFFERENT
 #: Merge.rc:5196
-#, c-format
 msgid "Files are different"
 msgstr "Dateien sind unterschiedlich"
 
 #. IDS_FOLDERS_ARE_DIFFERENT
 #: Merge.rc:5197
-#, c-format
 msgid "Folders are different"
 msgstr "Ordner sind unterschiedlich"
 
 #. IDS_LEFTONLY
 #: Merge.rc:5198
-#, c-format
 msgid "Left Only"
 msgstr "Nur links"
 
 #. IDS_RIGHTONLY
 #: Merge.rc:5199
-#, c-format
 msgid "Right Only"
 msgstr "Nur rechts"
 
 #. IDS_MIDDLEONLY
 #: Merge.rc:5200
-#, c-format
 msgid "Middle Only"
 msgstr "Nur Mitte"
 
 #. IDS_NOITEMLEFT
 #: Merge.rc:5201
-#, c-format
 msgid "No item in left"
 msgstr "Keine linken Objekte"
 
 #. IDS_NOITEMRIGHT
 #: Merge.rc:5202
-#, c-format
 msgid "No item in right"
 msgstr "Keine rechten Objekte"
 
 #. IDS_NOITEMMIDDLE
 #: Merge.rc:5203
-#, c-format
 msgid "No item in middle"
 msgstr "Keine mittleren Objekte"
 
 #. IDS_CMPRES_ERROR
 #: Merge.rc:5205
-#, c-format
 msgid "Error"
 msgstr "Fehler"
 
 #. IDS_TEXT_FILES_SAME
 #: Merge.rc:5206
-#, c-format
 msgid "Text files are identical"
 msgstr "Textdateien sind identisch"
 
@@ -7792,7 +7233,6 @@ msgstr " (Pfade unterscheiden sich)"
 
 #. IDS_TEXT_FILES_DIFF
 #: Merge.rc:5211
-#, c-format
 msgid "Text files are different"
 msgstr "Textdateien sind unterschiedlich"
 
@@ -7870,11 +7310,14 @@ msgstr "%1 (Gruppe %2): "
 #: Merge.rc:5226
 msgid ""
 "Some moved items have been merged.\n"
-"In Tree Mode, these items may appear in positions that do not reflect the actual folder structure, which can be confusing.\n"
+"In Tree Mode, these items may appear in positions that do not reflect the "
+"actual folder structure, which can be confusing.\n"
 "Switch to Flat Mode?"
 msgstr ""
 "Einige verschobene Elemente wurden zusammengeführt.\n"
-"Im Baummodus werden diese Elemente möglicherweise an Positionen angezeigt, die nicht der tatsächlichen Ordnerstruktur entsprechen, was verwirrend sein kann.\n"
+"Im Baummodus werden diese Elemente möglicherweise an Positionen angezeigt, "
+"die nicht der tatsächlichen Ordnerstruktur entsprechen, was verwirrend sein "
+"kann.\n"
 "In den Flachmodus wechseln?"
 
 #. IDS_ELAPSED_TIME
@@ -7885,7 +7328,6 @@ msgstr "Ausführungszeit: %ld ms"
 
 #. IDS_STATUS_SELITEM1
 #: Merge.rc:5233
-#, c-format
 msgid "1 item selected"
 msgstr "1 Objekt ausgewählt"
 
@@ -7897,7 +7339,6 @@ msgstr "%1 Objekte ausgewählt"
 
 #. IDS_COLDESC_FILENAME
 #: Merge.rc:5240
-#, c-format
 msgid "Filename or folder name."
 msgstr "Datei- oder Ordnername."
 
@@ -7918,7 +7359,6 @@ msgstr "Dateiname oder Ordnername auf der rechten Seite."
 
 #. IDS_COLDESC_DIR
 #: Merge.rc:5244
-#, c-format
 msgid "Subfolder name when subfolders are included."
 msgstr "Unterordnername, wenn Unterordner vorhanden sind."
 
@@ -7939,31 +7379,26 @@ msgstr "Ordnerpfad im rechten Fensterbereich."
 
 #. IDS_COLDESC_RESULT
 #: Merge.rc:5248
-#, c-format
 msgid "Comparison result, long form."
 msgstr "Vergleichsergebnis, langes Format."
 
 #. IDS_COLDESC_LTIMEM
 #: Merge.rc:5253
-#, c-format
 msgid "Left side modification date."
 msgstr "Linkes Änderungsdatum."
 
 #. IDS_COLDESC_RTIMEM
 #: Merge.rc:5254
-#, c-format
 msgid "Right side modification date."
 msgstr "Rechtes Änderungsdatum."
 
 #. IDS_COLDESC_MTIMEM
 #: Merge.rc:5255
-#, c-format
 msgid "Middle side modification date."
 msgstr "Mittleres Änderungsdatum."
 
 #. IDS_COLDESC_EXTENSION
 #: Merge.rc:5256
-#, c-format
 msgid "File's extension."
 msgstr "Dateierweiterung."
 
@@ -7984,61 +7419,51 @@ msgstr "Dateiendung im rechten Fensterbereich."
 
 #. IDS_COLDESC_LSIZE
 #: Merge.rc:5260
-#, c-format
 msgid "Left file size in bytes."
 msgstr "Linke Dateigröße in Byte."
 
 #. IDS_COLDESC_RSIZE
 #: Merge.rc:5261
-#, c-format
 msgid "Right file size in bytes."
 msgstr "Rechte Dateigröße in Byte."
 
 #. IDS_COLDESC_MSIZE
 #: Merge.rc:5262
-#, c-format
 msgid "Middle file size in bytes."
 msgstr "Mittlere Dateigröße in Byte."
 
 #. IDS_COLDESC_LSIZE_SHORT
 #: Merge.rc:5263
-#, c-format
 msgid "Left file size abbreviated."
 msgstr "Linke Dateigröße gekürzt."
 
 #. IDS_COLDESC_RSIZE_SHORT
 #: Merge.rc:5264
-#, c-format
 msgid "Right file size abbreviated."
 msgstr "Rechte Dateigröße gekürzt."
 
 #. IDS_COLDESC_MSIZE_SHORT
 #: Merge.rc:5265
-#, c-format
 msgid "Middle file size abbreviated."
 msgstr "Mittlere Dateigröße gekürzt."
 
 #. IDS_COLDESC_LTIMEC
 #: Merge.rc:5271
-#, c-format
 msgid "Left side creation time."
 msgstr "Linkes Erstellungsdatum."
 
 #. IDS_COLDESC_RTIMEC
 #: Merge.rc:5272
-#, c-format
 msgid "Right side creation time."
 msgstr "Rechtes Erstellungsdatum."
 
 #. IDS_COLDESC_MTIMEC
 #: Merge.rc:5273
-#, c-format
 msgid "Middle side creation time."
 msgstr "Mittleres Erstellungsdatum."
 
 #. IDS_COLDESC_NEWER
 #: Merge.rc:5274
-#, c-format
 msgid "Tells which side has newer modification date."
 msgstr "Zeigt, welche Seite ein neueres Änderungsdatum hat."
 
@@ -8059,25 +7484,21 @@ msgstr "Mittlere Dateiversion, nur für einige Dateitypen."
 
 #. IDS_COLDESC_RESULT_ABBR
 #: Merge.rc:5282
-#, c-format
 msgid "Short comparison result."
 msgstr "Vergleichsergebnis, kurzes Format."
 
 #. IDS_COLDESC_LATTRIBUTES
 #: Merge.rc:5283
-#, c-format
 msgid "Left side attributes."
 msgstr "Linke Attribute."
 
 #. IDS_COLDESC_RATTRIBUTES
 #: Merge.rc:5284
-#, c-format
 msgid "Right side attributes."
 msgstr "Rechte Attribute."
 
 #. IDS_COLDESC_MATTRIBUTES
 #: Merge.rc:5285
-#, c-format
 msgid "Middle side attributes."
 msgstr "Mittlere Attribute."
 
@@ -8098,37 +7519,35 @@ msgstr "Mittlerer Zeilenende-Typ."
 
 #. IDS_COLDESC_LENCODING
 #: Merge.rc:5294
-#, c-format
 msgid "Left side encoding."
 msgstr "Linke Zeichensatzcodierung."
 
 #. IDS_COLDESC_RENCODING
 #: Merge.rc:5295
-#, c-format
 msgid "Right side encoding."
 msgstr "Rechte Zeichensatzcodierung."
 
 #. IDS_COLDESC_MENCODING
 #: Merge.rc:5296
-#, c-format
 msgid "Middle side encoding."
 msgstr "Mittlere Zeichensatzcodierung."
 
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
-#, c-format
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Anzahl der ignorierten Unterschiede in der Datei. Diese Unterschiede werden von WinMerge ignoriert und können nicht gemischt werden."
+msgstr ""
+"Anzahl der ignorierten Unterschiede in der Datei. Diese Unterschiede werden "
+"von WinMerge ignoriert und können nicht gemischt werden."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
-#, c-format
 msgid "Number of differences in file (excluding ignored)."
-msgstr "Anzahl der Unterschiede in der Datei. Die Zahl enthält nicht die ignorierten Unterschiede."
+msgstr ""
+"Anzahl der Unterschiede in der Datei. Die Zahl enthält nicht die ignorierten "
+"Unterschiede."
 
 #. IDS_COLDESC_BINARY
 #: Merge.rc:5299
-#, c-format
 msgid "Shows an asterisk (*) if the file is binary."
 msgstr "Zeigt ein Asterisk (*), wenn die Datei binär ist."
 
@@ -8156,30 +7575,25 @@ msgstr "%1 mit %2 und %3 vergleichen"
 
 #. IDS_REPORT_COMMALIST
 #: Merge.rc:5309
-#, c-format
 msgid "Comma-separated list"
 msgstr "Komma-getrennte Liste"
 
 #. IDS_REPORT_TABLIST
 #: Merge.rc:5310
-#, c-format
 msgid "Tab-separated list"
 msgstr "Tab-getrennte Liste"
 
 #. IDS_REPORT_SIMPLEHTML
 #: Merge.rc:5311
-#, c-format
 msgid "Simple HTML"
 msgstr "Einfaches HTML"
 
 #. IDS_REPORT_SIMPLEXML
 #: Merge.rc:5312
-#, c-format
 msgid "Simple XML"
 msgstr "Einfaches XML"
 
 #: Merge.rc:5314
-#, c-format
 msgid "Report file already exists. Overwrite?"
 msgstr "Der Bericht existiert bereits. Überschreiben?"
 
@@ -8199,7 +7613,6 @@ msgstr "Das Kopieren in die Zwischenablage ist fehlgeschlagen."
 
 #. IDS_REPORT_SUCCESS
 #: Merge.rc:5322
-#, c-format
 msgid "Report created successfully."
 msgstr "Der Bericht wurde erfolgreich geschrieben."
 
@@ -8210,13 +7623,11 @@ msgstr "In dieser Zeile kann kein Synchronisationspunkt hinzugefügt werden."
 
 #. IDS_FILE_TO_ITSELF
 #: Merge.rc:5334
-#, c-format
 msgid "Same file is opened in both panes."
 msgstr "In beiden Bereichen ist die gleiche Datei geöffnet."
 
 #. IDS_FILESSAME
 #: Merge.rc:5335
-#, c-format
 msgid "Selected files are identical."
 msgstr "Die ausgewählten Dateien sind identisch."
 
@@ -8226,7 +7637,8 @@ msgid ""
 "Selected files are identical (with current settings).\r\n"
 "Checking binary identity..."
 msgstr ""
-"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen).\r\n"
+"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen)."
+"\r\n"
 "Die binäre Übereinstimmung wird geprüft..."
 
 #. IDS_FILESSAME_BINERROR
@@ -8235,7 +7647,8 @@ msgid ""
 "Selected files are identical (with current settings).\r\n"
 "But binary comparison failed."
 msgstr ""
-"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen).\r\n"
+"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen)."
+"\r\n"
 "Binärvergleich fehlgeschlagen."
 
 #. IDS_FILESSAME_BINSAME
@@ -8249,20 +7662,21 @@ msgid ""
 "Selected files are identical (with current settings).\r\n"
 "But differ at the binary level."
 msgstr ""
-"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen).\r\n"
+"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen)."
+"\r\n"
 "Unterscheiden sich jedoch auf binärer Ebene."
 
 #. IDS_FILEERROR
 #: Merge.rc:5340
-#, c-format
 msgid "An error occurred while comparing files."
 msgstr "Beim Vergleichen der Dateien ist ein Fehler aufgetreten."
 
 #. IDS_TEMP_FILEERROR
 #: Merge.rc:5341
-#, c-format
 msgid "Could not create temporary files. Check your temporary path settings."
-msgstr "Temporäre Dateien konnten nicht erzeugt werden. Überprüfen Sie Ihre Einstellungen für temporäre Dateien."
+msgstr ""
+"Temporäre Dateien konnten nicht erzeugt werden. Überprüfen Sie Ihre "
+"Einstellungen für temporäre Dateien."
 
 #. IDS_SUGGEST_IGNOREEOL
 #: Merge.rc:5342
@@ -8271,23 +7685,25 @@ msgid ""
 "\n"
 "Treat all EOL as equivalent?\n"
 "\n"
-"Set 'Ignore EOL differences (Windows/Unix/Mac)' in Compare section of Options."
+"Set 'Ignore EOL differences (Windows/Unix/Mac)' in Compare section of "
+"Options."
 msgstr ""
 "Die Dateien haben ein unterschiedliches Zeilenumbruchformat.\n"
 "\n"
-"Möchten Sie alle Zeilenumbrüche für diesen Vergleich als gleichwertig behandeln?\n"
+"Möchten Sie alle Zeilenumbrüche für diesen Vergleich als gleichwertig "
+"behandeln?\n"
 "\n"
-"Hinweis: Wenn Sie immer alle Zeilenumbruchformate als gleichwertig behandeln wollen, aktivieren Sie die Option 'Zeilenumbruchunterschiede (Windows/Unix/Mac) ignorieren' unter Einstellungen/Vergleichen/Allgemein."
+"Hinweis: Wenn Sie immer alle Zeilenumbruchformate als gleichwertig behandeln "
+"wollen, aktivieren Sie die Option 'Zeilenumbruchunterschiede (Windows/Unix/"
+"Mac) ignorieren' unter Einstellungen/Vergleichen/Allgemein."
 
 #. IDS_INVALID_DIRECTORY
 #: Merge.rc:5343
-#, c-format
 msgid "Selected folder is invalid."
 msgstr "Der ausgewählte Ordner ist ungültig."
 
 #. IDS_CANNOT_OPEN_BINARYFILE
 #: Merge.rc:5344
-#, c-format
 msgid "Cannot open a binary file in Editor."
 msgstr "Kann keine Binärdatei im Editor öffnen."
 
@@ -8299,7 +7715,8 @@ msgid ""
 "%1\n"
 "on the other side and open?"
 msgstr ""
-"Der Ordner existiert nur auf der anderen Seite und kann nicht geöffnet werden.\n"
+"Der Ordner existiert nur auf der anderen Seite und kann nicht geöffnet "
+"werden.\n"
 "\n"
 "Möchten Sie einen passenden Ordner:\n"
 "%1\n"
@@ -8312,25 +7729,21 @@ msgstr "Wollen Sie wirklich alle Unterschiede in die andere Datei kopieren?"
 
 #. IDS_MOVE_TO_NEXTFILE
 #: Merge.rc:5351
-#, c-format
 msgid "Move to next file?"
 msgstr "Möchten Sie zur nächsten Datei wechseln?"
 
 #. IDS_MOVE_TO_PREVFILE
 #: Merge.rc:5352
-#, c-format
 msgid "Move to previous file?"
 msgstr "Möchten Sie zur vorherigen Datei wechseln?"
 
 #. IDS_MOVE_TO_NEXTPAGE
 #: Merge.rc:5353
-#, c-format
 msgid "Move to next page?"
 msgstr "Möchten Sie zur nächsten Seite wechseln?"
 
 #. IDS_MOVE_TO_PREVPAGE
 #: Merge.rc:5354
-#, c-format
 msgid "Move to previous page?"
 msgstr "Möchten Sie zur vorherigen Seite wechseln?"
 
@@ -8348,42 +7761,39 @@ msgstr "Möchten Sie zur letzten Datei wechseln?"
 #, c-format
 msgid ""
 "Different codepages: left (cp%d), right (cp%d).\n"
-"Display in codepage (better display) or default Windows codepage (safer merging)?\n"
+"Display in codepage (better display) or default Windows codepage (safer "
+"merging)?\n"
 "(Recommended: default Windows codepage)"
 msgstr ""
 "Verschiedene Codeseiten in linker (cp%d) und rechter (cp%d) Datei gefunden.\n"
-"Die Anzeige jeder Datei in ihrer Codeseite verbessert die Anzeige, das Zusammenführen/Kopieren ist jedoch gefährlich.\n"
-"Möchten Sie beide Dateien mit der Standard-Windows-Codeseite behandeln (empfohlen)?"
+"Die Anzeige jeder Datei in ihrer Codeseite verbessert die Anzeige, das "
+"Zusammenführen/Kopieren ist jedoch gefährlich.\n"
+"Möchten Sie beide Dateien mit der Standard-Windows-Codeseite behandeln "
+"(empfohlen)?"
 
 #: Merge.rc:5365
-#, c-format
 msgid "Information lost due to encoding errors: both files"
 msgstr "Informationsverlust wegen Codierungsfehlern: Beide Dateien"
 
 #: Merge.rc:5367
-#, c-format
 msgid "Information lost due to encoding errors: first file"
 msgstr "Informationsverlust wegen Codierungsfehlern: Erste Datei"
 
 #: Merge.rc:5369
-#, c-format
 msgid "Information lost due to encoding errors: second file"
 msgstr "Informationsverlust wegen Codierungsfehlern: Zweite Datei"
 
 #: Merge.rc:5371
-#, c-format
 msgid "Information lost due to encoding errors: third file"
 msgstr "Informationsverlust wegen Codierungsfehlern: Dritte Datei"
 
 #. IDS_LINEDIFF_NODIFF
 #: Merge.rc:5377
-#, c-format
 msgid "No difference"
 msgstr "Kein Unterschied"
 
 #. IDS_LINEDIFF_NODIFF_CAPTION
 #: Merge.rc:5378
-#, c-format
 msgid "Line difference"
 msgstr "Zeilenunterschied"
 
@@ -8402,7 +7812,9 @@ msgstr "Kann \"%s\" nicht finden."
 #. IDS_MERGE_MODE
 #: Merge.rc:5391
 msgid "Entering Merge Mode. Press F9 to turn off."
-msgstr "Sie wechseln jetzt in den Merge-Modus. Wenn Sie den Merge-Modus deaktivieren möchten, betätigen Sie die Taste F9."
+msgstr ""
+"Sie wechseln jetzt in den Merge-Modus. Wenn Sie den Merge-Modus deaktivieren "
+"möchten, betätigen Sie die Taste F9."
 
 #. IDS_AUTO_MERGE
 #: Merge.rc:5397
@@ -8455,25 +7867,21 @@ msgstr "Die Änderungen des Zeilenendes sind widersprüchlich."
 
 #. IDS_LOCBAR_CAPTION
 #: Merge.rc:5409
-#, c-format
 msgid "Location Pane"
 msgstr "Positionsleiste"
 
 #. IDS_DIFFBAR_CAPTION
 #: Merge.rc:5410
-#, c-format
 msgid "Diff Pane"
 msgstr "Unterschiedsleiste"
 
 #. IDS_DIFF_SUCCEEDED
 #: Merge.rc:5417
-#, c-format
 msgid "Patch file written."
 msgstr "Die Patchdatei wurde erfolgreich geschrieben."
 
 #. IDS_DIFF_FILEOVERWRITE
 #: Merge.rc:5418
-#, c-format
 msgid "Patch file already exists. Overwrite?"
 msgstr "Die Patchdatei existiert bereits. Überschreiben?"
 
@@ -8485,19 +7893,16 @@ msgstr "[%1 Dateien ausgewählt]"
 
 #. IDS_DIFF_NORMAL
 #: Merge.rc:5420
-#, c-format
 msgid "Normal"
 msgstr "Normal"
 
 #. IDS_DIFF_CONTEXT
 #: Merge.rc:5421
-#, c-format
 msgid "Context"
 msgstr "Kontext"
 
 #. IDS_DIFF_UNIFIED
 #: Merge.rc:5422
-#, c-format
 msgid "Unified"
 msgstr "Einheitlich"
 
@@ -8519,13 +7924,11 @@ msgid "Specify an output file."
 msgstr "Geben Sie eine Ausgabedatei an."
 
 #: Merge.rc:5428
-#, c-format
 msgid "Cannot create patch from binary files."
 msgstr "Kann keine Patchdatei von Binärdateien erzeugen."
 
 #. IDS_SAVEFILES_FORPATCH
 #: Merge.rc:5429
-#, c-format
 msgid ""
 "Save all files first.\n"
 "\n"
@@ -8533,11 +7936,11 @@ msgid ""
 msgstr ""
 "Bitte speichern Sie zuerst alle Dateien.\n"
 "\n"
-"Das Erzeugen eines Patches erfordert, dass keine ungespeicherten Änderungen in den Dateien existieren."
+"Das Erzeugen eines Patches erfordert, dass keine ungespeicherten Änderungen "
+"in den Dateien existieren."
 
 #. IDS_FOLDER_NOTEXIST
 #: Merge.rc:5430
-#, c-format
 msgid "Folder does not exist."
 msgstr "Der Ordner existiert nicht."
 
@@ -8570,48 +7973,43 @@ msgid ""
 "See manual for archive support."
 msgstr ""
 "Die Archivunterstützung ist nicht aktiviert.\n"
-"Nicht alle erforderlichen Komponenten (7-Zip und/oder Merge7z*.dll) für die Archivunterstützung können gefunden werden.\n"
-"Entnehmen Sie dem Handbuch mehr Informationen über die Archivunterstützung und wie sie aktiviert wird."
+"Nicht alle erforderlichen Komponenten (7-Zip und/oder Merge7z*.dll) für die "
+"Archivunterstützung können gefunden werden.\n"
+"Entnehmen Sie dem Handbuch mehr Informationen über die Archivunterstützung "
+"und wie sie aktiviert wird."
 
 #. IDS_OPT_EXPORT_CAPTION
 #: Merge.rc:5444
-#, c-format
 msgid "Select file for export"
 msgstr "Datei zum Exportieren auswählen"
 
 #. IDS_OPT_IMPORT_CAPTION
 #: Merge.rc:5445
-#, c-format
 msgid "Select file for import"
 msgstr "Datei zum Importieren auswählen"
 
 #. IDS_OPT_IMPORT_DONE
 #: Merge.rc:5446
-#, c-format
 msgid "Options imported from file."
 msgstr "Einstellungen aus der Datei importiert."
 
 #. IDS_OPT_EXPORT_DONE
 #: Merge.rc:5447
-#, c-format
 msgid "Options exported to file."
 msgstr "Einstellungen in die Datei exportiert."
 
 #. IDS_OPT_IMPORT_ERR
 #: Merge.rc:5448
-#, c-format
 msgid "Failed to import options from file."
 msgstr "Konnte die Einstellungen nicht aus der Datei importieren."
 
 #. IDS_OPT_EXPORT_ERR
 #: Merge.rc:5449
-#, c-format
 msgid "Failed to write options to file."
 msgstr "Konnte die Einstellungen nicht in die Datei exportieren."
 
 #. IDS_CLOSEALL_WINDOWS
 #: Merge.rc:5450
-#, c-format
 msgid ""
 "Close multiple compare windows?\n"
 "\n"
@@ -8640,19 +8038,16 @@ msgstr "Neues Muster"
 
 #. IDS_PLUGINSLIST_TYPE
 #: Merge.rc:5472
-#, c-format
 msgid "Type"
 msgstr "Typ"
 
 #. IDS_PLUGINS_TYPE_EDITSCRIPT
 #: Merge.rc:5476
-#, c-format
 msgid "Editor script"
 msgstr "Editor-Skript"
 
 #. ID_SELECTLINEDIFF
 #: Merge.rc:5482
-#, c-format
 msgid ""
 "\n"
 "Difference in Current Line (F4)"
@@ -8662,7 +8057,6 @@ msgstr ""
 
 #. ID_OPTIONS
 #: Merge.rc:5483
-#, c-format
 msgid ""
 "\n"
 "Options"
@@ -8672,7 +8066,6 @@ msgstr ""
 
 #. ID_REFRESH
 #: Merge.rc:5484
-#, c-format
 msgid ""
 "\n"
 "Refresh (F5)"
@@ -8682,7 +8075,6 @@ msgstr ""
 
 #. ID_PREVDIFF
 #: Merge.rc:5490
-#, c-format
 msgid ""
 "\n"
 "Previous Difference (Alt+Up)"
@@ -8692,7 +8084,6 @@ msgstr ""
 
 #. ID_NEXTDIFF
 #: Merge.rc:5491
-#, c-format
 msgid ""
 "\n"
 "Next Difference (Alt+Down)"
@@ -8702,7 +8093,6 @@ msgstr ""
 
 #. ID_PREVCONFLICT
 #: Merge.rc:5492
-#, c-format
 msgid ""
 "\n"
 "Previous Conflict (Alt+Shift+Up)"
@@ -8712,7 +8102,6 @@ msgstr ""
 
 #. ID_NEXTCONFLICT
 #: Merge.rc:5493
-#, c-format
 msgid ""
 "\n"
 "Next Conflict (Alt+Shift+Down)"
@@ -8722,7 +8111,6 @@ msgstr ""
 
 #. ID_FIRSTDIFF
 #: Merge.rc:5498
-#, c-format
 msgid ""
 "\n"
 "First Difference (Alt+Home)"
@@ -8732,7 +8120,6 @@ msgstr ""
 
 #. ID_CURDIFF
 #: Merge.rc:5499
-#, c-format
 msgid ""
 "\n"
 "Current Difference (Alt+Enter)"
@@ -8742,7 +8129,6 @@ msgstr ""
 
 #. ID_LASTDIFF
 #: Merge.rc:5500
-#, c-format
 msgid ""
 "\n"
 "Last Difference (Alt+End)"
@@ -8806,7 +8192,6 @@ msgstr ""
 
 #. ID_AUTO_MERGE
 #: Merge.rc:5507
-#, c-format
 msgid ""
 "\n"
 "Auto Merge (Ctrl+Alt+M)"
@@ -8858,7 +8243,8 @@ msgid ""
 "\n"
 "Abandon the merge and close without saving the result?"
 msgstr ""
-"Die Zusammenführung ist noch nicht abgeschlossen: %1 Unterschied(e) wurden noch nicht behoben.\n"
+"Die Zusammenführung ist noch nicht abgeschlossen: %1 Unterschied(e) wurden "
+"noch nicht behoben.\n"
 "\n"
 "Die Zusammenführung abbrechen und ohne Speichern des Ergebnisses schließen?"
 
@@ -8893,20 +8279,29 @@ msgstr ""
 msgid ""
 "There are still %1 unresolved difference(s) in the merge result.\n"
 "\n"
-"Unresolved conflicts are saved as conflict sections (<<<<<<<), which preserve all versions and can be resolved later in any editor; other unresolved differences are saved with their automatic merge content.\n"
+"Unresolved conflicts are saved as conflict sections (<<<<<<<), which "
+"preserve all versions and can be resolved later in any editor; other "
+"unresolved differences are saved with their automatic merge content.\n"
 "\n"
 "Save the result anyway?"
 msgstr ""
 "Im Zusammenführungsergebnis sind noch %1 ungelöste Unterschiede vorhanden.\n"
 "\n"
-"Ungelöste Konflikte werden als Konfliktabschnitte (<<<<<<<) gespeichert, in denen alle Versionen erhalten bleiben und die später in einem beliebigen Editor gelöst werden können; andere ungelöste Unterschiede werden mit ihrem automatisch zusammengeführten Inhalt gespeichert.\n"
+"Ungelöste Konflikte werden als Konfliktabschnitte (<<<<<<<) gespeichert, in "
+"denen alle Versionen erhalten bleiben und die später in einem beliebigen "
+"Editor gelöst werden können; andere ungelöste Unterschiede werden mit ihrem "
+"automatisch zusammengeführten Inhalt gespeichert.\n"
 "\n"
 "Möchten Sie das Ergebnis trotzdem speichern?"
 
 #. IDS_MERGE_RESULT_OPTIONS_CHANGED
 #: Merge.rc:5520
-msgid "Comparison settings changed. They will take effect after the merge session ends."
-msgstr "Die Vergleichseinstellungen wurden geändert. Sie werden nach Beendigung der Zusammenführungssitzung wirksam."
+msgid ""
+"Comparison settings changed. They will take effect after the merge session "
+"ends."
+msgstr ""
+"Die Vergleichseinstellungen wurden geändert. Sie werden nach Beendigung der "
+"Zusammenführungssitzung wirksam."
 
 #. IDS_MERGE_RESULT_CONFLICT_WHITESPACE
 #: Merge.rc:5521
@@ -8953,17 +8348,17 @@ msgstr "Konflikte: %1, ungelöst: %2 (%3 bestehen nur aus Leerzeichen)"
 #. IDS_UNPACK_AUTO
 #: Merge.rc:5534
 msgid "Adapted unpacker applied to both files (one needs extension)."
-msgstr "Der passende Entpacker wird auf beide Dateien angewendet. Nur eine Datei benötigt die Erweiterung."
+msgstr ""
+"Der passende Entpacker wird auf beide Dateien angewendet. Nur eine Datei "
+"benötigt die Erweiterung."
 
 #. IDS_NO_PREDIFFER
 #: Merge.rc:5535
-#, c-format
 msgid "No Prediffer (Normal)"
 msgstr "Kein Prediffer (normal)"
 
 #. IDS_SUGGESTED_PLUGINS
 #: Merge.rc:5536
-#, c-format
 msgid "Suggested Plugins"
 msgstr "Vorgeschlagene Plugins"
 
@@ -8985,13 +8380,11 @@ msgstr " - Alle Rechte vorbehalten."
 
 #. IDS_TITLE_PLUGINS_SETTINGS
 #: Merge.rc:5550
-#, c-format
 msgid "Plugin Settings"
 msgstr "Plugin-Einstellungen"
 
 #. IDS_NO_SCT_SCRIPTS
 #: Merge.rc:5552
-#, c-format
 msgid "WSH not found - .sct scripts disabled"
 msgstr "WSH nicht gefunden - SCT-Skripte deaktiviert"
 
@@ -9014,31 +8407,26 @@ msgstr "Deaktiviert"
 
 #. IDS_AUTOCOMPLETE_FILE_SYS
 #: Merge.rc:5573
-#, c-format
 msgid "From file system"
 msgstr "Vom Dateisystem"
 
 #. IDS_AUTOCOMPLETE_MRU
 #: Merge.rc:5574
-#, c-format
 msgid "From Most Recently Used list"
 msgstr "Von MRU-Liste"
 
 #. IDS_COLORSCHEME_PLAIN
 #: Merge.rc:5580
-#, c-format
 msgid "No Highlighting"
 msgstr "Keine Hervorhebung"
 
 #. IDS_COLORSCHEME_PO
 #: Merge.rc:5615
-#, c-format
 msgid "Portable Object"
 msgstr "Portable Object"
 
 #. IDS_COLORSCHEME_RSRC
 #: Merge.rc:5620
-#, c-format
 msgid "Resources"
 msgstr "Ressourcen"
 
@@ -9049,7 +8437,6 @@ msgstr "Rich Text Format"
 
 #. IDS_COLORSCHEME_SH
 #: Merge.rc:5625
-#, c-format
 msgid "Shell"
 msgstr "Shell"
 
@@ -9070,25 +8457,21 @@ msgstr "Nur Text"
 
 #. IDS_CLOSE_LEFT_TABS
 #: Merge.rc:5653
-#, c-format
 msgid "Close &Left Tabs"
 msgstr "Tabs &links vom aktuellen Tab schließen"
 
 #. IDS_CLOSE_RIGHT_TABS
 #: Merge.rc:5654
-#, c-format
 msgid "Close R&ight Tabs"
 msgstr "Tabs &rechts vom aktuellen Tab schließen"
 
 #. IDS_CLOSE_OTHER_TABS
 #: Merge.rc:5655
-#, c-format
 msgid "Close &Other Tabs"
 msgstr "&Alle anderen Tabs schließen"
 
 #. IDS_TABBAR_AUTO_MAXWIDTH
 #: Merge.rc:5656
-#, c-format
 msgid "Enable &Auto Max Width"
 msgstr "Automatisch maximale Breite aktivieren"
 
@@ -9109,6 +8492,7 @@ msgstr "Text umbrechen"
 
 #. IDS_NOTINSTALLED
 #: Merge.rc:5681
+#, c-format
 msgid "%1 is not installed."
 msgstr "%1 ist nicht installiert."
 
@@ -9120,13 +8504,11 @@ msgstr "%1 existiert nicht. Möchten Sie sie anlegen?"
 
 #. IDS_CREATE_FOLDER_ERROR
 #: Merge.rc:5687
-#, c-format
 msgid "Failed to create folder."
 msgstr "Ordner erstellen ist fehlgeschlagen."
 
 #. IDC_EXT_EDITOR_PATH
 #: Merge.rc:5692
-#, c-format
 msgid ""
 "Parameters:\n"
 "$file: Current file path\n"
@@ -9429,7 +8811,6 @@ msgstr "Deaktiviert"
 
 #. IDS_SINGLEINSTANCE_STR1
 #: Merge.rc:5779
-#, c-format
 msgid "Allow only one instance to run"
 msgstr "Nur eine Instanz zulassen"
 
@@ -9515,7 +8896,9 @@ msgstr "'%1' ist kein Prediffer-Plugin"
 #: Merge.rc:5808
 #, c-format
 msgid "Error prediffing '%1' with '%2'. Prediffing disabled."
-msgstr "Beim Prediffing der Datei '%1' mit dem Plugin '%2' ist ein Fehler aufgetreten. Das Prediffing wird nicht mehr angewendet."
+msgstr ""
+"Beim Prediffing der Datei '%1' mit dem Plugin '%2' ist ein Fehler "
+"aufgetreten. Das Prediffing wird nicht mehr angewendet."
 
 #. IDS_PLUGIN_CIRCULAR_REFERENCE
 #: Merge.rc:5809
@@ -9633,7 +9016,8 @@ msgid ""
 "Enable: Windows logo key + V, then Turn on."
 msgstr ""
 "Der Zwischenablageverlauf ist deaktiviert.\r\n"
-"Um den Zwischenablageverlauf zu aktivieren, betätigen Sie 'Windows+V' und klicken dann auf die Schaltfläche 'Einschalten'."
+"Um den Zwischenablageverlauf zu aktivieren, betätigen Sie 'Windows+V' und "
+"klicken dann auf die Schaltfläche 'Einschalten'."
 
 #: Merge.rc:5846
 msgid "This system does not support clipboard history."
@@ -9641,12 +9025,15 @@ msgstr "Dieses System unterstützt keinen Zwischenablageverlauf."
 
 #: Merge.rc:5848
 msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "Die 32-Bit-Version von WinMerge unterstützt den Zwischenablagevergleich nicht"
+msgstr ""
+"Die 32-Bit-Version von WinMerge unterstützt den Zwischenablagevergleich nicht"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5853
 msgid "WebView2 runtime not installed. Download it?"
-msgstr "WebView2-Laufzeitumgebung ist nicht installiert. Möchten Sie sie herunterladen?"
+msgstr ""
+"WebView2-Laufzeitumgebung ist nicht installiert. Möchten Sie sie "
+"herunterladen?"
 
 #. IDS_JUMPLIST_NEW_TEXT_COMPARE
 #: Merge.rc:5858
@@ -10077,7 +9464,9 @@ msgstr "z. B. %1"
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5979
 msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "WinMerge hat einen vorherigen Absturz festgestellt. Bitte melden Sie ihn, wenn möglich."
+msgstr ""
+"WinMerge hat einen vorherigen Absturz festgestellt. Bitte melden Sie ihn, "
+"wenn möglich."
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:5984
@@ -10162,7 +9551,8 @@ msgstr "Zeilen kopieren: Bereich %d nach %d (vline %d-%d)"
 #: Merge.rc:6007
 #, c-format
 msgid "Copy inline diffs: pane %d to %d (hunk %d, wdiff %d-%d)"
-msgstr "Inline-Unterschiede kopieren: Bereich %d nach %d (Block %d, wdiff %d-%d)"
+msgstr ""
+"Inline-Unterschiede kopieren: Bereich %d nach %d (Block %d, wdiff %d-%d)"
 
 #. IDS_LOG_COPY_CHARS
 #: Merge.rc:6008
@@ -10495,7 +9885,8 @@ msgid ""
 msgstr ""
 "Filterbefehl anwenden. \r\n"
 "Verwendung: ExecFilterCommand COMMAND\r\n"
-"  COMMAND - auszuführender Befehl. %1 im Befehl wird durch den Dateinamen ersetzt."
+"  COMMAND - auszuführender Befehl. %1 im Befehl wird durch den Dateinamen "
+"ersetzt."
 
 #: Strings.rc:127
 msgid ""
@@ -10580,7 +9971,8 @@ msgid ""
 "Arguments: jq filter/command line options."
 msgstr ""
 "JSON-Prettier mit jq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq "
+"übergeben werden."
 
 #: Strings.rc:142
 msgid ""
@@ -10596,7 +9988,8 @@ msgid ""
 "Arguments: yq filter/command line options."
 msgstr ""
 "YAML-Prettier mit yq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq "
+"übergeben werden."
 
 #: Strings.rc:146
 msgid ""
@@ -10628,7 +10021,8 @@ msgid ""
 "Arguments: plantuml.jar command line options."
 msgstr ""
 "PlantUML-Vorschau. \r\n"
-"Argumente: Befehlszeilenoptionen, die an den Befehl plantuml.jar übergeben werden."
+"Argumente: Befehlszeilenoptionen, die an den Befehl plantuml.jar übergeben "
+"werden."
 
 #: Strings.rc:154
 msgid ""
@@ -10636,7 +10030,8 @@ msgid ""
 "Arguments: SQL statement/q command line options."
 msgstr ""
 "CSV-Querier mit q-Befehl. \r\n"
-"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q übergeben werden."
+"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q "
+"übergeben werden."
 
 #: Strings.rc:156
 msgid ""
@@ -10644,7 +10039,8 @@ msgid ""
 "Arguments: SQL statement/q command line options."
 msgstr ""
 "TSV-Querier mit q-Befehl. \r\n"
-"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q übergeben werden."
+"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q "
+"übergeben werden."
 
 #: Strings.rc:158
 msgid ""
@@ -10652,7 +10048,8 @@ msgid ""
 "Arguments: jq filter/command line options."
 msgstr ""
 "JSON-Querier mit jq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq "
+"übergeben werden."
 
 #: Strings.rc:164
 msgid ""
@@ -10660,7 +10057,8 @@ msgid ""
 "Arguments: yq filter/command line options."
 msgstr ""
 "YAML-Querier mit yq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq "
+"übergeben werden."
 
 #: Strings.rc:166
 msgid ""
@@ -10708,7 +10106,8 @@ msgid ""
 "Arguments: tika-app.jar command line options."
 msgstr ""
 "Allgemeiner Inhaltsextraktor mit Apache Tika. \r\n"
-"Argumente: Befehlszeilenoptionen, die an die Datei tika-app.jar übergeben werden."
+"Argumente: Befehlszeilenoptionen, die an die Datei tika-app.jar übergeben "
+"werden."
 
 #. IDS_PLUGIN_DESCRIPTION41
 #: Strings.rc:177
@@ -10737,19 +10136,27 @@ msgstr "Textinhalt von Word-Dateien anzeigen"
 
 #: Strings.rc:183
 msgid "Ignore columns - list from plugin name/argument"
-msgstr "Einige Spalten ignorieren - Liste der ignorierten Spalten aus dem Plugin-Namen oder -Argument"
+msgstr ""
+"Einige Spalten ignorieren - Liste der ignorierten Spalten aus dem Plugin-"
+"Namen oder -Argument"
 
 #: Strings.rc:185
 msgid "Ignore C, C++, PHP, and JavaScript comments (//... and /* ... */)."
-msgstr "Kommentare (//... und /* ... */) in Dateien in C, C++, PHP und JavaScript ignorieren."
+msgstr ""
+"Kommentare (//... und /* ... */) in Dateien in C, C++, PHP und JavaScript "
+"ignorieren."
 
 #: Strings.rc:187
 msgid "Ignore fields - list from plugin name/argument"
-msgstr "Einige Felder ignorieren - Liste der ignorierten Felder aus dem Plugin-Namen oder -Argument"
+msgstr ""
+"Einige Felder ignorieren - Liste der ignorierten Felder aus dem Plugin-Namen "
+"oder -Argument"
 
 #: Strings.rc:189
 msgid "Ignore leading line numbers (e.g., NC, BASIC)."
-msgstr "Führende Zeilennummern in Textdateien ignorieren (z. B. NC- und BASIC-Dateien)."
+msgstr ""
+"Führende Zeilennummern in Textdateien ignorieren (z. B. NC- und BASIC-"
+"Dateien)."
 
 #. IDS_PLUGIN_DESCRIPTION50
 #: Strings.rc:190
@@ -10799,7 +10206,9 @@ msgstr ""
 #. IDS_PLUGIN_DESCRIPTION57
 #: Strings.rc:203
 msgid "Unescape and display escaped Java properties files."
-msgstr "Escape-Sequenzen in Java-Properties-Dateien auflösen und die Inhalte anzeigen."
+msgstr ""
+"Escape-Sequenzen in Java-Properties-Dateien auflösen und die Inhalte "
+"anzeigen."
 
 #. IDS_PLUGIN_DESCRIPTION58
 #: Strings.rc:204
@@ -10818,7 +10227,8 @@ msgid ""
 "Arguments: cliphcat command line options."
 msgstr ""
 "Zwischenablage-URL-Scheme-Handler mit cliphcat. \r\n"
-"Argumente: Befehlszeilenoptionen, die an den Befehl cliphcat übergeben werden."
+"Argumente: Befehlszeilenoptionen, die an den Befehl cliphcat übergeben "
+"werden."
 
 #: Strings.rc:212
 msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
@@ -10883,7 +10293,8 @@ msgid ""
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
 msgstr ""
 "Makros können nicht abgerufen werden.\r\n"
-"Aktivieren Sie 'Zugriff auf Visual Basic-Projekt vertrauen' in MS Office Macro Security."
+"Aktivieren Sie 'Zugriff auf Visual Basic-Projekt vertrauen' in MS Office "
+"Macro Security."
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:228
@@ -11004,7 +10415,9 @@ msgstr ""
 #: Strings.rc:304
 #, c-format
 msgid "Enter filename for patch '%1'"
-msgstr "Geben Sie den Namen der Datei ein, auf die der Patch '%1' angewendet werden soll"
+msgstr ""
+"Geben Sie den Namen der Datei ein, auf die der Patch '%1' angewendet werden "
+"soll"
 
 #. IDS_PLUGIN_APPLYPATCH_STR2
 #: Strings.rc:305
@@ -11019,7 +10432,9 @@ msgstr "Geben Sie die Befehlszeilenargumente für den Patch-Befehl ein"
 #: Strings.rc:309
 #, c-format
 msgid "Enter folder name for patch '%1'"
-msgstr "Geben Sie den Namen des Ordners ein, auf den der Patch '%1' angewendet werden soll"
+msgstr ""
+"Geben Sie den Namen des Ordners ein, auf den der Patch '%1' angewendet "
+"werden soll"
 
 #. IDS_PLUGIN_APPLYPATCH_STR5
 #: Strings.rc:314
@@ -11029,7 +10444,9 @@ msgstr "Ordner '%1' existiert nicht."
 
 #: Strings.rc:316
 msgid "Do not use '-p0' for patch files with absolute paths"
-msgstr "Geben Sie nicht die Befehlszeilenoption '-p0' für die Patchdatei an, die absolute Pfade enthält"
+msgstr ""
+"Geben Sie nicht die Befehlszeilenoption '-p0' für die Patchdatei an, die "
+"absolute Pfade enthält"
 
 #: Strings.rc:322
 msgid "AI.sct WinMerge Plugin Options"
@@ -11043,11 +10460,13 @@ msgstr "Eingabeaufforderung"
 #, c-format
 msgid ""
 "Enter API key.\r\n"
-"- Registration with the selected provider may be required (fees may apply).\r\n"
+"- Registration with the selected provider may be required (fees may apply)."
+"\r\n"
 "- Key stored in env var %1."
 msgstr ""
 "API-Schlüssel eingeben.\r\n"
-"- Eine Registrierung beim ausgewählten Anbieter kann erforderlich sein (es können Gebühren anfallen).\r\n"
+"- Eine Registrierung beim ausgewählten Anbieter kann erforderlich sein (es "
+"können Gebühren anfallen).\r\n"
 "- Der Schlüssel wurde in der Umgebungsvariable %1 gespeichert."
 
 #: Strings.rc:328
@@ -11072,7 +10491,9 @@ msgstr "Modell"
 
 #: Strings.rc:338
 msgid "API key changed. Restart to apply."
-msgstr "Der API-Schlüssel wurde geändert. Bitte starten Sie die Anwendung neu, damit die Änderung wirksam wird."
+msgstr ""
+"Der API-Schlüssel wurde geändert. Bitte starten Sie die Anwendung neu, damit "
+"die Änderung wirksam wird."
 
 #: Strings.rc:340
 msgid "Provider"
@@ -11085,3 +10506,7 @@ msgstr "Basis-URL"
 #: Strings.rc:344
 msgid "(pick a preset to fill in the field above)"
 msgstr "(Wählen Sie eine Voreinstellung, um das obige Feld auszufüllen)"
+
+#: Strings.rc:346
+msgid "Reasoning effort"
+msgstr "Denkaufwand"
