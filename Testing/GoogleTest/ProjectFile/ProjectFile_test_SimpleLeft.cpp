@@ -6,6 +6,7 @@
 
 #include "pch.h"
 #include <gtest/gtest.h>
+#include <tchar.h>
 #include "UnicodeString.h"
 #include "ProjectFile.h"
 
@@ -165,6 +166,31 @@ TEST_F(SimpleLeftTest, GetUnpacker)
 
 	String unpacker = m_pProjectFileItem->GetUnpacker();
 	ASSERT_TRUE(unpacker.empty());
+}
+
+/**
+ * @brief Hidden item names survive a save/load round trip.
+ *
+ * The list is large enough for the parser to split some names into several
+ * characters() calls.
+ */
+TEST_F(SimpleLeftTest, HiddenItemsRoundTrip)
+{
+	const String path = _T("..\\TestData\\HiddenItems.WinMerge");
+	std::vector<String> hiddenItems;
+	for (int i = 0; i < 500; ++i)
+		hiddenItems.push_back(_T("example_file_") + strutils::to_str(i) + _T(".tab"));
+
+	ProjectFile project;
+	project.Items().push_back(ProjectFileItem{});
+	project.Items().back().SetLeft(LeftPath);
+	project.Items().back().SetHiddenItems(hiddenItems);
+	ASSERT_TRUE(project.Save(path));
+
+	ProjectFile loaded;
+	ASSERT_TRUE(loaded.Read(path));
+	_tremove(path.c_str());
+	EXPECT_TRUE(loaded.Items().front().GetHiddenItems() == hiddenItems);
 }
 
 }
