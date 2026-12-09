@@ -105,6 +105,8 @@ BEGIN_MESSAGE_MAP (CEditReplaceDlg, CDialog)
 //{{AFX_MSG_MAP(CEditReplaceDlg)
 ON_CBN_EDITCHANGE (IDC_EDIT_FINDTEXT, OnChangeEditText)
 ON_CBN_SELCHANGE (IDC_EDIT_FINDTEXT, OnChangeSelected)
+ON_BN_CLICKED (IDC_EDIT_SCOPE_SELECTION, OnChangeScope)
+ON_BN_CLICKED (IDC_EDIT_SCOPE_WHOLE_FILE, OnChangeScope)
 ON_BN_CLICKED (IDC_EDIT_REPLACE, OnEditReplace)
 ON_BN_CLICKED (IDC_EDIT_REPLACE_ALL, OnEditReplaceAll)
 ON_BN_CLICKED (IDC_EDIT_SKIP, OnEditSkip)
@@ -149,6 +151,12 @@ void CEditReplaceDlg::OnChangeSelected ()
     m_ctlFindText.SetWindowText(m_sText);
   }
   UpdateControls();
+  m_bFound = false;
+}
+
+void CEditReplaceDlg::OnChangeScope ()
+{
+  UpdateData();
   m_bFound = false;
 }
 

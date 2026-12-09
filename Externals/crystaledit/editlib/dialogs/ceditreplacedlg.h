@@ -102,6 +102,7 @@ protected :
     //{{AFX_MSG(CEditReplaceDlg)
     afx_msg void OnChangeEditText ();
     afx_msg void OnChangeSelected ();
+    afx_msg void OnChangeScope ();
     virtual void OnCancel ();
     virtual BOOL OnInitDialog ();
     afx_msg void OnEditReplace ();
