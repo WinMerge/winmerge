@@ -100,6 +100,8 @@ public:
 	{
 		if (localName == Paths_element_name)
 			m_pProject->push_back(ProjectFileItem{});
+		else if (localName == Hidden_items_element_name)
+			m_bNewHiddenItem = true;
 		m_stack.push(localName);
 	}
 	void endElement(const XMLString& uri, const XMLString& localName, const XMLString& qname)
@@ -246,7 +248,12 @@ public:
 		//This nodes are under Hidden_list_element_name
 		else if (nodename ==  Hidden_items_element_name)
 		{
-			currentItem.m_vSavedHiddenItems.push_back(toTString(token));
+			// The parser may deliver one element's text in several calls
+			if (m_bNewHiddenItem)
+				currentItem.m_vSavedHiddenItems.push_back(toTString(token));
+			else
+				currentItem.m_vSavedHiddenItems.back() += toTString(token);
+			m_bNewHiddenItem = false;
 		}
 	}
 	void ignorableWhitespace(const XMLChar ch[], int start, int length)	{}
@@ -258,6 +265,7 @@ public:
 private:
 	std::list<ProjectFileItem> *m_pProject = nullptr;
 	std::stack<std::string> m_stack;
+	bool m_bNewHiddenItem = false;
 };
 
 /** @brief File extension for path files */
