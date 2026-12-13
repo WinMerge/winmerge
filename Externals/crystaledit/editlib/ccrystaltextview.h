@@ -41,6 +41,7 @@
 #include "renderers/ccrystalrenderer.h"
 #include "utils/cregexp.h"
 #include "utils/icu.hpp"
+#include "SyntaxColors.h"
 #include <vector>
 #include <memory>
 
@@ -820,9 +821,8 @@ public :
     bool FindTextInBlock (const tchar_t* pszText, const CEPoint & ptStartPos, const CEPoint & ptBlockBegin, const CEPoint & ptBlockEnd,
                           findtext_flags_t dwFlags, bool bWrapSearch, CEPoint * pptFoundPos);
     bool FindText (const LastSearchInfos * lastSearch);
-    virtual bool CanMarkAll() const { return false; }
-    virtual void MarkAll(const CString&, findtext_flags_t) {}
-    virtual void ClearAllMarks() {}
+    virtual void MarkAll (COLORINDEX nColorIndex, const CString&, findtext_flags_t);
+    virtual void ClearAllHighlights ();
     bool HighlightText (const CEPoint & ptStartPos, int nLength,
       bool bCursorToLeft = false, bool bUpdateView = true);
 

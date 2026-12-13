@@ -27,9 +27,27 @@ bool CCrystalTextMarkers::SetMarker(const tchar_t *pKey, const CString& sFindWha
 	return true;
 }
 
-void CCrystalTextMarkers::DeleteMarker(const tchar_t *pKey)
+bool CCrystalTextMarkers::DeleteMarker(const tchar_t *pKey)
 {
-	m_markers.erase(pKey);
+	return m_markers.erase(pKey) > 0;
+}
+
+bool CCrystalTextMarkers::DeleteMarkers(const tchar_t* pPrefix)
+{
+	const int prefixLen = static_cast<int>(tc::tcslen(pPrefix));
+	bool deleted = false;
+	auto it = m_markers.begin();
+	while (it != m_markers.end())
+	{
+		if (it->first.Left(prefixLen) == pPrefix)
+		{
+			it = m_markers.erase(it);
+			deleted = true;
+		}
+		else
+			++it;
+	}
+	return deleted;
 }
 
 void CCrystalTextMarkers::DeleteAllMarker()
@@ -94,10 +112,13 @@ CString CCrystalTextMarkers::Serialize() const
 
 bool CCrystalTextMarkers::Deserialize(const CString& value)
 {
-	for (const auto& marker : m_markers)
+	auto it = m_markers.begin();
+	while (it != m_markers.end())
 	{
-		if (marker.second.bUserDefined)
-			m_markers.erase(marker.first);
+		if (it->second.bUserDefined)
+			it = m_markers.erase(it);
+		else
+			++it;
 	}
 
 	int pos = 0;
