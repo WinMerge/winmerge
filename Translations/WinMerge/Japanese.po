@@ -3482,7 +3482,7 @@ msgstr "前を検索(&P)"
 #. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
 #: Merge.rc:2362
 msgid "&Mark All"
-msgstr ""
+msgstr "すべてマーク(&M)"
 
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2368
