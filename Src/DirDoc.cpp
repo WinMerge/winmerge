@@ -401,6 +401,7 @@ void CDirDoc::Rescan()
 
 	auto* pHeaderBar = pf->GetHeaderInterface();
 	pHeaderBar->SetPaneCount(m_nDirs);
+	pf->SetCompareDirs(m_nDirs);
 	pHeaderBar->SetOnSetFocusCallback([this](int pane) {
 		m_pDirView->SetActivePane(pane);
 		GetOptionsMgr()->SaveOption(OPT_ACTIVE_PANE, pane);
@@ -790,7 +791,13 @@ BOOL CDirDoc::SaveModified()
 	{
 		int ans = I18n::MessageBox(IDS_CONFIRM_CLOSE_WINDOW_LONG_COMPARISON, MB_YESNO | MB_ICONWARNING | MB_DONT_ASK_AGAIN);
 		if (ans == IDNO)
+		{
+			// Allow the user to cancel closing once, but do not remember No.
+			CMessageBoxDialog dlg(nullptr, IDS_CONFIRM_CLOSE_WINDOW_LONG_COMPARISON, 0, 0, IDS_CONFIRM_CLOSE_WINDOW_LONG_COMPARISON);
+			if (dlg.GetFormerResult() == IDNO)
+				dlg.SetFormerResult(-1);
 			return FALSE;
+		}
 	}
 
 	return CDocument::SaveModified();
