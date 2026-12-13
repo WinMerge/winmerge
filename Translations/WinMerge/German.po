@@ -4510,7 +4510,6 @@ msgid "&Use Merge Result Pane for 2/3-way merge"
 msgstr ""
 "Fensterbereich \"Z&usammenführungsergebnis\" für 2-/3-Wege-Zusammenführungen "
 "verwenden"
-msgstr "Fensterbereich \"Z&usammenführungsergebnis\" für 2-/3-Wege-Zusammenführungen verwenden"
 
 #. IDD_PROPPAGE_EDITOR_SYNTAX, IDC_STATIC
 #: Merge.rc:2769
