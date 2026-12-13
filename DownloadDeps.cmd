@@ -35,17 +35,24 @@ https://github.com/WinMerge/tree-sitter-grammars/releases/download/v0.2.1/tree-s
 https://github.com/WinMerge/tree-sitter-grammars/releases/download/v0.2.1/tree-sitter-grammars-0.2.1-ARM.zip!Build\ARM\Release ^
 https://github.com/WinMerge/tree-sitter-grammars/releases/download/v0.2.1/tree-sitter-grammars-0.2.1-ARM64.zip!Build\ARM64\Release ^
 https://github.com/htacg/tidy-html5/releases/download/5.4.0/tidy-5.4.0-w32-mt-XP.zip!Build\tidy-html5 ^
+https://github.com/htacg/tidy-html5/releases/download/5.4.0/tidy-5.4.0-win64.zip!Build\tidy-html5 ^
 https://github.com/htacg/tidy-html5/archive/refs/tags/5.4.0.zip!Build\tidy-html5 ^
 https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-windows-i386.exe!Build\jq ^
+https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-windows-amd64.exe!Build\jq ^
 https://github.com/jqlang/jq/archive/refs/tags/jq-1.8.1.zip!Build\jq ^
-https://github.com/WinMerge/cliphcat/releases/download/v0.3.0/cliphcat-0.3.0-exe.zip!Build\ ^
+https://github.com/WinMerge/cliphcat/releases/download/v0.3.0/cliphcat-0.3.0-exe.zip!Build\cliphcat_x86 ^
+https://github.com/WinMerge/cliphcat/releases/download/v0.3.0/cliphcat-0.3.0-x64-exe.zip!Build\cliphcat_x64 ^
 https://github.com/facebook/zstd/releases/download/v1.5.2/zstd-v1.5.2-win64.zip!Build\zstd ^
 https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-md4c-0.5.2-1-any.pkg.tar.zst!Build\md4c ^
-https://repo.msys2.org/msys/i686/msys2-runtime-3.3.6-16-i686.pkg.tar.zst!Build\msys2_tmp ^
-https://repo.msys2.org/msys/i686/patch-2.7.6-3-i686.pkg.tar.zst!Build\msys2_tmp ^
-https://repo.msys2.org/msys/i686/lemon-3.46.1-1-i686.pkg.tar.zst!Build\msys2_tmp ^
-https://repo.msys2.org/msys/i686/re2c-3.1-2-i686.pkg.tar.zst!Build\msys2_tmp ^
-https://repo.msys2.org/msys/i686/gcc-libs-13.3.0-1-i686.pkg.tar.zst!Build\msys2_tmp
+https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-md4c-0.5.2-1-any.pkg.tar.zst!Build\md4c ^
+https://repo.msys2.org/msys/i686/msys2-runtime-3.3.6-16-i686.pkg.tar.zst!Build\msys2_x86 ^
+https://repo.msys2.org/msys/i686/patch-2.7.6-3-i686.pkg.tar.zst!Build\msys2_x86 ^
+https://repo.msys2.org/msys/i686/gcc-libs-13.3.0-1-i686.pkg.tar.zst!Build\msys2_x86 ^
+https://repo.msys2.org/msys/x86_64/msys2-runtime-3.3-3.3.6-16-x86_64.pkg.tar.zst!Build\msys2_x64 ^
+https://repo.msys2.org/msys/x86_64/patch-2.7.6-3-x86_64.pkg.tar.zst!Build\msys2_x64 ^
+https://repo.msys2.org/msys/x86_64/lemon-3.46.1-1-x86_64.pkg.tar.zst!Build\msys2_x64 ^
+https://repo.msys2.org/msys/x86_64/re2c-3.1-2-x86_64.pkg.tar.zst!Build\msys2_x64 ^
+https://repo.msys2.org/msys/x86_64/gcc-libs-13.3.0-1-x86_64.pkg.tar.zst!Build\msys2_x64
 pushd "%~dp0"
 mkdir "%downloadsdir%" 2> NUL
 
@@ -71,20 +78,15 @@ for %%p in (%urls_destdirs%) do (
   )
 )
 
-for /d %%i in (build\tidy-html5\tidy-5.4.0-w32-mt-XP\*) do move %%i build\tidy-html5\
-
 echo Copy msys2 files
 mkdir Build\msys2\usr\bin 2> NUL
 mkdir Build\msys2\usr\share 2> NUL
-copy Build\msys2_tmp\usr\bin\patch.exe Build\msys2\usr\bin\
-copy Build\msys2_tmp\usr\bin\msys-2.0.dll Build\msys2\usr\bin\
-copy Build\msys2_tmp\usr\bin\msys-gcc_s-1.dll Build\msys2\usr\bin\
-copy Build\msys2_tmp\usr\bin\msys-gcc_s-seh-1.dll Build\msys2\usr\bin\
-copy "Build\msys2_tmp\usr\bin\msys-stdc++-6.dll" Build\msys2\usr\bin\
-copy Build\msys2_tmp\usr\bin\lemon.exe Build\msys2\usr\bin\
-copy Build\msys2_tmp\usr\bin\re2c.exe Build\msys2\usr\bin\
-xcopy /s /y Build\msys2_tmp\usr\share\*.* Build\msys2\usr\share\
-rmdir /q /s Build\msys2_tmp\ > NUL 2> NUL
+copy "Build\msys2_x64\usr\bin\re2c.exe" Build\msys2\usr\bin\
+copy "Build\msys2_x64\usr\bin\lemon.exe" Build\msys2\usr\bin\
+copy "Build\msys2_x64\usr\bin\msys-2.0.dll" Build\msys2\usr\bin\
+copy "Build\msys2_x64\usr\bin\msys-gcc_s-seh-1.dll" Build\msys2\usr\bin\
+copy "Build\msys2_x64\usr\bin\msys-stdc++-6.dll" Build\msys2\usr\bin\
+xcopy /s /y Build\msys2_x64\usr\share\*.* Build\msys2\usr\share\
 
 for %%i in (x86 x64 ARM ARM64) do (
   for %%j in (Release Debug Test) do (
@@ -117,22 +119,49 @@ for %%i in (x86 x64 ARM ARM64) do (
       copy Build\%%i\Release\TreeSitterGrammars\*.scm Build\%%i\%%j\TreeSitterGrammars\ 2> NUL
     )
     echo ** jq
-    copy Build\jq\jq-windows-i386.exe Build\%%i\%%j\Commands\jq\jq.exe
+    if "%%i" == "x64" (
+      copy Build\jq\jq-windows-amd64.exe Build\%%i\%%j\Commands\jq\jq.exe
+    ) else (
+      copy Build\jq\jq-windows-i386.exe Build\%%i\%%j\Commands\jq\jq.exe
+    )
     copy Build\jq\jq-jq-1.8.1\COPYING Build\%%i\%%j\Commands\jq\
     echo ** tidy-html5
-    copy Build\tidy-html5\bin\tidy.* Build\%%i\%%j\Commands\tidy-html5\
+    if "%%i" == "x64" (
+      copy Build\tidy-html5\bin\tidy.* Build\%%i\%%j\Commands\tidy-html5\
+    ) else (
+      copy Build\tidy-html5\tidy-5.4.0-w32-mt-XP\bin\tidy.* Build\%%i\%%j\Commands\tidy-html5\
+    )
     copy Build\tidy-html5\tidy-html5-5.4.0\README\LICENSE.md Build\%%i\%%j\Commands\tidy-html5\
     echo ** md4c
-    copy Build\md4c\mingw32\bin\*.exe Build\%%i\%%j\Commands\md4c\
-    copy Build\md4c\mingw32\bin\*.dll Build\%%i\%%j\Commands\md4c\
-    copy Build\md4c\mingw32\share\licenses\md4c\LICENSE.md Build\%%i\%%j\Commands\md4c\
+    if "%%i" == "x64" (
+      copy Build\md4c\mingw64\bin\*.exe Build\%%i\%%j\Commands\md4c\
+      copy Build\md4c\mingw64\bin\*.dll Build\%%i\%%j\Commands\md4c\
+      copy Build\md4c\mingw64\share\licenses\md4c\LICENSE.md Build\%%i\%%j\Commands\md4c\
+    ) else (
+      copy Build\md4c\mingw32\bin\*.exe Build\%%i\%%j\Commands\md4c\
+      copy Build\md4c\mingw32\bin\*.dll Build\%%i\%%j\Commands\md4c\
+      copy Build\md4c\mingw32\share\licenses\md4c\LICENSE.md Build\%%i\%%j\Commands\md4c\
+    )
     echo ** msys2
-    copy Build\msys2\usr\bin\patch.exe Build\%%i\%%j\Commands\msys2\usr\bin\
-    copy Build\msys2\usr\bin\msys-2.0.dll Build\%%i\%%j\Commands\msys2\usr\bin\
-    copy Build\msys2\usr\bin\msys-gcc_s-1.dll Build\%%i\%%j\Commands\msys2\usr\bin\
+    if "%%i" == "x64" (
+      copy "Build\msys2_x64\usr\bin\patch.exe" Build\%%i\%%j\Commands\msys2\usr\bin\
+      copy "Build\msys2_x64\usr\bin\msys-2.0.dll" Build\%%i\%%j\Commands\msys2\usr\bin\
+      copy "Build\msys2_x64\usr\bin\msys-gcc_s-1.dll" Build\%%i\%%j\Commands\msys2\usr\bin\
+      xcopy /s /y Build\msys2_x64\usr\share\*.* Build\%%i\%%j\Commands\msys2\usr\share\
+    ) else (
+      copy "Build\msys2_x86\usr\bin\patch.exe" Build\%%i\%%j\Commands\msys2\usr\bin\
+      copy "Build\msys2_x86\usr\bin\msys-2.0.dll" Build\%%i\%%j\Commands\msys2\usr\bin\
+      copy "Build\msys2_x86\usr\bin\msys-gcc_s-1.dll" Build\%%i\%%j\Commands\msys2\usr\bin\
+      xcopy /s /y Build\msys2_x86\usr\share\*.* Build\%%i\%%j\Commands\msys2\usr\share\
+    )
     echo ** cliphcat
-    copy Build\cliphcat\cliphcat.exe Build\%%i\%%j\Commands\cliphcat\cliphcat.exe
-    copy Build\cliphcat\LICENSE Build\%%i\%%j\Commands\cliphcat\
+    if "%%i" == "x64" (
+      copy Build\cliphcat_x64\cliphcat\cliphcat.exe Build\%%i\%%j\Commands\cliphcat\cliphcat.exe
+      copy Build\cliphcat_x64\cliphcat\LICENSE Build\%%i\%%j\Commands\cliphcat\
+    ) else (
+      copy Build\cliphcat_x86\cliphcat\cliphcat.exe Build\%%i\%%j\Commands\cliphcat\cliphcat.exe
+      copy Build\cliphcat_x86\cliphcat\LICENSE Build\%%i\%%j\Commands\cliphcat\
+    )
     echo ** Commands
     xcopy /s/y Plugins\Commands Build\%%i\%%j\Commands
     echo ** Filters
