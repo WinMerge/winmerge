@@ -56,8 +56,8 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 	struct change *script12 = nullptr;
 	struct change *script02 = nullptr;
 	DiffFileData diffdata10, diffdata12, diffdata02;
-	String filepathUnpacked[3];
-	String filepathTransformed[3];
+	std::array<String, 3> filepathUnpacked;
+	std::array<String, 3> filepathTransformed;
 	int codepage = 0;
 
 	// For user chosen plugins, define bAutomaticUnpacker as false and use the chosen infoHandler
@@ -70,11 +70,17 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 
 	PackingInfo * infoUnpacker = nullptr;
 	PrediffingInfo * infoPrediffer = nullptr;
+	AligningInfo * infoAligner = nullptr;
 
 	// Get existing or new plugin infos
 	if (m_pCtxt->m_piPluginInfos != nullptr)
 		m_pCtxt->FetchPluginInfos(filteredFilenames, &infoUnpacker,
-				&infoPrediffer);
+				&infoPrediffer, &infoAligner);
+
+	// Aligner only affects the difference counts. Unique items are compared
+	// to themselves (counts are invalid anyway), and quick compare has no counts.
+	const bool bAlignerWanted = nCompMethod == CMP_CONTENT && infoAligner != nullptr &&
+		!infoAligner->GetPluginPipeline().empty() && di.diffcode.existAll();
 
 	FileTextEncoding encoding[3];
 	bool bForceUTF8 = m_pCtxt->GetCompareOptions(nCompMethod)->m_bIgnoreCase;
@@ -172,6 +178,52 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 				m_ndiffs = CDiffContext::DIFFS_UNKNOWN;
 				m_ntrivialdiffs = CDiffContext::DIFFS_UNKNOWN;
 			}
+
+			// Recount the differences with the Aligner so that the numbers match
+			// the file compare window. `code` (same/different) is left unchanged.
+			if (bAlignerWanted && !DIFFCODE::isResultError(code) &&
+				(code & DIFFCODE::COMPAREFLAGS) == DIFFCODE::DIFF &&
+				(code & DIFFCODE::TEXTFLAGS) == DIFFCODE::TEXT)
+			{
+				AlignedCopies aligned;
+				if (CDiffWrapper::PrepareAlignedCopies(*infoAligner, filepathTransformed, nDirs, filteredFilenames, nullptr, aligned))
+				{
+					DiffFileData diffdata;
+					CDiffWrapper dw;
+					struct change* script = nullptr;
+					struct change* convScript = nullptr;
+					int bin_flag = 0;
+					diffdata.SetDisplayFilepaths(tFiles[0], tFiles[1]);
+					if (diffdata.OpenFiles(filepathTransformed[0], filepathTransformed[1]) &&
+						m_pDiffUtilsEngine->Diff2Files(&script, &diffdata, &bin_flag, nullptr) &&
+						bin_flag == 0)
+					{
+						String Ext = tFiles[0];
+						size_t PosOfDot = Ext.rfind('.');
+						if (PosOfDot != String::npos)
+							Ext.erase(0, PosOfDot + 1);
+
+						DiffList diffList;
+						diffList.Clear();
+						dw.SetCompareFiles(tFiles);
+						dw.SetOptions(m_pCtxt->GetOptions(), true);
+						dw.SetFilterList(m_pCtxt->m_pFilterList);
+						dw.SetSubstitutionList(m_pCtxt->m_pSubstitutionList);
+						dw.SetFilterCommentsSourceDef(Ext);
+						dw.SetCreateDiffList(&diffList);
+						if (dw.BuildAlignedScript(aligned.path[0], aligned.path[1], tFiles[0], tFiles[1],
+							diffdata, script, convScript))
+						{
+							dw.LoadWinMergeDiffsFromDiffUtilsScript(convScript, diffdata.m_inf);
+							m_ndiffs = diffList.GetSignificantDiffs();
+							m_ntrivialdiffs = diffList.GetSize() - m_ndiffs;
+						}
+					}
+					dw.FreeDiffUtilsScript(convScript);
+					dw.FreeDiffUtilsScript(script);
+					diffdata.Reset();
+				}
+			}
 		}
 		else
 		{
@@ -203,9 +255,27 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 			dw.SetSubstitutionList(m_pCtxt->m_pSubstitutionList);
 			dw.SetFilterCommentsSourceDef(Ext);
 			dw.SetCreateDiffList(&diffList);
+			// Use the aligned scripts only for the difference counts.
+			// `code` below is still derived from the original scripts.
+			struct change* lscript10 = script10, * lscript12 = script12, * lscript02 = script02;
+			struct change* convScript10 = nullptr, * convScript12 = nullptr, * convScript02 = nullptr;
+			AlignedCopies aligned;
+			if (bAlignerWanted && bin_flag10 == 0 && bin_flag12 == 0 &&
+				CDiffWrapper::PrepareAlignedCopies(*infoAligner, filepathTransformed, nDirs, filteredFilenames, nullptr, aligned) &&
+				dw.BuildAlignedScript(aligned.path[1], aligned.path[0], tFiles[1], tFiles[0], diffdata10, script10, convScript10) &&
+				dw.BuildAlignedScript(aligned.path[1], aligned.path[2], tFiles[1], tFiles[2], diffdata12, script12, convScript12) &&
+				dw.BuildAlignedScript(aligned.path[0], aligned.path[2], tFiles[0], tFiles[2], diffdata02, script02, convScript02))
+			{
+				lscript10 = convScript10;
+				lscript12 = convScript12;
+				lscript02 = convScript02;
+			}
 			dw.LoadWinMergeDiffsFromDiffUtilsScript3(
-				script10, script12, script02,
+				lscript10, lscript12, lscript02,
 				diffdata10.m_inf, diffdata12.m_inf, diffdata02.m_inf);
+			dw.FreeDiffUtilsScript(convScript10);
+			dw.FreeDiffUtilsScript(convScript12);
+			dw.FreeDiffUtilsScript(convScript02);
 			m_ndiffs = diffList.GetSignificantDiffs(); 
 			m_ntrivialdiffs = diffList.GetSize() - m_ndiffs;
 
