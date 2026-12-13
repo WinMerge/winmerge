@@ -118,6 +118,7 @@ public:
 	String m_sRightDesc; /**< Right side file's description. */
 
 	String m_sFileFilter; /**< File filter mask. */
+	String m_sDisplayFilter; /**< Display filter mask. */
 	String m_sUnpacker; /**< Unpacker name. */
 	String m_sPrediffer; /**< Prediffer name. */
 	String m_sAligner; /**< Aligner name. */
