@@ -557,7 +557,6 @@ IsHashComment(SqlDialect dialect, const tchar_t *pszChars, int nLength, int I)
     default:
       return IsHashLineComment (pszChars, nLength, I);
     }
-  return false;
 }
 
 //  Whether the quote at I starts a string. Directly after a name it does only after a string prefix:
