@@ -40,6 +40,7 @@ void Init(COptionsMgr *pOptionsMgr)
 	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF_DELETED, (int)CEColor(200,129,108));
 	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF_TEXT, (int)CEColor(0,0,0));
 	pOptionsMgr->InitOption(OPT_CLR_DEFAULT_TEXT_COLORING, true);
+	pOptionsMgr->InitOption(OPT_DELETED_LINE_STYLE, 1);
 }
 
 void Load(const COptionsMgr *pOptionsMgr, COLORSETTINGS& colors)
@@ -71,6 +72,7 @@ void Load(const COptionsMgr *pOptionsMgr, COLORSETTINGS& colors)
 	colors.clrSelWordDiff = pOptionsMgr->GetInt(OPT_CLR_SELECTED_WORDDIFF);
 	colors.clrSelWordDiffDeleted = pOptionsMgr->GetInt(OPT_CLR_SELECTED_WORDDIFF_DELETED);
 	colors.clrSelWordDiffText = pOptionsMgr->GetInt(OPT_CLR_SELECTED_WORDDIFF_TEXT);
+	colors.nDeletedLineStyle = pOptionsMgr->GetInt(OPT_DELETED_LINE_STYLE);
 }
 
 void Save(COptionsMgr *pOptionsMgr, const COLORSETTINGS& colors)
@@ -102,6 +104,7 @@ void Save(COptionsMgr *pOptionsMgr, const COLORSETTINGS& colors)
 	pOptionsMgr->SaveOption(OPT_CLR_SELECTED_WORDDIFF, (int)colors.clrSelWordDiff);
 	pOptionsMgr->SaveOption(OPT_CLR_SELECTED_WORDDIFF_DELETED, (int)colors.clrSelWordDiffDeleted);
 	pOptionsMgr->SaveOption(OPT_CLR_SELECTED_WORDDIFF_TEXT, (int)colors.clrSelWordDiffText);
+	pOptionsMgr->SaveOption(OPT_DELETED_LINE_STYLE, colors.nDeletedLineStyle);
 }
 
 }}

@@ -577,7 +577,8 @@
 #define IDC_THIRD                       1390
 #define IDC_COLOR_SCHEMES               1391
 #define IDC_SYNTAX_LIST                 1393
-#define IDC_COMPAREIMAGE_PATTERNS       1394
+#define IDC_SQL_DIALECT                 1394
+#define IDC_COMPAREIMAGE_PATTERNS       1395
 #define IDC_COMPAREIMAGE_OCR_RESULT_TYPE 1396
 #define IDC_COMPAREIMAGE_PREFER_WIC_DECODER 1397
 #define IDC_COMPAREBINARY_PATTERNS      1400
@@ -746,6 +747,7 @@
 #define IDC_COLOR_SCHEME_SAVE           1693
 #define IDC_COLOR_SCHEME_DELETE         1694
 #define IDC_USERDATA_LOCATION           1695
+#define IDC_HATCH_DELETED_LINES         1697
 #define IDC_RECENT_COMPARES_SHOW        1698
 #define IDC_RECENT_COMPARES_LIST        1699
 #define IDC_RADIO_INCLUDE               1700
@@ -1111,19 +1113,21 @@
 #define IDS_COLORSCHEME_SIOD            33194
 #define IDS_COLORSCHEME_SMARTY          33195
 #define IDS_COLORSCHEME_SQL             33196
-#define IDS_COLORSCHEME_TCL             33197
-#define IDS_COLORSCHEME_TEX             33198
-#define IDS_COLORSCHEME_TOML            33199
-#define IDS_COLORSCHEME_TSX             33200
-#define IDS_COLORSCHEME_TYPESCRIPT      33201
-#define IDS_COLORSCHEME_VERILOG         33202
-#define IDS_COLORSCHEME_VHDL            33203
-#define IDS_COLORSCHEME_XML             33204
-#define IDS_COLORSCHEME_YAML            33205
-#define ID_COLORSCHEME_LAST             33205
-#define IDS_AUTO_SYNTAX                 33206
-#define IDS_APPLY_TO_THIS_PANE_ONLY     33207
-#define IDS_SYNTAX_PLAIN_TEXT           33208
+#define IDS_COLORSCHEME_SQL_POSTGRESQL  33197
+#define IDS_COLORSCHEME_SQL_MYSQL       33198
+#define IDS_COLORSCHEME_TCL             33199
+#define IDS_COLORSCHEME_TEX             33200
+#define IDS_COLORSCHEME_TOML            33201
+#define IDS_COLORSCHEME_TSX             33202
+#define IDS_COLORSCHEME_TYPESCRIPT      33203
+#define IDS_COLORSCHEME_VERILOG         33204
+#define IDS_COLORSCHEME_VHDL            33205
+#define IDS_COLORSCHEME_XML             33206
+#define IDS_COLORSCHEME_YAML            33207
+#define ID_COLORSCHEME_LAST             33207
+#define IDS_AUTO_SYNTAX                 33208
+#define IDS_APPLY_TO_THIS_PANE_ONLY     33209
+#define IDS_SYNTAX_PLAIN_TEXT           33210
 #define ID_TOOLBAR_NONE                 33300
 #define ID_TOOLBAR_SMALL                33301
 #define ID_TOOLBAR_MEDIUM               33302
@@ -2450,7 +2454,7 @@
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        290
 #define _APS_NEXT_COMMAND_VALUE         38931
-#define _APS_NEXT_CONTROL_VALUE         1700
+#define _APS_NEXT_CONTROL_VALUE         1701
 #define _APS_NEXT_SYMED_VALUE           134
 #endif
 #endif

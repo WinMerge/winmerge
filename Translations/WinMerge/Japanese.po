@@ -4152,6 +4152,11 @@ msgstr "単語区切り文字(&O)"
 msgid "&Use Merge Result Pane for 2/3-way merge"
 msgstr "2/3方向マージにマージ結果ペインを使用(&U)"
 
+#. IDD_PROPPAGE_EDITOR_SYNTAX, IDC_STATIC
+#: Merge.rc:2769
+msgid "&SQL dialect:"
+msgstr "SQL方言(&S):"
+
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2779
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."

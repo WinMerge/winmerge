@@ -364,6 +364,7 @@ CCrystalTextView::CCrystalTextView ()
 , m_bTopMargin(false)
 , m_bSelMargin(true)
 , m_bViewLineNumbers(false)
+, m_nGhostLineStyle(0)
 , m_bWordWrap(false)
 , m_bHideLines(false)
 , m_bLastSearch(false)
@@ -2034,6 +2035,7 @@ DrawSingleLine (const CRect & rc, int nLineIndex)
   bool bDrawWhitespace = false;
   CEColor crBkgnd, crText;
   GetLineColors (nLineIndex, crBkgnd, crText, bDrawWhitespace);
+  CEColor crEffectiveBkgnd = crBkgnd == CLR_NONE ? GetColor(COLORINDEX_WHITESPACE) : crBkgnd;
 
   int nLength = GetViewableLineLength (nLineIndex);
 
@@ -2077,7 +2079,7 @@ DrawSingleLine (const CRect & rc, int nLineIndex)
                   if (frect.left < rc.left)
                     frect.left = rc.left;
                   if (frect.right > rc.left)
-                    m_pCrystalRenderer->FillSolidRectangle (frect, crBkgnd == CLR_NONE ? GetColor(COLORINDEX_WHITESPACE) : crBkgnd);
+                    m_pCrystalRenderer->FillSolidRectangle (frect, crEffectiveBkgnd);
                 }
               origin.y = originOrg.y;
               origin.x += m_pTextBuffer->GetColumnWidth (nColumn++) * nCharWidth;
@@ -2137,7 +2139,15 @@ DrawSingleLine (const CRect & rc, int nLineIndex)
     {
       CRect frect = rc;
       frect.top += (nBreaks + 1) * GetLineHeight ();
-      m_pCrystalRenderer->FillSolidRectangle(frect, crBkgnd == CLR_NONE ? GetColor(COLORINDEX_WHITESPACE) : crBkgnd);
+      m_pCrystalRenderer->FillSolidRectangle(frect, crEffectiveBkgnd);
+    }
+
+  if (m_nGhostLineStyle == 1 && (GetLineFlags(nLineIndex) & LF_GHOST) != 0)
+    {
+      const CEColor crHatch = CEColor::GetIntermediateColor(GetColor(COLORINDEX_NORMALTEXT), crEffectiveBkgnd, 0.1f);
+      const CPoint ptOrigin(-m_nOffsetChar * nCharWidth, -m_nTopSubLine * GetLineHeight());
+      const int step = (std::max)(8, GetLineHeight() / 2);
+      m_pCrystalRenderer->DrawHatch(rc, crHatch, ptOrigin, step);
     }
 }
 
@@ -2289,6 +2299,12 @@ GetHTMLStyles ()
     GetRValue(clrSelMargin), GetGValue(clrSelMargin), GetBValue(clrSelMargin),
     GetRValue(clrNormalText), GetGValue(clrNormalText), GetBValue(clrNormalText),
     GetRValue(clrSelMargin), GetGValue(clrSelMargin), GetBValue(clrSelMargin));
+  if (m_nGhostLineStyle == 1)
+    {
+      strStyles += Fmt(_T("td.gl { background-image: repeating-linear-gradient(-45deg, transparent 0px, transparent calc(0.4714em - 2px), rgba(%u, %u, %u, 0.10) calc(0.4714em - 2px), rgba(%u, %u, %u, 0.10) 0.4714em); }\n"),
+        GetRValue(clrNormalText), GetGValue(clrNormalText), GetBValue(clrNormalText),
+        GetRValue(clrNormalText), GetGValue(clrNormalText), GetBValue(clrNormalText));
+    }
   return strStyles;
 }
 
@@ -2298,10 +2314,11 @@ GetHTMLStyles ()
  * @param [in] nBgColorIndex Index of background color
  * @param [in] crText        Base text color
  * @param [in] crBkgnd       Base background color
+ * @param [in] bGhostLine    Whether the line is a ghost line
  * @return The HTML attribute
  */
 CString CCrystalTextView::
-GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd)
+GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd, bool bGhostLine)
 {
   CString strAttr;
   CEColor clr, clrBk;
@@ -2330,6 +2347,9 @@ GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor cr
     strAttr += _T("font-style: italic; ");
 
   strAttr += _T("\"");
+
+  if (bGhostLine)
+    strAttr += _T(" class=\"gl\"");
 
   return strAttr;
 }
@@ -2368,6 +2388,8 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
   CEColor crBkgnd, crText;
   GetLineColors (nLineIndex, crBkgnd, crText, bDrawWhitespace);
 
+  const bool bGhostLine = (GetLineFlags(nLineIndex) & LF_GHOST) != 0;
+
   std::vector<TEXTBLOCK> blocks = GetTextBlocks(nLineIndex);
   int nColumn = 0;
   const int nColumnCount = m_pTextBuffer->GetColumnCount (nLineIndex);
@@ -2380,7 +2402,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
   auto MakeSpan = [&](const TEXTBLOCK& block, const CString& strExpanded) {
       CString strHTML;
       strHTML += _T("<span ");
-      strHTML += GetHTMLAttribute (block.m_nColorIndex, block.m_nBgColorIndex, crText, crBkgnd);
+      strHTML += GetHTMLAttribute (block.m_nColorIndex, block.m_nBgColorIndex, crText, crBkgnd, false);
       strHTML += _T(">");
       strHTML += EscapeHTML (strExpanded, bLastCharSpace, nNonbreakChars, nScreenChars);
       strHTML += _T("</span>");
@@ -2414,7 +2436,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
           colspan.Format (_T("colspan=\"%d\" "), nColumnCountMax - nColumn);
           strHTML += colspan;
         }
-      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd);
+      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd, bGhostLine);
       strHTML += _T("><code>");
       int k = 0;
       for (size_t j = 0; j < blocks.size(); j++)
@@ -2454,7 +2476,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
                       colspan.Format (_T("colspan=\"%d\" "), nColumnCountMax - nColumn);
                       strHTML += colspan;
                     }
-                  strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd);
+                  strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd, false);
                   strHTML += _T("><code>");
                 }
               else if (c == quote)
@@ -2474,7 +2496,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
       strHTML += _T("<");
       strHTML += pszTag;
       strHTML += _T(" ");
-      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd);
+      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd, bGhostLine);
       strHTML += _T("><code>");
 
       size_t i;

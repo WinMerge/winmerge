@@ -436,6 +436,34 @@ void CCrystalRendererDirectWrite::FillSolidRectangle(const CRect &rc, CEColor co
 	m_renderTarget.FillRectangle(CD2DRectF(rc), m_pTempBrush.get());
 }
 
+void CCrystalRendererDirectWrite::DrawHatch(const CRect &rc, CEColor hatchColor, CPoint ptOrigin, int step)
+{
+	if (step < 4)
+		step = 4;
+	m_pTempBrush->SetColor(ColorRefToColorF(hatchColor));
+	m_renderTarget.PushAxisAlignedClip(CD2DRectF(rc));
+	const int originSum = ptOrigin.x + ptOrigin.y;
+	const int start = rc.left + rc.top;
+	const int rem = ((start - originSum) % step + step) % step;
+	int c = start - rem;
+	if (c < start)
+		c += step;
+	const float strokeWidth = step > 8 ? static_cast<float>(step) / 8.0f : 1.0f;
+	for (; c <= rc.right + rc.bottom; c += step)
+	{
+		const float y0 = static_cast<float>((std::max)(rc.top, c - rc.right));
+		const float y1 = static_cast<float>((std::min)(rc.bottom, c - rc.left));
+		if (y0 <= y1)
+		{
+			m_renderTarget.DrawLine(
+				CD2DPointF(static_cast<float>(c) - y1, y1),
+				CD2DPointF(static_cast<float>(c) - y0, y0),
+				m_pTempBrush.get(), strokeWidth);
+		}
+	}
+	m_renderTarget.PopAxisAlignedClip();
+}
+
 void CCrystalRendererDirectWrite::DrawRoundRectangle(int left, int top, int right, int bottom, int width, int height)
 {
 	m_renderTarget.DrawRoundedRectangle(
