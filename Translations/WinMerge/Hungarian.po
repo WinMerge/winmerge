@@ -3749,12 +3749,12 @@ msgstr "Következő"
 #. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
 #: Merge.rc:2363
 msgid "&Mark All"
-msgstr ""
+msgstr "&Összes megjelölése"
 
 #. IDD_EDIT_FIND, IDC_EDIT_CLEAR_MARKS
 #: Merge.rc:2364
 msgid "&Clear Marks"
-msgstr ""
+msgstr "&Megjelölések törlése"
 
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2367
@@ -4211,12 +4211,12 @@ msgstr "Keresés jelölő:"
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER4_COLOR_LABEL
 #: Merge.rc:2630
 msgid "Double Click Quick Search Marker:"
-msgstr ""
+msgstr "Dupla kattintás a gyorskeresési jelölőhöz:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER5_COLOR_LABEL
 #: Merge.rc:2631
 msgid "Temporary Tab Search Mark:"
-msgstr ""
+msgstr "Ideiglenes fül keresés jelölés:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2627
