@@ -37,6 +37,7 @@ public:
 	virtual void DrawText(int x, int y, const CRect &rc, const tchar_t* text, size_t len, const int nWidths[]) override;
 	virtual void FillRectangle(const CRect &rc) override;
 	virtual void FillSolidRectangle(const CRect &rc, CEColor color) override;
+	virtual void DrawHatch(const CRect &rc, CEColor hatchColor, CPoint ptOrigin = CPoint(0, 0), int step = 8) override;
 	virtual void DrawRoundRectangle(int left, int top , int right, int bottom, int width, int height) override;
 	virtual void PushAxisAlignedClip(const CRect &rc) override;
 	virtual void PopAxisAlignedClip() override;

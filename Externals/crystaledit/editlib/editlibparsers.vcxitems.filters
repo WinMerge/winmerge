@@ -36,6 +36,9 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)parsers\cplusplus.cpp">
       <Filter>Parsers\Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)parsers\cobol.cpp">
+      <Filter>Parsers\Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)parsers\csharp.cpp">
       <Filter>Parsers\Source Files</Filter>
     </ClCompile>
@@ -112,6 +115,9 @@
       <Filter>Parsers\Source Files</Filter>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)parsers\rsrc.cpp">
+      <Filter>Parsers\Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)parsers\rtf.cpp">
       <Filter>Parsers\Source Files</Filter>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)parsers\ruby.cpp">

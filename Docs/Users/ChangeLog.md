@@ -1,5 +1,145 @@
 # Change log
 
+## WinMerge 2.16.60.2 - 2026-11-27
+
+### File compare
+
+* BugFix: Fix an issue where the current view was not refreshed in the Location pane when using Find Next/Previous. (#3744)
+
+* BugFix: Fix an issue where Ctrl+F7 and Ctrl+F8 stopped working after selecting "No" and "Don't ask again" in the next-file dialog. (#3745)
+
+* BugFix: Make the text box resizable. (#3747)
+
+* BugFix: Fix Go To navigation when ignored differences are present. The Go To dialog now counts only significant differences, consistent with the difference number displayed in the status bar. (#3754)
+
+* BugFix: Fix a crash caused by an invalid thread object reference in the message box dialog. (#3780, PR #3781)
+
+* BugFix: Fix an issue where differences could be incorrectly ignored when a plugin pipeline with a filter expression was applied to files whose     last line had no EOL. (PR #3794)
+
+* BugFix: Fix stale text when resizing wrapped comparison panes (PR #3798)
+
+### Select files or folders dialog
+
+* BugFix: Fix a crash in path auto-completion when the Open view's path combo box received focus again while auto-completion was being initialized. (PR #3749)
+
+### Options dialog
+
+* BugFix: Fix an issue where the "Defaults" button in the "Options (Editor > Syntax)" dialog is not displayed. (PR #3756)
+
+### Archive suppport
+
+* Update 7-Zip to 26.06.
+
+### Translations
+
+* Translation updates:
+  * Brazilian
+  * Hungarian (PR #3760)
+  * Polish (PR #3732)
+
+### Manual
+
+* Add untranslated manual catalogs for supported languages (PR #3740)
+
+* Move the manual to a separate submodule (PR #3746)
+
+### Internals
+
+* BugFix: [BUG] Error C2672 in MergeDocDiffSync.cpp (#3793)
+
+## WinMerge 2.16.60 - 2026-10-27
+
+### General
+
+* Keep an internal recent-comparison list when the Windows jump list has no
+  history. (PR #3663)
+
+* Update darkmodelib to 0.77.1 and enable ARM64 support
+
+### File compare
+
+* BugFix: Did not get line filter with Moved working (#3680, PR #3681)
+
+* BugFix: 2 fixes for 3-way-merge (PR #3671)
+
+* BugFix: Fix AutoIt syntax highlighting for identifiers and nested comments
+    (PR #3685)
+
+* BugFix: [BUG] Adjust the height of OutputPane will crash (#3733)
+
+* Add RTF syntax highlighting (PR #3686)
+
+* BugFix: Fix overlapping Tree-sitter highlight captures (PR #3718)
+
+* Localize merge copy messages in the Output Pane (#2927, PR #3701)
+
+### Image compare
+
+* BugFix: WinIMerge x86 crashes with FreeImage plugins (winimerge/#43)
+
+* BugFix: Fix image paste and undo handling (winimerge/#41)
+
+* Update FreeImage to 3.19.25
+
+* Extend destination canvas when copying image differences (winimerge/#42)
+
+### Status bar
+
+* BugFix: Fix difference count in the status bar (#3649, PR #3707)
+
+* Fix status bar flickering by suppressing background erasure
+
+### Select files or folders dialog
+
+* Open view: collapsible recent comparison list (PR #3673)
+
+* Add side-specific filename, folder, and extension columns to folder
+  comparison views. (PR #3682)
+
+### Folder compare
+
+* Add side-specific filename, folder, and extension columns to folder
+  comparison views. (PR #3682)
+
+### Archive support
+
+* Update 7-Zip to 26.05.
+
+### Plugins
+
+* Set MiniMax presets to M3.1 Flash by default (PR #3709)
+
+### Installer
+
+* BugFix: Align Inno Setup 5 translations and fix Indonesian installer paths
+    (#3737)
+
+### Translations
+
+* Translation updates:
+  * Brazilian (PR #3665, PR #3687, PR #3672, PR #3697, PR #3708, PR #3717)
+  * Chinese Simplified (PR #3660, PR #3691, PR #3694, PR #3712, PR #3721)
+  * Chinese Traditional (PR #3738)
+  * Corsican (PR #3676)
+  * French (PR #3670, PR #3693, PR #3705, PR #3722)
+  * German (PR #3659, PR #3679, PR #3689, PR #3695, PR #3713, PR #3720)
+  * Hungarian (PR #3669)
+  * Italian (PR #3666, PR #3688, PR #3698, PR #3711, PR #3728)
+  * Korean (PR #3703, PR #3704, PR #3734)
+  * Lithuanian (PR #3667, PR #3690, PR #3710, PR #3715)
+  * Polish (PR #3661, PR #3684, PR #3692, PR #3723, PR #3727, PR #3730, PR #3731, PR #3735)
+  * Spanish (PR #3699, PR #3700)
+  * Turkish (PR #3719)
+
+### Manual
+
+* Refresh untranslated ReadMe files and update support links (PR #3723,
+  PR #3725)
+
+* Fix the ReadMe template path in the translation status script (PR #3724)
+
+* Show Git update dates and Inno Setup translation coverage (PR #3739)
+
 ## WinMerge 2.16.59 - 2026-10-04
 
 ### General
@@ -44,9 +184,6 @@
 
 * Show the selection margin when adding a bookmark
 
-* Add an option to prefer the WIC decoder when loading images for image
-    comparison (PR #3537)
-    
 * Add Save command to filepath bar context menuheader bar (PR #3654)
 
 * tree-sitter: php and f-sharp grammars update (PR #3656)
@@ -56,6 +193,9 @@
 * Add column range filtering and ignore columns in comparison (PR #3565)
 
 ### Image compare
+
+* Add an option to prefer the WIC decoder when loading images for image
+    comparison (PR #3537)
 
 * Remember the image compare splitter position (PR #3593)
 
