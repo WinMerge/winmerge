@@ -41,6 +41,7 @@
 #include "renderers/ccrystalrenderer.h"
 #include "utils/cregexp.h"
 #include "utils/icu.hpp"
+#include "SyntaxColors.h"
 #include <vector>
 #include <memory>
 
@@ -112,6 +113,7 @@ private :
     bool m_bTopMargin;
     bool m_bSelMargin;
     bool m_bViewLineNumbers;
+    int  m_nGhostLineStyle;
     int  m_nLineNumberUsedAsHeaders;
     DWORD m_dwFlags;
 
@@ -621,6 +623,7 @@ protected:
     std::vector<LangServices::TEXTBLOCK> MergeTextBlocks(const std::vector<LangServices::TEXTBLOCK>& blocks1, const std::vector<LangServices::TEXTBLOCK>& blocks2) const;
     virtual std::vector<LangServices::TEXTBLOCK> GetWhitespaceTextBlocks(int nLineIndex) const;
     virtual std::vector<LangServices::TEXTBLOCK> GetMarkerTextBlocks(int nLineIndex) const;
+    std::vector<LangServices::TEXTBLOCK> GetMarkerTextBlocks(int nLineIndex, const CCrystalTextMarkers* pMarkers) const;
     virtual std::vector<LangServices::TEXTBLOCK> GetAdditionalTextBlocks (int nLineIndex);
 
 public:
@@ -629,7 +632,7 @@ public:
     virtual CString GetHTMLStyles ();
     std::vector<LangServices::TEXTBLOCK> GetTextBlocks(int nLineIndex);
 protected:
-    virtual CString GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd);
+    virtual CString GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd, bool ghostLine);
 
     //BEGIN SW
     // helpers for incremental search
@@ -708,6 +711,8 @@ public :
     void SetRevisionMarkWidth(int width) { m_nRevMarkWidth = width; };
     bool GetViewLineNumbers() const { return m_bViewLineNumbers; }
     void SetViewLineNumbers(bool bViewLineNumbers);
+    int  GetGhostLineStyle() const { return m_nGhostLineStyle; }
+    void SetGhostLineStyle(int nStyle) { m_nGhostLineStyle = nStyle; }
     int  GetLineUsedAsHeaders () const { return m_nLineNumberUsedAsHeaders; }
     void SetLineUsedAsHeaders(int nLineNumberUsedAsHeaders) { m_nLineNumberUsedAsHeaders = nLineNumberUsedAsHeaders; }
     void GetFont (LOGFONT & lf) const { lf = m_lfBaseFont; }
@@ -819,6 +824,8 @@ public :
     bool FindTextInBlock (const tchar_t* pszText, const CEPoint & ptStartPos, const CEPoint & ptBlockBegin, const CEPoint & ptBlockEnd,
                           findtext_flags_t dwFlags, bool bWrapSearch, CEPoint * pptFoundPos);
     bool FindText (const LastSearchInfos * lastSearch);
+    virtual void MarkAll (COLORINDEX nColorIndex, const CString&, findtext_flags_t);
+    virtual void ClearAllHighlights ();
     bool HighlightText (const CEPoint & ptStartPos, int nLength,
       bool bCursorToLeft = false, bool bUpdateView = true);
 

@@ -364,6 +364,7 @@ CCrystalTextView::CCrystalTextView ()
 , m_bTopMargin(false)
 , m_bSelMargin(true)
 , m_bViewLineNumbers(false)
+, m_nGhostLineStyle(0)
 , m_bWordWrap(false)
 , m_bHideLines(false)
 , m_bLastSearch(false)
@@ -1848,13 +1849,19 @@ CCrystalTextView::GetWhitespaceTextBlocks(int nLineIndex) const
 std::vector<TEXTBLOCK>
 CCrystalTextView::GetMarkerTextBlocks(int nLineIndex) const
 {
+  return GetMarkerTextBlocks(nLineIndex, m_pMarkers);
+}
+
+std::vector<TEXTBLOCK>
+CCrystalTextView::GetMarkerTextBlocks(int nLineIndex, const CCrystalTextMarkers* pMarkers) const
+{
   std::vector<TEXTBLOCK> allblocks;
-  if (!m_pMarkers->GetEnabled())
+  if (pMarkers == nullptr || !pMarkers->GetEnabled())
     return allblocks;
 
   int nLength = GetViewableLineLength (nLineIndex);
 
-  for (const auto& marker : m_pMarkers->GetMarkers())
+  for (const auto& marker : pMarkers->GetMarkers())
     {
       if (!marker.second.bVisible)
         continue;
@@ -1864,6 +1871,102 @@ CCrystalTextView::GetMarkerTextBlocks(int nLineIndex) const
       blocks[0].m_nColorIndex = COLORINDEX_NONE;
       blocks[0].m_nBgColorIndex = COLORINDEX_NONE;
       ++nBlocks;
+      // Count explicit line breaks in regex patterns, treating CRLF as one break.
+      CString pattern = marker.second.sFindWhat;
+      if (marker.second.dwFlags & FIND_REGEXP)
+        {
+          pattern.Replace(_T("\\r"), _T("\r"));
+          pattern.Replace(_T("\\n"), _T("\n"));
+        }
+      int newlineCount = 0;
+      bool afterCR = false;
+      for (int i = 0; i < pattern.GetLength(); ++i)
+        {
+          if (pattern[i] == _T('\r'))
+            { ++newlineCount; afterCR = true; }
+          else if (pattern[i] == _T('\n'))
+            { if (!afterCR) ++newlineCount; afterCR = false; }
+          else
+            afterCR = false;
+        }
+      if ((marker.second.dwFlags & FIND_REGEXP) && newlineCount > 0)
+        {
+          std::vector<std::pair<int, int>> ranges;
+          // A match starting on an earlier line can still cover the line being drawn.
+          const int firstLine = (std::max)(0, nLineIndex - newlineCount);
+          for (int startLine = firstLine; startLine <= nLineIndex; ++startLine)
+            {
+              CString window;
+              int targetStart = 0;
+              int targetEnd = 0;
+              const int endLine = (std::min)(GetLineCount() - 1, startLine + newlineCount);
+              int startLineEnd = 0;
+              for (int line = startLine; line <= endLine; ++line)
+                {
+                  // Keep the buffer's actual EOL so matching agrees with FindTextInBlock.
+                  if (line != startLine)
+                    window += GetTextBufferEol(line - 1);
+                  if (line == startLine + 1)
+                    startLineEnd = window.GetLength();
+                  if (line == nLineIndex)
+                    targetStart = window.GetLength();
+                  if (GetLineLength(line) > 0)
+                    window.Append(GetLineChars(line), GetLineLength(line));
+                  if (line == nLineIndex)
+                    targetEnd = window.GetLength();
+                }
+              if (startLine == endLine)
+                startLineEnd = window.GetLength();
+              RxNode* node = nullptr;
+              for (int searchPos = 0; searchPos < window.GetLength(); )
+                {
+                  int matchLength = 0;
+                  RxMatchRes matches;
+                  const size_t pos = ::FindStringHelper(window, window.GetLength(),
+                    static_cast<const tchar_t*>(window) + searchPos,
+                    marker.second.sFindWhat, marker.second.dwFlags | FIND_NO_WRAP,
+                    matchLength, node, &matches);
+                  if (pos == size_t(-1))
+                    break;
+                  // Matches beginning on later lines are processed from those lines.
+                  if (pos < static_cast<size_t>(startLineEnd))
+                    {
+                      // Clip the match to the visible text of the requested line.
+                      const int begin = (std::max)(static_cast<int>(pos), targetStart);
+                      const int end = (std::min)(static_cast<int>(pos) + matchLength, targetEnd);
+                      if (begin < end)
+                        ranges.emplace_back(begin - targetStart, end - targetStart);
+                    }
+                  searchPos = static_cast<int>(pos) + (std::max)(matchLength, 1);
+                }
+              RxFree(node);
+            }
+          // Convert sorted, overlapping ranges into background-color transitions.
+          std::sort(ranges.begin(), ranges.end());
+          for (const auto& range : ranges)
+            {
+              if (range.first < 0 || range.second > nLength)
+                continue;
+              if (nBlocks > 1 && range.first <= blocks[nBlocks - 1].m_nCharPos)
+                {
+                  blocks[nBlocks - 1].m_nCharPos =
+                    (std::max)(blocks[nBlocks - 1].m_nCharPos, range.second);
+                  continue;
+                }
+              blocks[nBlocks].m_nCharPos = range.first;
+              blocks[nBlocks].m_nBgColorIndex = marker.second.nBgColorIndex | COLORINDEX_APPLYFORCE;
+              blocks[nBlocks].m_nColorIndex = COLORINDEX_NONE;
+              ++nBlocks;
+              blocks[nBlocks].m_nCharPos = range.second;
+              blocks[nBlocks].m_nBgColorIndex = COLORINDEX_NONE;
+              blocks[nBlocks].m_nColorIndex = COLORINDEX_NONE;
+              ++nBlocks;
+            }
+          blocks.resize(nBlocks);
+          allblocks = MergeTextBlocks(allblocks, blocks);
+          continue;
+        }
+      // Patterns without explicit newlines use the original per-line matcher.
       const tchar_t *pszChars = GetLineChars(nLineIndex);
       int nLineLength = GetLineLength(nLineIndex);
       if (pszChars != nullptr)
@@ -1908,10 +2011,7 @@ CCrystalTextView::GetTextBlocks(int nLineIndex)
   std::vector<TEXTBLOCK> blocks = ParseLine(nLineIndex);
   std::vector<TEXTBLOCK> additionalBlocks = GetAdditionalTextBlocks(nLineIndex);
   std::vector<TEXTBLOCK> mergedBlocks;
-  if (m_pMarkers && m_pMarkers->GetEnabled() && m_pMarkers->GetMarkers().size() > 0)
-    mergedBlocks = MergeTextBlocks(additionalBlocks, GetMarkerTextBlocks(nLineIndex));
-  else
-    mergedBlocks = std::move(additionalBlocks);
+  mergedBlocks = MergeTextBlocks(additionalBlocks, GetMarkerTextBlocks(nLineIndex));
   std::vector<TEXTBLOCK> mergedBlocks2 = MergeTextBlocks(blocks, mergedBlocks);
   if (m_bViewTabs || m_bViewEols)
       return MergeTextBlocks(mergedBlocks2, GetWhitespaceTextBlocks(nLineIndex));
@@ -1935,6 +2035,7 @@ DrawSingleLine (const CRect & rc, int nLineIndex)
   bool bDrawWhitespace = false;
   CEColor crBkgnd, crText;
   GetLineColors (nLineIndex, crBkgnd, crText, bDrawWhitespace);
+  CEColor crEffectiveBkgnd = crBkgnd == CLR_NONE ? GetColor(COLORINDEX_WHITESPACE) : crBkgnd;
 
   int nLength = GetViewableLineLength (nLineIndex);
 
@@ -1978,7 +2079,7 @@ DrawSingleLine (const CRect & rc, int nLineIndex)
                   if (frect.left < rc.left)
                     frect.left = rc.left;
                   if (frect.right > rc.left)
-                    m_pCrystalRenderer->FillSolidRectangle (frect, crBkgnd == CLR_NONE ? GetColor(COLORINDEX_WHITESPACE) : crBkgnd);
+                    m_pCrystalRenderer->FillSolidRectangle (frect, crEffectiveBkgnd);
                 }
               origin.y = originOrg.y;
               origin.x += m_pTextBuffer->GetColumnWidth (nColumn++) * nCharWidth;
@@ -2038,7 +2139,15 @@ DrawSingleLine (const CRect & rc, int nLineIndex)
     {
       CRect frect = rc;
       frect.top += (nBreaks + 1) * GetLineHeight ();
-      m_pCrystalRenderer->FillSolidRectangle(frect, crBkgnd == CLR_NONE ? GetColor(COLORINDEX_WHITESPACE) : crBkgnd);
+      m_pCrystalRenderer->FillSolidRectangle(frect, crEffectiveBkgnd);
+    }
+
+  if (m_nGhostLineStyle == 1 && (GetLineFlags(nLineIndex) & LF_GHOST) != 0)
+    {
+      const CEColor crHatch = CEColor::GetIntermediateColor(GetColor(COLORINDEX_NORMALTEXT), crEffectiveBkgnd, 0.1f);
+      const CPoint ptOrigin(-m_nOffsetChar * nCharWidth, -m_nTopSubLine * GetLineHeight());
+      const int step = (std::max)(8, GetLineHeight() / 2);
+      m_pCrystalRenderer->DrawHatch(rc, crHatch, ptOrigin, step);
     }
 }
 
@@ -2190,6 +2299,12 @@ GetHTMLStyles ()
     GetRValue(clrSelMargin), GetGValue(clrSelMargin), GetBValue(clrSelMargin),
     GetRValue(clrNormalText), GetGValue(clrNormalText), GetBValue(clrNormalText),
     GetRValue(clrSelMargin), GetGValue(clrSelMargin), GetBValue(clrSelMargin));
+  if (m_nGhostLineStyle == 1)
+    {
+      strStyles += Fmt(_T("td.gl { background-image: repeating-linear-gradient(-45deg, transparent 0px, transparent calc(0.4714em - 2px), rgba(%u, %u, %u, 0.10) calc(0.4714em - 2px), rgba(%u, %u, %u, 0.10) 0.4714em); }\n"),
+        GetRValue(clrNormalText), GetGValue(clrNormalText), GetBValue(clrNormalText),
+        GetRValue(clrNormalText), GetGValue(clrNormalText), GetBValue(clrNormalText));
+    }
   return strStyles;
 }
 
@@ -2199,10 +2314,11 @@ GetHTMLStyles ()
  * @param [in] nBgColorIndex Index of background color
  * @param [in] crText        Base text color
  * @param [in] crBkgnd       Base background color
+ * @param [in] bGhostLine    Whether the line is a ghost line
  * @return The HTML attribute
  */
 CString CCrystalTextView::
-GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd)
+GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor crBkgnd, bool bGhostLine)
 {
   CString strAttr;
   CEColor clr, clrBk;
@@ -2231,6 +2347,9 @@ GetHTMLAttribute (int nColorIndex, int nBgColorIndex, CEColor crText, CEColor cr
     strAttr += _T("font-style: italic; ");
 
   strAttr += _T("\"");
+
+  if (bGhostLine)
+    strAttr += _T(" class=\"gl\"");
 
   return strAttr;
 }
@@ -2269,6 +2388,8 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
   CEColor crBkgnd, crText;
   GetLineColors (nLineIndex, crBkgnd, crText, bDrawWhitespace);
 
+  const bool bGhostLine = (GetLineFlags(nLineIndex) & LF_GHOST) != 0;
+
   std::vector<TEXTBLOCK> blocks = GetTextBlocks(nLineIndex);
   int nColumn = 0;
   const int nColumnCount = m_pTextBuffer->GetColumnCount (nLineIndex);
@@ -2281,7 +2402,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
   auto MakeSpan = [&](const TEXTBLOCK& block, const CString& strExpanded) {
       CString strHTML;
       strHTML += _T("<span ");
-      strHTML += GetHTMLAttribute (block.m_nColorIndex, block.m_nBgColorIndex, crText, crBkgnd);
+      strHTML += GetHTMLAttribute (block.m_nColorIndex, block.m_nBgColorIndex, crText, crBkgnd, false);
       strHTML += _T(">");
       strHTML += EscapeHTML (strExpanded, bLastCharSpace, nNonbreakChars, nScreenChars);
       strHTML += _T("</span>");
@@ -2315,7 +2436,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
           colspan.Format (_T("colspan=\"%d\" "), nColumnCountMax - nColumn);
           strHTML += colspan;
         }
-      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd);
+      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd, bGhostLine);
       strHTML += _T("><code>");
       int k = 0;
       for (size_t j = 0; j < blocks.size(); j++)
@@ -2355,7 +2476,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
                       colspan.Format (_T("colspan=\"%d\" "), nColumnCountMax - nColumn);
                       strHTML += colspan;
                     }
-                  strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd);
+                  strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd, false);
                   strHTML += _T("><code>");
                 }
               else if (c == quote)
@@ -2375,7 +2496,7 @@ GetHTMLLine (int nLineIndex, const tchar_t* pszTag, int nColumnCountMax)
       strHTML += _T("<");
       strHTML += pszTag;
       strHTML += _T(" ");
-      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd);
+      strHTML += GetHTMLAttribute (COLORINDEX_NORMALTEXT, COLORINDEX_BKGND, crText, crBkgnd, bGhostLine);
       strHTML += _T("><code>");
 
       size_t i;
@@ -4710,6 +4831,9 @@ SetSelection (const CEPoint & ptStart, const CEPoint & ptEnd, bool bUpdateView /
 {
   ASSERT_VALIDTEXTPOS (ptStart);
   ASSERT_VALIDTEXTPOS (ptEnd);
+
+  auto ptOldSel = GetSelection ();
+
   if (m_ptSelStart == ptStart && !m_bRectangularSelection)
     {
       if (m_ptSelEnd != ptEnd)
@@ -4722,6 +4846,11 @@ SetSelection (const CEPoint & ptStart, const CEPoint & ptEnd, bool bUpdateView /
     }
   m_ptSelStart = ptStart;
   m_ptSelEnd = ptEnd;
+
+  if (m_pMarkers && GetSelection () != ptOldSel &&
+      m_pMarkers->DeleteMarker (_T("AUTO_SELECTION")) &&
+      m_pMarkers->GetEnabled ())
+      m_pMarkers->UpdateViews ();
 }
 
 void CCrystalTextView::
@@ -5859,8 +5988,7 @@ OnEditFind ()
   //  Execute Find dialog
 
   // m_bShowInactiveSelection = true; // FP: removed because I like it
-  m_pFindTextDlg->UpdateData(FALSE);
-  m_pFindTextDlg->ShowWindow(SW_SHOW);
+  m_pFindTextDlg->ShowDialog ();
   // m_bShowInactiveSelection = false; // FP: removed because I like it
 
 }
@@ -6936,6 +7064,26 @@ void CCrystalTextView::SetMarkersContext(CCrystalTextMarkers * pMarkers)
   if (pMarkers)
     pMarkers->AddView(this);
   m_pMarkers = pMarkers;
+}
+
+void CCrystalTextView::MarkAll(COLORINDEX nColorIndex, const CString& text, findtext_flags_t flags)
+{
+  if (!m_pMarkers)
+    return;
+  CString strMarkerName = Fmt(_T("FIND_MARK%d"), nColorIndex);
+  m_pMarkers->SetMarker (strMarkerName, text, flags, nColorIndex, false);
+  if (m_pMarkers->GetEnabled ())
+    m_pMarkers->UpdateViews ();
+}
+
+void CCrystalTextView::ClearAllHighlights()
+{
+  if (!m_pMarkers)
+    return;
+  m_pMarkers->DeleteMarker (_T("EDITOR_MARKER"));
+  m_pMarkers->DeleteMarker (_T("AUTO_SELECTION"));
+  m_pMarkers->DeleteMarkers (_T("FIND_MARK"));
+  m_pMarkers->UpdateViews ();
 }
 
 #ifdef _UNICODE

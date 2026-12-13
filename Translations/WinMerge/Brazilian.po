@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2023-03-13 09:30-0300\n"
-"PO-Revision-Date: 2026-11-04 10:20-0300\n"
+"PO-Revision-Date: 2026-12-05 23:20-0300\n"
 "Last-Translator: Marcello <marcello.mco@gmail.com>\n"
 "Language-Team: Felipe\n"
 "Language: pt_BR\n"
@@ -3482,6 +3482,16 @@ msgstr "&Encontrar a Próxima"
 msgid "Find &Prev"
 msgstr "Encontrar a &Anterior"
 
+#. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
+#: Merge.rc:2363
+msgid "&Mark All"
+msgstr ""
+
+#. IDD_EDIT_FIND, IDC_EDIT_CLEAR_MARKS
+#: Merge.rc:2364
+msgid "&Clear Marks"
+msgstr ""
+
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2367
 msgid "Replace"
@@ -3875,6 +3885,16 @@ msgstr "Margem:"
 #: Merge.rc:2626
 msgid "Search Marker:"
 msgstr "Marcador de Busca:"
+
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER4_COLOR_LABEL
+#: Merge.rc:2630
+msgid "Double Click Quick Search Marker:"
+msgstr ""
+
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER5_COLOR_LABEL
+#: Merge.rc:2631
+msgid "Temporary Tab Search Mark:"
+msgstr ""
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2627
@@ -9641,3 +9661,7 @@ msgstr "URL Base"
 #: Strings.rc:344
 msgid "(pick a preset to fill in the field above)"
 msgstr "(escolha um valor predeterminado para preeencher no campo acima)"
+
+#: Strings.rc:346
+msgid "Reasoning effort"
+msgstr "Esforço de raciocínio"

@@ -3455,6 +3455,8 @@ void CMergeEditView::RefreshOptions()
 		GetDocument()->IsMixedEOL(m_nThisPane));
 
 	Options::DiffColors::Load(GetOptionsMgr(), m_cachedColors);
+
+	SetGhostLineStyle(m_cachedColors.nDeletedLineStyle);
 }
 
 void CMergeEditView::OnScripts(UINT nID)
@@ -3836,7 +3838,11 @@ void CMergeEditView::OnSize(UINT nType, int cx, int cy)
 	{
 		CMergeEditView *pView = GetGroupView(nPane);
 		if (pView != nullptr)
+		{
 			pView->InvalidateScreenRect(false);
+			if (m_bWordWrap)
+				pView->Invalidate(FALSE);
+		}
 	}
 	// recalculate m_nTopSubLine
 	m_nTopSubLine = GetSubLineIndex(m_nTopLine);
@@ -4123,6 +4129,7 @@ void CMergeEditView::DocumentsLoaded()
 		OPT_WORDWRAP_TABLE : OPT_WORDWRAP));
 	SetViewLineNumbers(GetOptionsMgr()->GetBool(OPT_VIEW_LINENUMBERS));
 	SetSelectionMargin(GetOptionsMgr()->GetBool(OPT_VIEW_FILEMARGIN));
+	SetGhostLineStyle(m_cachedColors.nDeletedLineStyle);
 
 	// Enable Backspace at beginning of line
 	SetDisableBSAtSOL(false);

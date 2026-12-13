@@ -1082,8 +1082,6 @@ static void SetReportOptions(CFileCmpReport::Options& options)
 {
 	if (sReportFile.empty())
 		return;
-	CDC dc;
-	dc.CreateDC(_T("DISPLAY"), nullptr, nullptr, nullptr);
 	String sError;
 	CFileCmpReport::Options options;
 	SetReportOptions(options);
@@ -1141,6 +1139,8 @@ bool CMainFrame::ShowTextOrTableMergeDoc(std::optional<bool> table, IDirDoc * pD
 	}
 
 	pMergeDoc->SetEnableTableEditing(table);
+	if (pOpenParams && !pOpenParams->m_sDisplayFilter.empty())
+		pMergeDoc->SetDisplayLineFilter(pOpenParams->m_sDisplayFilter);
 	if (pOpenParams && table.value_or(false))
 	{
 		TableProps props = CMergeDoc::MakeTablePropertiesByFileName(
@@ -1169,6 +1169,9 @@ bool CMainFrame::ShowTextOrTableMergeDoc(std::optional<bool> table, IDirDoc * pD
 
 	if (pOpenParams && !pOpenParams->m_fileExt.empty())
 		pMergeDoc->SetTextType(pOpenParams->m_fileExt);
+
+	if (pOpenParams && !pOpenParams->m_sDisplayFilter.empty())
+		pMergeDoc->SyncDisplayLineFilterUI();
 
 	bool bShowMergeResultPane = false;
 	bool bAutoMerge = false;
@@ -1449,8 +1452,20 @@ bool CMainFrame::ShowDirDoc(IDirDoc * pDirDoc, int nFiles, const FileLocation fi
 	for (int i = 0; i < nFiles; ++i)
 		pDirDoc2->SetReadOnly(i, bRO[i]);
 
+	if (pOpenParams && !pOpenParams->m_sDisplayFilter.empty())
+	{
+		if (CDirView* pDirView = pDirDoc2->GetMainView())
+			pDirView->SetDisplayFileFilter(pOpenParams->m_sDisplayFilter);
+	}
+
 	// Start the comparison
 	pDirDoc2->Rescan();
+
+	if (pOpenParams && !pOpenParams->m_sDisplayFilter.empty())
+	{
+		if (CDirView* pDirView = pDirDoc2->GetMainView())
+			pDirView->SyncDisplayFileFilterUI();
+	}
 
 	return true;
 }

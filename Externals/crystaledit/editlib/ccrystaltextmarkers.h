@@ -31,7 +31,8 @@ public:
 	void SetGroupName(const tchar_t *name) { m_sGroupName = name; }
 	CString GetGroupName() const { return m_sGroupName; }
 	bool SetMarker(const tchar_t *pKey, const CString& sFindWhat, findtext_flags_t dwFlags, enum COLORINDEX nBgColorIndex, bool bUserDefined = true, bool bVisible = true);
-	void DeleteMarker(const tchar_t *pKey);
+	bool DeleteMarker(const tchar_t *pKey);
+	bool DeleteMarkers(const tchar_t *pPrefix);
 	void DeleteAllMarker();
 	void AddView(CCrystalTextView *pView);
 	void DeleteView(CCrystalTextView *pView);
