@@ -286,7 +286,6 @@ BEGIN
     DEFPUSHBUTTON   "&Find Next",IDOK,226,25,50,14,WS_GROUP
     CONTROL         "&Mark All",IDC_EDIT_MARK_ALL,"Button",BS_SPLITBUTTON | WS_TABSTOP,226,42,50,14
     PUSHBUTTON      "Cancel",IDCANCEL,226,59,50,14
-    PUSHBUTTON      "&Clear Marks",IDC_EDIT_CLEAR_MARKS,226,110,50,14
 END
 
 IDD_EDIT_REPLACE DIALOGEX 36, 44, 304, 95
@@ -639,6 +638,9 @@ BEGIN
     IDS_EOL_NONE            "None"
     IDS_MARKER_COLOR_FMT    "Marker Color %d"
     IDS_MARKER_NEW_PATTERN  "New Pattern"
+    IDS_MARK_ALL2           "Mark All with Marker &2"
+    IDS_MARK_ALL3           "Mark All with Marker &3"
+    IDS_CLEAR_HIGHLIGHTS    "Clear &Highlights"
 END
 
 #endif    // English (United States) resources

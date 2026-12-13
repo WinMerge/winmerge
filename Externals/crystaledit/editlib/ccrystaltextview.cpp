@@ -1900,11 +1900,14 @@ CCrystalTextView::GetMarkerTextBlocks(int nLineIndex, const CCrystalTextMarkers*
               int targetStart = 0;
               int targetEnd = 0;
               const int endLine = (std::min)(GetLineCount() - 1, startLine + newlineCount);
+              int startLineEnd = 0;
               for (int line = startLine; line <= endLine; ++line)
                 {
                   // Keep the buffer's actual EOL so matching agrees with FindTextInBlock.
                   if (line != startLine)
                     window += GetTextBufferEol(line - 1);
+                  if (line == startLine + 1)
+                    startLineEnd = window.GetLength();
                   if (line == nLineIndex)
                     targetStart = window.GetLength();
                   if (GetLineLength(line) > 0)
@@ -1912,6 +1915,8 @@ CCrystalTextView::GetMarkerTextBlocks(int nLineIndex, const CCrystalTextMarkers*
                   if (line == nLineIndex)
                     targetEnd = window.GetLength();
                 }
+              if (startLine == endLine)
+                startLineEnd = window.GetLength();
               RxNode* node = nullptr;
               for (int searchPos = 0; searchPos < window.GetLength(); )
                 {
@@ -1924,7 +1929,7 @@ CCrystalTextView::GetMarkerTextBlocks(int nLineIndex, const CCrystalTextMarkers*
                   if (pos == size_t(-1))
                     break;
                   // Matches beginning on later lines are processed from those lines.
-                  if (pos < static_cast<size_t>(GetLineLength(startLine)))
+                  if (pos < static_cast<size_t>(startLineEnd))
                     {
                       // Clip the match to the visible text of the requested line.
                       const int begin = (std::max)(static_cast<int>(pos), targetStart);
@@ -4826,6 +4831,9 @@ SetSelection (const CEPoint & ptStart, const CEPoint & ptEnd, bool bUpdateView /
 {
   ASSERT_VALIDTEXTPOS (ptStart);
   ASSERT_VALIDTEXTPOS (ptEnd);
+
+  auto ptOldSel = GetSelection ();
+
   if (m_ptSelStart == ptStart && !m_bRectangularSelection)
     {
       if (m_ptSelEnd != ptEnd)
@@ -4838,6 +4846,11 @@ SetSelection (const CEPoint & ptStart, const CEPoint & ptEnd, bool bUpdateView /
     }
   m_ptSelStart = ptStart;
   m_ptSelEnd = ptEnd;
+
+  if (m_pMarkers && GetSelection () != ptOldSel &&
+      m_pMarkers->DeleteMarker (_T("AUTO_SELECTION")) &&
+      m_pMarkers->GetEnabled ())
+      m_pMarkers->UpdateViews ();
 }
 
 void CCrystalTextView::
@@ -5975,8 +5988,7 @@ OnEditFind ()
   //  Execute Find dialog
 
   // m_bShowInactiveSelection = true; // FP: removed because I like it
-  m_pFindTextDlg->UpdateData(FALSE);
-  m_pFindTextDlg->ShowWindow(SW_SHOW);
+  m_pFindTextDlg->ShowDialog ();
   // m_bShowInactiveSelection = false; // FP: removed because I like it
 
 }
@@ -7052,6 +7064,26 @@ void CCrystalTextView::SetMarkersContext(CCrystalTextMarkers * pMarkers)
   if (pMarkers)
     pMarkers->AddView(this);
   m_pMarkers = pMarkers;
+}
+
+void CCrystalTextView::MarkAll(COLORINDEX nColorIndex, const CString& text, findtext_flags_t flags)
+{
+  if (!m_pMarkers)
+    return;
+  CString strMarkerName = Fmt(_T("FIND_MARK%d"), nColorIndex);
+  m_pMarkers->SetMarker (strMarkerName, text, flags, nColorIndex, false);
+  if (m_pMarkers->GetEnabled ())
+    m_pMarkers->UpdateViews ();
+}
+
+void CCrystalTextView::ClearAllHighlights()
+{
+  if (!m_pMarkers)
+    return;
+  m_pMarkers->DeleteMarker (_T("EDITOR_MARKER"));
+  m_pMarkers->DeleteMarker (_T("AUTO_SELECTION"));
+  m_pMarkers->DeleteMarkers (_T("FIND_MARK"));
+  m_pMarkers->UpdateViews ();
 }
 
 #ifdef _UNICODE
