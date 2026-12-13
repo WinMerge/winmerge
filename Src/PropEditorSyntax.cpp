@@ -224,4 +224,5 @@ void PropEditorSyntax::OnDefaults()
 	Options::EditorSyntax::GetDefaults(GetOptionsMgr(), m_Extension);
 	for (int i = LangServices::LanguageId::SRC_ABAP; i < LangServices::LanguageId::SRC_MAX_ENTRY; ++i)
 		m_listSyntax.SetItemText(i-1, 1, m_Extension[i-1].c_str());
+	m_comboSqlDialect.SetCurSel(0);
 }
