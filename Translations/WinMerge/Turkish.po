@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2025-08-24 14:39+0000\n"
-"PO-Revision-Date: 2026-11-03 18:20+0300\n"
+"PO-Revision-Date: 2026-12-13 14:18+0300\n"
 "Last-Translator: Ahmet Murat Özhan <ozhanmurat@gmail.com>\n"
 "Language-Team: Turkish <winmerge-translate@lists.sourceforge.net>\n"
 "Language: tr\n"
@@ -3511,6 +3511,16 @@ msgstr "S&onrakini bul"
 msgid "Find &Prev"
 msgstr "Ö&ncekini bul"
 
+#. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
+#: Merge.rc:2363
+msgid "&Mark All"
+msgstr "Tümünü &işaretle"
+
+#. IDD_EDIT_FIND, IDC_EDIT_CLEAR_MARKS
+#: Merge.rc:2364
+msgid "&Clear Marks"
+msgstr "İşaretleri &temizle"
+
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2416
 msgid "Replace"
@@ -3904,6 +3914,16 @@ msgstr "Kenar boşluğu:"
 #: Merge.rc:2675
 msgid "Search Marker:"
 msgstr "Arama işaretleyicisi:"
+
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER4_COLOR_LABEL
+#: Merge.rc:2630
+msgid "Double Click Quick Search Marker:"
+msgstr "Çift tıklamayla hızlı arama işaretçisi:"
+
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER5_COLOR_LABEL
+#: Merge.rc:2631
+msgid "Temporary Tab Search Mark:"
+msgstr "Geçici sekme arama işareti:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2676

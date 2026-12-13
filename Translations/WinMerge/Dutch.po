@@ -1,16 +1,16 @@
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
-#
+# 
 # Translators:
-# * Thomas De Rocker, 2024
-#
+# Thomas De Rocker, 2026
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
-"POT-Creation-Date: 2024-10-07 08:25+0000\n"
+"POT-Creation-Date: 2026-11-03 11:36+0000\n"
 "PO-Revision-Date: 2018-09-06 10:18+0000\n"
-"Last-Translator: Thomas De Rocker, 2024\n"
+"Last-Translator: Thomas De Rocker, 2026\n"
 "Language-Team: Dutch (https://app.transifex.com/rockytdr/teams/91037/nl/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,6 +18,7 @@ msgstr ""
 "Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-Basepath: ../../Src/\n"
+"X-Poedit-Language: English\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #. LANGUAGE, SUBLANGUAGE
@@ -28,22 +29,22 @@ msgstr "LANG_DUTCH, SUBLANG_DUTCH"
 #. IDR_POPUP_MERGERESULTVIEW_3WAY, ID_MERGE_RESULT_CHOOSE_1ST
 #: Merge.rc:79 Merge.rc:101
 msgid "Choose Left\tCtrl+Shift+&1/Alt+&1"
-msgstr ""
+msgstr "Links kiezen\tCtrl+Shift+&1/Alt+&1"
 
 #. IDR_POPUP_MERGERESULTVIEW_2WAY, ID_MERGE_RESULT_CHOOSE_2ND
 #: Merge.rc:80
 msgid "Choose Right\tCtrl+Shift+&2/Alt+&2"
-msgstr ""
+msgstr "Rechts kiezen\tCtrl+Shift+&2/Alt+&2"
 
 #. IDR_POPUP_MERGERESULT_3WAY, ID_MERGE_RESULT_CHOOSE_ALL_1ST
 #: Merge.rc:81 Merge.rc:104 Merge.rc:127 Merge.rc:142
 msgid "Choose Left for All Unresolved Conflicts"
-msgstr ""
+msgstr "Links kiezen voor alle onopgeloste conflicten"
 
 #. IDR_POPUP_MERGERESULT_3WAY, ID_MERGE_RESULT_CHOOSE_ALL_3RD
 #: Merge.rc:82 Merge.rc:106 Merge.rc:128 Merge.rc:144
 msgid "Choose Right for All Unresolved Conflicts"
-msgstr ""
+msgstr "Rechts kiezen voor alle onopgeloste conflicten"
 
 #. IDR_MERGEDOCTYPE, ID_AUTO_MERGE
 #: Merge.rc:83 Merge.rc:107 Merge.rc:129 Merge.rc:145 Merge.rc:967
@@ -83,48 +84,48 @@ msgstr "Alles selecteren\tCtrl+A"
 #. IDR_POPUP_MERGERESULT_3WAY, ID_MERGE_END_SESSION
 #: Merge.rc:93 Merge.rc:117 Merge.rc:131 Merge.rc:147
 msgid "&End Merge Session"
-msgstr ""
+msgstr "Samenvoegsessie beëindigen"
 
 #. IDR_POPUP_MERGERESULTVIEW_3WAY, ID_MERGE_RESULT_CHOOSE_2ND
 #: Merge.rc:102
 msgid "Choose Middle\tCtrl+Shift+&2/Alt+&2"
-msgstr ""
+msgstr "Midden kiezen\tCtrl+Shift+&2/Alt+&2"
 
 #. IDR_POPUP_MERGERESULTVIEW_3WAY, ID_MERGE_RESULT_CHOOSE_3RD
 #: Merge.rc:103
 msgid "Choose Right\tCtrl+Shift+&3/Alt+&3"
-msgstr ""
+msgstr "Rechts kiezen\tCtrl+Shift+&3/Alt+&3"
 
 #. IDR_POPUP_MERGERESULT_3WAY, ID_MERGE_RESULT_CHOOSE_ALL_2ND
 #: Merge.rc:105 Merge.rc:143
 msgid "Choose Middle for All Unresolved Conflicts"
-msgstr ""
+msgstr "Midden kiezen voor alle onopgeloste conflicten"
 
 #. IDR_POPUP_MERGERESULT_3WAY, ID_MERGE_RESULT_CHOOSE_1ST
 #: Merge.rc:125 Merge.rc:139
 msgid "Choose Left\tCtrl+Shift+&1"
-msgstr ""
+msgstr "Links kiezen\tCtrl+Shift+&1"
 
 #. IDR_POPUP_MERGERESULT_2WAY, ID_MERGE_RESULT_CHOOSE_2ND
 #: Merge.rc:126
 msgid "Choose Right\tCtrl+Shift+&2"
-msgstr ""
+msgstr "Rechts kiezen\tCtrl+Shift+&2"
 
 #. IDR_POPUP_MERGERESULT_3WAY, ID_MERGE_RESULT_CHOOSE_2ND
 #: Merge.rc:140
 msgid "Choose Middle\tCtrl+Shift+&2"
-msgstr ""
+msgstr "Midden kiezen\tCtrl+Shift+&2"
 
 #. IDR_POPUP_MERGERESULT_3WAY, ID_MERGE_RESULT_CHOOSE_3RD
 #: Merge.rc:141
 msgid "Choose Right\tCtrl+Shift+&3"
-msgstr ""
+msgstr "Rechts kiezen\tCtrl+Shift+&3"
 
 #. IDR_POPUP_MERGEVIEW, ID_MERGE_CHOOSE_THIS
 #: Merge.rc:155
 #, c-format
 msgid "Choose %1 for Selected Differences"
-msgstr ""
+msgstr "%1 kiezen voor geselecteerde verschillen"
 
 #. IDR_POPUP_MERGEVIEW, ID_COPY_TO_MIDDLE_R
 #: Merge.rc:157 Merge.rc:165
@@ -159,32 +160,32 @@ msgstr "Van links kopiëren\tAlt+Shift+Rechts"
 #. IDR_POPUP_MERGEVIEW, ID_COPY_LINES_TO_MIDDLE_R
 #: Merge.rc:170 Merge.rc:178
 msgid "Copy Selected Lines to Middle"
-msgstr "Geselecteerde regel(s) naar midden kopiëren"
+msgstr "Geselecteerde regels naar midden kopiëren"
 
 #. IDR_POPUP_MERGEVIEW, ID_COPY_LINES_TO_RIGHT_M
 #: Merge.rc:171 Merge.rc:175
 msgid "Copy Selected Lines to Right"
-msgstr "Geselecteerde regel(s) naar rechts kopiëren"
+msgstr "Geselecteerde regels naar rechts kopiëren"
 
 #. IDR_POPUP_MERGEVIEW, ID_COPY_LINES_FROM_MIDDLE_R
 #: Merge.rc:172 Merge.rc:180
 msgid "Copy Selected Lines from Middle"
-msgstr "Geselecteerde regel(s) van midden kopiëren"
+msgstr "Geselecteerde regels van midden kopiëren"
 
 #. IDR_POPUP_MERGEVIEW, ID_COPY_LINES_FROM_RIGHT_M
 #: Merge.rc:173 Merge.rc:177
 msgid "Copy Selected Lines from Right"
-msgstr "Geselecteerde regel(s) van rechts kopiëren"
+msgstr "Geselecteerde regels van rechts kopiëren"
 
 #. IDR_POPUP_MERGEVIEW, ID_COPY_LINES_TO_LEFT_R
 #: Merge.rc:174 Merge.rc:179
 msgid "Copy Selected Lines to Left"
-msgstr "Geselecteerde regel(s) naar links kopiëren"
+msgstr "Geselecteerde regels naar links kopiëren"
 
 #. IDR_POPUP_MERGEVIEW, ID_COPY_LINES_FROM_LEFT_R
 #: Merge.rc:176 Merge.rc:181
 msgid "Copy Selected Lines from Left"
-msgstr "Geselecteerde regel(s) van links kopiëren"
+msgstr "Geselecteerde regels van links kopiëren"
 
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_1ST
 #: Merge.rc:183
@@ -214,12 +215,12 @@ msgstr "Regelverschil selecteren\tF4"
 #. IDR_POPUP_MERGEVIEW
 #: Merge.rc:189
 msgid "Add to &Filters"
-msgstr ""
+msgstr "Aan filters toevoegen"
 
 #. IDR_POPUP_MERGEVIEW, ID_ADD_TO_DISPLAY_FILTERS
 #: Merge.rc:191
 msgid "Add to &Display Filter"
-msgstr ""
+msgstr "Aan weergavefilter toevoegen"
 
 #. IDR_POPUP_MERGEVIEW, ID_ADD_TO_LINE_FILTERS
 #: Merge.rc:192
@@ -229,7 +230,7 @@ msgstr "Aan regelfilters toevoegen"
 #. IDR_POPUP_MERGEVIEW, ID_ADD_TO_SUBSTITUTION_FILTERS
 #: Merge.rc:193
 msgid "Add to Substitution &Filters"
-msgstr "Deze wijziging aan vervangingsfilters toevoegen"
+msgstr "Aan vervangingsfilters toevoegen"
 
 #. IDR_POPUP_MERGEVIEW, ID_EDIT_UNDO
 #: Merge.rc:196
@@ -276,7 +277,7 @@ msgstr "Gaan naar...\tCtrl+G"
 #. IDR_POPUP_LOCATIONBAR, ID_EDIT_GOTO_DEFINITION
 #: Merge.rc:209 Merge.rc:813 Merge.rc:1228
 msgid "Go to &Definition\tF12"
-msgstr ""
+msgstr "Ga naar definitie\tF12"
 
 #. IDR_POPUP_MERGEVIEW, ID_GOTO_MOVED_LINE_LM
 #: Merge.rc:210
@@ -331,27 +332,27 @@ msgstr "Alle kolommen automatisch aanpassen"
 #. IDR_POPUP_MERGEVIEWHEADER
 #: Merge.rc:231
 msgid "&Ignore This Column"
-msgstr ""
+msgstr "Deze kolom negeren"
 
 #. IDR_POPUP_MERGEVIEWHEADER, ID_EXCLUDE_COLUMN_FROM_ALIGNMENT
 #: Merge.rc:233 Merge.rc:241
 msgid "In &All Panes"
-msgstr ""
+msgstr "In alle vensters"
 
 #. IDR_POPUP_MERGEVIEWHEADER, ID_EXCLUDE_COLUMN_FROM_ALIGNMENT_THIS_PANE_ONLY
 #: Merge.rc:234 Merge.rc:242
 msgid "In &This Pane Only (Column Not in Other Files)"
-msgstr ""
+msgstr "Alleen in dit venster (kolom niet in andere bestanden)"
 
 #. IDR_POPUP_MERGEVIEWHEADER, ID_DISABLED
 #: Merge.rc:235 Merge.rc:243
 msgid "(Ctrl+Click to add another column)"
-msgstr ""
+msgstr "(Ctrl+klikken om nog een kolom toe te voegen)"
 
 #. IDR_POPUP_MERGEVIEWHEADER, ID_EXCLUDE_COLUMN_FROM_ALIGNMENT_RESET
 #: Merge.rc:237 Merge.rc:245
 msgid "&Reset All"
-msgstr ""
+msgstr "Alles herstellen"
 
 #. IDR_POPUP_MERGEVIEWHEADER
 #: Merge.rc:239
@@ -361,22 +362,22 @@ msgstr ""
 #. IDS_FILTERMENU_FILTER_BY_THIS_COLUMN
 #: Merge.rc:247 Merge.rc:5902
 msgid "&Filter by This Column"
-msgstr ""
+msgstr "Filteren op deze kolom"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_TEXT
 #: Merge.rc:249 Merge.rc:2005
 msgid "&Text..."
-msgstr ""
+msgstr "Tekst..."
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_NUMBER
 #: Merge.rc:250 Merge.rc:2006
 msgid "&Number..."
-msgstr ""
+msgstr "Nummer..."
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_DATETIME
 #: Merge.rc:251 Merge.rc:2007
 msgid "&Date/Time..."
-msgstr ""
+msgstr "Datum/tijd..."
 
 #. IDR_POPUP_WEBPAGEDIFFVIEW, ID_WEB_VIEWDIFFERENCES
 #: Merge.rc:260 Merge.rc:377
@@ -391,7 +392,7 @@ msgstr "Grootte verschilblok"
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:270
 msgid "&Ignore Color Difference"
-msgstr "Kleurverschil negeren (kleurafstand-drempel)"
+msgstr "Kleurverschil negeren"
 
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:280
@@ -637,7 +638,7 @@ msgstr "Bladergeschiedenis"
 #. IDR_POPUP_WEBPAGEDIFFVIEW, ID_WEB_CLEAR_ALL_PROFILE
 #: Merge.rc:409
 msgid "&All Profiles"
-msgstr "Volledig profiel"
+msgstr "Alle profielen"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:416 Merge.rc:522 Merge.rc:702
@@ -685,7 +686,7 @@ msgstr "Webpagina"
 #: Merge.rc:425 Merge.rc:434 Merge.rc:531 Merge.rc:540 Merge.rc:711
 #: Merge.rc:720 Merge.rc:1311
 msgid "&Folder"
-msgstr ""
+msgstr "Map"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:427 Merge.rc:533 Merge.rc:713
@@ -740,7 +741,7 @@ msgstr "Bewerken"
 #. IDR_MERGEDOCTYPE, ID_OPTIONS
 #: Merge.rc:455 Merge.rc:569 Merge.rc:815
 msgid "&Options...\tCtrl+,"
-msgstr "Opties...\tCtrl+,"
+msgstr "&Opties...\tCtrl+,"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:457 Merge.rc:571 Merge.rc:817
@@ -775,7 +776,7 @@ msgstr "Klein"
 #. IDR_MERGEDOCTYPE, ID_TOOLBAR_MEDIUM
 #: Merge.rc:468 Merge.rc:622 Merge.rc:875
 msgid "&Medium"
-msgstr ""
+msgstr "Gemiddeld"
 
 #. IDR_MERGEDOCTYPE, ID_TOOLBAR_BIG
 #: Merge.rc:469 Merge.rc:623 Merge.rc:876
@@ -790,12 +791,12 @@ msgstr "Enorm"
 #. IDS_VIEW_MENU_BAR
 #: Merge.rc:472 Merge.rc:626 Merge.rc:879 Merge.rc:5970
 msgid "Men&u Bar"
-msgstr ""
+msgstr "Menubalk"
 
 #. IDR_DIRDOCTYPE, ID_VIEW_OUTPUT_BAR
 #: Merge.rc:473 Merge.rc:628
 msgid "&Output Pane"
-msgstr ""
+msgstr "Uitvoer-venster"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_STATUS_BAR
 #: Merge.rc:474 Merge.rc:629 Merge.rc:881
@@ -1065,7 +1066,7 @@ msgstr "Alle submappen inklappen"
 #. IDR_DIRDOCTYPE, ID_VIEW_SHOW_EMPTY_FOLDERS
 #: Merge.rc:601
 msgid "Show &Empty Folders"
-msgstr ""
+msgstr "Lege mappen weergeven"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_SELECTFONT
 #: Merge.rc:603 Merge.rc:819
@@ -1100,7 +1101,7 @@ msgstr "1ste en 3de wisselen"
 #. IDR_MERGEDOCTYPE, ID_VIEW_DISPLAY_FILTER_BAR_MENU
 #: Merge.rc:627 Merge.rc:880
 msgid "Displa&y Filter Bar\tCtrl+Shift+L"
-msgstr ""
+msgstr "Filterbalk weergeven\tCtrl+Shift+L"
 
 #. IDR_DIRDOCTYPE, ID_VIEW_DIR_STATISTICS
 #: Merge.rc:631
@@ -1210,7 +1211,7 @@ msgstr "Rechts opslaan"
 #. IDR_POPUP_SAVE, ID_FILE_SAVE_MERGE_RESULT
 #: Merge.rc:735 Merge.rc:1361
 msgid "&Save Merge Result"
-msgstr ""
+msgstr "Samenvoegresultaat opslaan"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:737
@@ -1235,7 +1236,7 @@ msgstr "Rechts opslaan als..."
 #. IDR_POPUP_SAVE, ID_FILE_SAVEAS_MERGE_RESULT
 #: Merge.rc:742 Merge.rc:1366
 msgid "Save Merge Result &As..."
-msgstr ""
+msgstr "Samenvoegresultaat opslaan als..."
 
 #. IDR_MERGEDOCTYPE, ID_FILE_PRINT
 #: Merge.rc:745
@@ -1255,7 +1256,7 @@ msgstr "Afdrukvoorbeeld..."
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:756
 msgid "&Convert Line Endings to"
-msgstr "Regeleindes converteren naar"
+msgstr "Regeleinden converteren naar"
 
 #. IDR_MERGEDOCTYPE, ID_FILE_MERGINGMODE
 #: Merge.rc:763
@@ -1275,7 +1276,7 @@ msgstr "Opnieuw vergelijken als"
 #. IDR_POPUP_COMPARE, ID_MERGE_COMPARE_FOLDER
 #: Merge.rc:774 Merge.rc:1077 Merge.rc:1324
 msgid "A&rchive"
-msgstr ""
+msgstr "Archief"
 
 #. IDR_MERGEDOCTYPE, ID_EDIT_FIND
 #: Merge.rc:797
@@ -1395,7 +1396,7 @@ msgstr "Witruimte weergeven"
 #. IDR_MERGEDOCTYPE, ID_VIEW_EOL
 #: Merge.rc:851
 msgid "View E&OL"
-msgstr "Regeleindes weergeven"
+msgstr "Regeleinden weergeven"
 
 #. IDR_MERGEDOCTYPE, ID_VIEW_LINEDIFFS
 #: Merge.rc:852
@@ -1440,12 +1441,12 @@ msgstr "Locatievenster"
 #. IDR_MERGEDOCTYPE, ID_VIEW_MERGE_RESULT_BAR
 #: Merge.rc:884
 msgid "Merge Result Pane"
-msgstr ""
+msgstr "Venster met samenvoegresultaat"
 
 #. IDS_OUTPUTBAR_CAPTION
 #: Merge.rc:885 Merge.rc:5472
 msgid "Output Pane"
-msgstr ""
+msgstr "Uitvoer-venster"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTCONFLICT
 #: Merge.rc:894
@@ -1465,62 +1466,62 @@ msgstr "Geavanceerd"
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFLM
 #: Merge.rc:903
 msgid "Next Difference (Left/Middle)\tAlt+1"
-msgstr "Volgend verschil tussen links en midden\tAlt+1"
+msgstr "Volgend verschil (links/midden)\tAlt+1"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFLM
 #: Merge.rc:904
 msgid "Previous Difference (Left/Middle)\tAlt+Shift+1"
-msgstr "Vorig verschil tussen links en midden\tAlt+Shift+1"
+msgstr "Vorig verschil (links/midden)\tAlt+Shift+1"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFLR
 #: Merge.rc:906
 msgid "Next Difference (Left/Right)\tAlt+2"
-msgstr "Volgend verschil tussen links en rechts\tAlt+2"
+msgstr "Volgend verschil (links/rechts)\tAlt+2"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFLR
 #: Merge.rc:907
 msgid "Previous Difference (Left/Right)\tAlt+Shift+2"
-msgstr "Vorig verschil tussen links en rechts\tAlt+Shift+2"
+msgstr "Vorig verschil (links/rechts)\tAlt+Shift+2"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFMR
 #: Merge.rc:909
 msgid "Next Difference (Middle/Right)\tAlt+3"
-msgstr "Volgend verschil tussen midden en rechts\tAlt+3"
+msgstr "Volgend verschil (midden/rechts)\tAlt+3"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFMR
 #: Merge.rc:910
 msgid "Previous Difference (Middle/Right)\tAlt+Shift+3"
-msgstr "Vorig verschil tussen midden en rechts\tAlt+Shift+3"
+msgstr "Vorig verschil (midden/rechts)\tAlt+Shift+3"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFLO
 #: Merge.rc:912
 msgid "Next Left-Only Difference\tAlt+7"
-msgstr "Volgend alleen links verschil\tAlt+7"
+msgstr "Volgend verschil alleen links\tAlt+7"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFLO
 #: Merge.rc:913
 msgid "Previous Left-Only Difference\tAlt+Shift+7"
-msgstr "Vorig alleen links verschil\tAlt+Shift+7"
+msgstr "Vorig verschil alleen links\tAlt+Shift+7"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFMO
 #: Merge.rc:915
 msgid "Next Middle-Only Difference\tAlt+8"
-msgstr "Volgend alleen midden verschil\tAlt+8"
+msgstr "Volgend verschil alleen midden\tAlt+8"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFMO
 #: Merge.rc:916
 msgid "Previous Middle-Only Difference\tAlt+Shift+8"
-msgstr "Vorig alleen midden verschil\tAlt+Shift+8"
+msgstr "Vorig verschil alleen midden\tAlt+Shift+8"
 
 #. IDR_MERGEDOCTYPE, ID_NEXTDIFFRO
 #: Merge.rc:918
 msgid "Next Right-Only Difference\tAlt+9"
-msgstr "Volgend alleen rechts verschil\tAlt+9"
+msgstr "Volgend verschil alleen rechts\tAlt+9"
 
 #. IDR_MERGEDOCTYPE, ID_PREVDIFFRO
 #: Merge.rc:919
 msgid "Previous Right-Only Difference\tAlt+Shift+9"
-msgstr "Vorig alleen rechts verschil\tAlt+Shift+9"
+msgstr "Vorig verschil alleen rechts\tAlt+Shift+9"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:921
@@ -1558,17 +1559,17 @@ msgstr "Kopiëren van rechts naar"
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:937
 msgid "Copy Selected Lines from Le&ft to"
-msgstr "Geselecteerde regel(s) kopiëren van links naar"
+msgstr "Geselecteerde regels kopiëren van links naar"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:942
 msgid "Copy Selected Lines from Mi&ddle to"
-msgstr "Geselecteerde regel(s) kopiëren van midden naar"
+msgstr "Geselecteerde regels kopiëren van midden naar"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:947
 msgid "Copy Selected Lines from Ri&ght to"
-msgstr "Geselecteerde regel(s) kopiëren van rechts naar"
+msgstr "Geselecteerde regels kopiëren van rechts naar"
 
 #. IDR_MERGEDOCTYPE, ID_COPY_FROM_LEFT
 #: Merge.rc:957
@@ -1603,7 +1604,7 @@ msgstr "Alles naar links kopiëren"
 #. IDR_MERGEDOCTYPE, ID_MERGE_START_SESSION
 #: Merge.rc:966
 msgid "Start Merge Sess&ion"
-msgstr ""
+msgstr "Samenvoegsessie starten"
 
 #. IDR_MERGEDOCTYPE, ID_ADD_SYNCPOINT
 #: Merge.rc:969
@@ -1618,7 +1619,7 @@ msgstr "Synchronisatiepunten wissen"
 #. IDR_MERGEDOCTYPE, ID_TOOLS_GENERATEARCHIVE
 #: Merge.rc:977
 msgid "Generate &Archive..."
-msgstr ""
+msgstr "Archief genereren..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:992
@@ -1668,7 +1669,7 @@ msgstr "Splitsen"
 #. IDR_MERGEDOCTYPE, ID_WINDOW_PRESERVE_SPLITTER_RATIOS
 #: Merge.rc:1039
 msgid "P&reserve Splitter Position"
-msgstr ""
+msgstr "Positie van splitser behouden"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE
 #: Merge.rc:1058
@@ -1678,7 +1679,7 @@ msgstr "Vergelijken"
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_WITH_MOVED_RENAMED
 #: Merge.rc:1059
 msgid "Compar&e with Renamed/Moved Items"
-msgstr ""
+msgstr "Vergelijken met hernoemde/verplaatste items"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_IN_NEW_WINDOW
 #: Merge.rc:1060
@@ -1698,22 +1699,22 @@ msgstr "Niet-horizontaal vergelijken"
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_LEFT1_LEFT2
 #: Merge.rc:1064
 msgid "First &Left with Second Left"
-msgstr "Eerste linker item met tweede linker item"
+msgstr "Eerste linker met tweede linker"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_RIGHT1_RIGHT2
 #: Merge.rc:1065
 msgid "First &Right with Second Right"
-msgstr "Eerste rechter item met tweede rechter item"
+msgstr "Eerste rechter met tweede rechter"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_LEFT1_RIGHT2
 #: Merge.rc:1066
 msgid "&First Left with Second Right"
-msgstr "Eerste linker item met tweede rechter item"
+msgstr "Eerste linker met tweede rechter"
 
 #. IDR_POPUP_DIRVIEW, ID_MERGE_COMPARE_LEFT2_RIGHT1
 #: Merge.rc:1067
 msgid "&Second Left with First Right"
-msgstr "Tweede linker item met eerste rechter item"
+msgstr "Tweede linker met eerste rechter"
 
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1070
@@ -1822,7 +1823,7 @@ msgstr "Rechts openen"
 #. IDR_POPUP_DIRVIEW
 #: Merge.rc:1139
 msgid "Cop&y Paths"
-msgstr "Padnamen kopiëren"
+msgstr "Paden kopiëren"
 
 #. IDS_DEL_LEFT_FMT2
 #: Merge.rc:1141 Merge.rc:1150 Merge.rc:5077
@@ -1935,12 +1936,12 @@ msgstr "Bestandsnaam kopiëren"
 #. IDR_POPUP_EDITOR_HEADERBAR, ID_EDITOR_EDIT_CAPTION
 #: Merge.rc:1191
 msgid "&Edit Caption\tF2"
-msgstr "Ondertitel bewerken\tF2"
+msgstr "Bijschrift bewerken\tF2"
 
 #. IDR_POPUP_EDITOR_HEADERBAR, ID_EDITOR_EDIT_PATH
 #: Merge.rc:1193
 msgid "Edit &Path\tCtrl+L"
-msgstr ""
+msgstr "Pad bewerken\tCtrl+L"
 
 #. IDR_POPUP_EDITOR_HEADERBAR, ID_EDITOR_SELECT_FILE
 #: Merge.rc:1195
@@ -1950,7 +1951,7 @@ msgstr "Openen..."
 #. IDR_POPUP_EDITOR_HEADERBAR, ID_EDITOR_SAVE_FILE
 #: Merge.rc:1196
 msgid "&Save"
-msgstr ""
+msgstr "Opslaan"
 
 #. IDR_POPUP_PLUGINS_SETTINGS
 #: Merge.rc:1202
@@ -1991,7 +1992,7 @@ msgstr "Ga naar verschil"
 #. IDR_POPUP_LOCATIONBAR, ID_LOCBAR_MOVECURSOR_ONCLICK
 #: Merge.rc:1230
 msgid "Move Cursor on &Click"
-msgstr ""
+msgstr "Cursor verplaatsen bij klikken"
 
 #. IDR_POPUP_LOCATIONBAR, ID_DISPLAY_MOVED_NONE
 #: Merge.rc:1232
@@ -2056,12 +2057,12 @@ msgstr "Opmerkingsverschillen negeren"
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_IGNORE_MISSING_TRAILING_EOL
 #: Merge.rc:1253 Merge.rc:1286
 msgid "Ignore &Missing Trailing EOL"
-msgstr ""
+msgstr "Ontbrekende regeleinden aan het einde negeren"
 
 #. IDR_POPUP_PROJECT_DIFF_OPTIONS, ID_PROJECT_DIFF_OPTIONS_IGNORE_LINE_BREAKS
 #: Merge.rc:1254 Merge.rc:1287
 msgid "Ignore Line &Breaks (Treat as Spaces)"
-msgstr ""
+msgstr "Regel- en alinea-eindes negeren (behandelen als spaties)"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_RECURS_CHECK
 #: Merge.rc:1256 Merge.rc:3450
@@ -2106,7 +2107,7 @@ msgstr "Grootte"
 #. IDS_COMPMETHOD_EXISTENCE
 #: Merge.rc:1265 Merge.rc:1297 Merge.rc:1494 Merge.rc:4814
 msgid "Existence"
-msgstr ""
+msgstr "Bestaan"
 
 #. IDR_POPUP_PROJECT, ID_LOAD_PROJECT
 #: Merge.rc:1349
@@ -2246,662 +2247,662 @@ msgstr "Plugin dupliceren..."
 #. IDR_POPUP_OUTPUTVIEW, ID_EDIT_CLEAR_ALL
 #: Merge.rc:1504
 msgid "Clear &All"
-msgstr ""
+msgstr "Alles wissen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_MASK_CLEAR
 #: Merge.rc:1512 Merge.rc:1998
 msgid "&Clear All"
-msgstr ""
+msgstr "Alles wissen"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_MASK_REMOVE_LAST
 #: Merge.rc:1513
 msgid "Remove Last Filter &Group"
-msgstr ""
+msgstr "Laatste filtergroep verwijderen"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_MASK_ALL
 #: Merge.rc:1514
 msgid "R&eset to Default (*.*)"
-msgstr ""
+msgstr "Naar standaard herstellen (*.*)"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1515
 msgid "Add E&xclude File"
-msgstr ""
+msgstr "Uitsluitingsbestand toevoegen"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FILE_SYS
 #: Merge.rc:1517
 msgid "&System Files"
-msgstr ""
+msgstr "Systeembestanden"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FILE_BACKUP
 #: Merge.rc:1518
 msgid "&Editor Backup Files"
-msgstr ""
+msgstr "Backupbestanden van editor"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FILE_BIN
 #: Merge.rc:1519
 msgid "&Compiled Binary Files"
-msgstr ""
+msgstr "Gecompileerde binaire bestanden"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FILE_LOG
 #: Merge.rc:1520
 msgid "&Log Files"
-msgstr ""
+msgstr "Logbestanden"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FILE_TEMP
 #: Merge.rc:1521
 msgid "&Temporary or Cache Files"
-msgstr ""
+msgstr "Tijdelijke bestanden of cache-bestanden"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1523
 msgid "Add Excl&ude Folder"
-msgstr ""
+msgstr "Uitsluitingsmap toevoegen"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_VCS
 #: Merge.rc:1525
 msgid "&Version Control"
-msgstr ""
+msgstr "Versiebeheer"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_BUILD
 #: Merge.rc:1526
 msgid "&Build Artifacts"
-msgstr ""
+msgstr "Artifacts bouwen"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_IDE
 #: Merge.rc:1527
 msgid "&IDE"
-msgstr ""
+msgstr "IDE"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1530
 msgid "Add &File Condition"
-msgstr ""
+msgstr "Bestandsvoorwaarde toevoegen"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1532 Merge.rc:1711
 msgid "File &Size"
-msgstr ""
+msgstr "Bestandsgrootte"
 
 #. IDR_POPUP_FILTERMENU_DIFF_SIZE, ID_FILTERMENU_DIFF_SIZE_LT_1KB
 #: Merge.rc:1534 Merge.rc:1687 Merge.rc:1724 Merge.rc:1801 Merge.rc:1879
 msgid "Less than 1KB"
-msgstr ""
+msgstr "Minder dan 1 kB"
 
 #. IDR_POPUP_FILTERMENU_DIFF_SIZE, ID_FILTERMENU_DIFF_SIZE_GE_1KB
 #: Merge.rc:1535 Merge.rc:1688 Merge.rc:1725 Merge.rc:1802 Merge.rc:1880
 msgid "1KB or more"
-msgstr ""
+msgstr "1 kB of meer"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_LT_10KB
 #: Merge.rc:1536 Merge.rc:1689 Merge.rc:1803
 msgid "Less than 10KB"
-msgstr ""
+msgstr "Minder dan 10 kB"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_GE_10KB
 #: Merge.rc:1537 Merge.rc:1690 Merge.rc:1804
 msgid "10KB or more"
-msgstr ""
+msgstr "10 kB of meer"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_LT_100KB
 #: Merge.rc:1538 Merge.rc:1691 Merge.rc:1805
 msgid "Less than 100KB"
-msgstr ""
+msgstr "Minder dan 100 kB"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_GE_100KB
 #: Merge.rc:1539 Merge.rc:1692 Merge.rc:1806
 msgid "100KB or more"
-msgstr ""
+msgstr "100 kB of meer"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_LT_1MB
 #: Merge.rc:1540 Merge.rc:1693 Merge.rc:1807
 msgid "Less than 1MB"
-msgstr ""
+msgstr "Minder dan 1 MB"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_GE_1MB
 #: Merge.rc:1541 Merge.rc:1694 Merge.rc:1808
 msgid "1MB or more"
-msgstr ""
+msgstr "1 MB of meer"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_LT_10MB
 #: Merge.rc:1542 Merge.rc:1695 Merge.rc:1809
 msgid "Less than 10MB"
-msgstr ""
+msgstr "Minder dan 10 MB"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_GE_10MB
 #: Merge.rc:1543 Merge.rc:1696 Merge.rc:1810
 msgid "10MB or more"
-msgstr ""
+msgstr "10 MB of meer"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_LT_100MB
 #: Merge.rc:1544 Merge.rc:1697 Merge.rc:1811
 msgid "Less than 100MB"
-msgstr ""
+msgstr "Minder dan 100 MB"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_GE_100MB
 #: Merge.rc:1545 Merge.rc:1698 Merge.rc:1812
 msgid "100MB or more"
-msgstr ""
+msgstr "100 MB of meer"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_LT_1GB
 #: Merge.rc:1546 Merge.rc:1699 Merge.rc:1813
 msgid "Less than 1GB"
-msgstr ""
+msgstr "Minder dan 1 GB"
 
 #. IDR_POPUP_FILTERMENU_SIZE, ID_FILTERMENU_SIZE_GE_1GB
 #: Merge.rc:1547 Merge.rc:1814
 msgid "1GB or more"
-msgstr ""
+msgstr "1 GB of meer"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_RANGE
 #: Merge.rc:1548 Merge.rc:1625 Merge.rc:1677 Merge.rc:1683 Merge.rc:1700
 #: Merge.rc:1726 Merge.rc:1747 Merge.rc:1815 Merge.rc:1881 Merge.rc:1906
 #: Merge.rc:2109
 msgid "Custom Range..."
-msgstr ""
+msgstr "Aangepast bereik..."
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1550 Merge.rc:1631 Merge.rc:1728
 msgid "&Last Modified"
-msgstr ""
+msgstr "Laatst gewijzigd"
 
 #. IDR_POPUP_FILTERMENU_DATE
 #: Merge.rc:1552 Merge.rc:1633 Merge.rc:1823
 msgid "&Hour"
-msgstr ""
+msgstr "Uur"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_HOUR_BEFORE_1
 #: Merge.rc:1554 Merge.rc:1635 Merge.rc:1825
 msgid "More than 1 hour ago"
-msgstr ""
+msgstr "Meer dan 1 uur geleden"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_HOUR_WITHIN_1
 #: Merge.rc:1555 Merge.rc:1636 Merge.rc:1826
 msgid "Within 1 hour"
-msgstr ""
+msgstr "Minder dan 1 uur geleden"
 
 #. IDR_POPUP_FILTERMENU_DATE
 #: Merge.rc:1557 Merge.rc:1638 Merge.rc:1828
 msgid "&Day"
-msgstr ""
+msgstr "Dag"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_DAY_BEFORE_TODAY
 #: Merge.rc:1559 Merge.rc:1640 Merge.rc:1830
 msgid "Before today"
-msgstr ""
+msgstr "Voor vandaag"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_DAY_TODAY
 #: Merge.rc:1560 Merge.rc:1641 Merge.rc:1831
 msgid "Today"
-msgstr ""
+msgstr "Vandaag"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_DAY_BEFORE_YESTERDAY
 #: Merge.rc:1561 Merge.rc:1642 Merge.rc:1832
 msgid "Before yesterday"
-msgstr ""
+msgstr "Voor gisteren"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_DAY_YESTERDAY
 #: Merge.rc:1562 Merge.rc:1643 Merge.rc:1833
 msgid "Yesterday"
-msgstr ""
+msgstr "Gisteren"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_DAY_SINCE_YESTERDAY
 #: Merge.rc:1563 Merge.rc:1644 Merge.rc:1834
 msgid "Since yesterday"
-msgstr ""
+msgstr "Sinds gisteren"
 
 #. IDR_POPUP_FILTERMENU_DATE
 #: Merge.rc:1565 Merge.rc:1646 Merge.rc:1836
 msgid "&Week"
-msgstr ""
+msgstr "Week"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_WEEK_BEFORE_THIS
 #: Merge.rc:1567 Merge.rc:1648 Merge.rc:1838
 msgid "Before this week"
-msgstr ""
+msgstr "Voor deze week"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_WEEK_THIS
 #: Merge.rc:1568 Merge.rc:1649 Merge.rc:1839
 msgid "This week"
-msgstr ""
+msgstr "Deze week"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_WEEK_BEFORE_LAST
 #: Merge.rc:1569 Merge.rc:1650 Merge.rc:1840
 msgid "Before last week"
-msgstr ""
+msgstr "Voor vorige week"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_WEEK_LAST
 #: Merge.rc:1570 Merge.rc:1651 Merge.rc:1841
 msgid "Last week"
-msgstr ""
+msgstr "Vorige week"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_WEEK_SINCE_LAST
 #: Merge.rc:1571 Merge.rc:1652 Merge.rc:1842
 msgid "Since last week"
-msgstr ""
+msgstr "Sinds vorige week"
 
 #. IDR_POPUP_FILTERMENU_DATE
 #: Merge.rc:1573 Merge.rc:1654 Merge.rc:1844
 msgid "&Month"
-msgstr ""
+msgstr "Maand"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_MONTH_BEFORE_THIS
 #: Merge.rc:1575 Merge.rc:1656 Merge.rc:1846
 msgid "Before this month"
-msgstr ""
+msgstr "Voor deze maand"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_MONTH_THIS
 #: Merge.rc:1576 Merge.rc:1657 Merge.rc:1847
 msgid "This month"
-msgstr ""
+msgstr "Deze maand"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_MONTH_BEFORE_LAST
 #: Merge.rc:1577 Merge.rc:1658 Merge.rc:1848
 msgid "Before last month"
-msgstr ""
+msgstr "Voor vorige maand"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_MONTH_LAST
 #: Merge.rc:1578 Merge.rc:1659 Merge.rc:1849
 msgid "Last month"
-msgstr ""
+msgstr "Vorige maand"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_MONTH_SINCE_LAST
 #: Merge.rc:1579 Merge.rc:1660 Merge.rc:1850
 msgid "Since last month"
-msgstr ""
+msgstr "Sinds vorige maand"
 
 #. IDR_POPUP_FILTERMENU_DATE
 #: Merge.rc:1581 Merge.rc:1662 Merge.rc:1852
 msgid "&Year"
-msgstr ""
+msgstr "Jaar"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_YEAR_BEFORE_THIS
 #: Merge.rc:1583 Merge.rc:1664 Merge.rc:1854
 msgid "Before this year"
-msgstr ""
+msgstr "Voor dit jaar"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_YEAR_THIS
 #: Merge.rc:1584 Merge.rc:1665 Merge.rc:1855
 msgid "This year"
-msgstr ""
+msgstr "Dit jaar"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_YEAR_BEFORE_LAST
 #: Merge.rc:1585 Merge.rc:1666 Merge.rc:1856
 msgid "Before last year"
-msgstr ""
+msgstr "Voor vorig jaar"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_YEAR_LAST
 #: Merge.rc:1586 Merge.rc:1667 Merge.rc:1857
 msgid "Last year"
-msgstr ""
+msgstr "Vorig jaar"
 
 #. IDR_POPUP_FILTERMENU_DATE, ID_FILTERMENU_DATE_YEAR_SINCE_LAST
 #: Merge.rc:1587 Merge.rc:1668 Merge.rc:1858
 msgid "Since last year"
-msgstr ""
+msgstr "Sinds vorig jaar"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MATCHNUMBER_RANGE
 #: Merge.rc:1589 Merge.rc:1670 Merge.rc:1860 Merge.rc:2025 Merge.rc:2183
 msgid "&Custom Range..."
-msgstr ""
+msgstr "Aangepast bereik..."
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1591 Merge.rc:1749
 msgid "&Attributes"
-msgstr ""
+msgstr "Attributen"
 
 #. IDR_POPUP_FILTERMENU_ATTR, ID_FILTERMENU_ATTR_READONLY
 #: Merge.rc:1593 Merge.rc:1767
 msgid "Read-only files"
-msgstr ""
+msgstr "Alleen-lezen-bestanden"
 
 #. IDR_POPUP_FILTERMENU_ATTR, ID_FILTERMENU_ATTR_NOT_READONLY
 #: Merge.rc:1594 Merge.rc:1768
 msgid "Not read-only files"
-msgstr ""
+msgstr "Geen alleen-lezen-bestanden"
 
 #. IDR_POPUP_FILTERMENU_ATTR, ID_FILTERMENU_ATTR_HIDDEN
 #: Merge.rc:1595 Merge.rc:1769
 msgid "Hidden files"
-msgstr ""
+msgstr "Verborgen bestanden"
 
 #. IDR_POPUP_FILTERMENU_ATTR, ID_FILTERMENU_ATTR_NOT_HIDDEN
 #: Merge.rc:1596 Merge.rc:1770
 msgid "Not hidden files"
-msgstr ""
+msgstr "Geen verborgen bestanden"
 
 #. IDR_POPUP_FILTERMENU_ATTR, ID_FILTERMENU_ATTR_SYSTEM
 #: Merge.rc:1597 Merge.rc:1771
 msgid "System files"
-msgstr ""
+msgstr "Systeembestanden"
 
 #. IDR_POPUP_FILTERMENU_ATTR, ID_FILTERMENU_ATTR_NOT_SYSTEM
 #: Merge.rc:1598 Merge.rc:1772
 msgid "Not system files"
-msgstr ""
+msgstr "Geen systeembestanden"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1600
 msgid "File &Content"
-msgstr ""
+msgstr "Bestandsinhoud"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_CONTAINS
 #: Merge.rc:1602
 msgid "Contains string..."
-msgstr ""
+msgstr "Bevat tekenreeks"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_NOT_CONTAINS
 #: Merge.rc:1603
 msgid "Does not contain string..."
-msgstr ""
+msgstr "Bevat geen tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_FIRST_LINE_CONTAINS
 #: Merge.rc:1604
 msgid "First line contains string..."
-msgstr ""
+msgstr "Eerste regel bevat tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_FIRST_LINE_NOT_CONTAINS
 #: Merge.rc:1605
 msgid "First line does not contain string..."
-msgstr ""
+msgstr "Eerste regel bevat geen tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_FIRST_10_CONTAINS
 #: Merge.rc:1606
 msgid "First 10 lines contain string..."
-msgstr ""
+msgstr "Eerste 10 regels bevatten tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_FIRST_10_NOT_CONTAINS
 #: Merge.rc:1607
 msgid "First 10 lines do not contain string..."
-msgstr ""
+msgstr "Eerste 10 regels bevatten geen tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_LAST_10_CONTAINS
 #: Merge.rc:1608
 msgid "Last 10 lines contain string..."
-msgstr ""
+msgstr "Laatste 10 regels bevatten tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_LAST_10_NOT_CONTAINS
 #: Merge.rc:1609
 msgid "Last 10 lines do not contain string..."
-msgstr ""
+msgstr "Laatste 10 regels bevatten geen tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_LAST_LINE_CONTAINS
 #: Merge.rc:1610
 msgid "Last line contains string..."
-msgstr ""
+msgstr "Laatste regel bevat tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_CONTENT_LAST_LINE_NOT_CONTAINS
 #: Merge.rc:1611
 msgid "Last line does not contain string..."
-msgstr ""
+msgstr "Laatste regel bevat geen tekenreeks..."
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1613
 msgid "&Line Count"
-msgstr ""
+msgstr "Aantal regels"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_LT_10
 #: Merge.rc:1615 Merge.rc:2103
 msgid "Less than 10"
-msgstr ""
+msgstr "Minder dan 10"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_GE_10
 #: Merge.rc:1616 Merge.rc:2104
 msgid "10 or more"
-msgstr ""
+msgstr "10 of meer"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_LT_100
 #: Merge.rc:1617 Merge.rc:2105
 msgid "Less than 100"
-msgstr ""
+msgstr "Minder dan 100"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_GE_100
 #: Merge.rc:1618 Merge.rc:2106
 msgid "100 or more"
-msgstr ""
+msgstr "100 of meer"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_LT_1000
 #: Merge.rc:1619 Merge.rc:2107
 msgid "Less than 1000"
-msgstr ""
+msgstr "Minder dan 1000"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_GE_1000
 #: Merge.rc:1620 Merge.rc:2108
 msgid "1000 or more"
-msgstr ""
+msgstr "1000 of meer"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_LINES_LT_10000
 #: Merge.rc:1621
 msgid "Less than 10000"
-msgstr ""
+msgstr "Minder dan 10 000"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_LINES_GE_10000
 #: Merge.rc:1622
 msgid "10000 or more"
-msgstr ""
+msgstr "10 000 of meer"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_LINES_LT_100000
 #: Merge.rc:1623
 msgid "Less than 100000"
-msgstr ""
+msgstr "Minder dan 100 000"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_LINES_GE_100000
 #: Merge.rc:1624
 msgid "100000 or more"
-msgstr ""
+msgstr "100 000 of meer"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_PROPS
 #: Merge.rc:1627 Merge.rc:1754 Merge.rc:1933 Merge.rc:1950
 msgid "Additional &Properties..."
-msgstr ""
+msgstr "Extra eigenschappen..."
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1629
 msgid "Add F&older Condition"
-msgstr ""
+msgstr "Mapvoorwaarde toevoegen"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1673
 msgid "&Files"
-msgstr ""
+msgstr "Bestanden"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_FILES_EQ_0
 #: Merge.rc:1675
 msgid "0 files"
-msgstr ""
+msgstr "0 bestanden"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_FILES_GE_1
 #: Merge.rc:1676
 msgid "1 file or more"
-msgstr ""
+msgstr "1 bestand of meer"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1679
 msgid "&Items"
-msgstr ""
+msgstr "Items"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_ITEMS_EQ_0
 #: Merge.rc:1681
 msgid "0 items"
-msgstr ""
+msgstr "0 items"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_ITEMS_GE_1
 #: Merge.rc:1682
 msgid "1 item or more"
-msgstr ""
+msgstr "1 item of meer"
 
 #. IDR_POPUP_FILTERMENU
 #: Merge.rc:1685
 msgid "&Total Size"
-msgstr ""
+msgstr "Totale grootte"
 
 #. IDR_POPUP_FILTERMENU, ID_FILTERMENU_FOLDER_STATS_RECURSIVE
 #: Merge.rc:1702
 msgid "&Recursive"
-msgstr ""
+msgstr "Recursief"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_ANY
 #: Merge.rc:1704 Merge.rc:2046
 msgid "Target: &Any (Left/Middle/Right)"
-msgstr ""
+msgstr "Doel: alles (links/midden/rechts)"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_LEFT
 #: Merge.rc:1705 Merge.rc:2047
 msgid "Target: &Left"
-msgstr ""
+msgstr "Doel: links"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_MIDDLE
 #: Merge.rc:1706 Merge.rc:2048
 msgid "Target: &Middle"
-msgstr ""
+msgstr "Doel: midden"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_RIGHT
 #: Merge.rc:1707 Merge.rc:2049
 msgid "Target: &Right"
-msgstr ""
+msgstr "Doel: rechts"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:1709 Merge.rc:2051
 msgid "Add &Difference Condition"
-msgstr ""
+msgstr "Verschilvoorwaarde toevoegen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_EOL_EQUAL
 #: Merge.rc:1713 Merge.rc:1730 Merge.rc:1751 Merge.rc:1868 Merge.rc:1889
 #: Merge.rc:1914 Merge.rc:2055 Merge.rc:2062 Merge.rc:2067 Merge.rc:2076
 #: Merge.rc:2096 Merge.rc:2119
 msgid "Equal"
-msgstr ""
+msgstr "Gelijk aan"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_EOL_NOT_EQUAL
 #: Merge.rc:1714 Merge.rc:1731 Merge.rc:1752 Merge.rc:1869 Merge.rc:1890
 #: Merge.rc:1915 Merge.rc:2056 Merge.rc:2063 Merge.rc:2068 Merge.rc:2077
 #: Merge.rc:2097 Merge.rc:2120
 msgid "Not Equal"
-msgstr ""
+msgstr "Niet gelijk aan"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_LESS
 #: Merge.rc:1715 Merge.rc:1732 Merge.rc:1870 Merge.rc:1891 Merge.rc:1916
 #: Merge.rc:2069 Merge.rc:2078 Merge.rc:2098
 msgid "Less Than"
-msgstr ""
+msgstr "Kleiner dan"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_LESS_EQUAL
 #: Merge.rc:1716 Merge.rc:1733 Merge.rc:1871 Merge.rc:1892 Merge.rc:1917
 #: Merge.rc:2070 Merge.rc:2079 Merge.rc:2099
 msgid "Less Than or Equal to"
-msgstr ""
+msgstr "Kleiner dan of gelijk aan"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_GREATER
 #: Merge.rc:1717 Merge.rc:1734 Merge.rc:1872 Merge.rc:1893 Merge.rc:1918
 #: Merge.rc:2071 Merge.rc:2080 Merge.rc:2100
 msgid "Greater Than"
-msgstr ""
+msgstr "Groter dan"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_GREATER_EQUAL
 #: Merge.rc:1718 Merge.rc:1735 Merge.rc:1873 Merge.rc:1894 Merge.rc:1919
 #: Merge.rc:2072 Merge.rc:2081 Merge.rc:2101
 msgid "Greater Than or Equal to"
-msgstr ""
+msgstr "Groter dan of gelijk aan"
 
 #. IDR_POPUP_FILTERMENU_DIFF_SIZE, ID_FILTERMENU_DIFF_SIZE_LT_10B
 #: Merge.rc:1720 Merge.rc:1875
 msgid "Less than 10B"
-msgstr ""
+msgstr "Minder dan 10 B"
 
 #. IDR_POPUP_FILTERMENU_DIFF_SIZE, ID_FILTERMENU_DIFF_SIZE_GE_10B
 #: Merge.rc:1721 Merge.rc:1876
 msgid "10B or more"
-msgstr ""
+msgstr "10 B of meer"
 
 #. IDR_POPUP_FILTERMENU_DIFF_SIZE, ID_FILTERMENU_DIFF_SIZE_LT_100B
 #: Merge.rc:1722 Merge.rc:1877
 msgid "Less than 100B"
-msgstr ""
+msgstr "Minder dan 100 B"
 
 #. IDR_POPUP_FILTERMENU_DIFF_SIZE, ID_FILTERMENU_DIFF_SIZE_GE_100B
 #: Merge.rc:1723 Merge.rc:1878
 msgid "100B or more"
-msgstr ""
+msgstr "100 B of meer"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_LT_1SECOND
 #: Merge.rc:1737 Merge.rc:1896
 msgid "Less than 1 second"
-msgstr ""
+msgstr "Minder dan 1 seconde"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_GE_1SECOND
 #: Merge.rc:1738 Merge.rc:1897
 msgid "1 second or more"
-msgstr ""
+msgstr "1 seconde of meer"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_LT_1MINUTE
 #: Merge.rc:1739 Merge.rc:1898
 msgid "Less than 1 minute"
-msgstr ""
+msgstr "Minder dan 1 minuut"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_GE_1MINUTE
 #: Merge.rc:1740 Merge.rc:1899
 msgid "1 minute or more"
-msgstr ""
+msgstr "1 minuut of meer"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_LT_1HOUR
 #: Merge.rc:1741 Merge.rc:1900
 msgid "Less than 1 hour"
-msgstr ""
+msgstr "Minder dan 1 uur"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_GE_1HOUR
 #: Merge.rc:1742 Merge.rc:1901
 msgid "1 hour or more"
-msgstr ""
+msgstr "1 uur of meer"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_LT_1DAY
 #: Merge.rc:1743 Merge.rc:1902
 msgid "Less than 1 day"
-msgstr ""
+msgstr "Minder dan 1 dag"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_GE_1DAY
 #: Merge.rc:1744 Merge.rc:1903
 msgid "1 day or more"
-msgstr ""
+msgstr "1 dag of meer"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_LT_1WEEK
 #: Merge.rc:1745 Merge.rc:1904
 msgid "Less than 1 week"
-msgstr ""
+msgstr "Minder dan 1 week"
 
 #. IDR_POPUP_FILTERMENU_DIFF_DATE, ID_FILTERMENU_DIFF_DATE_GE_1WEEK
 #: Merge.rc:1746 Merge.rc:1905
 msgid "1 week or more"
-msgstr ""
+msgstr "1 week of meer"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_DIFF_LEFT_RIGHT
 #: Merge.rc:1756 Merge.rc:2123
 msgid "Target: &Left and Right"
-msgstr ""
+msgstr "Doel: links en rechts"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_DIFF_LEFT_MIDDLE
 #: Merge.rc:1757 Merge.rc:2124
 msgid "Target: Left and &Middle"
-msgstr ""
+msgstr "Doel: links en midden"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_DIFF_MIDDLE_RIGHT
 #: Merge.rc:1758 Merge.rc:2125
 msgid "Target: Middle and &Right"
-msgstr ""
+msgstr "Doel: midden en rechts"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CONDITION_DIFF_ALL
 #: Merge.rc:1759 Merge.rc:2126
 msgid "Target: &All"
-msgstr ""
+msgstr "Doel: alles"
 
 #. IDR_POPUP_FILTERMENU_BINARY, ID_FILTERMENU_BINARY_ONLY
 #: Merge.rc:1780
 msgid "Binary files only"
-msgstr ""
+msgstr "Alleen binaire bestanden"
 
 #. IDR_POPUP_FILTERMENU_BINARY, ID_FILTERMENU_TEXT_ONLY
 #: Merge.rc:1781
 msgid "Text files only"
-msgstr ""
+msgstr "Alleen tekstbestanden"
 
 #. IDS_EOL_NONE
 #: Merge.rc:1792 Merge.rc:2043 Merge.rc:5525
@@ -2916,107 +2917,107 @@ msgstr "Gemengd"
 #. IDR_POPUP_ADDCMPMENU, ID_ADDCMPMENU_CLEAR
 #: Merge.rc:1927
 msgid "&Clear conditions"
-msgstr ""
+msgstr "Voorwaarden wissen"
 
 #. IDR_POPUP_ADDCMPMENU, ID_ADDCMPMENU_CMP_SIZE
 #: Merge.rc:1929
 msgid "Compare &Size"
-msgstr ""
+msgstr "Groote vergelijken"
 
 #. IDR_POPUP_ADDCMPMENU, ID_ADDCMPMENU_CMP_DATE
 #: Merge.rc:1930
 msgid "Compare &Date"
-msgstr ""
+msgstr "Datum vergelijken"
 
 #. IDR_POPUP_ADDCMPMENU, ID_ADDCMPMENU_CMP_ATTR
 #: Merge.rc:1931
 msgid "Compare &Attributes"
-msgstr ""
+msgstr "Attributen vergelijken"
 
 #. IDR_POPUP_ADDCMPMENU, ID_ADDCMPMENU_CMP_CONTENTS
 #: Merge.rc:1932
 msgid "Compare C&ontents"
-msgstr ""
+msgstr "Inhoud vergelijken"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_CLEAR
 #: Merge.rc:1941
 msgid "&Clear Keys"
-msgstr ""
+msgstr "Sleutels wissen"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_NAME
 #: Merge.rc:1943
 msgid "&Name"
-msgstr ""
+msgstr "Naam"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_BASENAME
 #: Merge.rc:1944
 msgid "&Base name (without extension)"
-msgstr ""
+msgstr "Basisnaam (zonder extensie)"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_NORMALIZED_NAME
 #: Merge.rc:1945
 msgid "Normalized &Unicode Name"
-msgstr ""
+msgstr "Genormaliseerde Unicode-naam"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_RELPATH
 #: Merge.rc:1946
 msgid "&Relative Path"
-msgstr ""
+msgstr "Relatief pad"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_DATE
 #: Merge.rc:1948
 msgid "&Date"
-msgstr ""
+msgstr "Datum"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_HASH_MD5
 #: Merge.rc:1949
 msgid "&Hash (MD5)"
-msgstr ""
+msgstr "Hash (MD5)"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_FUNC_REPLACE
 #: Merge.rc:1952
 msgid "Insert &replace() Function"
-msgstr ""
+msgstr "Functie &replace() invoegen"
 
 #. IDR_POPUP_RENAMEMOVE_MENU, ID_RENAME_MOVE_KEY_MENU_FUNC_REGEXREPLACE
 #: Merge.rc:1953
 msgid "Insert rege&xReplace() Function"
-msgstr ""
+msgstr "Functie rege&xReplace() invoegen"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:1954 Merge.rc:2149
 msgid "Replace &Lists"
-msgstr ""
+msgstr "Lijsten vervangen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CREATE_REPLACELIST
 #: Merge.rc:1956 Merge.rc:2151
 msgid "&Create String Replace List and Insert..."
-msgstr ""
+msgstr "Lijst voor vervangen van tekenreeksen aanmaken en invoegen..."
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_CREATE_REGEXREPLACELIST
 #: Merge.rc:1957 Merge.rc:2152
 msgid "Create &Regex Replace List and Insert..."
-msgstr ""
+msgstr "Lijst voor vervangen van Regex aanmaken en invoegen..."
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:1959 Merge.rc:2154
 msgid "&String Replace Lists"
-msgstr ""
+msgstr "Lijsten voor vervangen van tekenreeksen"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:1963 Merge.rc:2158
 msgid "Re&gex Replace Lists"
-msgstr ""
+msgstr "Lijsten voor vervangen van Regex"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_STRING_REPLACE_LISTS_FOLDER
 #: Merge.rc:1968 Merge.rc:2163
 msgid "Open String Replace Lists Folder..."
-msgstr ""
+msgstr "Map met lijsten voor vervangen van tekenreeksen openen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_REGEX_REPLACE_LISTS_FOLDER
 #: Merge.rc:1969 Merge.rc:2164
 msgid "Open Regex Replace Lists Folder..."
-msgstr ""
+msgstr "Map met lijsten voor vervangen van Regex openen"
 
 #. IDD_FILTERS_CONDITION, IDC_CONDITION_MATCHCASE
 #: Merge.rc:1971 Merge.rc:2199 Merge.rc:2405 Merge.rc:2424 Merge.rc:2452
@@ -3027,157 +3028,157 @@ msgstr "Hoofdlettergevoelig"
 #. IDR_POPUP_RENAMEMOVE_MENU
 #: Merge.rc:1973
 msgid "Text &Normalization"
-msgstr ""
+msgstr "Tekst-normalisatie"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOLOWER
 #: Merge.rc:1975 Merge.rc:2134
 msgid "&Lowercase"
-msgstr ""
+msgstr "Kleine letters"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOUPPER
 #: Merge.rc:1976 Merge.rc:2135
 msgid "&Uppercase"
-msgstr ""
+msgstr "Hoofdletters"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOHALFWIDTH
 #: Merge.rc:1977 Merge.rc:2136
 msgid "&Half-width"
-msgstr ""
+msgstr "Halve breedte"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOFULLWIDTH
 #: Merge.rc:1978 Merge.rc:2137
 msgid "&Full-width"
-msgstr ""
+msgstr "Volledige breedte"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:1979 Merge.rc:2139
 msgid "&Chinese Conversion"
-msgstr ""
+msgstr "Chinese omzetting"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOSIMPLIFIEDCHINESE
 #: Merge.rc:1981 Merge.rc:2141
 msgid "&Simplified Chinese"
-msgstr ""
+msgstr "Vereenvoudigd Chinees"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOTRADITIONALCHINESE
 #: Merge.rc:1982 Merge.rc:2142
 msgid "&Traditional Chinese"
-msgstr ""
+msgstr "Traditioneel Chinees"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:1984 Merge.rc:2144
 msgid "&Japanese Conversion"
-msgstr ""
+msgstr "Japanse omzetting"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOHIRAGANA
 #: Merge.rc:1986 Merge.rc:2146
 msgid "&Hiragana"
-msgstr ""
+msgstr "Hiragana"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TOKATAKANA
 #: Merge.rc:1987 Merge.rc:2147
 msgid "&Katakana"
-msgstr ""
+msgstr "Katakana"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_NORMALIZEUNICODE
 #: Merge.rc:1989 Merge.rc:2138
 msgid "Normalize &Unicode"
-msgstr ""
+msgstr "Unicode normaliseren"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2000
 msgid "Add L&ine Condition"
-msgstr ""
+msgstr "Regelvoorwaarde toevoegen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_RANGE
 #: Merge.rc:2002
 msgid "L&ine Text..."
-msgstr ""
+msgstr "Regeltekst..."
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2003 Merge.rc:2058
 msgid "&Column"
-msgstr ""
+msgstr "Kolom"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_1
 #: Merge.rc:2008 Merge.rc:2083
 msgid "Column: &1"
-msgstr ""
+msgstr "Kolom: &1"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_2
 #: Merge.rc:2009 Merge.rc:2084
 msgid "Column: &2"
-msgstr ""
+msgstr "Kolom: &2"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_3
 #: Merge.rc:2010 Merge.rc:2085
 msgid "Column: &3"
-msgstr ""
+msgstr "Kolom: &3"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_4
 #: Merge.rc:2011 Merge.rc:2086
 msgid "Column: &4"
-msgstr ""
+msgstr "Kolom: &4"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_5
 #: Merge.rc:2012 Merge.rc:2087
 msgid "Column: &5"
-msgstr ""
+msgstr "Kolom: &5"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_6
 #: Merge.rc:2013 Merge.rc:2088
 msgid "Column: &6"
-msgstr ""
+msgstr "Kolom: &6"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_7
 #: Merge.rc:2014 Merge.rc:2089
 msgid "Column: &7"
-msgstr ""
+msgstr "Kolom: &7"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_8
 #: Merge.rc:2015 Merge.rc:2090
 msgid "Column: &8"
-msgstr ""
+msgstr "Kolom: &8"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_9
 #: Merge.rc:2016 Merge.rc:2091
 msgid "Column: &9"
-msgstr ""
+msgstr "Kolom: &9"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_COLUMN_10
 #: Merge.rc:2017 Merge.rc:2092
 msgid "Column: 1&0"
-msgstr ""
+msgstr "Kolom: 1&0"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_LENGTH_RANGE
 #: Merge.rc:2019
 msgid "Line L&ength..."
-msgstr ""
+msgstr "Regel-lengte..."
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_WORD_COUNT_RANGE
 #: Merge.rc:2020
 msgid "&Word Count..."
-msgstr ""
+msgstr "Aantal woorden..."
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2021
 msgid "Line &Number"
-msgstr ""
+msgstr "Regelnummer"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_ODD_LINES
 #: Merge.rc:2023
 msgid "&Odd Lines"
-msgstr ""
+msgstr "Oneven regels"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_EVEN_LINES
 #: Merge.rc:2024
 msgid "&Even Lines"
-msgstr ""
+msgstr "Even regels"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2027 Merge.rc:2111
 msgid "Line &Status"
-msgstr ""
+msgstr "Regel-status"
 
 #. IDS_DIFFERENT
 #: Merge.rc:2029 Merge.rc:2113 Merge.rc:3028 Merge.rc:3201 Merge.rc:3242
@@ -3194,67 +3195,67 @@ msgstr "Identiek"
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_TRIVIAL
 #: Merge.rc:2031 Merge.rc:2115
 msgid "Trivial"
-msgstr ""
+msgstr "Onbelangrijk"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_EXISTS
 #: Merge.rc:2033
 msgid "Exists"
-msgstr ""
+msgstr "Bestaat"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MISSING
 #: Merge.rc:2034
 msgid "Missing"
-msgstr ""
+msgstr "Ontbreekt"
 
 #. IDS_MOVED
 #: Merge.rc:2035 Merge.rc:5282
 msgid "Moved"
-msgstr ""
+msgstr "Verplaatst"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_BOOKMARKED
 #: Merge.rc:2036
 msgid "Bookmarked"
-msgstr ""
+msgstr "Met bladwijzer"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2038 Merge.rc:2117
 msgid "&EOL"
-msgstr ""
+msgstr "Regeleinden"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2053
 msgid "L&ine Text"
-msgstr ""
+msgstr "Regeltekst"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2065
 msgid "&Number"
-msgstr ""
+msgstr "Nummer"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2074
 msgid "&Date/Time"
-msgstr ""
+msgstr "Datum/tijd"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2094
 msgid "Line L&ength"
-msgstr ""
+msgstr "Regel-lengte"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2128
 msgid "&Transform Line/Column"
-msgstr ""
+msgstr "Regel/kolom transformeren"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_TRIM
 #: Merge.rc:2130
 msgid "&Trim"
-msgstr ""
+msgstr "Trimmen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_NORM_SPACE
 #: Merge.rc:2131
 msgid "Normalize &Whitespace"
-msgstr ""
+msgstr "Witruimte normaliseren"
 
 #. IDD_EDIT_REPLACE, IDC_EDIT_REPLACE
 #: Merge.rc:2132 Merge.rc:2433
@@ -3264,77 +3265,77 @@ msgstr "Vervangen"
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_FUNC_REGEXREPLACE
 #: Merge.rc:2133
 msgid "Reg&ex Replace"
-msgstr ""
+msgstr "Regex vervangen"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2167
 msgid "&Refine Current Filter"
-msgstr ""
+msgstr "Huidige filter verfijnen"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2169
 msgid "Add Con&text Lines"
-msgstr ""
+msgstr "Context-regels toevoegen"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2177
 msgid "Filter by &Occurrence"
-msgstr ""
+msgstr "Filteren op treffers"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MATCHNUMBER_EQ_1
 #: Merge.rc:2179
 msgid "&First"
-msgstr ""
+msgstr "Eerste"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MATCHNUMBER_EQ_LAST
 #: Merge.rc:2180
 msgid "&Last"
-msgstr ""
+msgstr "Laatste"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MATCHNUMBER_LE_5
 #: Merge.rc:2181
 msgid "First &5 Matches"
-msgstr ""
+msgstr "Eerste 5 overeenkomsten"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MATCHNUMBER_GT_5
 #: Merge.rc:2182
 msgid "After First &5"
-msgstr ""
+msgstr "Na eerste 5"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_OCCURRENCE_BY_BLOCK
 #: Merge.rc:2185
 msgid "By &Block"
-msgstr ""
+msgstr "Op blok"
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2187
 msgid "&Range"
-msgstr ""
+msgstr "Bereik"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MATCHINSIDE
 #: Merge.rc:2189 Merge.rc:2195
 msgid "&Inside..."
-msgstr ""
+msgstr "Binnen..."
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_LINE_MATCHOUTSIDE
 #: Merge.rc:2190 Merge.rc:2196
 msgid "&Outside..."
-msgstr ""
+msgstr "Buiten..."
 
 #. IDR_POPUP_LINEFILTERMENU
 #: Merge.rc:2193
 msgid "Create &Range"
-msgstr ""
+msgstr "Bereik aanmaken"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_OPERATOR_AND
 #: Merge.rc:2201
 msgid "Combine: A&ND"
-msgstr ""
+msgstr "Combineren: EN"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_OPERATOR_OR
 #: Merge.rc:2202
 msgid "Combine: &OR"
-msgstr ""
+msgstr "Combineren: OF"
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2321
@@ -3442,7 +3443,7 @@ msgstr "Selecteren..."
 #. IDD_OPEN, IDC_RECENT_COMPARES_SHOW
 #: Merge.rc:2387
 msgid "Show recent &comparisons"
-msgstr ""
+msgstr "Recente vergelijkingen weergeven"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDCANCEL
 #: Merge.rc:2391 Merge.rc:2411 Merge.rc:2435 Merge.rc:2456 Merge.rc:2467
@@ -3507,6 +3508,16 @@ msgstr "Volgende zoeken"
 #: Merge.rc:2410
 msgid "Find &Prev"
 msgstr "Vorige zoeken"
+
+#. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
+#: Merge.rc:2363
+msgid "&Mark All"
+msgstr ""
+
+#. IDD_EDIT_FIND, IDC_EDIT_CLEAR_MARKS
+#: Merge.rc:2364
+msgid "&Clear Marks"
+msgstr ""
 
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2416
@@ -3581,7 +3592,7 @@ msgstr "Gaan naar"
 #. IDD_EDIT_GOTO, IDC_STATIC
 #: Merge.rc:2464
 msgid "&Line number:"
-msgstr ""
+msgstr "Regelnummer:"
 
 #. IDD_FILTERS_LINEFILTERS
 #: Merge.rc:2472
@@ -3616,12 +3627,11 @@ msgstr "Vervangingsfilters"
 #. IDD_FILTERS_SUBSTITUTIONFILTERS, IDC_STATIC
 #: Merge.rc:2488
 msgid ""
-"Changes to the listed pairs below will be "
-"ignored or marked as insignificant. Patches are unaffected."
+"Changes to the listed pairs below will be ignored or marked as "
+"insignificant. Patches are unaffected."
 msgstr ""
-"De wijzigingen die op de panelen verschijnen als de hieronder vermelde paren"
-" zullen worden genegeerd of als onbelangrijk worden gemarkeerd. Patches "
-"worden niet beïnvloed."
+"Wijzigingen aan de hieronder vermelde paren zullen worden genegeerd of als "
+"onbelangrijk worden gemarkeerd. Patches worden niet beïnvloed."
 
 #. IDD_FILTERS_SUBSTITUTIONFILTERS, IDC_IGNORED_SUSBSTITUTIONS_ENABLED
 #: Merge.rc:2489
@@ -3734,32 +3744,32 @@ msgstr "Kleuren"
 #. IDD_PROPPAGE_COLOR_SCHEMES, IDC_STATIC
 #: Merge.rc:2548
 msgid "Color &mode:"
-msgstr ""
+msgstr "Kleurmodus:"
 
 #. IDD_PROPPAGE_COLOR_SCHEMES, IDC_STATIC
 #: Merge.rc:2550
 msgid "&Light mode scheme:"
-msgstr ""
+msgstr "Schema met lichte modus:"
 
 #. IDD_PROPPAGE_COLOR_SCHEMES, IDC_STATIC
 #: Merge.rc:2552
 msgid "&Dark mode scheme:"
-msgstr ""
+msgstr "Schema met donkere modus"
 
 #. IDD_PROPPAGE_COLOR_SCHEMES, IDC_STATIC
 #: Merge.rc:2554
 msgid "Your custom schemes"
-msgstr ""
+msgstr "Uw aangepaste schema's"
 
 #. IDD_PROPPAGE_COLOR_SCHEMES, IDC_COLOR_SCHEME_SAVE
 #: Merge.rc:2555
 msgid "&Save current scheme..."
-msgstr ""
+msgstr "Huidig schema opslaan..."
 
 #. IDD_PROPPAGE_COLOR_SCHEMES, IDC_COLOR_SCHEME_DELETE
 #: Merge.rc:2556
 msgid "Delete &current scheme..."
-msgstr ""
+msgstr "Huidge schema verwijderen..."
 
 #. IDD_PROPPAGE_COLORS_DIR, IDC_BACKGROUND_COLUMN_LABEL
 #: Merge.rc:2564 Merge.rc:2659 Merge.rc:2679 Merge.rc:2693
@@ -3804,12 +3814,12 @@ msgstr "Geselecteerd verplaatst:"
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2592
 msgid "Same As Next (3 panes):"
-msgstr "Zelfde als de volgende (3 vensters):"
+msgstr "Zelfde als volgende (3 vensters):"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2597
 msgid "Same As Next (Selected):"
-msgstr "Zelfde als de volgende (geselecteerd):"
+msgstr "Zelfde als volgende (geselecteerd):"
 
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_STATIC
 #: Merge.rc:2602
@@ -3854,7 +3864,7 @@ msgstr "Operators:"
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2624
 msgid "Strings:"
-msgstr "Strings:"
+msgstr "Tekenreeksen:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_STATIC
 #: Merge.rc:2625
@@ -3907,6 +3917,16 @@ msgstr "Marge:"
 msgid "Search Marker:"
 msgstr "Markering zoeken:"
 
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER4_COLOR_LABEL
+#: Merge.rc:2630
+msgid "Double Click Quick Search Marker:"
+msgstr ""
+
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER5_COLOR_LABEL
+#: Merge.rc:2631
+msgid "Temporary Tab Search Mark:"
+msgstr ""
+
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2676
 msgid "User Defined Marker 1:"
@@ -3940,7 +3960,7 @@ msgstr "Verschillende items:"
 #. IDD_PROPPAGE_COLORS_DIR, IDC_STATIC
 #: Merge.rc:2701
 msgid "Items missing:"
-msgstr "Items bestaan niet allemaal:"
+msgstr "Ontbrekende items:"
 
 #. IDD_PROPPAGE_COLORS_DIR, IDC_STATIC
 #: Merge.rc:2704
@@ -3950,7 +3970,7 @@ msgstr "Gefilterde items:"
 #. IDD_PROPPAGE_COLORS_SYSTEM, IDC_SYSCOLOR_HOOK_ENABLED
 #: Merge.rc:2716
 msgid "&Use custom system colors"
-msgstr ""
+msgstr "Aangepaste systeemkleuren gebruiken"
 
 #. IDS_PRPCAT_SYSTEM
 #: Merge.rc:2725 Merge.rc:4736 Merge.rc:4737 Merge.rc:5213
@@ -3960,7 +3980,7 @@ msgstr "Systeem"
 #. IDD_PROPPAGE_SYSTEM, IDC_USE_RECYCLE_BIN
 #: Merge.rc:2728
 msgid "&Use Recycle Bin"
-msgstr "Verwijderde bestanden naar prullenbak verplaatsen"
+msgstr "Prullenbak gebruiken"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_STATIC
 #: Merge.rc:2729
@@ -3970,7 +3990,7 @@ msgstr "Externe editor:"
 #. IDD_PROPPAGE_SYSTEM, IDC_STATIC
 #: Merge.rc:2732
 msgid "&Store user data in:"
-msgstr ""
+msgstr "Gebruikersgegevens opslaan in:"
 
 #. IDD_PROPPAGE_SYSTEM, IDC_STATIC
 #: Merge.rc:2734
@@ -4035,7 +4055,7 @@ msgstr "Niet hoofdlettergevoelig"
 #. IDD_PROPPAGE_COMPARE, IDC_EOL_SENSITIVE
 #: Merge.rc:2756
 msgid "Igno&re EOL differences (Windows/Unix/Mac)"
-msgstr ""
+msgstr "Regeleinde-verschillen negeren (Windows/Unix/Mac)"
 
 #. IDD_PROPPAGE_COMPARE, IDC_IGNORE_NUMBERS
 #: Merge.rc:2758
@@ -4055,12 +4075,12 @@ msgstr "Opmerkingsverschillen negeren"
 #. IDD_PROPPAGE_COMPARE, IDC_IGNEOFEOL_CHECK
 #: Merge.rc:2762
 msgid "Ignore &missing trailing EOL"
-msgstr ""
+msgstr "Ontbrekende regeleinden aan het einde negeren"
 
 #. IDD_PROPPAGE_COMPARE, IDC_IGNLBRKS_CHECK
 #: Merge.rc:2764
 msgid "Ignore line &breaks (treat as spaces)"
-msgstr ""
+msgstr "Regeleinden negeren (behandelen als spaties)"
 
 #. IDD_PROPPAGE_COMPARE, IDC_MOVED_BLOCKS
 #: Merge.rc:2766
@@ -4100,12 +4120,12 @@ msgstr "Syntax markeren"
 #. IDD_PROPPAGE_EDITOR, IDC_STATIC
 #: Merge.rc:2782
 msgid "Highlight &mode:"
-msgstr ""
+msgstr "Markeringsmodus:"
 
 #. IDD_PROPPAGE_EDITOR, IDC_MIXED_EOL
 #: Merge.rc:2784
 msgid "&Preserve original EOL"
-msgstr "Originele regeleinde-tekens bewaren"
+msgstr "Originele regeleinden bewaren"
 
 #. IDD_PROPPAGE_EDITOR, IDC_STATIC
 #: Merge.rc:2785
@@ -4171,16 +4191,16 @@ msgstr "Woordsplitsingstekens:"
 #: Merge.rc:2809
 msgid "&Use Merge Result Pane for 2/3-way merge"
 msgstr ""
+"Gebruik het venster met samenvoegresultaat voor 2- of 3-richting-samenvoegen"
 
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2826
 msgid ""
-"Some messages can be hidden by the user. Press Reset to "
-"make all messages visible again."
+"Some messages can be hidden by the user. Press Reset to make all messages "
+"visible again."
 msgstr ""
-"WinMerge staat toe dat een aantal algemene berichtvensters verborgen worden."
-" Druk op de herstellen-knop om alle berichtvensters terug zichtbaar te "
-"maken."
+"Sommige berichten kunnen verborgen worden door de gebruiker. Druk op "
+"herstellen om alle berichten terug zichtbaar te maken."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2827 Merge.rc:3574
@@ -4195,7 +4215,7 @@ msgstr "Patch-generator"
 #. IDD_ARCHIVE, IDC_STATIC
 #: Merge.rc:2836 Merge.rc:3149 Merge.rc:3169
 msgid "Comparisons to include:"
-msgstr ""
+msgstr "Vergelijkingen om op te nemen:"
 
 #. IDD_GENERATE_PATCH, IDC_STATIC
 #: Merge.rc:2838
@@ -4295,7 +4315,7 @@ msgstr "Naam plugin:"
 #. IDD_PLUGINS_SELECTPLUGIN, IDC_STATIC
 #: Merge.rc:2907
 msgid "&Target files:"
-msgstr ""
+msgstr "Doelbestanden:"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDC_STATIC
 #: Merge.rc:2909 Merge.rc:3606
@@ -4315,7 +4335,7 @@ msgstr "Standaard argumenten:"
 #. IDD_PLUGINS_SELECTPLUGIN, IDC_PLUGIN_ALLOW_ALL
 #: Merge.rc:2915
 msgid "Display all plugins (Ignore extension)"
-msgstr "Alle plugins weergeven zonder de extensie te controleren"
+msgstr "Alle plugins weergeven (extensie negeren)"
 
 #. IDD_PLUGINS_SELECTPLUGIN, IDC_PLUGIN_OPEN_IN_SAME_FRAME_TYPE
 #: Merge.rc:2917
@@ -4350,7 +4370,7 @@ msgstr "Doorgaan"
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:2936 Merge.rc:3460
 msgid "C&PU cores to use:"
-msgstr "Aantal CPU-kernen te gebruiken:"
+msgstr "CPU-kernen te gebruiken:"
 
 #. IDD_DIRCOMP_PROGRESS, IDC_STATIC
 #: Merge.rc:2937
@@ -4405,12 +4425,12 @@ msgstr "Bestandsfilters"
 #. IDD_FILTERS_FILEFILTERS, IDC_STATIC
 #: Merge.rc:2986
 msgid "&Mask / Filter Expression"
-msgstr ""
+msgstr "Expressie maskeren/filteren"
 
 #. IDD_FILTERS_FILEFILTERS, IDC_STATIC
 #: Merge.rc:2989
 msgid "Preset &Filters"
-msgstr ""
+msgstr "Filter-voorinstellingen"
 
 #. IDD_FILTERS_FILEFILTERS, IDC_FILTERFILE_TEST_BTN
 #: Merge.rc:2991
@@ -4440,117 +4460,118 @@ msgstr "Verwijderen..."
 #. IDD_FILTERS_CONDITION
 #: Merge.rc:3000
 msgid "Filter Condition"
-msgstr ""
+msgstr "Voorwaarde filter"
 
 #. IDD_FILTERS_CONDITION, IDC_STATIC
 #: Merge.rc:3003
 msgid "&Left-hand side:"
-msgstr ""
+msgstr "Linkerkant:"
 
 #. IDD_FILTERS_CONDITION, IDC_STATIC
 #: Merge.rc:3005
 msgid "&Operator:"
-msgstr ""
+msgstr "Operator:"
 
 #. IDD_FILTERS_CONDITION, IDC_STATIC
 #: Merge.rc:3007
 msgid "&Right-hand side:"
-msgstr ""
+msgstr "Rechterkant:"
 
 #. IDD_FILTERS_CONDITION, IDC_STATIC
 #: Merge.rc:3013
 msgid "Expression:"
-msgstr ""
+msgstr "Expressie"
 
 #. IDD_COMPARISON_RESULT_FILTER
 #: Merge.rc:3021
 msgid "Filter by Comparison Result"
-msgstr ""
+msgstr "Filteren op vergelijkingsresultaat"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_RADIO_INCLUDE
 #: Merge.rc:3024
 msgid "&Include"
-msgstr ""
+msgstr "Insluiten"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_RADIO_EXCLUDE
 #: Merge.rc:3025
 msgid "&Exclude"
-msgstr ""
+msgstr "Uitsluiten"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_STATIC
 #: Merge.rc:3026
 msgid "Comparison Results"
-msgstr ""
+msgstr "Vergelijkingsresultaten"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_LEFT_ONLY
 #: Merge.rc:3029
 msgid "Left only"
-msgstr ""
+msgstr "Alleen links"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_RIGHT_ONLY
 #: Merge.rc:3030
 msgid "Right only"
-msgstr ""
+msgstr "Alleen rechts"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_SKIPPED
 #: Merge.rc:3031
 msgid "Skipped"
-msgstr ""
+msgstr "Overgeslagen"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_MIDDLE_ONLY
 #: Merge.rc:3032
 msgid "Middle only"
-msgstr ""
+msgstr "Alleen midden"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_LEFT_ONLY_DIFFERENT
 #: Merge.rc:3033
 msgid "Left only (different)"
-msgstr ""
+msgstr "Alleen links (verschillend)"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_MIDDLE_ONLY_DIFFERENT
 #: Merge.rc:3035
 msgid "Middle only (different)"
-msgstr ""
+msgstr "Alleen midden (verschillend)"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_RIGHT_ONLY_DIFFERENT
 #: Merge.rc:3037
 msgid "Right only (different)"
-msgstr ""
+msgstr "Alleen rechts (verschillend)"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_LEFT_ONLY_MISSING
 #: Merge.rc:3039
 msgid "Left only (missing)"
-msgstr ""
+msgstr "Alleen links (ontbrekend)"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_MIDDLE_ONLY_MISSING
 #: Merge.rc:3040
 msgid "Middle only (missing)"
-msgstr ""
+msgstr "Alleen midden (ontbrekend)"
 
 #. IDD_COMPARISON_RESULT_FILTER, IDC_CHECK_RIGHT_ONLY_MISSING
 #: Merge.rc:3042
 msgid "Right only (missing)"
-msgstr ""
+msgstr "Alleen rechts (ontbrekend)"
 
 #. IDD_FILTERS_MATCHINSIDE
 #: Merge.rc:3050
 msgid "Match Inside/Outside Filter Expressions"
-msgstr ""
+msgstr "Laten overeenkomen met binnen/buiten-filter-expressies"
 
 #. IDD_FILTERS_MATCHINSIDE, IDC_STATIC
 #: Merge.rc:3053
 msgid "&Start filter:"
-msgstr ""
+msgstr "Begin-filter:"
 
 #. IDD_FILTERS_MATCHINSIDE, IDC_STATIC
 #: Merge.rc:3056
 msgid "&End filter:"
-msgstr ""
+msgstr "Einde-filter:"
 
 #. IDD_FILTERS_MATCHINSIDE, IDC_STATIC
 #: Merge.rc:3059
 msgid "Lines between start and end filter matches will be included."
 msgstr ""
+"Regels tussen overeenkomsten van begin- en eind-filters worden opgenomen"
 
 #. IDS_OPTIONSPG_CODEPAGE
 #: Merge.rc:3066 Merge.rc:3298 Merge.rc:4738
@@ -4565,9 +4586,7 @@ msgstr "Standaard tekenset"
 #. IDD_PROPPAGE_CODEPAGE, IDC_STATIC
 #: Merge.rc:3070
 msgid "Select the default codepage for non-Unicode files:"
-msgstr ""
-"Selecteer de standaard veronderstelde tekenset bij laden van niet-"
-"Unicodebestanden:"
+msgstr "Selecteer de standaard tekenset voor niet-Unicodebestanden:"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_SYSTEM
 #: Merge.rc:3071
@@ -4590,8 +4609,8 @@ msgid ""
 "Detect codepage for: .html, .rc, .xml\n"
 "Restart required."
 msgstr ""
-"Tekenset-info detecteren voor deze types bestanden: .html, .rc, .xml\n"
-"Herstarten sessie noodzakelijk."
+"Tekenset detecteren voor: .html, .rc, .xml\n"
+"Herstarten noodzakelijk."
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_DETECT_CODEPAGE2
 #: Merge.rc:3077
@@ -4599,8 +4618,8 @@ msgid ""
 "Detect codepage for files with mlang.dll\n"
 "Restart required."
 msgstr ""
-"Tekenset detecteren voor tekstbestanden via mlang.dll\n"
-"Herstarten sessie noodzakelijk."
+"Tekenset detecteren voor bestanden met mlang.dll\n"
+"Herstarten noodzakelijk"
 
 #. IDS_OPTIONSPG_ARCHIVE
 #: Merge.rc:3085 Merge.rc:4739
@@ -4630,7 +4649,7 @@ msgstr "Gewijzigde bestanden opslaan?"
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_LEFTFRAME
 #: Merge.rc:3108
 msgid "Left side file"
-msgstr "Linker bestand"
+msgstr "Bestand links"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_SAVELEFT
 #: Merge.rc:3110
@@ -4645,7 +4664,7 @@ msgstr "Wijzigingen verwerpen"
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_MIDDLEFRAME
 #: Merge.rc:3112
 msgid "Middle side file"
-msgstr "Middelste bestand"
+msgstr "Bestand midden"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_SAVEMIDDLE
 #: Merge.rc:3114
@@ -4660,7 +4679,7 @@ msgstr "Wijzigingen verwerpen"
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_RIGHTFRAME
 #: Merge.rc:3116
 msgid "Right side file"
-msgstr "Rechter bestand"
+msgstr "Bestand rechts"
 
 #. IDD_SAVECLOSING, IDC_SAVECLOSING_SAVERIGHT
 #: Merge.rc:3118
@@ -4700,47 +4719,48 @@ msgstr "Bestandsvergelijkingsrapport bijvoegen"
 #. IDD_FILECMP_REPORT, IDC_REPORT_OPENREPORTFILE
 #: Merge.rc:3138 Merge.rc:3155
 msgid "Open report after &generating"
-msgstr ""
+msgstr "Rapport openen na genereren"
 
 #. IDD_FILECMP_REPORT
 #: Merge.rc:3146
 msgid "File Compare Report"
-msgstr ""
+msgstr "Bestandsvergelijkingsrapport"
 
 #. IDD_FILECMP_REPORT, IDC_REPORT_INCLUDE_ALL_IMAGE_PAGES
 #: Merge.rc:3157
 msgid "&Include all image pages"
-msgstr ""
+msgstr "Alle afbeeldingspagina's bijvoegen"
 
 #. IDD_FILECMP_REPORT, IDC_REPORT_INFO
 #: Merge.rc:3159
 msgid "\\u24D8 The report uses the current comparison settings."
 msgstr ""
+"\\u24D8 In het rapport worden de huidige vergelijkingsinstellingen gebruikt."
 
 #. IDD_ARCHIVE
 #: Merge.rc:3166
 msgid "Archive Generator"
-msgstr ""
+msgstr "Archief-generator"
 
 #. IDD_ARCHIVE, IDC_STATIC
 #: Merge.rc:3171
 msgid "Archive &file:"
-msgstr ""
+msgstr "Archiefbestand:"
 
 #. IDD_ARCHIVE, IDC_ARCHIVE_REPORT
 #: Merge.rc:3174
 msgid "Include &report"
-msgstr ""
+msgstr "Rapport bijvoegen"
 
 #. IDD_ARCHIVE, IDC_ARCHIVE_PATCH
 #: Merge.rc:3175
 msgid "Include &patch"
-msgstr ""
+msgstr "Patch bijvoegen"
 
 #. IDD_ARCHIVE, IDC_ARCHIVE_PROJECT
 #: Merge.rc:3176
 msgid "Include pro&ject"
-msgstr ""
+msgstr "Project bijvoegen"
 
 #. IDD_FILTERS_FILEFILTERS_SHARED
 #: Merge.rc:3184
@@ -4750,12 +4770,12 @@ msgstr "Gedeelde of persoonlijke filter"
 #. IDD_FILTERS_FILEFILTERS_SHARED, IDC_STATIC
 #: Merge.rc:3187
 msgid "What type of filter do you want?"
-msgstr "Welk type filter wilt u maken?"
+msgstr "Welk type filter wilt u?"
 
 #. IDD_FILTERS_FILEFILTERS_SHARED, IDC_SHARED
 #: Merge.rc:3188
 msgid "Shared Filter (for all users)"
-msgstr "Gedeelde filter (voor alle gebruikers op deze pc)"
+msgstr "Gedeelde filter (voor alle gebruikers)"
 
 #. IDD_FILTERS_FILEFILTERS_SHARED, IDC_PRIVATE
 #: Merge.rc:3189
@@ -4940,7 +4960,7 @@ msgstr "Backupbestanden"
 #. IDD_PROPPAGE_BACKUPS, IDC_STATIC
 #: Merge.rc:3363
 msgid "Create backup files for:"
-msgstr "Backupbestanden aanmaken in:"
+msgstr "Backupbestanden aanmaken voor:"
 
 #. IDD_PROPPAGE_BACKUPS, IDC_BACKUP_FOLDERCMP
 #: Merge.rc:3364
@@ -5045,7 +5065,7 @@ msgstr "Plugin-argumenten:"
 #. IDD_PLUGINS_EDITPLUGIN, IDC_PLUGIN_AUTOMATIC
 #: Merge.rc:3407 Merge.rc:3623
 msgid "Enable &automatic unpacking/prediffing/aligning"
-msgstr ""
+msgstr "Automatisch uitpakken/voorvergelijken inschakelen"
 
 #. IDS_OPTIONSPG_SHELL
 #: Merge.rc:3421 Merge.rc:4742
@@ -5095,12 +5115,12 @@ msgstr "Shell-extensie alleen voor huidige gebruiker de-registreren"
 #. IDD_PROPPAGE_SHELL, IDC_REGISTER_WINMERGECONTEXTMENU
 #: Merge.rc:3432
 msgid "Register Shell Extension for &Windows 11"
-msgstr "Shell-extensie registreren voor Windows 11 of later"
+msgstr "Shell-extensie registreren voor Windows 11"
 
 #. IDD_PROPPAGE_SHELL, IDC_UNREGISTER_WINMERGECONTEXTMENU
 #: Merge.rc:3433
 msgid "Unregister Shell Extension for W&indows 11"
-msgstr "Shell-extensie voor Windows 11 of later de-registreren"
+msgstr "Shell-extensie voor Windows 11 de-registreren"
 
 #. IDD_PROPPAGE_SHELL, IDC_STATIC
 #: Merge.rc:3434
@@ -5136,7 +5156,7 @@ msgstr "Tijdsverschillen kleiner dan 3 seconden negeren"
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:3451
 msgid "Expand subfolders &after comparison:"
-msgstr "Submappen automatisch uitklappen na vergelijking:"
+msgstr "Submappen uitklappen na vergelijking:"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_COMPARE_WALKSUBDIRS
 #: Merge.rc:3453
@@ -5151,32 +5171,34 @@ msgstr "Punten voor opnieuw verwerken negeren"
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:3456
 msgid "Switch to &quick compare when size exceeds (MB):"
-msgstr "Drempel voor overschakelen naar snel vergelijken (MB):"
+msgstr ""
+"Overschakelen naar snel vergelijken wanneer de grootte groter is dan (MB):"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:3458
 msgid "Switch to &binary compare when size exceeds (MB):"
-msgstr "Drempel voor overschakelen naar binair vergelijken (MB):"
+msgstr ""
+"Overschakelen naar binair vergelijken wanneer de grootte groter is dan (MB):"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:3462
 msgid "Additional comparison condi&tions:"
-msgstr ""
+msgstr "Aanvullende vergelijkingsvoorwaarden:"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:3465
 msgid "&Rename/move detection:"
-msgstr ""
+msgstr "Detectie van naamswijzigingen/verplaatsingen:"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:3467
 msgid "Rename/move detection &keys:"
-msgstr ""
+msgstr "Toetsen voor detectie van naamswijzigingen/verplaatsingen:"
 
 #. IDD_PROPPAGE_COMPARE_FOLDER, IDC_STATIC
 #: Merge.rc:3470
 msgid "M&erge renames and moves:"
-msgstr ""
+msgstr "Naamswijzigingen en verplaatsingen samenvoegen:"
 
 #. IDD_PROPPAGE_COMPARE_TABLE, IDC_STATIC
 #: Merge.rc:3481 Merge.rc:3486 Merge.rc:3489
@@ -5237,7 +5259,7 @@ msgstr "Afbeeldingsvergelijking in mapvergelijking inschakelen"
 #. IDD_PROPPAGE_COMPARE_IMAGE, IDC_COMPAREIMAGE_PREFER_WIC_DECODER
 #: Merge.rc:3523
 msgid "&Prefer WIC Decoder"
-msgstr ""
+msgstr "WIC-decoder verkiezen"
 
 #. IDD_PROPPAGE_COMPARE_IMAGE, IDC_STATIC
 #: Merge.rc:3525
@@ -5337,62 +5359,62 @@ msgstr "Script-inhoud:"
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3644
 msgid "Font"
-msgstr ""
+msgstr "Lettertype"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3647
 msgid "&Font:"
-msgstr ""
+msgstr "Lettertype"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3653
 msgid "Font st&yle:"
-msgstr ""
+msgstr "Lettertype-stijl:"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3659
 msgid "&Size:"
-msgstr ""
+msgstr "Grootte:"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3665
 msgid "Effects"
-msgstr ""
+msgstr "Effecten"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3666
 msgid "Stri&keout"
-msgstr ""
+msgstr "Doorhalen"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3667
 msgid "&Underline"
-msgstr ""
+msgstr "Onderstrepen"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3669
 msgid "&Color:"
-msgstr ""
+msgstr "Kleur:"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3674
 msgid "Sample"
-msgstr ""
+msgstr "Voorbeeld"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3675
 msgid "AaBbYyZz"
-msgstr ""
+msgstr "AaBbYyZz"
 
 #. IDD_PLUGINS_EDITPLUGIN
 #: Merge.rc:3679
 msgid "Sc&ript:"
-msgstr ""
+msgstr "Script:"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDC_MANAGE_LINK
 #: Merge.rc:3684
 msgid "<A>Show more fonts</A>"
-msgstr ""
+msgstr "<A>Meer lettertypen weergeven</A>"
 
 #. ID_INDICATOR_EXT
 #: Merge.rc:4641
@@ -5454,27 +5476,39 @@ msgstr ""
 #. IDS_UNK_ERROR_READING_PROJECT
 #: Merge.rc:4660
 msgid "Unknown error opening project file."
-msgstr "Onbekende fout bij poging tot openen van projectbestand."
+msgstr "Onbekende fout bij het openen van het projectbestand."
 
 #. IDS_UNK_ERROR_SAVING_PROJECT
 #: Merge.rc:4661
 msgid "Unknown error saving project file."
-msgstr "Onbekende fout bij poging tot opslaan van projectbestand."
+msgstr "Onbekende fout bij het opslaan van het projectbestand."
 
 #. IDS_PROJFILE_LOAD_SUCCESS
 #: Merge.rc:4666
 msgid "Project file loaded."
-msgstr "Projectbestand met succes geladen."
+msgstr "Projectbestand geladen."
 
 #. IDS_PROJFILE_SAVE_SUCCESS
 #: Merge.rc:4667
 msgid "Project file saved."
-msgstr "Projectbestand met succes opgeslagen."
+msgstr "Projectbestand opgeslagen."
 
 #: Merge.rc:4669
 #, c-format
-msgid "This project file contains plugins with custom arguments:\n\n%1\nThese arguments may affect plugin behavior or execute external programs.\n\nDo you want to open this project file?"
+msgid ""
+"This project file contains plugins with custom arguments:\n"
+"\n"
+"%1\n"
+"These arguments may affect plugin behavior or execute external programs.\n"
+"\n"
+"Do you want to open this project file?"
 msgstr ""
+"Dit projectbestand bevat plug-ins met aangepaste argumenten:\n"
+"\n"
+"%1\n"
+"Deze argumenten kunnen het gedrag van de plug-ins beïnvloeden of externe programma's starten.\n"
+"\n"
+"Wilt u dit projectbestand openen?"
 
 #. ID_EDIT_UNDO
 #: Merge.rc:4675
@@ -5536,9 +5570,9 @@ msgstr ""
 #: Merge.rc:4690
 msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
 msgstr ""
-"WinMerge komt ABSOLUUT ZONDER GARANTIE. Dit is vrije software, en u mag het "
-"herverdelen onder bepaalde omstandigheden; zie de GNU General Public License"
-" in het Help-menu voor details."
+"WinMerge wordt geleverd zonder ENIGE GARANTIE. Het is vrije software en mag "
+"worden verspreid onder de voorwaarden van de GNU General Public License – "
+"zie het Help-menu voor meer informatie."
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4698
@@ -5600,11 +5634,13 @@ msgstr "Alles overslaan"
 msgid "Don't display this &message again."
 msgstr "Dit bericht niet meer weergeven."
 
-#: Merge.rc:4718
-msgid "To make this message box visible, press Reset on the Message Boxes page in Options."
+#: Merge.rc:4658
+msgid ""
+"To make this message box visible, press Reset on the Message Boxes page in "
+"Options."
 msgstr ""
-"Druk op de herstellen-knop op de pagina \"berichtvensters\" van het venster "
-"\"opties\" om dit berichtvenster opnieuw zichtbaar te maken."
+"Druk op 'herstellen' op de pagina 'berichtvensters' in 'opties' om dit "
+"berichtvenster weer zichtbaar te maken."
 
 #. IDS_OPTIONSPG_EDITOR_COMPAREMERGE
 #: Merge.rc:4728
@@ -5680,7 +5716,7 @@ msgstr "Naar midden:"
 #: Merge.rc:4772
 #, c-format
 msgid "Version %1"
-msgstr "Versie %1"
+msgstr "Versie %1 - Nederlands"
 
 #. IDS_OPTIONS_TITLE
 #: Merge.rc:4778
@@ -5697,9 +5733,8 @@ msgstr "Alle berichtvensters worden terug weergegeven."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Waarde in Tabgrootte-veld is niet binnen het bereik dat WinMerge aanvaardt\n"
-"\n"
-"Gebruik waarden 1 - %1."
+"De waarde voor de tab-grootte valt buiten het bereik. Gebruik een waarde "
+"tussen 1 en %1."
 
 #. IDS_PROJECT_OPEN
 #: Merge.rc:4787 Merge.rc:4844
@@ -5730,11 +5765,16 @@ msgstr "Optie-bestanden (*.ini)|*.ini|Alle bestanden (*.*)|*.*||"
 #: Merge.rc:4793
 msgid "Tab-Separated Values (*.tsv;*.txt)|*.tsv;*.txt|All Files (*.*)|*.*||"
 msgstr ""
+"Tab-gescheiden waarden (*.tsv;*.txt)|*.tsv;*.txt|Alle bestanden (*.*)|*.*||"
 
 #. IDS_ARCHIVEFILES
-#: Merge.rc:4794
-msgid "ZIP Files (*.zip)|*.zip|7z Files (*.7z)|*.7z|TAR Files (*.tar)|*.tar|All Files (*.*)|*.*||"
+#: Merge.rc:4734
+msgid ""
+"ZIP Files (*.zip)|*.zip|7z Files (*.7z)|*.7z|TAR Files (*.tar)|*.tar|All "
+"Files (*.*)|*.*||"
 msgstr ""
+"ZIP-bestanden (*.zip)|*.zip|7z-bestanden (*.7z)|*.7z|TAR-bestanden "
+"(*.tar)|*.tar|Alle bestanden (*.*)|*.*||"
 
 #. IDS_TEXT_REPORT_FILES
 #: Merge.rc:4800
@@ -5868,9 +5908,9 @@ msgid ""
 "Copy %1 to WinMerge/Filters Folder:\n"
 "%2."
 msgstr ""
-"Kan bestandsfilter-sjabloon niet vinden!\n"
+"Kan filter-sjabloon niet vinden!\n"
 "\n"
-"Kopieer bestand %1 naar map WinMerge/Filters:\n"
+"Kopieer %1 naar de map WinMerge/Filters:\n"
 "%2."
 
 #: Merge.rc:4867
@@ -5881,10 +5921,10 @@ msgid ""
 "\n"
 "Make sure the folder exists and is writable."
 msgstr ""
-"Kan filtersjabloonbestand niet kopiëren naar filtermap:\n"
+"Kan filtersjabloon niet kopiëren:\n"
 "%1\n"
 "\n"
-"Ga na of de map bestaat en schrijfbaar is."
+"Zorg ervoor dat de map bestaat en dat er schrijfrechten voor zijn."
 
 #: Merge.rc:4869
 msgid ""
@@ -5892,9 +5932,9 @@ msgid ""
 "\n"
 "Select filter folder in Options/System."
 msgstr ""
-"Filterbestandsmap van gebruiker is niet gedefinieerd!\n"
+"Filtermap van gebruiker is niet gedefinieerd!\n"
 "\n"
-"Selecteer filtermap in Opties/Systeem."
+"Selecteer een filtermap in Opties/Systeem."
 
 #: Merge.rc:4871
 #, c-format
@@ -5904,15 +5944,15 @@ msgid ""
 "\n"
 "File may be read-only."
 msgstr ""
-"Wissen van filterbestand mislukt:\n"
+"Wissen van filter mislukt:\n"
 "%1\n"
 "\n"
-"Misschien is het bestand alleen-lezen?"
+"Misschien is het bestand alleen-lezen."
 
 #. IDS_FILEFILTER_INSTALL
 #: Merge.rc:4872
 msgid "Locate Filter File to Install"
-msgstr "Lokaliseer te installeren filterbestand"
+msgstr "Filterbestand zoeken om te installeren"
 
 #: Merge.rc:4874
 msgid ""
@@ -5922,12 +5962,12 @@ msgid ""
 msgstr ""
 "Installeren filterbestand mislukt.\n"
 "\n"
-"Kon nieuwe filter niet kopiëren naar filtermap."
+"Kon nieuwe filter niet kopiëren naar map."
 
 #. IDS_FILEFILTER_OVERWRITE
 #: Merge.rc:4875
 msgid "Filter file exists. Overwrite?"
-msgstr "Filterbestand bestaat reeds. Bestaande filter overschrijven?"
+msgstr "Filterbestand bestaat al. Overschrijven?"
 
 #. IDS_FILTERLINE_REGEXP
 #: Merge.rc:4881
@@ -5941,9 +5981,9 @@ msgid ""
 "\n"
 "Select 'No' to refresh later."
 msgstr ""
-"Filters werden bijgewerkt. Wilt u alle geopende mapvergelijkingen vernieuwen?\n"
+"Filters bijgewerkt. Alle geopende mapvergelijkingen vernieuwen?\n"
 "\n"
-"Indien u dit nu niet wilt doen, kunt u 'nee' selecteren en de vergelijkingen later vernieuwen."
+"Kies 'Nee' om later te vernieuwen."
 
 #. IDS_DIRECTORY_WINDOW_TITLE
 #: Merge.rc:4893
@@ -6024,7 +6064,7 @@ msgstr "Verschil %1 van %2"
 #: Merge.rc:4912
 #, c-format
 msgid "Diff. %1 of %2 (%3 ign.)"
-msgstr ""
+msgstr "Verschil. %1 of %2 (%3 geneg.)"
 
 #. IDS_NO_DIFF_SEL_FMT
 #: Merge.rc:4913
@@ -6041,24 +6081,24 @@ msgstr "Eén verschil gevonden"
 #: Merge.rc:4915
 #, c-format
 msgid "%1 Differences (%2 ign.)"
-msgstr ""
+msgstr "%1 verschillen (%2 geneg.)"
 
 #. IDS_1_DIFF_FOUND_IGNORED_FMT
 #: Merge.rc:4916
 #, c-format
 msgid "1 Difference (%1 ign.)"
-msgstr ""
+msgstr "1 verschil (%1 geneg.)"
 
 #. IDS_NO_ERR_SEL_FMT
 #: Merge.rc:4917
 #, c-format
 msgid "%1 Errors Found"
-msgstr ""
+msgstr "%1 fouten gevonden"
 
 #. IDS_1_ERR_FOUND
 #: Merge.rc:4918
 msgid "1 Error Found"
-msgstr ""
+msgstr "1 fout gevonden"
 
 #. IDS_STATUSBAR_READONLY, Abbreviation from "Read Only"
 #: Merge.rc:4919
@@ -6091,7 +6131,7 @@ msgstr "%.1f[items/sec]"
 #. IDS_ERROR_INCOMPARABLE
 #: Merge.rc:4934
 msgid "Select two existing folders/files to compare."
-msgstr "Twee bestaande mappen of bestanden selecteren om te vergelijken."
+msgstr "Selecteer twee bestaande mappen/bestanden om te vergelijken."
 
 #. IDS_DIRSEL_TAG
 #: Merge.rc:4935
@@ -6101,9 +6141,7 @@ msgstr "Mapselectie"
 #. IDS_OPEN_FILESDIRS
 #: Merge.rc:4936
 msgid "Select two (or three) folders/files to compare."
-msgstr ""
-"Twee (of drie) mappen of twee (of drie) bestanden selecteren om te "
-"vergelijken."
+msgstr "Selecteer twee (of drie) mappen/bestanden om te vergelijken."
 
 #. IDS_OPEN_LEFTINVALID
 #: Merge.rc:4937
@@ -6160,11 +6198,11 @@ msgstr "Kan geen bestand met een map vergelijken!"
 
 #: Merge.rc:4951
 msgid "Comparison"
-msgstr ""
+msgstr "Vergelijking"
 
 #: Merge.rc:4953
 msgid "Command line"
-msgstr ""
+msgstr "Opdrachtregel"
 
 #. IDS_ERROR_FILE_NOT_FOUND
 #: Merge.rc:4959
@@ -6176,7 +6214,7 @@ msgstr "Bestand niet gevonden: %1"
 #: Merge.rc:4960
 #, c-format
 msgid "Folder not found: %1"
-msgstr ""
+msgstr "Map niet gevonden: %1"
 
 #. IDS_ERROR_FILE_NOT_UNPACKED
 #: Merge.rc:4961
@@ -6187,14 +6225,30 @@ msgstr "Bestand niet uitgepakt: %1"
 #. IDS_ERROR_FILECREATE
 #: Merge.rc:4962
 #, c-format
-msgid "Cannot create file\n%1\n\n%2"
+msgid ""
+"Cannot create file\n"
+"%1\n"
+"\n"
+"%2"
 msgstr ""
+"Kan bestand niet aanmaken\n"
+"%1\n"
+"\n"
+"%2"
 
 #. IDS_ERROR_FILESOPEN
 #: Merge.rc:4963
 #, c-format
-msgid "Cannot open file(s)\n%1\n\n%2"
+msgid ""
+"Cannot open file(s)\n"
+"%1\n"
+"\n"
+"%2"
 msgstr ""
+"Kan bestand(en) niet openen\n"
+"%1\n"
+"\n"
+"%2"
 
 #. IDS_ERROR_FILEOPEN
 #: Merge.rc:4964
@@ -6218,20 +6272,23 @@ msgstr "Verwerken van conflictbestand mislukt."
 #. IDS_NOT_CONFLICT_FILE
 #: Merge.rc:4966
 #, c-format
-msgid "The file\n%1\nis not a conflict file."
+msgid ""
+"The file\n"
+"%1\n"
+"is not a conflict file."
 msgstr ""
 "Bestand\n"
 "%1\n"
 "is geen conflictbestand."
 
 #. IDS_COMPARE_LARGE_FILES
-#: Merge.rc:4967
-msgid "Comparing large files requires significant memory.\nShow only comparison results (not file contents)?"
+#: Merge.rc:4907
+msgid ""
+"Comparing large files requires significant memory.\n"
+"Show only comparison results (not file contents)?"
 msgstr ""
-"U staat op het punt om zeer grote bestanden te vergelijken.\n"
-"Het weergeven van de inhoud van de bestanden vereist een zeer grote hoeveelheid geheugen.\n"
-"Wilt u alleen de vergelijkingsresultaten weergeven, en niet de inhoud van de bestanden?\n"
-"\n"
+"Het vergelijken van grote bestanden vereist veel geheugen.\n"
+"Alleen de vergelijkingsresultaten weergeven (zonder de inhoud van de bestanden)?"
 
 #. IDS_SAVE_AS_TITLE
 #: Merge.rc:4973
@@ -6249,8 +6306,8 @@ msgstr "Wijzigingen opslaan in %1?"
 #, c-format
 msgid "%1 is read-only. Override? Or 'No' to save as new filename?"
 msgstr ""
-"%1 is gemarkeerd als alleen lezen. Wilt u dit alleen-lezen bestand "
-"overschrijven? (Nee om op te slaan als nieuwe bestandsnaam)"
+"%1 is alleen-lezen. Overschrijven? Of 'Nee' om op te slaan onder een nieuwe "
+"bestandsnaam?"
 
 #. IDS_ERROR_BACKUP
 #: Merge.rc:4976
@@ -6272,65 +6329,72 @@ msgstr ""
 
 #: Merge.rc:4980
 msgid "Unable to create backup folder"
-msgstr ""
+msgstr "Kon backup-map niet aanmaken"
 
 #: Merge.rc:4982
 msgid "Unknown backup location"
-msgstr ""
+msgstr "Onbekende backup-locatie"
 
 #: Merge.rc:4984
 msgid "Backup path too long"
-msgstr ""
+msgstr "Backup-pad te lang"
 
 #: Merge.rc:4986
 msgid "Unable to backup original file"
-msgstr ""
+msgstr "Kon geen backup maken van origineel bestand"
 
 #: Merge.rc:4988
 msgid "Unable to check file status"
-msgstr ""
+msgstr "Kon status van bestand niet controleren"
 
 #. IDS_FILESAVE_FAILED
 #: Merge.rc:4989
 #, c-format
-msgid "Saving file failed.\n%1\n%2\n\t- Use different filename (OK)\n\t- Abort (Cancel)?"
-msgstr ""
-"Bestand opslaan is mislukt.\n"
+msgid ""
+"Saving file failed.\n"
 "%1\n"
 "%2\n"
-"Wilt u \n"
-"\t- een andere bestandsnaam gebruiken? (Op 'ok' drukken)\n"
-"\t- de huidige handeling afbreken? (Op 'annuleren' drukken)"
+"\t- Use different filename (OK)\n"
+"\t- Abort (Cancel)?"
+msgstr ""
+"Het opslaan van het bestand is mislukt.\n"
+"%1\n"
+"%2\n"
+"\t- Andere bestandsnaam gebruiken (OK)\n"
+"\t- Afbreken (Annuleren)?"
 
 #: Merge.rc:4991
 #, c-format
-msgid "Plugin '%2' cannot pack changes to left file into '%1'.\n\nOriginal unchanged. Save unpacked version?"
+msgid ""
+"Plugin '%2' cannot pack changes to left file into '%1'.\n"
+"\n"
+"Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kan de wijzigingen aan het linker bestand niet opslaan in '%1'.\n"
+"Plugin '%2' kan de wijzigingen in het linker bestand niet verpakken in '%1'.\n"
 "\n"
-"Het originele bestand zal niet gewijzigd worden.\n"
-"\n"
-"Wilt u de uitgepakte versie in een ander bestand opslaan?"
+"Origineel ongewijzigd. Niet-verpakte versie opslaan?"
 
 #: Merge.rc:4993
 #, c-format
-msgid "Plugin '%2' cannot pack changes to middle file into '%1'.\n\nOriginal unchanged. Save unpacked version?"
+msgid ""
+"Plugin '%2' cannot pack changes to middle file into '%1'.\n"
+"\n"
+"Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kan de wijzigingen aan het middelste bestand niet opslaan in '%1'.\n"
+"Plugin '%2' kan de wijzigingen in het middelste bestand niet verpakken in '%1'.\n"
 "\n"
-"Het originele bestand zal niet gewijzigd worden.\n"
-"\n"
-"Wilt u de uitgepakte versie in een ander bestand opslaan?"
+"Origineel ongewijzigd. Niet-verpakte versie opslaan?"
 
 #: Merge.rc:4995
 #, c-format
-msgid "Plugin '%2' cannot pack changes to right file into '%1'.\n\nOriginal unchanged. Save unpacked version?"
+msgid ""
+"Plugin '%2' cannot pack changes to right file into '%1'.\n"
+"\n"
+"Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kan de wijzigingen aan het rechter bestand niet opslaan in '%1'.\n"
+"Plugin '%2' kan de wijzigingen in het rechter bestand niet verpakken in '%1'.\n"
 "\n"
-"Het originele bestand zal niet gewijzigd worden.\n"
-"\n"
-"Wilt u de uitgepakte versie in een ander bestand opslaan?"
+"Origineel ongewijzigd. Niet-verpakte versie opslaan?"
 
 #. IDS_FILECHANGED_ONDISK
 #: Merge.rc:4996
@@ -6342,11 +6406,11 @@ msgid ""
 "\n"
 "Overwrite?"
 msgstr ""
-"Een ander programma heeft bestand\n"
+"Een ander programma heeft\n"
 "%1\n"
-"gewijzigd nadat WinMerge het heeft geopend.\n"
+"bijgewerkt nadat WinMerge het heeft geopend.\n"
 "\n"
-"Het gewijzigde bestand overschrijven?"
+"Overschrijven?"
 
 #. IDS_SAVEREADONLY_MULTI
 #: Merge.rc:4997
@@ -6356,18 +6420,23 @@ msgid ""
 "is read-only. Override?"
 msgstr ""
 "%1\n"
-"is gemarkeerd als alleen-lezen. Wilt u het alleen-lezen item overschrijven?"
+"is alleen-lezen. Overschrijven?"
 
 #. IDS_FILECHANGED_RESCAN
 #: Merge.rc:4998
 #, c-format
-msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
-msgstr ""
-"Een andere toepassing heeft bestand\n"
-"%1 bijgewerkt\n"
-"sinds WinMerge het de laatste keer scande.\n"
+msgid ""
+"Another application updated\n"
+"%1\n"
+"since last scan.\n"
 "\n"
-"Wilt u het bestand opnieuw laden?"
+"Reload?"
+msgstr ""
+"Een ander programma heeft\n"
+"%1\n"
+"bijgewerkt sinds de laatste scan.\n"
+"\n"
+"Opnieuw laden?"
 
 #. IDS_SAVE_LEFT_AS
 #: Merge.rc:4999
@@ -6392,9 +6461,9 @@ msgid ""
 "%1\n"
 "not found. Save a copy to continue."
 msgstr ""
-"Het bestand\n"
+"Bestand\n"
 "%1\n"
-"is verdwenen. Sla een kopie van het bestand op om door te gaan."
+"niet gevonden. Sla een kopie op om door te gaan."
 
 #. IDS_VIEWS_OUTOFSYNC
 #: Merge.rc:5012
@@ -6403,13 +6472,19 @@ msgid ""
 "\n"
 "Refresh before continuing."
 msgstr ""
-"Kan geen verschillen samenvoegen wanneer documenten niet gelijklopend zijn.\n"
+"Niet-gesynchroniseerde documenten kunnen niet worden samengevoegd.\n"
 "\n"
-"Vernieuw documenten voordat u doorgaat."
+"Vernieuw de pagina voordat u verdergaat."
 
-#: Merge.rc:5014
-msgid "Merging/copying differences that contain hidden lines is not currently supported.\n\nPlease clear the display filter or adjust the filter settings to show all lines before merging."
+#: Merge.rc:4954
+msgid ""
+"Merging/copying differences that contain hidden lines is not currently supported.\n"
+"\n"
+"Please clear the display filter or adjust the filter settings to show all lines before merging."
 msgstr ""
+"Het samenvoegen of kopiëren van verschillen die verborgen regels bevatten, wordt momenteel niet ondersteund.\n"
+"\n"
+"Schakel het weergavefilter uit of pas de filterinstellingen aan om alle regels weer te geven voordat u gaat samenvoegen."
 
 #. IDS_BREAK_ON_WHITESPACE
 #: Merge.rc:5019
@@ -6529,9 +6604,13 @@ msgid "Differences to... (%1)"
 msgstr "Verschillen naar... (%1)"
 
 #. IDS_ONLYDIFFITEMS_CONFIRM
-#: Merge.rc:5066
-msgid "Some selected items are identical or skipped.\nProcess only items with differences?"
+#: Merge.rc:5006
+msgid ""
+"Some selected items are identical or skipped.\n"
+"Process only items with differences?"
 msgstr ""
+"Sommige geselecteerde items zijn identiek of overgeslagen.\n"
+"Alleen de items met verschillen verwerken?"
 
 #. IDS_DEL_LEFT_FMT
 #: Merge.rc:5072
@@ -6624,7 +6703,7 @@ msgid ""
 msgstr ""
 "Handeling afgebroken!\n"
 "\n"
-"Inhoud van de map op de schijven is veranderd, pad\n"
+"Inhoud van de map is veranderd, pad\n"
 "%1\n"
 "werd niet gevonden.\n"
 "\n"
@@ -6648,13 +6727,11 @@ msgstr "Verplaatsen bevestigen"
 
 #: Merge.rc:5115
 msgid "Close the folder comparison window?"
-msgstr ""
-"U staat op het punt om het venster te sluiten dat mappen aan het vergelijken"
-" is. Weet u zeker dat u het venster wilt sluiten?"
+msgstr "Venster voor mapvergelijking sluiten?"
 
 #: Merge.rc:5117
 msgid "Close the folder comparison window, which took a long time?"
-msgstr ""
+msgstr "Venster voor mapvergelijking (die lang duurde) sluiten?"
 
 #. IDS_ERROR_INVALID_DIR_FILE_NAME
 #: Merge.rc:5118
@@ -6677,8 +6754,8 @@ msgid ""
 "Failed to extract archive.\n"
 "Compare as text file?"
 msgstr ""
-"Uitpakken van archiefbestanden mislukt.\n"
-"Wilt u de archiefbestanden als tekstbestanden vergelijken?"
+"Uitpakken van archief mislukt.\n"
+"Vergelijken als tekstbestand?"
 
 #. IDS_COLHDR_FILENAME
 #: Merge.rc:5138
@@ -6688,17 +6765,17 @@ msgstr "Bestandsnaam"
 #. IDS_COLHDR_LFILENAME
 #: Merge.rc:5139
 msgid "Left Filename"
-msgstr ""
+msgstr "Bestandsnaam links"
 
 #. IDS_COLHDR_MFILENAME
 #: Merge.rc:5140
 msgid "Middle Filename"
-msgstr ""
+msgstr "Bestandsnaam midden"
 
 #. IDS_COLHDR_RFILENAME
 #: Merge.rc:5141
 msgid "Right Filename"
-msgstr ""
+msgstr "Bestandsnaam rechts"
 
 #. IDS_COLHDR_DIR
 #: Merge.rc:5142
@@ -6710,19 +6787,19 @@ msgstr "Map"
 #: Merge.rc:5143
 msgctxt "DirView|ColumnHeader"
 msgid "Left Folder"
-msgstr ""
+msgstr "Map links"
 
 #. IDS_COLHDR_MDIR
 #: Merge.rc:5144
 msgctxt "DirView|ColumnHeader"
 msgid "Middle Folder"
-msgstr ""
+msgstr "Map midden"
 
 #. IDS_COLHDR_RDIR
 #: Merge.rc:5145
 msgctxt "DirView|ColumnHeader"
 msgid "Right Folder"
-msgstr ""
+msgstr "Map rechts"
 
 #. IDS_COLHDR_RESULT
 #: Merge.rc:5146
@@ -6747,17 +6824,17 @@ msgstr "Datum midden"
 #. IDS_COLHDR_LEXTENSION
 #: Merge.rc:5151
 msgid "Left Extension"
-msgstr ""
+msgstr "Extensie links"
 
 #. IDS_COLHDR_MEXTENSION
 #: Merge.rc:5152
 msgid "Middle Extension"
-msgstr ""
+msgstr "Extensie midden"
 
 #. IDS_COLHDR_REXTENSION
 #: Merge.rc:5153
 msgid "Right Extension"
-msgstr ""
+msgstr "Extensie rechts"
 
 #. IDS_COLHDR_LSIZE
 #: Merge.rc:5154
@@ -7157,7 +7234,7 @@ msgstr " (Links en midden zijn identiek)"
 #. IDS_PATH_MISMATCH
 #: Merge.rc:5270
 msgid " (paths differ)"
-msgstr ""
+msgstr " (paden verschillen)"
 
 #. IDS_TEXT_FILES_DIFF
 #: Merge.rc:5271
@@ -7178,7 +7255,7 @@ msgstr "Afbeeldingsbestanden zijn verschillend"
 #: Merge.rc:5274
 #, c-format
 msgid "Files are different (expr: %1)"
-msgstr ""
+msgstr "Bestanden zijn verschillend (uitdrukking: %1)"
 
 #. IDS_HASH_GROUP
 #: Merge.rc:5275
@@ -7190,54 +7267,60 @@ msgstr "Groep%d"
 #: Merge.rc:5276
 msgctxt "Options dialog|Compare|Folder|Detect renames and moves"
 msgid "Disabled"
-msgstr ""
+msgstr "Uitgeschakeld"
 
 #. IDS_RENAME_MOVE_DETECTION_RENAME
 #: Merge.rc:5277
 msgid "Detect renames"
-msgstr ""
+msgstr "Naamswijzigingen detecteren"
 
 #. IDS_RENAME_MOVE_DETECTION_RENAME_MOVE
 #: Merge.rc:5278
 msgid "Detect renames and moves"
-msgstr ""
+msgstr "Naamswijzigingen en verplaatsingen detecteren"
 
 #. IDS_RENAME_MOVE_MERGE_MODE_RENAME
 #: Merge.rc:5279
 msgid "Merge renames"
-msgstr ""
+msgstr "Naamswijzigingen samenvoegen"
 
 #. IDS_RENAME_MOVE_MERGE_MODE_RENAME_MOVE
 #: Merge.rc:5280
 msgid "Merge renames and moves"
-msgstr ""
+msgstr "Naamswijzigingen en verplaatsingen samenvoegen"
 
 #. IDS_RENAMED
 #: Merge.rc:5281
 msgid "Renamed"
-msgstr ""
+msgstr "Naam gewijzigd"
 
 #. IDS_RENAMED_MOVED
 #: Merge.rc:5283
 msgid "Renamed/Moved"
-msgstr ""
+msgstr "Naam gewijzigd / verplaatst"
 
 #. IDS_RENAMED_MOVED_ITEMS
 #: Merge.rc:5284
 #, c-format
 msgid "(%1 items)"
-msgstr ""
+msgstr "(%1 items)"
 
 #. IDS_RENAMED_MOVED_RESULT
 #: Merge.rc:5285
 #, c-format
 msgid "%1 (set %2): "
-msgstr ""
+msgstr "%1 (set %2): "
 
 #. IDS_SWITCH_FLAT_MODE
-#: Merge.rc:5286
-msgid "Some moved items have been merged.\nIn Tree Mode, these items may appear in positions that do not reflect the actual folder structure, which can be confusing.\nSwitch to Flat Mode?"
+#: Merge.rc:5226
+msgid ""
+"Some moved items have been merged.\n"
+"In Tree Mode, these items may appear in positions that do not reflect the actual folder structure, which can be confusing.\n"
+"Switch to Flat Mode?"
 msgstr ""
+"Sommige verplaatste items zijn samengevoegd.\n"
+"In de boomstructuurmodus kunnen deze items op plaatsen verschijnen die niet overeenkomen met de werkelijke mappenstructuur, wat verwarrend kan zijn.\n"
+"Overschakelen naar de platte weergave?"
 
 #. IDS_ELAPSED_TIME
 #: Merge.rc:5292
@@ -7264,17 +7347,17 @@ msgstr "Bestandsnaam of mapnaam."
 #. IDS_COLDESC_LFILENAME
 #: Merge.rc:5301
 msgid "Left side filename or folder name."
-msgstr ""
+msgstr "Bestands- of mapnaam links."
 
 #. IDS_COLDESC_MFILENAME
 #: Merge.rc:5302
 msgid "Middle side filename or folder name."
-msgstr ""
+msgstr "Bestands- of mapnaam midden."
 
 #. IDS_COLDESC_RFILENAME
 #: Merge.rc:5303
 msgid "Right side filename or folder name."
-msgstr ""
+msgstr "Bestands- of mapnaam rechts."
 
 #. IDS_COLDESC_DIR
 #: Merge.rc:5304
@@ -7284,17 +7367,17 @@ msgstr "Naam van submap als submappen bijgevoegd zijn."
 #. IDS_COLDESC_LDIR
 #: Merge.rc:5305
 msgid "Folder path in the left pane."
-msgstr ""
+msgstr "Map-pad in venster links."
 
 #. IDS_COLDESC_MDIR
 #: Merge.rc:5306
 msgid "Folder path in the middle pane."
-msgstr ""
+msgstr "Map-pad in venster midden."
 
 #. IDS_COLDESC_RDIR
 #: Merge.rc:5307
 msgid "Folder path in the right pane."
-msgstr ""
+msgstr "Map-pad in venster rechts."
 
 #. IDS_COLDESC_RESULT
 #: Merge.rc:5308
@@ -7324,17 +7407,17 @@ msgstr "Bestandsextensie."
 #. IDS_COLDESC_LEXTENSION
 #: Merge.rc:5317
 msgid "File extension in the left pane."
-msgstr ""
+msgstr "Bestandsextensie in venster links."
 
 #. IDS_COLDESC_MEXTENSION
 #: Merge.rc:5318
 msgid "File extension in the middle pane."
-msgstr ""
+msgstr "Bestandsextensie in venster midden."
 
 #. IDS_COLDESC_REXTENSION
 #: Merge.rc:5319
 msgid "File extension in the right pane."
-msgstr ""
+msgstr "Bestandsextensie in venster rechts."
 
 #. IDS_COLDESC_LSIZE
 #: Merge.rc:5320
@@ -7455,14 +7538,13 @@ msgstr "Codering midden."
 #: Merge.rc:5357
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
 msgstr ""
-"Aantal genegeerde verschillen in bestand. Deze verschillen worden genegeerd "
-"door WinMerge en kunnen niet samengevoegd worden."
+"Aantal genegeerde verschillen in bestand. Genegeerd en kunnen niet worden "
+"samengevoegd."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5358
 msgid "Number of differences in file (excluding ignored)."
-msgstr ""
-"Aantal verschillen in bestand. Dit aantal bevat geen genegeerde verschillen."
+msgstr "Aantal verschillen in bestand (exlcusief genegeerde)."
 
 #. IDS_COLDESC_BINARY
 #: Merge.rc:5359
@@ -7516,12 +7598,9 @@ msgstr "Simpele HTML"
 msgid "Simple XML"
 msgstr "Simpele XML"
 
-#: Merge.rc:5375
-msgid ""
-"Report file already exists. Overwrite?"
-msgstr ""
-"Het rapportbestand bestaat reeds. Wilt u het bestaande bestand "
-"overschrijven?"
+#: Merge.rc:5314
+msgid "Report file already exists. Overwrite?"
+msgstr "Rapportbestand bestaat al. Overschrijven?"
 
 #. IDS_REPORT_ERROR
 #: Merge.rc:5380
@@ -7535,12 +7614,12 @@ msgstr ""
 
 #: Merge.rc:5382
 msgid "Failed to copy to clipboard."
-msgstr ""
+msgstr "Kopiëren naar klembord mislukt."
 
 #. IDS_REPORT_SUCCESS
 #: Merge.rc:5383
 msgid "Report created successfully."
-msgstr "Het rapport is met succes aangemaakt."
+msgstr "Rapport met succes aangemaakt."
 
 #. IDS_SYNCPOINT_LASTBLOCK
 #: Merge.rc:5389
@@ -7555,115 +7634,134 @@ msgstr "Hetzelfde bestand is in beide vensters geopend."
 #. IDS_FILESSAME
 #: Merge.rc:5396
 msgid "Selected files are identical."
-msgstr "De geselecteerde bestanden zijn identiek."
+msgstr "Geselecteerde bestanden zijn identiek."
 
 #. IDS_FILESSAME_CURCFG
-#: Merge.rc:5397
-msgid "Selected files are identical (with current settings).\r\nChecking binary identity..."
+#: Merge.rc:5336
+msgid ""
+"Selected files are identical (with current settings).\r\n"
+"Checking binary identity..."
 msgstr ""
+"De geselecteerde bestanden zijn identiek (met de huidige instellingen).\r\n"
+"Binaire identiteit wordt gecontroleerd..."
 
 #. IDS_FILESSAME_BINERROR
-#: Merge.rc:5398
-msgid "Selected files are identical (with current settings).\r\nBut binary comparison failed."
+#: Merge.rc:5337
+msgid ""
+"Selected files are identical (with current settings).\r\n"
+"But binary comparison failed."
 msgstr ""
+"De geselecteerde bestanden zijn identiek (met de huidige instellingen).\r\n"
+"Maar binaire vergelijking is mislukt."
 
 #. IDS_FILESSAME_BINSAME
 #: Merge.rc:5399
 msgid "Selected files are identical (binary match)."
-msgstr ""
+msgstr "Geselecteerde bestanden zijn identiek (binaire overeenkomst)."
 
 #. IDS_FILESSAME_BINDIFF
-#: Merge.rc:5400
-msgid "Selected files are identical (with current settings).\r\nBut differ at the binary level."
+#: Merge.rc:5339
+msgid ""
+"Selected files are identical (with current settings).\r\n"
+"But differ at the binary level."
 msgstr ""
+"De geselecteerde bestanden zijn identiek (met de huidige instellingen).\r\n"
+"Maar ze verschillen op binair niveau."
 
 #. IDS_FILEERROR
 #: Merge.rc:5401
 msgid "An error occurred while comparing files."
-msgstr "Er trad een fout op bij het vergelijken van de bestanden."
+msgstr "Er trad een fout op bij het vergelijken van bestanden."
 
 #. IDS_TEMP_FILEERROR
-#: Merge.rc:5402
-msgid ""
-"Could not create temporary files. Check your temporary path settings."
+#: Merge.rc:5341
+msgid "Could not create temporary files. Check your temporary path settings."
 msgstr ""
-"Tijdelijke bestanden konden niet aangemaakt worden. Controleer de instelling"
-" voor het pad van tijdelijke bestanden."
+"Tijdelijke bestanden konden niet worden aangemaakt. Controleer de "
+"instellingen voor het tijdelijke pad."
 
 #. IDS_SUGGEST_IGNOREEOL
-#: Merge.rc:5403
-msgid "Files use different EOL.\n\nTreat all EOL as equivalent?\n\nSet 'Ignore EOL differences (Windows/Unix/Mac)' in Compare section of Options."
+#: Merge.rc:5342
+msgid ""
+"Files use different EOL.\n"
+"\n"
+"Treat all EOL as equivalent?\n"
+"\n"
+"Set 'Ignore EOL differences (Windows/Unix/Mac)' in Compare section of Options."
 msgstr ""
-"Deze bestanden gebruiken verschillende regeleinde-types.\n"
+"Bestanden gebruiken verschillende regeleinden.\n"
 "\n"
-"Wilt u alle regeleinde-types behandelen als equivalent voor deze vergelijking?\n"
+"Alle regeleinden als gelijkwaardig behandelen?\n"
 "\n"
-"Opmerking: Indien u op elk moment alle regeleinde-types als equivalent wilt behandelen, stel optie \"Regeleinde-verschillen negeren (Windows/Unix/Mac)\" dan in in de Vergelijken-tab van het opties-venster (beschikbaar onder Wijzigen/Opties)"
+"Stel 'regeleinde-verschillen negeren' (Windows/Unix/Mac)' in onder de sectie 'vergelijken' in de opties."
 
 #. IDS_INVALID_DIRECTORY
 #: Merge.rc:5404
 msgid "Selected folder is invalid."
-msgstr "De geselecteerde map is ongeldig."
+msgstr "Geselecteerde map is ongeldig."
 
 #. IDS_CANNOT_OPEN_BINARYFILE
 #: Merge.rc:5405
 msgid "Cannot open a binary file in Editor."
-msgstr "Kan geen binair bestand openen met de editor."
+msgstr "Kan geen binair bestand openen in de editor."
 
 #. IDS_CREATE_PAIR_FOLDER
 #: Merge.rc:5406
 #, c-format
-msgid "Create matching folder:\n%1\non the other side and open?"
-msgstr ""
-"De map bestaat slechts aan de andere kant en kan niet geopend worden.\n"
-"\n"
-"Wilt u een gelijkaardige map:\n"
+msgid ""
+"Create matching folder:\n"
 "%1\n"
-"aanmaken aan de andere kant en deze mappen openen?"
+"on the other side and open?"
+msgstr ""
+"Een overeenkomstige map aanmaken:\n"
+"%1\n"
+"aan de andere kant en openen?"
 
 #. IDS_CONFIRM_COPY_ALL_DIFFS
 #: Merge.rc:5407
 msgid "Copy all differences to other file?"
-msgstr ""
-"Weet u zeker dat u alle verschillen naar het andere bestand wilt kopiëren?"
+msgstr "Alle verschillen kopiëren naar ander bestand?"
 
 #. IDS_MOVE_TO_NEXTFILE
 #: Merge.rc:5412
 msgid "Move to next file?"
-msgstr "Wilt u naar het volgende bestand gaan?"
+msgstr "Naar volgend bestand verplaatsen?"
 
 #. IDS_MOVE_TO_PREVFILE
 #: Merge.rc:5413
 msgid "Move to previous file?"
-msgstr "Wilt u naar het vorige bestand gaan?"
+msgstr "Naar vorig bestand verplaatsen?"
 
 #. IDS_MOVE_TO_NEXTPAGE
 #: Merge.rc:5414
 msgid "Move to next page?"
-msgstr "Wilt u naar de volgende pagina gaan?"
+msgstr "Naar volgende pagina verplaatsen?"
 
 #. IDS_MOVE_TO_PREVPAGE
 #: Merge.rc:5415
 msgid "Move to previous page?"
-msgstr "Wilt u naar de vorige pagina gaan?"
+msgstr "Naar vorige pagina verplaatsen?"
 
 #. IDS_MOVE_TO_FIRSTFILE
 #: Merge.rc:5416
 msgid "Move to first file?"
-msgstr "Wilt u naar het eerste bestand gaan?"
+msgstr "Naar eerste bestand verplaatsen?"
 
 #. IDS_MOVE_TO_LASTFILE
 #: Merge.rc:5417
 msgid "Move to last file?"
-msgstr "Wilt u naar het laatste bestand gaan?"
+msgstr "Naar laatste bestand verplaatsen?"
 
 #: Merge.rc:5424
 #, c-format
-msgid "Different codepages: left (cp%d), right (cp%d).\nDisplay in codepage (better display) or default Windows codepage (safer merging)?\n(Recommended: default Windows codepage)"
+msgid ""
+"Different codepages: left (cp%d), right (cp%d).\n"
+"Display in codepage (better display) or default Windows codepage (safer merging)?\n"
+"(Recommended: default Windows codepage)"
 msgstr ""
-"Verschillende tekensets gevonden in linker (%d) en rechter (%d) bestanden.\n"
-"Elk bestand in zijn eigen tekenset weergeven zal resulteren in een betere weergave, maar samenvoegen/kopiëren zal gevaarlijk zijn.\n"
-"Wilt u beide bestanden behandelen alsof ze in de standaard Windows-tekenset zijn (aanbevolen)?"
+"Verschillende codepagina's: links (cp%d), rechts (cp%d).\n"
+"Weergave in codepagina (betere weergave) of standaard Windows-codepagina (veiliger samenvoegen)?\n"
+"(Aanbevolen: standaard Windows-codepagina)"
 
 #: Merge.rc:5426
 msgid "Information lost due to encoding errors: both files"
@@ -7707,45 +7805,56 @@ msgstr "Kan tekenreeks \"%s\" niet vinden."
 #: Merge.rc:5452
 msgid "Entering Merge Mode. Press F9 to turn off."
 msgstr ""
-"U start nu de samenvoegmodus. Als u de samenvoegmodus wilt uitschakelen, "
-"drukt u op F9."
+"De samenvoegmodus wordt geactiveerd. Druk op F9 om deze uit te schakelen."
 
 #. IDS_AUTO_MERGE
 #: Merge.rc:5458
 #, c-format
-msgid "Automatic merge completed.\n\n%1\n\nAutomatic merges: %2\nUnresolved conflicts: %3"
+msgid ""
+"Automatic merge completed.\n"
+"\n"
+"%1\n"
+"\n"
+"Automatic merges: %2\n"
+"Unresolved conflicts: %3"
 msgstr ""
+"Automatische samenvoeging voltooid.\n"
+"\n"
+"%1\n"
+"\n"
+"Automatische samenvoegingen: %2\n"
+"Onopgeloste conflicten: %3"
 
 #. IDS_MERGE_SESSION_STARTED
 #: Merge.rc:5459
 msgid "Merge session started."
-msgstr ""
+msgstr "Samenvoegsessie gestart."
 
 #. IDS_PANE_ROLES
 #: Merge.rc:5460
 #, c-format
 msgid "Pane roles: Left=%1, Middle=%2, Right=%3"
-msgstr ""
+msgstr "Venster-rollen: Links = %1, Midden = %2, Rechts = %3"
 
 #. IDS_CODEPAGE_MERGED
 #: Merge.rc:5461
 msgid "Codepage change merged."
-msgstr "Wijziging van tekenset werd samengevoegd."
+msgstr "Wijziging in codepagina's samengevoegd."
 
 #. IDS_CODEPAGE_CONFLICT
 #: Merge.rc:5462
 msgid "Codepage changes are conflicting."
-msgstr "Wijzigingen van tekenset geven conflicten."
+msgstr "Wijzigingen in codepagina's geven conflicten."
 
 #. IDS_EOL_MERGED
 #: Merge.rc:5463
 msgid "EOL change merged."
-msgstr "Wijziging van regeleinde werd samengevoegd."
+msgstr "Wijziging in regeleinden samengevoegd."
 
 #. IDS_EOL_CONFLICT
 #: Merge.rc:5464
 msgid "EOL changes are conflicting."
-msgstr "Wijzigingen van regeleinde geven conflicten."
+msgstr "Wijzigingen in regeleinden geven conflicten."
 
 #. IDS_LOCBAR_CAPTION
 #: Merge.rc:5470
@@ -7760,12 +7869,12 @@ msgstr "Verschilvenster"
 #. IDS_DIFF_SUCCEEDED
 #: Merge.rc:5478
 msgid "Patch file written."
-msgstr "Patch-bestand succesvol geschreven."
+msgstr "Patch-bestand geschreven."
 
 #. IDS_DIFF_FILEOVERWRITE
 #: Merge.rc:5479
 msgid "Patch file already exists. Overwrite?"
-msgstr "Het patch-bestand bestaat al. Wilt u het overschrijven?"
+msgstr "Patch-bestand bestaat al. Overschrijven?"
 
 #. IDS_DIFF_SELECTEDFILES
 #: Merge.rc:5480
@@ -7798,7 +7907,7 @@ msgstr "Kon niet schrijven naar bestand %1."
 #: Merge.rc:5486
 #, c-format
 msgid "Output path is not absolute: %1"
-msgstr "Het opgegeven uitvoerpad is geen absoluut pad: %1"
+msgstr "Uitvoerpad is niet absoluut: %1"
 
 #. IDS_MUST_SPECIFY_OUTPUT
 #: Merge.rc:5487
@@ -7807,7 +7916,7 @@ msgstr "Uitvoerbestand opgeven."
 
 #: Merge.rc:5489
 msgid "Cannot create patch from binary files."
-msgstr "Kan geen patch-bestand aanmaken van binaire bestanden."
+msgstr "Kan geen patch aanmaken van binaire bestanden."
 
 #. IDS_SAVEFILES_FORPATCH
 #: Merge.rc:5490
@@ -7818,7 +7927,7 @@ msgid ""
 msgstr ""
 "Sla alle bestanden eerst op.\n"
 "\n"
-"Een patch genereren vereist dat er geen niet-opgeslagen wijzigingen in bestanden zijn."
+"Een patch genereren vereist dat er geen niet-opgeslagen wijzigingen zijn."
 
 #. IDS_FOLDER_NOTEXIST
 #: Merge.rc:5491
@@ -7828,17 +7937,23 @@ msgstr "Map bestaat niet."
 #. IDS_ARCHIVE_SUCCEEDED
 #: Merge.rc:5497
 msgid "Archive file written."
-msgstr ""
+msgstr "Archiefbestand geschreven."
 
 #. IDS_ARCHIVE_SAVEFILES
-#: Merge.rc:5498
-msgid "Save all files first.\n\nCreating an archive requires no unsaved changes."
+#: Merge.rc:5437
+msgid ""
+"Save all files first.\n"
+"\n"
+"Creating an archive requires no unsaved changes."
 msgstr ""
+"Sla alle bestanden eerst op.\n"
+"\n"
+"Aanmaken van een archief vereist dat er geen niet-opgeslagen wijzigingen zijn."
 
 #. IDS_ARCHIVE_NO_FILES
 #: Merge.rc:5499
 msgid "No files are available for packaging."
-msgstr ""
+msgstr "Er zijn geen bestanden beschikbaar om te verpakken."
 
 #. IDS_NO_ZIP_SUPPORT
 #: Merge.rc:5504
@@ -7848,8 +7963,8 @@ msgid ""
 "See manual for archive support."
 msgstr ""
 "Archiefondersteuning is niet ingeschakeld.\n"
-"Er kon geen enkel onderdeel voor archiefondersteuning (7-zip en/of Merge7z*.dll) teruggevonden worden.\n"
-"Zie de handleiding voor meer info over archiefondersteuning en hoe het in te schakelen."
+"7-Zip en/of Merge7z*.dll niet gevonden.\n"
+"Raadpleeg de handleiding voor informatie over archiefondersteuning."
 
 #. IDS_OPT_EXPORT_CAPTION
 #: Merge.rc:5505
@@ -7864,12 +7979,12 @@ msgstr "Bestand selecteren voor importeren"
 #. IDS_OPT_IMPORT_DONE
 #: Merge.rc:5507
 msgid "Options imported from file."
-msgstr "Opties geïmporteerd uit het bestand."
+msgstr "Opties geïmporteerd uit bestand."
 
 #. IDS_OPT_EXPORT_DONE
 #: Merge.rc:5508
 msgid "Options exported to file."
-msgstr "Opties geëxporteerd naar het bestand."
+msgstr "Opties geëxporteerd naar bestand."
 
 #. IDS_OPT_IMPORT_ERR
 #: Merge.rc:5509
@@ -7888,9 +8003,9 @@ msgid ""
 "\n"
 "Continue?"
 msgstr ""
-"U staat op het punt verschillende vergelijkingsvensters tegelijk te sluiten.\n"
+"Meerdere vergelijkingsvensters sluiten?\n"
 "\n"
-"Wilt u doorgaan?"
+"Doorgaan?"
 
 #. IDS_EOL_BIN
 #: Merge.rc:5521
@@ -7926,7 +8041,7 @@ msgid ""
 "Difference in Current Line (F4)"
 msgstr ""
 "\n"
-"Verschil in de huidige regel (F4)"
+"Verschil in huidige regel (F4)"
 
 #. ID_OPTIONS
 #: Merge.rc:5544
@@ -8111,79 +8226,113 @@ msgstr ""
 #. IDS_MERGE_RESULT_UNRESOLVED_CONFIRM_CLOSE
 #: Merge.rc:5577
 #, c-format
-msgid "The merge is not finished: %1 difference(s) have not been resolved.\n\nAbandon the merge and close without saving the result?"
+msgid ""
+"The merge is not finished: %1 difference(s) have not been resolved.\n"
+"\n"
+"Abandon the merge and close without saving the result?"
 msgstr ""
+"Het samenvoegen is niet voltooid: %1 verschil(en) is (zijn) niet opgelost.\n"
+"\n"
+"Het samenvoegen afbreken en sluiten zonder het resultaat op te slaan?"
 
 #. IDS_MERGE_RESULT_UNSAVED_CONFIRM_SAVE
-#: Merge.rc:5578
-msgid "The merge result has not been saved.\n\nSave the merge result?"
+#: Merge.rc:5517
+msgid ""
+"The merge result has not been saved.\n"
+"\n"
+"Save the merge result?"
 msgstr ""
+"Het samenvoegresultaat is niet opgeslagen.\n"
+"\n"
+"Wilt u het samenvoegresultaat opslaan?"
 
 #. IDS_MERGE_RESULT_SAVE_FAILED
 #: Merge.rc:5579
 #, c-format
-msgid "Saving the merge result to\n%1\nfailed.\n%2"
+msgid ""
+"Saving the merge result to\n"
+"%1\n"
+"failed.\n"
+"%2"
 msgstr ""
+"Het opslaan van het samenvoegresultaat in\n"
+"%1\n"
+"is mislukt.\n"
+"%2"
 
 #. IDS_MERGE_RESULT_SAVE_MERGE_RESULT
 #: Merge.rc:5580
 #, c-format
-msgid "There are still %1 unresolved difference(s) in the merge result.\n\nUnresolved conflicts are saved as conflict sections (<<<<<<<), which preserve all versions and can be resolved later in any editor; other unresolved differences are saved with their automatic merge content.\n\nSave the result anyway?"
+msgid ""
+"There are still %1 unresolved difference(s) in the merge result.\n"
+"\n"
+"Unresolved conflicts are saved as conflict sections (<<<<<<<), which preserve all versions and can be resolved later in any editor; other unresolved differences are saved with their automatic merge content.\n"
+"\n"
+"Save the result anyway?"
 msgstr ""
+"Er zijn nog %1 onopgeloste verschillen in het samenvoegresultaat.\n"
+"\n"
+"Onopgeloste conflicten worden opgeslagen als conflictsecties (<<<<<<<), waarin alle versies bewaard blijven en die later in elke editor kunnen worden opgelost; andere onopgeloste verschillen worden opgeslagen met hun automatisch samengevoegde inhoud.\n"
+"\n"
+"Het resultaat toch opslaan?"
 
 #. IDS_MERGE_RESULT_OPTIONS_CHANGED
-#: Merge.rc:5581
-msgid "Comparison settings changed. They will take effect after the merge session ends."
+#: Merge.rc:5520
+msgid ""
+"Comparison settings changed. They will take effect after the merge session "
+"ends."
 msgstr ""
+"De vergelijkingsinstellingen zijn gewijzigd. Ze worden van kracht zodra de "
+"samenvoegsessie is beëindigd."
 
 #. IDS_MERGE_RESULT_CONFLICT_WHITESPACE
 #: Merge.rc:5582
 msgid "<Merge Conflict (Whitespace only)>"
-msgstr ""
+msgstr "<Samenvoegingsconflict (alleen witruimte)>"
 
 #. IDS_MERGE_RESULT_CONFLICT
 #: Merge.rc:5583
 msgid "<Merge Conflict>"
-msgstr ""
+msgstr "<Samenvoegingsconflict>"
 
 #. IDS_MERGE_RESULT_UNRESOLVED
 #: Merge.rc:5584
 msgid "<Unresolved Difference>"
-msgstr ""
+msgstr "<Onopgelost verschil>"
 
 #. IDS_MERGE_RESULT_NOLINES
 #: Merge.rc:5585
 msgid "<No Lines>"
-msgstr ""
+msgstr "<Geen regels>"
 
 #. IDS_MERGE_RESULT_UNTITLED
 #: Merge.rc:5586
 msgid "<Untitled>"
-msgstr ""
+msgstr "<Naamloos>"
 
 #. IDS_MERGE_RESULT_SAVE_AS
 #: Merge.rc:5587
 msgid "Save Merge Result As"
-msgstr ""
+msgstr "Samenvoegresultaat opslaan als"
 
 #. IDS_MERGE_RESULT_STATUS_CONFLICTS2
 #: Merge.rc:5588
 #, c-format
 msgid "Conflicts: %1, Unresolved: %2"
-msgstr ""
+msgstr "Conflicten: %1, Niet opgelost: %2"
 
 #. IDS_MERGE_RESULT_STATUS_CONFLICTS3
 #: Merge.rc:5589
 #, c-format
 msgid "Conflicts: %1, Unresolved: %2 (%3 whitespace-only)"
-msgstr ""
+msgstr "Conflicten: %1, Niet opgelost: %2 (%3 alleen witruimte)"
 
 #. IDS_UNPACK_AUTO
 #: Merge.rc:5595
 msgid "Adapted unpacker applied to both files (one needs extension)."
 msgstr ""
-"De overgenomen uitpakker wordt toegepast op beide bestanden (één bestand "
-"heeft alleen maar de extensie nodig)."
+"Aangepaste uitpakker toegepast op beide bestanden (één moet een extensie "
+"hebben)."
 
 #. IDS_NO_PREDIFFER
 #: Merge.rc:5596
@@ -8209,7 +8358,7 @@ msgstr "Privé-buld: %1"
 #. IDS_ALLRIGHTS_RESERVED
 #: Merge.rc:5605
 msgid " - All rights reserved."
-msgstr ""
+msgstr " - Alle rechten voorbehouden."
 
 #. IDS_TITLE_PLUGINS_SETTINGS
 #: Merge.rc:5611
@@ -8236,7 +8385,7 @@ msgstr "Naar verplaatste regel gaan\tCtrl+Shift+G"
 #: Merge.rc:5633
 msgctxt "Options dialog|General|Open dialog Auto completion"
 msgid "Disabled"
-msgstr ""
+msgstr "Uitgeschakeld"
 
 #. IDS_AUTOCOMPLETE_FILE_SYS
 #: Merge.rc:5634
@@ -8266,7 +8415,7 @@ msgstr "Bronnen"
 #. IDS_COLORSCHEME_RTF
 #: Merge.rc:5683
 msgid "Rich Text Format"
-msgstr ""
+msgstr "Rich Text Format"
 
 #. IDS_COLORSCHEME_SH
 #: Merge.rc:5687
@@ -8276,17 +8425,17 @@ msgstr "Shell"
 #. IDS_AUTO_SYNTAX
 #: Merge.rc:5708
 msgid "Auto Syntax"
-msgstr ""
+msgstr "Auto syntax"
 
 #. IDS_APPLY_TO_THIS_PANE_ONLY
 #: Merge.rc:5709
 msgid "Apply to this pane only"
-msgstr ""
+msgstr "Alleen op dit venster toepassen"
 
 #. IDS_SYNTAX_PLAIN_TEXT
 #: Merge.rc:5710
 msgid "Plain Text"
-msgstr ""
+msgstr "Platte tekst"
 
 #. IDS_CLOSE_LEFT_TABS
 #: Merge.rc:5715
@@ -8311,7 +8460,7 @@ msgstr "Automatische maximale breedte inschakelen"
 #. IDS_MERGERESULT_MENU
 #: Merge.rc:5723
 msgid "Merge &Result"
-msgstr ""
+msgstr "Samenvoegresultaat"
 
 #. IDS_WEBPAGE_MENU
 #: Merge.rc:5733
@@ -8333,7 +8482,7 @@ msgstr "%1 is niet geïnstalleerd."
 #: Merge.rc:5748
 #, c-format
 msgid "%1 does not exist. Create it?"
-msgstr "%1 bestaat niet. Wilt u het aanmaken?"
+msgstr "%1 bestaat niet. Aanmaken?"
 
 #. IDS_CREATE_FOLDER_ERROR
 #: Merge.rc:5749
@@ -8347,9 +8496,9 @@ msgid ""
 "$file: Current file path\n"
 "$linenum: Current cursor line number"
 msgstr ""
-"U kunt de volgende parameters aan het pad opgeven:\n"
-"$file: padnaam van het huidige bestand\n"
-"$linenum: regelnummer van de huidige cursorpositie"
+"Parameters:\n"
+"$file: pad naar het huidige bestand\n"
+"$linenum: huidig regelnummer van de cursor"
 
 #. IDS_DIFF_ALGORITHM_DEFAULT
 #: Merge.rc:5759
@@ -8415,7 +8564,7 @@ msgstr "DirectWrite Natural Symmetric"
 #: Merge.rc:5779
 msgctxt "Options dialog|General|Close windows with Esc"
 msgid "Disabled"
-msgstr ""
+msgstr "Uitgeschakeld"
 
 #. IDS_CLOSE_WINDOWS_WITH_ESC_1
 #: Merge.rc:5780
@@ -8599,7 +8748,7 @@ msgstr "Geen verschillen gevonden om toe te voegen als vervangingsfilter"
 #. IDS_IGNSUB_STR4
 #: Merge.rc:5820
 msgid "The pair is already in the Substitution Filters list"
-msgstr "Dit paar is al aanwezig in de lijst van vervangingsfilters"
+msgstr "Het paar staat al in de lijst met vervangingsfilters"
 
 #. IDS_IGNSUB_STR5
 #: Merge.rc:5821
@@ -8624,7 +8773,7 @@ msgstr "Positie en tekst woord voor woord"
 #. IDS_USERDATAFOLDER_APPDATA
 #: Merge.rc:5833
 msgid "AppData (Roaming) folder"
-msgstr ""
+msgstr "AppData (roaming) map"
 
 #. IDS_USERDATAFOLDER_INSTALL
 #: Merge.rc:5834
@@ -8634,13 +8783,13 @@ msgstr "Installatiemap"
 #. IDS_USERDATAFOLDER_DOCUMENTS
 #: Merge.rc:5835
 msgid "Documents folder"
-msgstr ""
+msgstr "Documenten-map"
 
 #. IDS_SINGLEINSTANCE_DISABLED
 #: Merge.rc:5840
 msgctxt "Options dialog|General|Single instance mode"
 msgid "Disabled"
-msgstr ""
+msgstr "Uitgeschakeld"
 
 #. IDS_SINGLEINSTANCE_STR1
 #: Merge.rc:5841
@@ -8650,20 +8799,18 @@ msgstr "Slechts één draaiende instantie toestaan"
 #. IDS_CLIPBOARD_HISTORY
 #: Merge.rc:5842
 msgid "Clipboard &History"
-msgstr ""
+msgstr "Klembordgeschiedenis"
 
 #. IDS_SINGLEINSTANCE_STR2
 #: Merge.rc:5843
 msgid "Allow only one instance; wait for termination"
-msgstr ""
-"Slechts één draaiende instantie toestaan en wachten totdat de instantie "
-"beëindigd is"
+msgstr "Slechts één instantie toestaan; wachten tot het proces is beëindigd"
 
 #. IDS_AUTO_RELOAD_MODIFIED_FILES_DISABLED
 #: Merge.rc:5848
 msgctxt "Options dialog|General|Auto-reload modified files"
 msgid "Disabled"
-msgstr ""
+msgstr "Uitgeschakeld"
 
 #. IDS_AUTO_RELOAD_MODIFIED_FILES_STR1
 #: Merge.rc:5849
@@ -8688,7 +8835,7 @@ msgstr "Andere"
 #: Merge.rc:5858
 #, c-format
 msgid "Missing plugin name in pipeline: %1"
-msgstr "Ontbrekende pluginnaam of plugin-pipeline: %1"
+msgstr "Ontbrekende pluginnaam in pipeline: %1"
 
 #: Merge.rc:5860
 #, c-format
@@ -8698,7 +8845,7 @@ msgstr "Ontbrekend aanhalingsteken in plugin-pipeline: %1"
 #: Merge.rc:5862
 #, c-format
 msgid "Missing line expression in pipeline: %1"
-msgstr ""
+msgstr "Ontbrekende regeluitdrukking in pipeline: %1"
 
 #. IDS_PLUGIN_NAME_ALREADY_EXISTS
 #: Merge.rc:5863
@@ -8738,6 +8885,8 @@ msgstr ""
 #, c-format
 msgid "Error prediffing '%1' with '%2'. Prediffing disabled."
 msgstr ""
+"Fout bij het voorvergelijken van '%1' met '%2'. Voorvergelijken is "
+"uitgeschakeld."
 
 #. IDS_PLUGIN_CIRCULAR_REFERENCE
 #: Merge.rc:5872
@@ -8799,42 +8948,42 @@ msgstr "Beschrijving nieuwe plugin"
 #. IDS_PLUGIN_TARGETS_ALL
 #: Merge.rc:5884
 msgid "All"
-msgstr ""
+msgstr "Alles"
 
 #. IDS_PLUGIN_TARGETS_1ST
 #: Merge.rc:5885
 msgid "1st"
-msgstr ""
+msgstr "1ste"
 
 #. IDS_PLUGIN_TARGETS_2ND
 #: Merge.rc:5886
 msgid "2nd"
-msgstr ""
+msgstr "2de"
 
 #. IDS_PLUGIN_TARGETS_3RD
 #: Merge.rc:5887
 msgid "3rd"
-msgstr ""
+msgstr "3de"
 
 #. IDS_PLUGIN_TARGETS_1ST_2ND
 #: Merge.rc:5888
 msgid "1st and 2nd"
-msgstr ""
+msgstr "1ste en 2de"
 
 #. IDS_PLUGIN_TARGETS_1ST_3RD
 #: Merge.rc:5889
 msgid "1st and 3rd"
-msgstr ""
+msgstr "1ste en 3de"
 
 #. IDS_PLUGIN_TARGETS_2ND_3RD
 #: Merge.rc:5890
 msgid "2nd and 3rd"
-msgstr ""
+msgstr "2de en 3de"
 
 #. IDS_PLUGIN_CTRL_CLICK
 #: Merge.rc:5891
 msgid "(Ctrl+Click to add to pipeline)"
-msgstr ""
+msgstr "(Ctrl+klikken om aan de pipeline toe te voegen)"
 
 #. IDS_FILTER_APPLIED
 #: Merge.rc:5896
@@ -8845,12 +8994,12 @@ msgstr "Filter toegepast"
 #: Merge.rc:5901
 #, c-format
 msgid "Compare %1"
-msgstr ""
+msgstr "%1 vergelijken"
 
 #. IDS_FILTERMENU_FILTER_BY_THIS_COLUMN2
 #: Merge.rc:5903
 msgid "&Filter by This Column..."
-msgstr ""
+msgstr "Filteren op deze kolom..."
 
 #. IDS_CLIPBOARDHISTORY_TIME
 #: Merge.rc:5908
@@ -8864,8 +9013,8 @@ msgid ""
 "Clipboard history disabled.\r\n"
 "Enable: Windows logo key + V, then Turn on."
 msgstr ""
-"De klembordgeschiedenis is uitgeschakeld.\n"
-"Om de klembordgeschiedenis in te schakelen, drukt u op de Windows-logotoets + V en klikt u vervolgens op de knop Inschakelen."
+"Klembordgeschiedenis is uitgeschakeld.\n"
+"Inschakelen: Windows-logo-toets + V, vervolgens 'Inschakelen' selecteren."
 
 #: Merge.rc:5911
 msgid "This system does not support clipboard history."
@@ -8873,12 +9022,12 @@ msgstr "Dit systeem ondersteunt geen klembordgeschiedenis."
 
 #: Merge.rc:5913
 msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "De 32-bit-versie van WinMerge ondersteunt geen klembordvergelijking"
+msgstr "32-bit WinMerge ondersteunt geen klembordvergelijking"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5918
 msgid "WebView2 runtime not installed. Download it?"
-msgstr "WebView2-runtime is niet geïnstalleerd. Wilt u het downloaden?"
+msgstr "WebView2-runtime niet geïnstalleerd. Downloaden?"
 
 #. IDS_JUMPLIST_NEW_TEXT_COMPARE
 #: Merge.rc:5923
@@ -8908,7 +9057,7 @@ msgstr "Nieuwe webpagina-vergelijking"
 #. IDS_JUMPLIST_NEW_FOLDER_COMPARE
 #: Merge.rc:5928
 msgid "New Folder Compare"
-msgstr ""
+msgstr "Nieuwe mapvergelijking"
 
 #. IDS_JUMPLIST_CLIPBOARD_COMPARE
 #: Merge.rc:5929
@@ -9060,325 +9209,349 @@ msgstr ""
 #: Merge.rc:5975
 #, c-format
 msgid "Comparing %1 with %2"
-msgstr ""
+msgstr "%1 met %2 vergelijken"
 
 #. IDS_LOG_COMPARING_3
 #: Merge.rc:5976
 #, c-format
 msgid "Comparing %1 with %2 and %3"
-msgstr ""
+msgstr "%1 vergelijken met %2 en %3"
 
 #. IDS_LOG_COMPARE_COMPLETED
 #: Merge.rc:5977
 msgid "Comparison completed"
-msgstr ""
+msgstr "Vergelijking voltooid"
 
 #. IDS_LOG_COMPARE_ERROR_2
 #: Merge.rc:5978
 #, c-format
 msgid "Failed to compare %1 with %2: "
-msgstr ""
+msgstr "Vergelijken van %1 met %2 is mislukt: "
 
 #. IDS_LOG_COMPARE_ERROR_3
 #: Merge.rc:5979
 #, c-format
 msgid "Failed to compare %1 with %2 and %3: "
-msgstr ""
+msgstr "Vergelijken van %1 met %2 en %3 is mislukt: "
 
 #. IDS_LOG_FILE_SAVED
 #: Merge.rc:5980
 msgid "File saved"
-msgstr ""
+msgstr "Bestand opgeslagen"
 
 #. IDS_LOG_COPYING_FILES
 #: Merge.rc:5981
 msgid "Copying files..."
-msgstr ""
+msgstr "Bestanden kopiëren..."
 
 #. IDS_LOG_MOVING_FILES
 #: Merge.rc:5982
 msgid "Moving files..."
-msgstr ""
+msgstr "Bestanden verplaatsen..."
 
 #. IDS_LOG_DELETING_FILES
 #: Merge.rc:5983
 msgid "Deleting files..."
-msgstr ""
+msgstr "Bestanden verwijderen..."
 
 #. IDS_LOG_RECYCLEBIN
 #: Merge.rc:5984
 msgid "Recycle Bin"
-msgstr ""
+msgstr "Prullenbak"
 
 #. IDS_LOG_PERMANENTLY_DELETED
 #: Merge.rc:5985
 msgid "Permanently deleted"
-msgstr ""
+msgstr "Permanent verwijderd"
 
 #. IDS_LOG_FILEOPERATION_COMPLETED
 #: Merge.rc:5986
 msgid "File operation completed successfully"
-msgstr ""
+msgstr "Bestandsbewerking met succes voltooid"
 
 #. IDS_LOG_FILEOPERATION_CANCELED
 #: Merge.rc:5987
 msgid "File operation canceled"
-msgstr ""
+msgstr "Bestandsbewerking geannuleerd"
 
 #. IDS_FILTER_ERROR_NO_ERROR
 #: Merge.rc:5992
 msgid "No error"
-msgstr ""
+msgstr "Geen fout"
 
 #. IDS_FILTER_ERROR_EMPTY_EXPRESSION
 #: Merge.rc:5993
 msgid "Filter expression is empty"
-msgstr ""
+msgstr "Filteruitdrukking is leeg"
 
 #. IDS_FILTER_ERROR_UNKNOWN_CHAR
 #: Merge.rc:5994
 msgid "Unknown character in filter expression"
-msgstr ""
+msgstr "Onbekend teken in filteruitdrukking"
 
 #. IDS_FILTER_ERROR_UNTERMINATED_STRING
 #: Merge.rc:5995
 msgid "Unterminated string literal"
-msgstr ""
+msgstr "Tekenreeks zonder afsluiting"
 
 #. IDS_FILTER_ERROR_SYNTAX_ERROR
 #: Merge.rc:5996
 msgid "Syntax error in filter expression"
-msgstr ""
+msgstr "Syntaxfout in filteruitdrukking"
 
 #. IDS_FILTER_ERROR_PARSE_FAILURE
 #: Merge.rc:5997
 msgid "Failed to parse filter expression"
-msgstr ""
+msgstr "Verwerken van filteruitdrukking mislukt"
 
 #. IDS_FILTER_ERROR_INVALID_LITERAL
 #: Merge.rc:5998
 msgid "Invalid literal value"
-msgstr ""
+msgstr "Ongeldige letterlijke waarde"
 
 #. IDS_FILTER_ERROR_INVALID_REGULAR_EXPRESSION
 #: Merge.rc:5999
 msgid "Invalid regular expression"
-msgstr ""
+msgstr "Ongeldige reguliere expressie"
 
 #. IDS_FILTER_ERROR_UNDEFINED_IDENTIFIER
 #: Merge.rc:6000
 msgid "Undefined identifier"
-msgstr ""
+msgstr "Ongedefinieerde identifier"
 
 #. IDS_FILTER_ERROR_INVALID_ARGUMENT_COUNT
 #: Merge.rc:6001
 msgid "Invalid number of arguments"
-msgstr ""
+msgstr "Ongeldig aantal argumenten"
 
 #. IDS_FILTER_ERROR_FILTER_NAME_NOT_FOUND
 #: Merge.rc:6002
 msgid "Filter name not found"
-msgstr ""
+msgstr "Filternaam niet gevonden"
 
 #. IDS_FILTER_ERROR_DIVIDE_BY_ZERO
 #: Merge.rc:6003
 msgid "Division by zero in filter expression"
-msgstr ""
+msgstr "Deling door nul in filteruitdrukking"
 
 #. IDS_FILTER_ERROR_UNKNOWN_ERROR
 #: Merge.rc:6004
 msgid "Unknown error"
-msgstr ""
+msgstr "Onbekende fout"
 
 #. IDS_FILTER_ERROR_INVALID_PROPERTY_NAME
 #: Merge.rc:6005
 msgid "Invalid property name"
-msgstr ""
+msgstr "Ongeldige eigenschap-naam"
 
 #. IDS_FILTER_ERROR_INVALID_DIRECTIVE
 #: Merge.rc:6006
 msgid "Invalid directive"
-msgstr ""
+msgstr "Ongeldige instructie"
 
 #. IDS_FILTER_ERROR_INVALID_ARGUMENT
 #: Merge.rc:6007
 msgid "Invalid argument"
-msgstr ""
+msgstr "Ongeldig argument"
 
 #. IDS_FILTER_OP_EQUALS
 #: Merge.rc:6012
 msgid "Equals"
-msgstr ""
+msgstr "Gelijk aan"
 
 #. IDS_FILTER_OP_NOT_EQUALS
 #: Merge.rc:6013
 msgid "Does not equal"
-msgstr ""
+msgstr "Niet gelijk aan"
 
 #. IDS_FILTER_OP_LESS_THAN
 #: Merge.rc:6014
 msgid "Less than"
-msgstr ""
+msgstr "Kleiner dan"
 
 #. IDS_FILTER_OP_LESS_EQUAL
 #: Merge.rc:6015
 msgid "Less than or equal to"
-msgstr ""
+msgstr "Kleiner dan of gelijk aan"
 
 #. IDS_FILTER_OP_GREATER_EQUAL
 #: Merge.rc:6016
 msgid "Greater than or equal to"
-msgstr ""
+msgstr "Groter dan of gelijk aan"
 
 #. IDS_FILTER_OP_GREATER_THAN
 #: Merge.rc:6017
 msgid "Greater than"
-msgstr ""
+msgstr "Groter dan"
 
 #. IDS_FILTER_OP_BETWEEN
 #: Merge.rc:6018
 msgid "Between"
-msgstr ""
+msgstr "Tussen"
 
 #. IDS_FILTER_OP_NOT_BETWEEN
 #: Merge.rc:6019
 msgid "Not Between"
-msgstr ""
+msgstr "Niet tussen"
 
 #. IDS_FILTER_OP_CONTAINS
 #: Merge.rc:6020
 msgid "Contains"
-msgstr ""
+msgstr "Bevat"
 
 #. IDS_FILTER_OP_NOT_CONTAINS
 #: Merge.rc:6021
 msgid "Not Contains"
-msgstr ""
+msgstr "Bevat niet"
 
 #. IDS_FILTER_OP_RECONTAINS
 #: Merge.rc:6022
 msgid "Contains (regex)"
-msgstr ""
+msgstr "Bevat (regex)"
 
 #. IDS_FILTER_OP_NOT_RECONTAINS
 #: Merge.rc:6023
 msgid "Not Contains (regex)"
-msgstr ""
+msgstr "Bevat niet (regex)"
 
 #. IDS_FILTER_OP_LIKE
 #: Merge.rc:6024
 msgid "Match (wildcard)"
-msgstr ""
+msgstr "Overeenkomst (joker)"
 
 #. IDS_FILTER_OP_NOT_LIKE
 #: Merge.rc:6025
 msgid "Not match (wildcard)"
-msgstr ""
+msgstr "Geen overeenkomst (joker)"
 
 #. IDS_FILTER_OP_MATCHES
 #: Merge.rc:6026
 msgid "Match (regex)"
-msgstr ""
+msgstr "Overeenkomst (regex)"
 
 #. IDS_FILTER_OP_NOT_MATCHES
 #: Merge.rc:6027
 msgid "Not match (regex)"
-msgstr ""
+msgstr "Geen overeenkomst (regex)"
 
 #. IDS_COLORMODE_LIGHT
 #: Merge.rc:6032
 msgid "Light"
-msgstr ""
+msgstr "Licht"
 
 #. IDS_COLORMODE_DARK
 #: Merge.rc:6033
 msgid "Dark"
-msgstr ""
+msgstr "Donker"
 
 #. IDS_COLORMODE_FOLLOWSYSTEM
 #: Merge.rc:6034
 msgid "Follow system"
-msgstr ""
+msgstr "Systeem volgen"
 
 #. IDS_EXAMPLE
 #: Merge.rc:6039
 #, c-format
 msgid "e.g. %1"
-msgstr ""
+msgstr "bijvoorbeeld %1"
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:6044
 msgid "WinMerge detected a previous crash. Please report this if possible."
 msgstr ""
+"WinMerge heeft een eerdere crash gedetecteerd. Meld dit indien mogelijk."
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
-#: Merge.rc:6049
-msgid "# Regex replacement list\r\n# Format: regex<TAB>replacement\r\n# Backreferences like $1, $2 are supported\r\n\r\n(\\d{4})-(\\d{2})-(\\d{2})\t$1_$2_$3\r\n"
+#: Merge.rc:5984
+msgid ""
+"# Regex replacement list\r\n"
+"# Format: regex<TAB>replacement\r\n"
+"# Backreferences like $1, $2 are supported\r\n"
+"\r\n"
+"(\\d{4})-(\\d{2})-(\\d{2})\t$1_$2_$3\r\n"
 msgstr ""
+"# Regex-vervangingslijst\r\n"
+"# Indeling: regex<TAB>vervanging\r\n"
+"# Terugverwijzingen zoals $1 en $2 worden ondersteund\r\n"
+"\r\n"
+"(\\d{4})-(\\d{2})-(\\d{2})\t$1_$2_$3\r\n"
 
 #. IDS_STRING_REPLACE_LIST_TEMPLATE
-#: Merge.rc:6050
-msgid "# Replacement list\r\n# Format: search<TAB>replacement\r\n# Lines starting with # are ignored\r\n\r\nfrom1\tto1\r\nfrom2\tto2\r\n"
+#: Merge.rc:5985
+msgid ""
+"# Replacement list\r\n"
+"# Format: search<TAB>replacement\r\n"
+"# Lines starting with # are ignored\r\n"
+"\r\n"
+"from1\tto1\r\n"
+"from2\tto2\r\n"
 msgstr ""
+"# Vervangingslijst\r\n"
+"# Indeling: zoekterm<TAB>vervanging\r\n"
+"# Regels die beginnen met # worden genegeerd\r\n"
+"\r\n"
+"van1\ttot1\r\n"
+"van2\ttot2\r\n"
 
 #. IDS_HILITE_SYNTAX_MODE_BUILT_IN_ONLY
 #: Merge.rc:6055
 msgid "Built-in only"
-msgstr ""
+msgstr "Alleen ingebouwd"
 
 #. IDS_HILITE_SYNTAX_MODE_BUILT_IN_FIRST
 #: Merge.rc:6056
 msgid "Built-in first"
-msgstr ""
+msgstr "Eerst ingebouwd"
 
 #. IDS_HILITE_SYNTAX_MODE_TREE_SITTER_FIRST
 #: Merge.rc:6057
 msgid "Tree-sitter first"
-msgstr ""
+msgstr "Eerst tree-sitter"
 
 #. IDS_HILITE_SYNTAX_MODE_TREE_SITTER_ONLY
 #: Merge.rc:6058
 msgid "Tree-sitter only"
-msgstr ""
+msgstr "Alleen tree-sitter"
 
 #. IDS_MDIBUTTONS_AUTOHIDE
 #: Merge.rc:6063
 msgid "&Auto-hide MDI buttons"
-msgstr ""
+msgstr "MDI-knoppen automatisch verbergen"
 
 #. IDS_MDIBUTTONS_ALWAYSSHOW
 #: Merge.rc:6064
 msgid "Always &show MDI buttons"
-msgstr ""
+msgstr "MDI-knoppen altijd weergeven"
 
 #. IDS_MDIBUTTONS_ALWAYSHIDE
 #: Merge.rc:6065
 msgid "Always &hide MDI buttons"
-msgstr ""
+msgstr "MDI-knoppen altijd verbergen"
 
 #. IDS_LOG_COPY_DIFF
 #: Merge.rc:6070
 #, c-format
 msgid "Copy diff: pane %d to %d (hunk %d)"
-msgstr ""
+msgstr "Verschil kopiëren: venster %d naar %d (hunk %d)"
 
 #. IDS_LOG_COPY_LINES
 #: Merge.rc:6071
 #, c-format
 msgid "Copy lines: pane %d to %d (vline %d-%d)"
-msgstr ""
+msgstr "Regels kopiëren: venster %d naar %d (vline %d-%d)"
 
 #. IDS_LOG_COPY_INLINE_DIFFS
 #: Merge.rc:6072
 #, c-format
 msgid "Copy inline diffs: pane %d to %d (hunk %d, wdiff %d-%d)"
 msgstr ""
+"Inline-verschillen kopiëren: venster %d naar %d (hunk %d, wdiff %d-%d)"
 
 #. IDS_LOG_COPY_CHARS
 #: Merge.rc:6073
 #, c-format
 msgid "Copy chars: pane %d to %d (hunk %d, vline %d,%d-%d,%d)"
-msgstr ""
+msgstr "Tekens kopiëren: venster %d naar %d (hunk %d, vline %d,%d-%d,%d)"
 
 #. IDS_PLUGIN_PROCESS_TYPE1
 #: Strings.rc:43
@@ -9558,7 +9731,7 @@ msgstr "YAML mooi maken"
 #. IDS_PLUGIN_MENU_CAPTION28
 #: Strings.rc:87
 msgid "Prettify PO"
-msgstr ""
+msgstr "PO mooier maken"
 
 #. IDS_PLUGIN_MENU_CAPTION29
 #: Strings.rc:88
@@ -9603,7 +9776,7 @@ msgstr "HTML valideren"
 #. IDS_PLUGIN_MENU_CAPTION37
 #: Strings.rc:100
 msgid "Validate PO"
-msgstr ""
+msgstr "PO valideren"
 
 #. IDS_PLUGIN_MENU_CAPTION38
 #: Strings.rc:101
@@ -9633,7 +9806,7 @@ msgstr "Java properties-bestanden unescapen"
 #. IDS_PLUGIN_MENU_CAPTION43
 #: Strings.rc:106
 msgid "Decompile Java (CFR)"
-msgstr ""
+msgstr "Java decompileren (CFR)"
 
 #. IDS_PLUGIN_MENU_CAPTION44
 #: Strings.rc:107
@@ -9712,14 +9885,14 @@ msgid ""
 " -e - regex\r\n"
 " -s - use Substitution Filters"
 msgstr ""
-"Tekst door andere tekst vervangen.\r\n"
+"Tekst vervangen.\r\n"
 "Gebruik: Replace [-i] [-e] ZOEKEN VERVANGEN\r\n"
-"   of: Replace -s\r\n"
-"  ZOEKEN    - te zoeken tekst\r\n"
-"  VERVANGEN - te vervangen tekst\r\n"
-"  -i - hoofdlettergebruik negeren (alleen voor -e)\r\n"
-"  -e - de opgegeven tekst als een reguliere expressie behandelen\r\n"
-"  -s - vervangen via substitutie-filterpatronen"
+" of: Replace -s\r\n"
+" ZOEKEN - te zoeken tekst\r\n"
+" VERVANGEN - te vervangen tekst\r\n"
+" -i - hoofdletters en kleine letters negeren (alleen voor -e)\r\n"
+" -e - reguliere expressie\r\n"
+" -s - vervangingsfilters gebruiken"
 
 #: Strings.rc:130
 #, c-format
@@ -9728,9 +9901,9 @@ msgid ""
 "Usage: ExecFilterCommand COMMAND\r\n"
 " COMMAND - command to execute. %1 = filename."
 msgstr ""
-"Filteropdracht toepassen. \r\n"
+"Filter toepassen. \r\n"
 "Gebruik: ExecFilterCommand OPDRACHT\r\n"
-"  OPDRACHT - uit te voeren opdracht. %1 in de opdracht wordt vervangen door de bestandsnaam."
+" OPDRACHT - uit te voeren opdracht. %1 = bestandsnaam."
 
 #: Strings.rc:132
 msgid ""
@@ -9738,201 +9911,253 @@ msgid ""
 "Usage: Tokenize PATTERNS\r\n"
 " PATTERNS - regex (e.g. [^\\w]+)"
 msgstr ""
-"Selectie tokenizeren. \r\n"
+"Tokenizeren. \r\n"
 "Gebruik: Tokenize PATRONEN\r\n"
-"  PATRONEN - reguliere expressie voor tokenizeren. (bijvoorbeeld [^\\w]+)"
+"  PATRONEN - regex. (bijvoorbeeld [^\\w]+)"
 
 #. IDS_PLUGIN_DESCRIPTION12
 #: Strings.rc:133
 msgid "Trim spaces"
 msgstr "Spaties verwijderen"
 
-#: Strings.rc:135
-msgid "Select columns.\r\nUsage: SelectColumns RANGES\r\n or: SelectColumns [-v] [-i] [-g] -e PATTERNS\r\n or: SelectColumns [-v] [-i] -F STRING\r\n RANGES - column ranges (-3,5-10,30-)\r\n PATTERNS - regex\r\n STRING - string to match literally\r\n -v - select non-matching\r\n -i - ignore case\r\n -g - enable global flag\r\n -e - use PATTERNS\r\n -F - use fixed string for matching"
+#: Strings.rc:130
+msgid ""
+"Select columns.\r\n"
+"Usage: SelectColumns RANGES\r\n"
+" or: SelectColumns [-v] [-i] [-g] -e PATTERNS\r\n"
+" or: SelectColumns [-v] [-i] -F STRING\r\n"
+" RANGES - column ranges (-3,5-10,30-)\r\n"
+" PATTERNS - regex\r\n"
+" STRING - string to match literally\r\n"
+" -v - select non-matching\r\n"
+" -i - ignore case\r\n"
+" -g - enable global flag\r\n"
+" -e - use PATTERNS\r\n"
+" -F - use fixed string for matching"
 msgstr ""
+"Kolommen selecteren.\r\n"
+"Gebruik: SelectColumns BEREIKEN\r\n"
+" of: SelectColumns [-v] [-i] [-g] -e PATRONEN\r\n"
+" of: SelectColumns [-v] [-i] -F TEKST\r\n"
+" BEREIKEN - kolombereiken (-3,5-10,30-)\r\n"
+" PATRONEN - reguliere expressie\r\n"
+" TEKENREEKS - tekenreeks die letterlijk moet overeenkomen\r\n"
+" -v - selecteer niet-overeenkomende waarden\r\n"
+" -i - hoofdletters en kleine letters negeren\r\n"
+" -g - globale vlag inschakelen\r\n"
+" -e - PATRONEN gebruiken\r\n"
+" -F - vaste tekenreeks gebruiken voor het zoeken naar overeenkomsten"
 
-#: Strings.rc:137
-msgid "Select lines.\r\nUsage: SelectLines RANGES\r\n or: SelectLines [-v] [-i] -e PATTERNS\r\n or: SelectLines [-v] [-i] -F STRING\r\n RANGES - line ranges (-3,5-10,30-)\r\n PATTERNS - regex\r\n STRING - string to match literally\r\n -v - select non-matching\r\n -i - ignore case\r\n -e - use PATTERNS\r\n -F - use fixed string for matching"
+#: Strings.rc:132
+msgid ""
+"Select lines.\r\n"
+"Usage: SelectLines RANGES\r\n"
+" or: SelectLines [-v] [-i] -e PATTERNS\r\n"
+" or: SelectLines [-v] [-i] -F STRING\r\n"
+" RANGES - line ranges (-3,5-10,30-)\r\n"
+" PATTERNS - regex\r\n"
+" STRING - string to match literally\r\n"
+" -v - select non-matching\r\n"
+" -i - ignore case\r\n"
+" -e - use PATTERNS\r\n"
+" -F - use fixed string for matching"
 msgstr ""
+"Regels selecteren.\n"
+"Gebruik: SelectLines BEREIKEN\n"
+" of: SelectLines [-v] [-i] -e PATRONEN\n"
+" of: SelectLines [-v] [-i] -F TEKENREEKS\n"
+" BEREIKEN - regelbereiken (-3,5-10,30-)\n"
+" PATRONEN - reguliere expressie\n"
+" TEKENREEKS - tekenreeks die letterlijk moet overeenkomen\n"
+" -v - selecteer niet-overeenkomende regels\n"
+" -i - hoofdletters en kleine letters negeren\n"
+" -e - gebruik PATRONEN\n"
+" -F - gebruik vaste tekenreeks voor het zoeken"
 
 #: Strings.rc:143
 msgid ""
 "HTML Prettier (tidy-html5).\r\n"
 "Arguments: tidy command line options."
 msgstr ""
-"HTML mooi maken met tidy-html5. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de tidy-opdracht."
+"HTML mooi maken (tidy-html5).\r\n"
+"Argumenten: tidy opdrachtregelopties."
 
 #: Strings.rc:145
 msgid ""
 "JSON Prettier (jq).\r\n"
 "Arguments: jq filter/command line options."
 msgstr ""
-"JSON mooi maken met de jq-opdracht. \r\n"
-"Argumenten: filteren of opdrachtregelopties doorgegeven aan de jq-opdracht."
+"JSON mooi maken (jq). \r\n"
+"Argumenten: jq filter-/opdrachtregel-opties."
 
 #: Strings.rc:147
 msgid ""
 "XML Prettier (tidy-html5).\r\n"
 "Arguments: tidy command line options."
 msgstr ""
-"XML mooi maken met tidy-html5. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de tidy-opdracht."
+"XML mooi maken (tidy-html5).\r\n"
+"Argumenten: tidy opdrachtregelopties."
 
 #: Strings.rc:149
 msgid ""
 "YAML Prettier (yq).\r\n"
 "Arguments: yq filter/command line options."
 msgstr ""
-"YAML mooi maken met de yq-opdracht. \r\n"
-"Argumenten: filteren of opdrachtregelopties doorgegeven aan de yq-opdracht."
+"YAML mooi maken (yq). \r\n"
+"Argumenten: yq filter-/opdrachtregel-opties."
 
-#: Strings.rc:151
-msgid "PO Prettier (gettext msgcat).\r\nArguments: msgcat command line options."
+#: Strings.rc:146
+msgid ""
+"PO Prettier (gettext msgcat).\r\n"
+"Arguments: msgcat command line options."
 msgstr ""
+"PO mooi maken (gettext msgcat).\r\n"
+"Argumenten: msgcat opdrachtregelopties."
 
 #: Strings.rc:153
 msgid ""
 "Graphviz Previewer.\r\n"
 "Arguments: dot command line options."
 msgstr ""
-"Graphviz-voorbeeldweergave. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de dot-opdracht."
+"Graphviz previewer.\n"
+"Argumenten: dot opdrachtregel-opties."
 
 #: Strings.rc:155
 msgid ""
 "Markdown Previewer.\r\n"
 "Arguments: md2html command line options."
 msgstr ""
-"Markdown-voorbeeldweergave. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de md2html-opdracht."
+"Markdown previewer.\n"
+"Argumenten: md2html opdrachtregel-opties."
 
 #: Strings.rc:157
 msgid ""
 "PlantUML Previewer.\r\n"
 "Arguments: plantuml.jar command line options."
 msgstr ""
-"PlantUML-voorbeeldweergave. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de plantuml.jar-opdracht."
+"PlantUML previewer.\n"
+"Argumenten: plantuml.jar opdrachtregel-opties."
 
 #: Strings.rc:159
 msgid ""
 "CSV Querier (q).\r\n"
 "Arguments: SQL statement/q command line options."
 msgstr ""
-"CSV querier met de q-opdracht. \r\n"
-"Argumenten: SQL-statement or opdrachtregelopties doorgegeven aan de q-opdracht."
+"CSV querier (q).\r\n"
+"Argumenten: SQL statement/q opdrachtregelopties."
 
 #: Strings.rc:161
 msgid ""
 "TSV Querier (q).\r\n"
 "Arguments: SQL statement/q command line options."
 msgstr ""
-"TSV querier met de q-opdracht. \r\n"
-"Argumenten: SQL-statement or opdrachtregelopties doorgegeven aan de q-opdracht."
+"TSV querier (q).\r\n"
+"Argumenten: SQL statement/q opdrachtregelopties."
 
 #: Strings.rc:163
 msgid ""
 "JSON Querier (jq).\r\n"
 "Arguments: jq filter/command line options."
 msgstr ""
-"JSON querier met de jq-opdracht. \r\n"
-"Argumenten: filteren of opdrachtregelopties doorgegeven aan de jq-opdracht."
+"JSON querier (jq).\r\n"
+"Argumenten: jq filter-/opdrachtregelopties"
 
 #: Strings.rc:169
 msgid ""
 "YAML Querier (yq).\r\n"
 "Arguments: yq filter/command line options."
 msgstr ""
-"YAML querier met de yq-opdracht. \r\n"
-"Argumenten: filteren of opdrachtregelopties doorgegeven aan de yq-opdracht."
+"YAML querier (yq).\r\n"
+"Argumenten: yq filter-/opdrachtregelopties."
 
 #: Strings.rc:171
 msgid ""
 "HTML Validator (tidy-html5).\r\n"
 "Arguments: tidy command line options."
 msgstr ""
-"HTML-validator met tidy-html5. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de tidy-opdracht."
+"HTML-validator (tidy-html5).\r\n"
+"Argumenten: tidy opdrachtregelopties."
 
-#: Strings.rc:173
-msgid "PO Validator (gettext msgfmt).\r\nArguments: msgfmt command line options."
+#: Strings.rc:168
+msgid ""
+"PO Validator (gettext msgfmt).\r\n"
+"Arguments: msgfmt command line options."
 msgstr ""
+"PO-validator (gettext msgfmt).\r\n"
+"Argumenten: msgfmt opdrachtregelopties."
 
 #: Strings.rc:175
 msgid ""
 "JVM bytecode disassembler (javap).\r\n"
 "Arguments: javap command line options."
 msgstr ""
-"JVM bytecode disassembler met javap. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de javap-opdracht."
+"JVM-bytecode-disassembler (javap).\r\n"
+"Argumenten: javap opdrachtregelopties."
 
 #: Strings.rc:177
 msgid ""
 "IL disassembler (ildasm).\r\n"
 "Arguments: ildasm command line options."
 msgstr ""
-"IL disassembler met ildasm. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de ildasm-opdracht."
+"IL-disassembler (ildasm).\r\n"
+"Argumenten: ildasm opdrachtregelopties."
 
 #: Strings.rc:179
 msgid ""
 "Native code disassembler (dumpbin).\r\n"
 "Arguments: dumpbin command line options."
 msgstr ""
-"Native code disassembler met dumpbin. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de dumpbin-opdracht."
+"Disassembler voor native code (dumpbin).\r\n"
+"Argumenten: dumpbin opdrachtregelopties."
 
 #: Strings.rc:181
 msgid ""
 "Content extractor (Apache Tika).\r\n"
 "Arguments: tika-app.jar command line options."
 msgstr ""
-"Algemene inhoud-extractor met Apache Tika. \r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de tika-app.jar."
+"Inhoudsextractor (Apache Tika).\r\n"
+"Argumenten: tika-app.jar opdrachtregelopties."
 
 #. IDS_PLUGIN_DESCRIPTION41
 #: Strings.rc:182
 msgid "Apply patch (GNU patch)"
-msgstr "Patch toepassen via GNU patch"
+msgstr "Patch toepassen (GNU patch)"
 
 #. IDS_PLUGIN_DESCRIPTION42
 #: Strings.rc:183
 msgid "Display MS Excel text content"
-msgstr "De tekstinhoud van MS Excel-bestanden weergeven"
+msgstr "Tekstinhoud uit MS Excel weergeven"
 
 #. IDS_PLUGIN_DESCRIPTION43
 #: Strings.rc:184
 msgid "Display MS PowerPoint text content"
-msgstr "De tekstinhoud van MS PowerPoint-bestanden weergeven"
+msgstr "Tekstinhoud van MS PowerPoint weergeven"
 
 #. IDS_PLUGIN_DESCRIPTION44
 #: Strings.rc:185
 msgid "Display MS Visio text content"
-msgstr "De tekstinhoud van MS Visio-bestanden weergeven"
+msgstr "Tekstinhoud uit MS Visio weergeven"
 
 #. IDS_PLUGIN_DESCRIPTION45
 #: Strings.rc:186
 msgid "Display MS Word text content"
-msgstr "De tekstinhoud van MS Word-bestanden weergeven"
+msgstr "Tekstinhoud uit MS Word weergeven"
 
-#: Strings.rc:188
-msgid "Ignores characters in specified columns.\r\nUsage: IgnoreColumns RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
-msgstr ""
+#: Strings.rc:183
+msgid "Ignore columns - list from plugin name/argument"
+msgstr "Kolommen negeren – lijst op basis van plugin-naam/-argument"
 
 #: Strings.rc:190
 msgid "Ignore C, C++, PHP, and JavaScript comments (//... and /* ... */)."
-msgstr ""
-"De plugin negeert commentaar (//... en /* ... */) in C, C++, PHP en "
-"JavaScript-bestanden."
+msgstr "Negeer opmerkingen in C, C++, PHP en JavaScript (//... en /* ... */)."
 
-#: Strings.rc:192
-msgid "Ignores fields separated by commas.\r\nUsage: IgnoreFieldsComma RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
-msgstr ""
+#: Strings.rc:187
+msgid "Ignore fields - list from plugin name/argument"
+msgstr "Velden negeren – lijst op basis van plugin-naam/-argument"
 
 #: Strings.rc:194
 msgid "Ignore leading line numbers (e.g., NC, BASIC)."
-msgstr ""
+msgstr "De voorloop-regelnummers negeren (bijv. NC, BASIC)."
 
 #. IDS_PLUGIN_DESCRIPTION50
 #: Strings.rc:195
@@ -9942,23 +10167,23 @@ msgstr "Voorvergelijking-regelfilter"
 #. IDS_PLUGIN_DESCRIPTION51
 #: Strings.rc:196
 msgid "Date and time insertion"
-msgstr "Invoegfunctie voor datum en tijd"
+msgstr "Datum en tijd invoegen"
 
 #: Strings.rc:198
 msgid ""
 "HTTP URL Scheme Handler (curl).\r\n"
 "Arguments: curl command line options."
 msgstr ""
-"HTTP URL-schema-handler met curl.\r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de curl-opdracht."
+"HTTP-URL-schema-handler (curl).\r\n"
+"Argumenten: curl opdrachtregelopties."
 
 #: Strings.rc:204
 msgid ""
 "Windows Registry URL Scheme Handler.\r\n"
 "Arguments: reg.exe command line options."
 msgstr ""
-"Windows register URL-schema-handler.\r\n"
-"Argumenten: opdrachtregelopties doorgegeven aan de reg.exe-opdracht."
+"URL-schema-handler voor het Windows-register.\n"
+"Argumenten: reg.exe opdrachtregelopties."
 
 #. IDS_PLUGIN_DESCRIPTION54
 #: Strings.rc:205
@@ -9968,12 +10193,16 @@ msgstr "Basis-tekstfuncties"
 #. IDS_PLUGIN_DESCRIPTION55
 #: Strings.rc:206
 msgid "AI-assisted text conversion"
-msgstr "AI-geassisteerde tekstconversie-functies"
+msgstr "AI-geassisteerde tekstconversie"
 
 #. IDS_PLUGIN_DESCRIPTION56
-#: Strings.rc:207
-msgid "Text converter (OpenAI-compatible API).\r\nUsage: AIConvertText PROMPT"
+#: Strings.rc:202
+msgid ""
+"Text converter (OpenAI-compatible API).\r\n"
+"Usage: AIConvertText PROMPT"
 msgstr ""
+"Tekstconverter (OpenAI-compatibele API).\r\n"
+"Gebruik: AIConvertText PROMPT"
 
 #. IDS_PLUGIN_DESCRIPTION57
 #: Strings.rc:208
@@ -9981,13 +10210,23 @@ msgid "Unescape and display escaped Java properties files."
 msgstr "Java properties-bestanden unescapen en weergeven als escaped."
 
 #. IDS_PLUGIN_DESCRIPTION58
-#: Strings.rc:209
-msgid "Java decompiler (CFR).\r\nDecompiles .class files into readable Java source code.\r\nArguments: CFR command line options."
+#: Strings.rc:204
+msgid ""
+"Java decompiler (CFR).\r\n"
+"Decompiles .class files into readable Java source code.\r\n"
+"Arguments: CFR command line options."
 msgstr ""
+"Java-decompiler (CFR).\n"
+"Decompileert .class-bestanden naar leesbare Java-broncode.\r\n"
+"Argumenten: CFR opdrachtregelopties."
 
-#: Strings.rc:211
-msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command line options."
+#: Strings.rc:206
+msgid ""
+"Clipboard URL Scheme Handler (cliphcat).\r\n"
+"Arguments: cliphcat command line options."
 msgstr ""
+"URL-schema-handler voor het klembord (cliphcat).\r\n"
+"Argumenten: cliphcat opdrachtregelopties."
 
 #. IDS_PLUGIN_DESCRIPTION60
 #: Strings.rc:212
@@ -10029,7 +10268,7 @@ msgstr "Werkmap-gegevens uitpakken naar meerdere bestanden"
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR3
 #: Strings.rc:227
 msgid "Update external references (links)"
-msgstr "Externe referenties (links) bijwerken"
+msgstr "Externe referenties (koppelingen) bijwerken"
 
 #. IDS_PLUGIN_COMPAREMSPOWERPOINTFILES_STR3
 #: Strings.rc:228 Strings.rc:251 Strings.rc:268
@@ -10079,21 +10318,19 @@ msgstr "Koptekst en voettekst vergelijken"
 msgid ""
 "Cannot get Macros.\r\n"
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
-""
 msgstr ""
-"Kan geen macro's ophalen.\r\n"
-"   Om WinMerge toe te laten om macro's te vergelijken, gebruikt u MS Office om de instellingen in de macrobeveiliging voor de huidige toepassing te wijzigen.\r\n"
-"   De functie 'toegang vertrouwen tot Visual Basic project' moet worden ingeschakeld om deze functie in WinMerge te kunnen gebruiken.\r\n"
+"Macro's kunnen niet worden geladen.\n"
+"Schakel 'Toegang tot Visual Basic-project toestaan' in bij de macrobeveiliging van MS Office."
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:240
 msgid "Replace line breaks in formulas with spaces"
-msgstr ""
+msgstr "Regeleinden in formules vervangen door spaties"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR15
 #: Strings.rc:241
 msgid "Include sheet order number in filename"
-msgstr ""
+msgstr "Volgorde van bladen opnemen in bestandsnaam"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR5
 #: Strings.rc:246 Strings.rc:257 Strings.rc:277 Strings.rc:289
@@ -10199,7 +10436,7 @@ msgstr ""
 #: Strings.rc:316
 #, c-format
 msgid "Enter filename for patch '%1'"
-msgstr "Voer de naam in van het bestand waarop patch \"%1\" zal worden toegepast"
+msgstr "Geef bestandsnaam op voor patch '%1'"
 
 #. IDS_PLUGIN_APPLYPATCH_STR2
 #: Strings.rc:317
@@ -10209,12 +10446,12 @@ msgstr "Bestand '%1' bestaat niet"
 
 #: Strings.rc:319
 msgid "Enter command line arguments for patch"
-msgstr "Opdrachtregelargumenten voor de patchopdracht invoeren"
+msgstr "Voer opdrachtregelargumenten voor de patch in"
 
 #: Strings.rc:321
 #, c-format
 msgid "Enter folder name for patch '%1'"
-msgstr "Voer de naam in van de map waarop patch \"%1\" zal worden toegepast"
+msgstr "Geef mapnaam op voor patch '%1'"
 
 #. IDS_PLUGIN_APPLYPATCH_STR5
 #: Strings.rc:326
@@ -10224,7 +10461,7 @@ msgstr "Map '%1' bestaat niet"
 
 #: Strings.rc:328
 msgid "Do not use '-p0' for patch files with absolute paths"
-msgstr ""
+msgstr "Gebruik '-p0' niet voor patchbestanden met absolute paden"
 
 #: Strings.rc:334
 msgid "AI.sct WinMerge Plugin Options"
@@ -10236,16 +10473,22 @@ msgstr "Prompt ingeven"
 
 #: Strings.rc:338
 #, c-format
-msgid "Enter API key.\r\n- Registration with the selected provider may be required (fees may apply).\r\n- Key stored in env var %1."
+msgid ""
+"Enter API key.\r\n"
+"- Registration with the selected provider may be required (fees may apply).\r\n"
+"- Key stored in env var %1."
 msgstr ""
+"Voer de API-sleutel in.\r\n"
+"- Mogelijk moet u zich bij de geselecteerde aanbieder registreren (hieraan kunnen kosten verbonden zijn).\r\n"
+"- De sleutel is opgeslagen in de omgevingsvariabele %1."
 
 #: Strings.rc:340
 msgid "Environment variable name for API key"
-msgstr ""
+msgstr "Omgevingsvariabele-naam voor API-sleutel"
 
 #: Strings.rc:342
 msgid "API key"
-msgstr ""
+msgstr "API-sleutel"
 
 #: Strings.rc:344
 msgid "Temperature"
@@ -10262,15 +10505,21 @@ msgstr "Model"
 #: Strings.rc:350
 msgid "API key changed. Restart to apply."
 msgstr ""
+"De API-sleutel is gewijzigd. Start opnieuw op om de wijziging door te "
+"voeren."
 
 #: Strings.rc:352
 msgid "Provider"
-msgstr ""
+msgstr "Provider"
 
 #: Strings.rc:354
 msgid "Base URL"
-msgstr ""
+msgstr "Basis-URL"
 
 #: Strings.rc:356
 msgid "(pick a preset to fill in the field above)"
-msgstr ""
+msgstr "(kies een voorinstelling om het bovenstaande veld in te vullen)"
+
+#: Strings.rc:346
+msgid "Reasoning effort"
+msgstr "Redeneringsinspanning"

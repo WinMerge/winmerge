@@ -380,6 +380,21 @@ TEST(DiffWrapper, RunFileDiff_IgnoreLineBreaks)
 			EXPECT_EQ(1, dr.end[1]);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
 		}
+		{
+			options.bFilterCommentsLines = true;
+			DiffList diffList;
+			TempFile left = WriteToTempFile(_T("\r\n} // abc"));
+			TempFile right = WriteToTempFile(_T("\r\n}// def"));
+			dw.SetCreateDiffList(&diffList);
+			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
+			dw.SetFilterCommentsSourceDef(_T("cpp"));
+			dw.SetOptions(&options);
+			dw.RunFileDiff();
+			EXPECT_EQ(1, diffList.GetSize());
+			diffList.GetDiff(0, dr);
+			EXPECT_EQ(OP_TRIVIAL, dr.op);
+			options.bFilterCommentsLines = false;
+		}
 
 		options.nIgnoreWhitespace = WHITESPACE_IGNORE_ALL;
 		{

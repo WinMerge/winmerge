@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-03 20:48+0100\n"
+"POT-Creation-Date: 2026-11-03 11:36+0000\n"
+"PO-Revision-Date: 2026-12-06 11:50+0100\n"
 "Last-Translator: René Nicolaus <translation at havoc.de>\n"
 "Language-Team: German <winmerge-translate@lists.sourceforge.net>\n"
 "Language: de\n"
@@ -201,22 +201,26 @@ msgstr "Ausgewählte Zeile(n) von links kopieren"
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_1ST
 #: Merge.rc:183
 msgid "Copy Selected Diff (Left) to Clipboard\tCtrl+&1"
-msgstr "Ausgewählten Unterschied (Links) in die Zwischenablage kopieren Strg+&1"
+msgstr ""
+"Ausgewählten Unterschied (Links) in die Zwischenablage kopieren Strg+&1"
 
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_2ND
 #: Merge.rc:184
 msgid "Copy Selected Diff (Right) to Clipboard\tCtrl+&2"
-msgstr "Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&2"
+msgstr ""
+"Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&2"
 
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_2ND_3WAY
 #: Merge.rc:185
 msgid "Copy Selected Diff (Middle) to Clipboard\tCtrl+&2"
-msgstr "Ausgewählten Unterschied (Mitte) in die Zwischenablage kopieren Strg+&2"
+msgstr ""
+"Ausgewählten Unterschied (Mitte) in die Zwischenablage kopieren Strg+&2"
 
 #. IDR_POPUP_MERGEVIEW, ID_SEL_DIFF_COPY_3RD
 #: Merge.rc:186
 msgid "Copy Selected Diff (Right) to Clipboard\tCtrl+&3"
-msgstr "Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&3"
+msgstr ""
+"Ausgewählten Unterschied (Rechts) in die Zwischenablage kopieren Strg+&3"
 
 #. IDR_MERGEDOCTYPE, ID_SELECTLINEDIFF
 #: Merge.rc:188 Merge.rc:794
@@ -301,7 +305,8 @@ msgstr "Zu &Definition wechseln\tF12"
 #. IDR_POPUP_MERGEVIEW, ID_GOTO_MOVED_LINE_LM
 #: Merge.rc:210
 msgid "Go to Moved Line Between Left and Middle\tCtrl+Shift+G"
-msgstr "Zur verschobenen Zeile zwischen &Links und Mitte gehen\tStrg+Umschalt+G"
+msgstr ""
+"Zur verschobenen Zeile zwischen &Links und Mitte gehen\tStrg+Umschalt+G"
 
 #. IDR_POPUP_MERGEVIEW, ID_GOTO_MOVED_LINE_MR
 #: Merge.rc:211
@@ -3690,8 +3695,13 @@ msgstr "&Unterordner einbeziehen"
 
 #. IDD_OPEN, IDC_FILES_DIRS_GROUP6
 #: Merge.rc:2371 Merge.rc:2376 Merge.rc:2381
-msgid " File: Plugin Pipeline"
-msgstr ""
+msgid " File: Prediffer Plugin"
+msgstr " Datei: Prediffer-Plugin"
+
+#. IDD_OPEN, IDC_FILES_DIRS_GROUP4
+#: Merge.rc:2334
+msgid " File: Unpacker Plugin"
+msgstr " Datei: Entpacker-Plugin"
 
 #. IDD_OPEN, IDC_SELECT_ALIGNER
 #: Merge.rc:2373 Merge.rc:2378 Merge.rc:2383
@@ -3778,6 +3788,16 @@ msgstr "&Weitersuchen"
 #, c-format
 msgid "Find &Prev"
 msgstr "R&ückwärtssuchen"
+
+#. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
+#: Merge.rc:2363
+msgid "&Mark All"
+msgstr ""
+
+#. IDD_EDIT_FIND, IDC_EDIT_CLEAR_MARKS
+#: Merge.rc:2364
+msgid "&Clear Marks"
+msgstr ""
 
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2416
@@ -3902,9 +3922,12 @@ msgstr "Ersetzungsfilter"
 
 #. IDD_FILTERS_SUBSTITUTIONFILTERS, IDC_STATIC
 #: Merge.rc:2488
-msgid "Changes to the listed pairs below will be ignored or marked as insignificant. Patches are unaffected."
+msgid ""
+"Changes to the listed pairs below will be ignored or marked as "
+"insignificant. Patches are unaffected."
 msgstr ""
-"Änderungen, die in den Bereichen als die unten aufgeführten Paare erscheinen, werden ignoriert oder als unbedeutend markiert.\n"
+"Änderungen, die in den Bereichen als die unten aufgeführten Paare "
+"erscheinen, werden ignoriert oder als unbedeutend markiert.\n"
 "Patches sind nicht betroffen."
 
 #. IDD_FILTERS_SUBSTITUTIONFILTERS, IDC_IGNORED_SUSBSTITUTIONS_ENABLED
@@ -4235,6 +4258,16 @@ msgstr "Rand:"
 msgid "Search Marker:"
 msgstr "Suchmarkierung:"
 
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER4_COLOR_LABEL
+#: Merge.rc:2630
+msgid "Double Click Quick Search Marker:"
+msgstr ""
+
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER5_COLOR_LABEL
+#: Merge.rc:2631
+msgid "Temporary Tab Search Mark:"
+msgstr ""
+
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2676
 #, c-format
@@ -4528,11 +4561,15 @@ msgstr "W&ortumbruchzeichen:"
 #. IDD_PROPPAGE_EDITOR_COMPAREMERGE, IDC_MERGE_RESULT_PANE_ENABLED
 #: Merge.rc:2809
 msgid "&Use Merge Result Pane for 2/3-way merge"
-msgstr "Fensterbereich \"Z&usammenführungsergebnis\" für 2-/3-Wege-Zusammenführungen verwenden"
+msgstr ""
+"Fensterbereich \"Z&usammenführungsergebnis\" für 2-/3-Wege-Zusammenführungen "
+"verwenden"
 
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2826
-msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
+msgid ""
+"Some messages can be hidden by the user. Press Reset to make all messages "
+"visible again."
 msgstr ""
 "WinMerge erlaubt das Verstecken von einigen häufigen Meldungen.\n"
 "Drücken Sie 'Zurücksetzen', um alle Meldungen wieder sichtbar zu schalten."
@@ -4937,7 +4974,9 @@ msgstr "Filter&ende:"
 #. IDD_FILTERS_MATCHINSIDE, IDC_STATIC
 #: Merge.rc:3059
 msgid "Lines between start and end filter matches will be included."
-msgstr "Zeilen zwischen dem Start und dem Ende der Filtertreffer werden berücksichtigt."
+msgstr ""
+"Zeilen zwischen dem Start und dem Ende der Filtertreffer werden "
+"berücksichtigt."
 
 #. IDS_OPTIONSPG_CODEPAGE
 #: Merge.rc:3066 Merge.rc:3298 Merge.rc:4738
@@ -4955,7 +4994,9 @@ msgstr "Standard-Codeseite"
 #: Merge.rc:3070
 #, c-format
 msgid "Select the default codepage for non-Unicode files:"
-msgstr "Standard-Codeseite auswählen, die beim Laden von Nicht-Unicode-Dateien verwendet wird:"
+msgstr ""
+"Standard-Codeseite auswählen, die beim Laden von Nicht-Unicode-Dateien "
+"verwendet wird:"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_SYSTEM
 #: Merge.rc:3071
@@ -5014,7 +5055,8 @@ msgstr "Archiv&typ aus der Dateisignatur ermitteln"
 #. IDD_PROPPAGE_PROJECT, IDC_STATIC
 #: Merge.rc:3098
 msgid "Items saved to or restored from the project file:"
-msgstr "In der Projektdatei gespeicherte oder aus ihr wiederhergestellte Elemente:"
+msgstr ""
+"In der Projektdatei gespeicherte oder aus ihr wiederhergestellte Elemente:"
 
 #. IDD_SAVECLOSING
 #: Merge.rc:3105
@@ -5969,7 +6011,8 @@ msgstr ""
 "Diese Projektdatei enthält Plugins mit benutzerdefinierten Argumenten:\n"
 "\n"
 "%1\n"
-"Diese Argumente können das Verhalten der Plugins beeinflussen oder externe Programme ausführen.\n"
+"Diese Argumente können das Verhalten der Plugins beeinflussen oder externe "
+"Programme ausführen.\n"
 "\n"
 "Möchten Sie diese Projektdatei öffnen?"
 
@@ -6035,9 +6078,14 @@ msgstr ""
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4690
-#, c-format
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
-msgstr "WinMerge kommt mit ABSOLUT KEINER GARANTIE. Es ist freie Software und Sie können sie unter bestimmten Bedingungen weiter vertreiben. Für Details sehen Sie sich die GNU General Public License unter dem Hilfe-Menü an."
+msgid ""
+"WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
+"redistributed under the conditions of the GNU General Public License - see "
+"the Help menu for details."
+msgstr ""
+"WinMerge kommt mit ABSOLUT KEINER GARANTIE. Es ist freie Software und Sie "
+"können sie unter bestimmten Bedingungen weiter vertreiben. Für Details sehen "
+"Sie sich die GNU General Public License unter dem Hilfe-Menü an."
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4698
@@ -6112,8 +6160,12 @@ msgid "Don't display this &message again."
 msgstr "Diese &Meldung nicht erneut anzeigen."
 
 #: Merge.rc:4718
-msgid "To make this message box visible, press Reset on the Message Boxes page in Options."
-msgstr "Um diese Meldung wieder sichtbar zu schalten, betätigen Sie die Schaltfläche 'Zurücksetzen' unter Einstellungen/Meldungen."
+msgid ""
+"To make this message box visible, press Reset on the Message Boxes page in "
+"Options."
+msgstr ""
+"Um diese Meldung wieder sichtbar zu schalten, betätigen Sie die Schaltfläche "
+"'Zurücksetzen' unter Einstellungen/Meldungen."
 
 #. IDS_OPTIONSPG_EDITOR_COMPAREMERGE
 #: Merge.rc:4728
@@ -6214,7 +6266,8 @@ msgstr "Alle Meldungen werden wieder angezeigt."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Der Wert im Feld Tabulator-Größe ist nicht im Bereich, den WinMerge akzeptiert.\n"
+"Der Wert im Feld Tabulator-Größe ist nicht im Bereich, den WinMerge "
+"akzeptiert.\n"
 "\n"
 "Bitte benutzen Sie Werte von 1 - %1."
 
@@ -6251,18 +6304,26 @@ msgstr "Einstellungsdateien (*.ini)|*.ini|Alle Dateien (*.*)|*.*||"
 #. IDS_REPLACELIST_FILES
 #: Merge.rc:4793
 msgid "Tab-Separated Values (*.tsv;*.txt)|*.tsv;*.txt|All Files (*.*)|*.*||"
-msgstr "Tabulator-getrennte Werte (*.tsv;*.txt)|*.tsv;*.txt|Alle Dateien (*.*)|*.*||"
+msgstr ""
+"Tabulator-getrennte Werte (*.tsv;*.txt)|*.tsv;*.txt|Alle Dateien (*.*)|*.*||"
 
 #. IDS_ARCHIVEFILES
 #: Merge.rc:4794
-msgid "ZIP Files (*.zip)|*.zip|7z Files (*.7z)|*.7z|TAR Files (*.tar)|*.tar|All Files (*.*)|*.*||"
-msgstr "ZIP-Dateien (*.zip)|*.zip|7z-Dateien (*.7z)|*.7z|TAR-Dateien (*.tar)|*.tar|Alle Dateien (*.*)|*.*||"
+msgid ""
+"ZIP Files (*.zip)|*.zip|7z Files (*.7z)|*.7z|TAR Files (*.tar)|*.tar|All "
+"Files (*.*)|*.*||"
+msgstr ""
+"ZIP-Dateien (*.zip)|*.zip|7z-Dateien (*.7z)|*.7z|TAR-Dateien (*.tar)|*.tar|"
+"Alle Dateien (*.*)|*.*||"
 
 #. IDS_TEXT_REPORT_FILES
 #: Merge.rc:4800
-#, c-format
-msgid "Text Files (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|All Files (*.*)|*.*||"
-msgstr "Textdateien (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|Alle Dateien (*.*)|*.*||"
+msgid ""
+"Text Files (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|All Files (*.*)|"
+"*.*||"
+msgstr ""
+"Textdateien (*.csv;*.asc;*.rpt;*.txt)|*.csv;*.asc;*.rpt;*.txt|Alle Dateien "
+"(*.*)|*.*||"
 
 #. IDS_HTML_REPORT_FILES
 #: Merge.rc:4801
@@ -6475,9 +6536,11 @@ msgid ""
 "\n"
 "Select 'No' to refresh later."
 msgstr ""
-"Filter wurden aktualisiert. Wollen Sie alle geöffneten Ordnervergleiche aktualisieren?\n"
+"Filter wurden aktualisiert. Wollen Sie alle geöffneten Ordnervergleiche "
+"aktualisieren?\n"
 "\n"
-"Wenn Sie jetzt nicht alle Vergleiche aktualisieren möchten, können Sie 'Nein' wählen und die Vergleiche später aktualisieren."
+"Wenn Sie jetzt nicht alle Vergleiche aktualisieren möchten, können Sie "
+"'Nein' wählen und die Vergleiche später aktualisieren."
 
 #. IDS_DIRECTORY_WINDOW_TITLE
 #: Merge.rc:4893
@@ -6823,7 +6886,9 @@ msgstr "Änderungen in %1 speichern?"
 #: Merge.rc:4975
 #, c-format
 msgid "%1 is read-only. Override? Or 'No' to save as new filename?"
-msgstr "%1 ist als schreibgeschützt markiert. Möchten Sie die schreibgeschützte Datei überschreiben? (Nicht unter neuem Dateinamen speichern.)"
+msgstr ""
+"%1 ist als schreibgeschützt markiert. Möchten Sie die schreibgeschützte "
+"Datei überschreiben? (Nicht unter neuem Dateinamen speichern.)"
 
 #. IDS_ERROR_BACKUP
 #: Merge.rc:4976
@@ -6888,7 +6953,8 @@ msgid ""
 "\n"
 "Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kann Ihre Änderungen der linken Datei nicht zurück in '%1' packen.\n"
+"Plugin '%2' kann Ihre Änderungen der linken Datei nicht zurück in '%1' "
+"packen.\n"
 "\n"
 "Die ursprüngliche Datei wird nicht geändert.\n"
 "\n"
@@ -6901,7 +6967,8 @@ msgid ""
 "\n"
 "Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kann Ihre Änderungen der mittleren Datei nicht zurück in '%1' packen.\n"
+"Plugin '%2' kann Ihre Änderungen der mittleren Datei nicht zurück in '%1' "
+"packen.\n"
 "\n"
 "Die ursprüngliche Datei wird nicht geändert.\n"
 "\n"
@@ -6914,7 +6981,8 @@ msgid ""
 "\n"
 "Original unchanged. Save unpacked version?"
 msgstr ""
-"Plugin '%2' kann Ihre Änderungen der rechten Datei nicht zurück in '%1' packen.\n"
+"Plugin '%2' kann Ihre Änderungen der rechten Datei nicht zurück in '%1' "
+"packen.\n"
 "\n"
 "Die ursprüngliche Datei wird nicht geändert.\n"
 "\n"
@@ -6944,7 +7012,8 @@ msgid ""
 "is read-only. Override?"
 msgstr ""
 "%1\n"
-"ist als schreibgeschützt markiert. Möchten Sie das schreibgeschützte Objekt überschreiben?"
+"ist als schreibgeschützt markiert. Möchten Sie das schreibgeschützte Objekt "
+"überschreiben?"
 
 #. IDS_FILECHANGED_RESCAN
 #: Merge.rc:4998
@@ -6990,7 +7059,8 @@ msgid ""
 msgstr ""
 "Die Datei\n"
 "%1\n"
-"ist verloren gegangen. Bitte speichern Sie eine Kopie der Datei, um fortzufahren."
+"ist verloren gegangen. Bitte speichern Sie eine Kopie der Datei, um "
+"fortzufahren."
 
 #. IDS_VIEWS_OUTOFSYNC
 #: Merge.rc:5012
@@ -7006,13 +7076,18 @@ msgstr ""
 
 #: Merge.rc:5014
 msgid ""
-"Merging/copying differences that contain hidden lines is not currently supported.\n"
+"Merging/copying differences that contain hidden lines is not currently "
+"supported.\n"
 "\n"
-"Please clear the display filter or adjust the filter settings to show all lines before merging."
+"Please clear the display filter or adjust the filter settings to show all "
+"lines before merging."
 msgstr ""
-"Das Zusammenführen/Kopieren von Unterschieden, die ausgeblendete Zeilen enthalten, wird derzeit nicht unterstützt.\n"
+"Das Zusammenführen/Kopieren von Unterschieden, die ausgeblendete Zeilen "
+"enthalten, wird derzeit nicht unterstützt.\n"
 "\n"
-"Bitte deaktivieren Sie den Anzeigefilter oder passen Sie die Filtereinstellungen so an, dass alle Zeilen angezeigt werden, bevor Sie die Unterschiede zusammenführen."
+"Bitte deaktivieren Sie den Anzeigefilter oder passen Sie die "
+"Filtereinstellungen so an, dass alle Zeilen angezeigt werden, bevor Sie die "
+"Unterschiede zusammenführen."
 
 #. IDS_BREAK_ON_WHITESPACE
 #: Merge.rc:5019
@@ -7264,12 +7339,15 @@ msgstr "Verschieben bestätigen"
 #: Merge.rc:5115
 #, c-format
 msgid "Close the folder comparison window?"
-msgstr "Sie schließen gerade das Fenster, in dem Ordner verglichen werden. Möchten Sie das Fenster wirklich schließen?"
+msgstr ""
+"Sie schließen gerade das Fenster, in dem Ordner verglichen werden. Möchten "
+"Sie das Fenster wirklich schließen?"
 
 #: Merge.rc:5117
 msgid "Close the folder comparison window, which took a long time?"
 msgstr ""
-"Sie sind im Begriff ein Vergleichsfenster zu schließen, das mit einem erheblichen Zeitaufwand erstellt wurde.\n"
+"Sie sind im Begriff ein Vergleichsfenster zu schließen, das mit einem "
+"erheblichen Zeitaufwand erstellt wurde.\n"
 "\n"
 "Möchten Sie wirklich fortfahren?"
 
@@ -7903,11 +7981,14 @@ msgstr "%1 (Gruppe %2): "
 #: Merge.rc:5286
 msgid ""
 "Some moved items have been merged.\n"
-"In Tree Mode, these items may appear in positions that do not reflect the actual folder structure, which can be confusing.\n"
+"In Tree Mode, these items may appear in positions that do not reflect the "
+"actual folder structure, which can be confusing.\n"
 "Switch to Flat Mode?"
 msgstr ""
 "Einige verschobene Elemente wurden zusammengeführt.\n"
-"Im Baummodus werden diese Elemente möglicherweise an Positionen angezeigt, die nicht der tatsächlichen Ordnerstruktur entsprechen, was verwirrend sein kann.\n"
+"Im Baummodus werden diese Elemente möglicherweise an Positionen angezeigt, "
+"die nicht der tatsächlichen Ordnerstruktur entsprechen, was verwirrend sein "
+"kann.\n"
 "In den Flachmodus wechseln?"
 
 #. IDS_ELAPSED_TIME
@@ -8151,13 +8232,17 @@ msgstr "Mittlere Zeichensatzcodierung."
 #: Merge.rc:5357
 #, c-format
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Anzahl der ignorierten Unterschiede in der Datei. Diese Unterschiede werden von WinMerge ignoriert und können nicht gemischt werden."
+msgstr ""
+"Anzahl der ignorierten Unterschiede in der Datei. Diese Unterschiede werden "
+"von WinMerge ignoriert und können nicht gemischt werden."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5358
 #, c-format
 msgid "Number of differences in file (excluding ignored)."
-msgstr "Anzahl der Unterschiede in der Datei. Die Zahl enthält nicht die ignorierten Unterschiede."
+msgstr ""
+"Anzahl der Unterschiede in der Datei. Die Zahl enthält nicht die ignorierten "
+"Unterschiede."
 
 #. IDS_COLDESC_BINARY
 #: Merge.rc:5359
@@ -8264,7 +8349,8 @@ msgid ""
 "Selected files are identical (with current settings).\r\n"
 "Checking binary identity..."
 msgstr ""
-"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen).\r\n"
+"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen)."
+"\r\n"
 "Die binäre Übereinstimmung wird geprüft..."
 
 #. IDS_FILESSAME_BINERROR
@@ -8273,7 +8359,8 @@ msgid ""
 "Selected files are identical (with current settings).\r\n"
 "But binary comparison failed."
 msgstr ""
-"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen).\r\n"
+"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen)."
+"\r\n"
 "Binärvergleich fehlgeschlagen."
 
 #. IDS_FILESSAME_BINSAME
@@ -8287,7 +8374,8 @@ msgid ""
 "Selected files are identical (with current settings).\r\n"
 "But differ at the binary level."
 msgstr ""
-"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen).\r\n"
+"Die ausgewählten Dateien sind identisch (mit den aktuellen Einstellungen)."
+"\r\n"
 "Unterscheiden sich jedoch auf binärer Ebene."
 
 #. IDS_FILEERROR
@@ -8300,7 +8388,9 @@ msgstr "Beim Vergleichen der Dateien ist ein Fehler aufgetreten."
 #: Merge.rc:5402
 #, c-format
 msgid "Could not create temporary files. Check your temporary path settings."
-msgstr "Temporäre Dateien konnten nicht erzeugt werden. Überprüfen Sie Ihre Einstellungen für temporäre Dateien."
+msgstr ""
+"Temporäre Dateien konnten nicht erzeugt werden. Überprüfen Sie Ihre "
+"Einstellungen für temporäre Dateien."
 
 #. IDS_SUGGEST_IGNOREEOL
 #: Merge.rc:5403
@@ -8309,13 +8399,17 @@ msgid ""
 "\n"
 "Treat all EOL as equivalent?\n"
 "\n"
-"Set 'Ignore EOL differences (Windows/Unix/Mac)' in Compare section of Options."
+"Set 'Ignore EOL differences (Windows/Unix/Mac)' in Compare section of "
+"Options."
 msgstr ""
 "Die Dateien haben ein unterschiedliches Zeilenumbruchformat.\n"
 "\n"
-"Möchten Sie alle Zeilenumbrüche für diesen Vergleich als gleichwertig behandeln?\n"
+"Möchten Sie alle Zeilenumbrüche für diesen Vergleich als gleichwertig "
+"behandeln?\n"
 "\n"
-"Hinweis: Wenn Sie immer alle Zeilenumbruchformate als gleichwertig behandeln wollen, aktivieren Sie die Option 'Zeilenumbruchunterschiede (Windows/Unix/Mac) ignorieren' unter Einstellungen/Vergleichen/Allgemein."
+"Hinweis: Wenn Sie immer alle Zeilenumbruchformate als gleichwertig behandeln "
+"wollen, aktivieren Sie die Option 'Zeilenumbruchunterschiede (Windows/Unix/"
+"Mac) ignorieren' unter Einstellungen/Vergleichen/Allgemein."
 
 #. IDS_INVALID_DIRECTORY
 #: Merge.rc:5404
@@ -8337,7 +8431,8 @@ msgid ""
 "%1\n"
 "on the other side and open?"
 msgstr ""
-"Der Ordner existiert nur auf der anderen Seite und kann nicht geöffnet werden.\n"
+"Der Ordner existiert nur auf der anderen Seite und kann nicht geöffnet "
+"werden.\n"
 "\n"
 "Möchten Sie einen passenden Ordner:\n"
 "%1\n"
@@ -8386,12 +8481,15 @@ msgstr "Möchten Sie zur letzten Datei wechseln?"
 #, c-format
 msgid ""
 "Different codepages: left (cp%d), right (cp%d).\n"
-"Display in codepage (better display) or default Windows codepage (safer merging)?\n"
+"Display in codepage (better display) or default Windows codepage (safer "
+"merging)?\n"
 "(Recommended: default Windows codepage)"
 msgstr ""
 "Verschiedene Codeseiten in linker (cp%d) und rechter (cp%d) Datei gefunden.\n"
-"Die Anzeige jeder Datei in ihrer Codeseite verbessert die Anzeige, das Zusammenführen/Kopieren ist jedoch gefährlich.\n"
-"Möchten Sie beide Dateien mit der Standard-Windows-Codeseite behandeln (empfohlen)?"
+"Die Anzeige jeder Datei in ihrer Codeseite verbessert die Anzeige, das "
+"Zusammenführen/Kopieren ist jedoch gefährlich.\n"
+"Möchten Sie beide Dateien mit der Standard-Windows-Codeseite behandeln "
+"(empfohlen)?"
 
 #: Merge.rc:5426
 #, c-format
@@ -8440,7 +8538,9 @@ msgstr "Kann \"%s\" nicht finden."
 #. IDS_MERGE_MODE
 #: Merge.rc:5452
 msgid "Entering Merge Mode. Press F9 to turn off."
-msgstr "Sie wechseln jetzt in den Merge-Modus. Wenn Sie den Merge-Modus deaktivieren möchten, betätigen Sie die Taste F9."
+msgstr ""
+"Sie wechseln jetzt in den Merge-Modus. Wenn Sie den Merge-Modus deaktivieren "
+"möchten, betätigen Sie die Taste F9."
 
 #. IDS_AUTO_MERGE
 #: Merge.rc:5458
@@ -8571,7 +8671,8 @@ msgid ""
 msgstr ""
 "Bitte speichern Sie zuerst alle Dateien.\n"
 "\n"
-"Das Erzeugen eines Patches erfordert, dass keine ungespeicherten Änderungen in den Dateien existieren."
+"Das Erzeugen eines Patches erfordert, dass keine ungespeicherten Änderungen "
+"in den Dateien existieren."
 
 #. IDS_FOLDER_NOTEXIST
 #: Merge.rc:5491
@@ -8608,8 +8709,10 @@ msgid ""
 "See manual for archive support."
 msgstr ""
 "Die Archivunterstützung ist nicht aktiviert.\n"
-"Nicht alle erforderlichen Komponenten (7-Zip und/oder Merge7z*.dll) für die Archivunterstützung können gefunden werden.\n"
-"Entnehmen Sie dem Handbuch mehr Informationen über die Archivunterstützung und wie sie aktiviert wird."
+"Nicht alle erforderlichen Komponenten (7-Zip und/oder Merge7z*.dll) für die "
+"Archivunterstützung können gefunden werden.\n"
+"Entnehmen Sie dem Handbuch mehr Informationen über die Archivunterstützung "
+"und wie sie aktiviert wird."
 
 #. IDS_OPT_EXPORT_CAPTION
 #: Merge.rc:5505
@@ -8896,7 +8999,8 @@ msgid ""
 "\n"
 "Abandon the merge and close without saving the result?"
 msgstr ""
-"Die Zusammenführung ist noch nicht abgeschlossen: %1 Unterschied(e) wurden noch nicht behoben.\n"
+"Die Zusammenführung ist noch nicht abgeschlossen: %1 Unterschied(e) wurden "
+"noch nicht behoben.\n"
 "\n"
 "Die Zusammenführung abbrechen und ohne Speichern des Ergebnisses schließen?"
 
@@ -8931,20 +9035,29 @@ msgstr ""
 msgid ""
 "There are still %1 unresolved difference(s) in the merge result.\n"
 "\n"
-"Unresolved conflicts are saved as conflict sections (<<<<<<<), which preserve all versions and can be resolved later in any editor; other unresolved differences are saved with their automatic merge content.\n"
+"Unresolved conflicts are saved as conflict sections (<<<<<<<), which "
+"preserve all versions and can be resolved later in any editor; other "
+"unresolved differences are saved with their automatic merge content.\n"
 "\n"
 "Save the result anyway?"
 msgstr ""
 "Im Zusammenführungsergebnis sind noch %1 ungelöste Unterschiede vorhanden.\n"
 "\n"
-"Ungelöste Konflikte werden als Konfliktabschnitte (<<<<<<<) gespeichert, in denen alle Versionen erhalten bleiben und die später in einem beliebigen Editor gelöst werden können; andere ungelöste Unterschiede werden mit ihrem automatisch zusammengeführten Inhalt gespeichert.\n"
+"Ungelöste Konflikte werden als Konfliktabschnitte (<<<<<<<) gespeichert, in "
+"denen alle Versionen erhalten bleiben und die später in einem beliebigen "
+"Editor gelöst werden können; andere ungelöste Unterschiede werden mit ihrem "
+"automatisch zusammengeführten Inhalt gespeichert.\n"
 "\n"
 "Möchten Sie das Ergebnis trotzdem speichern?"
 
 #. IDS_MERGE_RESULT_OPTIONS_CHANGED
 #: Merge.rc:5581
-msgid "Comparison settings changed. They will take effect after the merge session ends."
-msgstr "Die Vergleichseinstellungen wurden geändert. Sie werden nach Beendigung der Zusammenführungssitzung wirksam."
+msgid ""
+"Comparison settings changed. They will take effect after the merge session "
+"ends."
+msgstr ""
+"Die Vergleichseinstellungen wurden geändert. Sie werden nach Beendigung der "
+"Zusammenführungssitzung wirksam."
 
 #. IDS_MERGE_RESULT_CONFLICT_WHITESPACE
 #: Merge.rc:5582
@@ -8991,7 +9104,9 @@ msgstr "Konflikte: %1, ungelöst: %2 (%3 bestehen nur aus Leerzeichen)"
 #. IDS_UNPACK_AUTO
 #: Merge.rc:5595
 msgid "Adapted unpacker applied to both files (one needs extension)."
-msgstr "Der passende Entpacker wird auf beide Dateien angewendet. Nur eine Datei benötigt die Erweiterung."
+msgstr ""
+"Der passende Entpacker wird auf beide Dateien angewendet. Nur eine Datei "
+"benötigt die Erweiterung."
 
 #. IDS_NO_PREDIFFER
 #: Merge.rc:5596
@@ -9555,11 +9670,8 @@ msgstr "'%1' ist kein Prediffer-Plugin"
 #, c-format
 msgid "'%1' is not an aligner plugin"
 msgstr ""
-
-#: Merge.rc:5871
-#, c-format
-msgid "Error prediffing '%1' with '%2'. Prediffing disabled."
-msgstr "Beim Prediffing der Datei '%1' mit dem Plugin '%2' ist ein Fehler aufgetreten. Das Prediffing wird nicht mehr angewendet."
+"Beim Prediffing der Datei '%1' mit dem Plugin '%2' ist ein Fehler "
+"aufgetreten. Das Prediffing wird nicht mehr angewendet."
 
 #. IDS_PLUGIN_CIRCULAR_REFERENCE
 #: Merge.rc:5872
@@ -9687,7 +9799,8 @@ msgid ""
 "Enable: Windows logo key + V, then Turn on."
 msgstr ""
 "Der Zwischenablageverlauf ist deaktiviert.\r\n"
-"Um den Zwischenablageverlauf zu aktivieren, betätigen Sie 'Windows+V' und klicken dann auf die Schaltfläche 'Einschalten'."
+"Um den Zwischenablageverlauf zu aktivieren, betätigen Sie 'Windows+V' und "
+"klicken dann auf die Schaltfläche 'Einschalten'."
 
 #: Merge.rc:5911
 msgid "This system does not support clipboard history."
@@ -9695,12 +9808,15 @@ msgstr "Dieses System unterstützt keinen Zwischenablageverlauf."
 
 #: Merge.rc:5913
 msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "Die 32-Bit-Version von WinMerge unterstützt den Zwischenablagevergleich nicht"
+msgstr ""
+"Die 32-Bit-Version von WinMerge unterstützt den Zwischenablagevergleich nicht"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5918
 msgid "WebView2 runtime not installed. Download it?"
-msgstr "WebView2-Laufzeitumgebung ist nicht installiert. Möchten Sie sie herunterladen?"
+msgstr ""
+"WebView2-Laufzeitumgebung ist nicht installiert. Möchten Sie sie "
+"herunterladen?"
 
 #. IDS_JUMPLIST_NEW_TEXT_COMPARE
 #: Merge.rc:5923
@@ -10131,7 +10247,9 @@ msgstr "z. B. %1"
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:6044
 msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "WinMerge hat einen vorherigen Absturz festgestellt. Bitte melden Sie ihn, wenn möglich."
+msgstr ""
+"WinMerge hat einen vorherigen Absturz festgestellt. Bitte melden Sie ihn, "
+"wenn möglich."
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:6049
@@ -10216,7 +10334,8 @@ msgstr "Zeilen kopieren: Bereich %d nach %d (vline %d-%d)"
 #: Merge.rc:6072
 #, c-format
 msgid "Copy inline diffs: pane %d to %d (hunk %d, wdiff %d-%d)"
-msgstr "Inline-Unterschiede kopieren: Bereich %d nach %d (Block %d, wdiff %d-%d)"
+msgstr ""
+"Inline-Unterschiede kopieren: Bereich %d nach %d (Block %d, wdiff %d-%d)"
 
 #. IDS_LOG_COPY_CHARS
 #: Merge.rc:6073
@@ -10574,7 +10693,8 @@ msgid ""
 msgstr ""
 "Filterbefehl anwenden. \r\n"
 "Verwendung: ExecFilterCommand COMMAND\r\n"
-"  COMMAND - auszuführender Befehl. %1 im Befehl wird durch den Dateinamen ersetzt."
+"  COMMAND - auszuführender Befehl. %1 im Befehl wird durch den Dateinamen "
+"ersetzt."
 
 #: Strings.rc:132
 msgid ""
@@ -10659,7 +10779,8 @@ msgid ""
 "Arguments: jq filter/command line options."
 msgstr ""
 "JSON-Prettier mit jq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq "
+"übergeben werden."
 
 #: Strings.rc:147
 msgid ""
@@ -10675,7 +10796,8 @@ msgid ""
 "Arguments: yq filter/command line options."
 msgstr ""
 "YAML-Prettier mit yq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq "
+"übergeben werden."
 
 #: Strings.rc:151
 msgid ""
@@ -10707,7 +10829,8 @@ msgid ""
 "Arguments: plantuml.jar command line options."
 msgstr ""
 "PlantUML-Vorschau. \r\n"
-"Argumente: Befehlszeilenoptionen, die an den Befehl plantuml.jar übergeben werden."
+"Argumente: Befehlszeilenoptionen, die an den Befehl plantuml.jar übergeben "
+"werden."
 
 #: Strings.rc:159
 msgid ""
@@ -10715,7 +10838,8 @@ msgid ""
 "Arguments: SQL statement/q command line options."
 msgstr ""
 "CSV-Querier mit q-Befehl. \r\n"
-"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q übergeben werden."
+"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q "
+"übergeben werden."
 
 #: Strings.rc:161
 msgid ""
@@ -10723,7 +10847,8 @@ msgid ""
 "Arguments: SQL statement/q command line options."
 msgstr ""
 "TSV-Querier mit q-Befehl. \r\n"
-"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q übergeben werden."
+"Argumente: SQL-Anweisung oder Befehlszeilenoptionen, die an den Befehl q "
+"übergeben werden."
 
 #: Strings.rc:163
 msgid ""
@@ -10731,7 +10856,8 @@ msgid ""
 "Arguments: jq filter/command line options."
 msgstr ""
 "JSON-Querier mit jq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl jq "
+"übergeben werden."
 
 #: Strings.rc:169
 msgid ""
@@ -10739,7 +10865,8 @@ msgid ""
 "Arguments: yq filter/command line options."
 msgstr ""
 "YAML-Querier mit yq-Befehl. \r\n"
-"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq übergeben werden."
+"Argumente: Filter- oder Befehlszeilenoptionen, die an den Befehl yq "
+"übergeben werden."
 
 #: Strings.rc:171
 msgid ""
@@ -10787,7 +10914,8 @@ msgid ""
 "Arguments: tika-app.jar command line options."
 msgstr ""
 "Allgemeiner Inhaltsextraktor mit Apache Tika. \r\n"
-"Argumente: Befehlszeilenoptionen, die an die Datei tika-app.jar übergeben werden."
+"Argumente: Befehlszeilenoptionen, die an die Datei tika-app.jar übergeben "
+"werden."
 
 #. IDS_PLUGIN_DESCRIPTION41
 #: Strings.rc:182
@@ -10817,18 +10945,26 @@ msgstr "Textinhalt von Word-Dateien anzeigen"
 #: Strings.rc:188
 msgid "Ignores characters in specified columns.\r\nUsage: IgnoreColumns RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr ""
+"Einige Spalten ignorieren - Liste der ignorierten Spalten aus dem Plugin-"
+"Namen oder -Argument"
 
 #: Strings.rc:190
 msgid "Ignore C, C++, PHP, and JavaScript comments (//... and /* ... */)."
-msgstr "Kommentare (//... und /* ... */) in Dateien in C, C++, PHP und JavaScript ignorieren."
+msgstr ""
+"Kommentare (//... und /* ... */) in Dateien in C, C++, PHP und JavaScript "
+"ignorieren."
 
 #: Strings.rc:192
 msgid "Ignores fields separated by commas.\r\nUsage: IgnoreFieldsComma RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr ""
+"Einige Felder ignorieren - Liste der ignorierten Felder aus dem Plugin-Namen "
+"oder -Argument"
 
 #: Strings.rc:194
 msgid "Ignore leading line numbers (e.g., NC, BASIC)."
-msgstr "Führende Zeilennummern in Textdateien ignorieren (z. B. NC- und BASIC-Dateien)."
+msgstr ""
+"Führende Zeilennummern in Textdateien ignorieren (z. B. NC- und BASIC-"
+"Dateien)."
 
 #. IDS_PLUGIN_DESCRIPTION50
 #: Strings.rc:195
@@ -10878,7 +11014,9 @@ msgstr ""
 #. IDS_PLUGIN_DESCRIPTION57
 #: Strings.rc:208
 msgid "Unescape and display escaped Java properties files."
-msgstr "Escape-Sequenzen in Java-Properties-Dateien auflösen und die Inhalte anzeigen."
+msgstr ""
+"Escape-Sequenzen in Java-Properties-Dateien auflösen und die Inhalte "
+"anzeigen."
 
 #. IDS_PLUGIN_DESCRIPTION58
 #: Strings.rc:209
@@ -10897,7 +11035,8 @@ msgid ""
 "Arguments: cliphcat command line options."
 msgstr ""
 "Zwischenablage-URL-Scheme-Handler mit cliphcat. \r\n"
-"Argumente: Befehlszeilenoptionen, die an den Befehl cliphcat übergeben werden."
+"Argumente: Befehlszeilenoptionen, die an den Befehl cliphcat übergeben "
+"werden."
 
 #. IDS_PLUGIN_DESCRIPTION60
 #: Strings.rc:212
@@ -10991,7 +11130,8 @@ msgid ""
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
 msgstr ""
 "Makros können nicht abgerufen werden.\r\n"
-"Aktivieren Sie 'Zugriff auf Visual Basic-Projekt vertrauen' in MS Office Macro Security."
+"Aktivieren Sie 'Zugriff auf Visual Basic-Projekt vertrauen' in MS Office "
+"Macro Security."
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:240
@@ -11107,7 +11247,9 @@ msgstr ""
 #: Strings.rc:316
 #, c-format
 msgid "Enter filename for patch '%1'"
-msgstr "Geben Sie den Namen der Datei ein, auf die der Patch '%1' angewendet werden soll"
+msgstr ""
+"Geben Sie den Namen der Datei ein, auf die der Patch '%1' angewendet werden "
+"soll"
 
 #. IDS_PLUGIN_APPLYPATCH_STR2
 #: Strings.rc:317
@@ -11122,7 +11264,9 @@ msgstr "Geben Sie die Befehlszeilenargumente für den Patch-Befehl ein"
 #: Strings.rc:321
 #, c-format
 msgid "Enter folder name for patch '%1'"
-msgstr "Geben Sie den Namen des Ordners ein, auf den der Patch '%1' angewendet werden soll"
+msgstr ""
+"Geben Sie den Namen des Ordners ein, auf den der Patch '%1' angewendet "
+"werden soll"
 
 #. IDS_PLUGIN_APPLYPATCH_STR5
 #: Strings.rc:326
@@ -11132,7 +11276,9 @@ msgstr "Ordner '%1' existiert nicht."
 
 #: Strings.rc:328
 msgid "Do not use '-p0' for patch files with absolute paths"
-msgstr "Geben Sie nicht die Befehlszeilenoption '-p0' für die Patchdatei an, die absolute Pfade enthält"
+msgstr ""
+"Geben Sie nicht die Befehlszeilenoption '-p0' für die Patchdatei an, die "
+"absolute Pfade enthält"
 
 #: Strings.rc:334
 msgid "AI.sct WinMerge Plugin Options"
@@ -11146,11 +11292,13 @@ msgstr "Eingabeaufforderung"
 #, c-format
 msgid ""
 "Enter API key.\r\n"
-"- Registration with the selected provider may be required (fees may apply).\r\n"
+"- Registration with the selected provider may be required (fees may apply)."
+"\r\n"
 "- Key stored in env var %1."
 msgstr ""
 "API-Schlüssel eingeben.\r\n"
-"- Eine Registrierung beim ausgewählten Anbieter kann erforderlich sein (es können Gebühren anfallen).\r\n"
+"- Eine Registrierung beim ausgewählten Anbieter kann erforderlich sein (es "
+"können Gebühren anfallen).\r\n"
 "- Der Schlüssel wurde in der Umgebungsvariable %1 gespeichert."
 
 #: Strings.rc:340
@@ -11175,7 +11323,9 @@ msgstr "Modell"
 
 #: Strings.rc:350
 msgid "API key changed. Restart to apply."
-msgstr "Der API-Schlüssel wurde geändert. Bitte starten Sie die Anwendung neu, damit die Änderung wirksam wird."
+msgstr ""
+"Der API-Schlüssel wurde geändert. Bitte starten Sie die Anwendung neu, damit "
+"die Änderung wirksam wird."
 
 #: Strings.rc:352
 msgid "Provider"
@@ -11188,3 +11338,7 @@ msgstr "Basis-URL"
 #: Strings.rc:356
 msgid "(pick a preset to fill in the field above)"
 msgstr "(Wählen Sie eine Voreinstellung, um das obige Feld auszufüllen)"
+
+#: Strings.rc:346
+msgid "Reasoning effort"
+msgstr "Denkaufwand"

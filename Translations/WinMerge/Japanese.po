@@ -3509,6 +3509,11 @@ msgstr "次を検索(&F)"
 msgid "Find &Prev"
 msgstr "前を検索(&P)"
 
+#. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
+#: Merge.rc:2362
+msgid "&Mark All"
+msgstr "すべてマーク(&M)"
+
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2416
 msgid "Replace"
@@ -3904,8 +3909,13 @@ msgstr "マージン:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER0_COLOR_LABEL
 #: Merge.rc:2675
-msgid "Search Marker:"
-msgstr "検索マーカー:"
+msgid "Find Highlight:"
+msgstr "検索ハイライト:"
+
+#. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER4_COLOR_LABEL
+#: Merge.rc:2628
+msgid "Double Click Highlight:"
+msgstr "ダブルクリックハイライト:"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2676
@@ -4171,6 +4181,11 @@ msgstr "単語区切り文字(&O)"
 #: Merge.rc:2809
 msgid "&Use Merge Result Pane for 2/3-way merge"
 msgstr "2/3方向マージにマージ結果ペインを使用(&U)"
+
+#. IDD_PROPPAGE_EDITOR_SYNTAX, IDC_STATIC
+#: Merge.rc:2769
+msgid "&SQL dialect:"
+msgstr "SQL方言(&S):"
 
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2826
@@ -7985,6 +8000,21 @@ msgstr "マーカー色 %d"
 msgid "New Pattern"
 msgstr "新しいパターン"
 
+#. IDS_MARK_ALL2
+#: Merge.rc:5470
+msgid "Mark All with Marker &2"
+msgstr "マーカー&2ですべてマーク"
+
+#. IDS_MARK_ALL3
+#: Merge.rc:5471
+msgid "Mark All with Marker &3"
+msgstr "マーカー&3ですべてマーク"
+
+#. IDS_CLEAR_HIGHLIGHTS
+#: Merge.rc:5472
+msgid "Clear &Highlights"
+msgstr "ハイライトをクリア(&H)"
+
 #. IDS_PLUGINSLIST_TYPE
 #: Merge.rc:5533
 msgid "Type"
@@ -10472,3 +10502,7 @@ msgstr "ベースURL"
 #: Strings.rc:356
 msgid "(pick a preset to fill in the field above)"
 msgstr "(上のフィールドに設定するプリセットを選択)"
+
+#: Strings.rc:346
+msgid "Reasoning effort"
+msgstr "推論レベル"

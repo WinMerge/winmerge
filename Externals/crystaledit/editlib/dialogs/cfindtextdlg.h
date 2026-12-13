@@ -34,6 +34,7 @@
 #include "resource.h"
 #include "memcombo.h"
 #include "FindTextHelper.h"
+#include "../SyntaxColors.h"
 
 class CCrystalTextView;
 
@@ -53,6 +54,7 @@ public :
     void SetLastSearch (const tchar_t* sText, bool bMatchCase, bool bWholeWord, bool bRegExp, int nDirection);
     void UseLastSearch ();
     LastSearchInfos * GetLastSearchInfos (); 
+    void ShowDialog ();
 
     CPoint m_ptCurrentPos;
     LastSearchInfos lastSearch;
@@ -84,6 +86,7 @@ protected :
     void UpdateRegExp ();
     void UpdateLastSearch ();
     void FindText (int nDirection);
+    void MarkAllWithColor (COLORINDEX nColorIndex);
 
     // Generated message map functions
     //{{AFX_MSG(CFindTextDlg)
@@ -94,6 +97,9 @@ protected :
     virtual void OnCancel ();
     afx_msg void OnRegExp ();
     afx_msg void OnFindPrev ();
+    afx_msg void OnMarkDropdown(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnMarkAll();
+    afx_msg void OnClearHighlights ();
     //}}AFX_MSG
     DECLARE_MESSAGE_MAP ()
   };

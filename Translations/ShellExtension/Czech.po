@@ -37,34 +37,34 @@ msgstr "ShellExtension"
 #: ShellExtension.rc:112
 #, c-format
 msgid "Win&Merge"
-msgstr ""
+msgstr "Win&Merge"
 
 #: ShellExtension.rc:113
 #, c-format
 msgid "Compare &As"
-msgstr ""
+msgstr "Porovnat &jako"
 
 #: ShellExtension.rc:114
 #, c-format
 msgid "&Compare"
-msgstr ""
+msgstr "&Porovnat"
 
 #: ShellExtension.rc:115
 #, c-format
 msgid "Compare&..."
-msgstr ""
+msgstr "Porov&nat..."
 
 #: ShellExtension.rc:116
 #, c-format
 msgid "Select &Left"
-msgstr ""
+msgstr "Vybrat &vlevo"
 
 #: ShellExtension.rc:117
 #, c-format
 msgid "Select &Middle"
-msgstr ""
+msgstr "Vybrat &uprostřed"
 
 #: ShellExtension.rc:118
 #, c-format
 msgid "Re-select &Left"
-msgstr ""
+msgstr "Znovu vybrat &vlevo"

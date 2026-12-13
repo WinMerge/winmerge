@@ -29,7 +29,7 @@
 #include "cfindtextdlg.h"
 #include "DDXHelper.h"
 #include "../ccrystaltextview.h"
-
+#include "../ccrystaltextmarkers.h"
 #include "darkmodelib.h"
 
 #ifdef _DEBUG
@@ -126,6 +126,8 @@ ON_CBN_EDITCHANGE (IDC_EDIT_FINDTEXT, OnChangeEditText)
 ON_CBN_SELCHANGE (IDC_EDIT_FINDTEXT, OnChangeSelected)
 ON_BN_CLICKED (IDC_EDIT_REGEXP, OnRegExp)
 ON_BN_CLICKED (IDC_EDIT_FINDPREV, OnFindPrev)
+ON_NOTIFY(BCN_DROPDOWN, IDC_EDIT_MARK_ALL, OnMarkDropdown)
+ON_BN_CLICKED(IDC_EDIT_MARK_ALL, OnMarkAll)
 //}}AFX_MSG_MAP
 END_MESSAGE_MAP ()
 
@@ -163,12 +165,28 @@ OnChangeSelected ()
   UpdateControls();
 }
 
+static bool
+IsVista_OrGreater()
+{
+  OSVERSIONINFO osvi = {};
+  osvi.dwOSVersionInfoSize = sizeof(osvi);
+#pragma warning(push)
+#pragma warning(disable: 4996)
+  return GetVersionEx(&osvi) && osvi.dwMajorVersion >= 6;
+#pragma warning(pop)
+}
 
 BOOL CFindTextDlg::
 OnInitDialog ()
 {
   LangTranslateDialog(m_hWnd);
   CDialog::OnInitDialog ();
+
+  if (!IsVista_OrGreater())
+    {
+      // fallback for XP 
+      SendDlgItemMessage(IDC_EDIT_MARK_ALL, BM_SETSTYLE, BS_PUSHBUTTON, TRUE);
+    }
 
   CMemComboBox::LoadSettings();
 
@@ -182,6 +200,7 @@ OnInitDialog ()
       m_font.CreateFontIndirect (&lf);
       m_ctlFindText.SetFont (&m_font);
     }
+
 #if defined(USE_DARKMODELIB)
   DarkMode::setDarkWndSafe(GetSafeHwnd(), true);
 #endif
@@ -210,6 +229,47 @@ OnRegExp ()
   UpdateData (false);
 }
 
+void CFindTextDlg::OnMarkDropdown(NMHDR*, LRESULT* pResult)
+{
+  CMenu menu;
+  menu.CreatePopupMenu();
+  menu.AppendMenu(MF_STRING, IDS_MARK_ALL2, LoadResString(IDS_MARK_ALL2).c_str());
+  menu.AppendMenu(MF_STRING, IDS_MARK_ALL3, LoadResString(IDS_MARK_ALL3).c_str());
+  menu.AppendMenu(MF_STRING, IDS_CLEAR_HIGHLIGHTS, LoadResString(IDS_CLEAR_HIGHLIGHTS).c_str());
+  CRect buttonRect;
+  GetDlgItem(IDC_EDIT_MARK_ALL)->GetWindowRect(&buttonRect);
+  const int command = menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_RETURNCMD,
+    buttonRect.left, buttonRect.bottom, this);
+  if (command == IDS_MARK_ALL2)
+    MarkAllWithColor(COLORINDEX_MARKERBKGND2);
+  else if (command == IDS_MARK_ALL3)
+    MarkAllWithColor(COLORINDEX_MARKERBKGND3);
+  else if (command == IDS_CLEAR_HIGHLIGHTS)
+    OnClearHighlights();
+  *pResult = 0;
+}
+
+void CFindTextDlg::OnMarkAll()
+{
+    MarkAllWithColor(COLORINDEX_MARKERBKGND1);
+}
+
+void CFindTextDlg::MarkAllWithColor(COLORINDEX nColorIndex)
+{
+  if (!UpdateData() || m_sText.IsEmpty())
+    return;
+  m_ctlFindText.FillCurrent();
+  const findtext_flags_t flags = (m_bMatchCase ? FIND_MATCH_CASE : 0) |
+    (m_bWholeWord ? FIND_WHOLE_WORD : 0) | (m_bRegExp ? FIND_REGEXP : 0);
+  m_pBuddy->MarkAll(nColorIndex, m_sText, flags);
+  CMemComboBox::SaveSettings();
+}
+
+void CFindTextDlg::OnClearHighlights()
+{
+  m_pBuddy->ClearAllHighlights();
+}
+
 
 //
 // Update controls, enabling/disabling according to what's appropriate
@@ -219,6 +279,7 @@ UpdateControls()
 {
   GetDlgItem(IDOK)->EnableWindow( !m_sText.IsEmpty() );
   GetDlgItem(IDC_EDIT_FINDPREV)->EnableWindow( !m_sText.IsEmpty() );
+  // Keep the drop-down available to clear marks even when the search text is empty.
   
   UpdateRegExp();
 }
@@ -257,3 +318,12 @@ UseLastSearch ()
   m_bNoClose = lastSearch.m_bNoClose;
 }
 
+void CFindTextDlg::
+ShowDialog()
+{
+  const BOOL bMarkerEnabled = m_pBuddy->GetMarkers () != nullptr && m_pBuddy->GetMarkers ()->GetEnabled ();
+  GetDlgItem (IDC_EDIT_MARK_ALL)->EnableWindow (bMarkerEnabled);
+
+  UpdateData(FALSE);
+  ShowWindow(SW_SHOW);
+}

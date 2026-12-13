@@ -195,6 +195,8 @@ inline const String OPT_CLR_SELECTED_WORDDIFF_DELETED {_T("Settings/SelectedWord
 inline const String OPT_CLR_SELECTED_WORDDIFF_TEXT {_T("Settings/SelectedWordDifferenceTextColor"s)};
 // Whether to use default (theme) text colors
 inline const String OPT_CLR_DEFAULT_TEXT_COLORING {_T("Settings/DefaultTextColoring"s)};
+// Ghost line drawing style (0: none, 1: hatch)
+inline const String OPT_DELETED_LINE_STYLE {_T("Settings/DeletedLineStyle"s)};
 
 // DirCompare Color options
 // The item equal background color

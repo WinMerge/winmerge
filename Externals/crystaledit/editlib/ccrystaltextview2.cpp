@@ -1065,6 +1065,20 @@ OnLButtonDblClk (UINT nFlags, CPoint point)
       m_bLineSelection = false;
       m_bDragSelection = true;
     }
+
+  const bool textArea = point.x >= GetMarginWidth () && point.y >= GetTopMarginHeight ();
+  if (textArea)
+    {
+      auto [start, end] = GetSelection ();
+      if (m_pMarkers && start.y == end.y && start != end)
+        {
+          CString word;
+          GetText (start, end, word);
+          m_pMarkers->SetMarker (_T("AUTO_SELECTION"), word, FIND_WHOLE_WORD, COLORINDEX_MARKERBKGND4, false);
+          if (m_pMarkers->GetEnabled ())
+            m_pMarkers->UpdateViews ();
+        }
+    }
 }
 
 void CCrystalTextView::

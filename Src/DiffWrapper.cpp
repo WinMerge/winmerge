@@ -758,6 +758,20 @@ static std::unique_ptr<LangServices::ITextBuffer> CreateTextBuffer(const file_da
 	return std::unique_ptr<LangServices::ITextBuffer>(new DiffTextBuffer(fileData));
 }
 
+static void NormalizeWhitespaceChange(std::string& str)
+{
+	ReplaceChars(str, " \t", " ");
+	// Remove trailing spaces before EOL or at the end of the string
+	size_t writePos = 0;
+	for (size_t i = 0; i < str.size(); ++i)
+	{
+		if (str[i] == ' ' && (i + 1 == str.size() || str[i + 1] == '\r' || str[i + 1] == '\n'))
+			continue;
+		str[writePos++] = str[i];
+	}
+	str.resize(writePos);
+}
+
 /**
  * @brief The main entry for post filtering.  Performs post-filtering, by setting comment blocks to trivial
  * @param [in, out]  thisob	Current change
@@ -851,8 +865,8 @@ int CDiffWrapper::PostFilter(PostFilterContext& ctxt, change* thisob, const file
 	else if (m_options.m_ignoreWhitespace == WHITESPACE_IGNORE_CHANGE)
 	{
 		//Ignore change in whitespace char count
-		ReplaceChars(lineDataLeft, " \t", " ");
-		ReplaceChars(lineDataRight, " \t", " ");
+		NormalizeWhitespaceChange(lineDataLeft);
+		NormalizeWhitespaceChange(lineDataRight);
 	}
 
 	if (m_options.m_bIgnoreNumbers)
@@ -900,8 +914,8 @@ int CDiffWrapper::PostFilter(PostFilterContext& ctxt, change* thisob, const file
 		else if (m_options.m_ignoreWhitespace == WHITESPACE_IGNORE_CHANGE)
 		{
 			//Ignore change in whitespace char count
-			ReplaceChars(lineDataLeftOneLine, " \t", " ");
-			ReplaceChars(lineDataRightOneLine, " \t", " ");
+			NormalizeWhitespaceChange(lineDataLeftOneLine);
+			NormalizeWhitespaceChange(lineDataRightOneLine);
 		}
 		// If both match after filtering, mark this diff hunk as trivial and return.
 		if (lineDataLeftOneLine == lineDataRightOneLine)

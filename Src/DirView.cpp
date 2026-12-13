@@ -1320,7 +1320,32 @@ void CDirView::OnColumnClick(NMHDR *pNMHDR, LRESULT *pResult)
 		GetOptionsMgr()->SaveOption(OPT_DIRVIEW_SORT_ASCENDING, bSortAscending);
 	}
 
+	// The list view is owner-data, so it tracks the selection, the focus and
+	// the selection mark by index. Move them along with their items.
+	const int count = static_cast<int>(m_listViewItems.size());
+	const auto keyAt = [&](int i) { return (i >= 0 && i < count) ? m_listViewItems[i].lParam : 0; };
+	const LPARAM focusedKey = keyAt(GetFocusedItem());
+	const LPARAM markKey = keyAt(m_pList->GetSelectionMark());
+	std::unordered_set<LPARAM> selectedKeys;
+	for (int i = -1; (i = m_pList->GetNextItem(i, LVNI_SELECTED)) != -1;)
+		selectedKeys.insert(keyAt(i));
+
 	SortColumnsAppropriately();
+
+	// Start from the state most items have and flip the others, so that
+	// sorting with nearly nothing or nearly everything selected stays cheap.
+	const bool most = selectedKeys.size() > m_listViewItems.size() / 2;
+	m_pList->SetItemState(-1, most ? LVIS_SELECTED : 0, LVIS_SELECTED);
+	for (int i = 0; i < count; i++)
+	{
+		const LPARAM key = keyAt(i);
+		if ((selectedKeys.count(key) != 0) != most)
+			m_pList->SetItemState(i, most ? 0 : LVIS_SELECTED, LVIS_SELECTED);
+		if (key == focusedKey)
+			m_pList->SetItemState(i, LVIS_FOCUSED, LVIS_FOCUSED);
+		if (key == markKey)
+			m_pList->SetSelectionMark(i);
+	}
 	*pResult = 0;
 }
 
@@ -5045,6 +5070,34 @@ void CDirView::OnStatusBarClick(NMHDR* pNMHDR, LRESULT* pResult)
 	default:
 		break;
 	}
+}
+
+void CDirView::ApplyDisplayFileFilter(const String& filter)
+{
+	m_dirfilter.displayFilterHelper.SetMaskOrExpression(filter);
+	SyncDisplayFileFilterUI();
+	Redisplay();
+}
+
+void CDirView::SyncDisplayFileFilterUI()
+{
+	if (CDirFrame* pFrame = GetParentFrame())
+	{
+		pFrame->ShowFilterBar();
+		if (auto* pFilterBar = pFrame->GetFilterBar())
+		{
+			pFilterBar->SetDlgItemText(IDC_FILTERFILE_MASK, m_dirfilter.displayFilterHelper.GetMaskOrExpression());
+			if (CWnd* pFilterCtrl = pFilterBar->GetDlgItem(IDC_FILTERFILE_MASK))
+				pFilterBar->SendMessage(WM_COMMAND, MAKEWPARAM(IDC_FILTERFILE_MASK, CBN_EDITCHANGE), reinterpret_cast<LPARAM>(pFilterCtrl->GetSafeHwnd()));
+			if (!m_dirfilter.displayFilterHelper.GetMaskOrExpression().empty() && m_dirfilter.displayFilterHelper.GetErrorList().empty())
+				pFilterBar->SetFilterApplied(true);
+		}
+	}
+}
+
+void CDirView::SetDisplayFileFilter(const String& filter)
+{
+	m_dirfilter.displayFilterHelper.SetMaskOrExpression(filter);
 }
 
 void CDirView::OnViewDisplayFilterBarApply()
