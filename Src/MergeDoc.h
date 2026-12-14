@@ -115,6 +115,7 @@ struct CurrentWordDiff
 	int nPane;
 	CEPoint ptStart;
 	CEPoint ptEnd;
+	size_t nWordDiffCount = 0;
 };
 
 struct IDirDoc;
@@ -333,7 +334,7 @@ public:
 	std::vector<WordDiff> GetWordDiffArrayInRange(const int begin[3], const int end[3], bool ignoreDiffOptions = false, int pane1 = -1, int pane2 = -1);
 	void ClearWordDiffCache(int nDiff = -1);
 private:
-	void Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoint> rc[], bool bReversed);
+	CurrentWordDiff Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoint> rc[], bool bReversed);
 	std::map<int, std::vector<WordDiff> > m_cacheWordDiffs;
 // End MergeDocLineDiffs.cpp
 

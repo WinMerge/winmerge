@@ -51,15 +51,22 @@ void CMergeDoc::Showlinediff(CMergeEditView *pView, bool bReversed)
 {
 	std::pair<CEPoint, CEPoint> rc[3];
 
-	Computelinediff(pView, rc, bReversed);
+	const auto& newWordDiff = Computelinediff(pView, rc, bReversed);
 
 	if (std::all_of(rc, rc + m_nBuffers, [](auto& rc) { return rc.first.y == -1; }))
 	{
+		m_CurWordDiff = newWordDiff;
 		String caption = _("Line difference");
 		String msg = _("No differences found to select");
 		MessageBox(pView->GetSafeHwnd(), msg.c_str(), caption.c_str(), MB_OK);
 		return;
 	}
+
+	const int nNewDiff = newWordDiff.nDiff;
+	if (nNewDiff != -1 && nNewDiff != GetCurrentDiff())
+		pView->SelectDiff(nNewDiff, true, false);
+
+	m_CurWordDiff = newWordDiff;
 
 	// Actually display selection areas on screen in both edit panels
 	for (int nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
@@ -134,15 +141,17 @@ static inline bool IsDiffPerLine(bool bTableEditing, const DIFFRANGE& cd)
 /**
  * @brief Returns rectangles to highlight in both views (to show differences in line specified)
  */
-void CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoint> rc[], bool bReversed)
+CurrentWordDiff CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoint> rc[], bool bReversed)
 {
+	CurrentWordDiff result{ -1, static_cast<size_t>(-1), -1 };
+
 	int file;
 	for (file = 0; file < m_nBuffers; file++)
 		rc[file].first.y = -1;
 
 	const int nActivePane = pView->m_nThisPane;
 	if (m_diffList.GetSize() == 0 || IsEditedAfterRescan())
-		return;
+		return result;
 
 	auto [ptStart, ptEnd] = pView->GetSelection();
 
@@ -151,6 +160,8 @@ void CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoin
 	DIFFRANGE di;
 	vector<WordDiff> worddiffs;
 	int nDiff = m_diffList.LineToDiff(ptStart.y);
+	if (nDiff != -1 && !m_diffList.IsDiffSignificant(nDiff))
+		nDiff = -1;
 	if (nDiff != -1)
 		worddiffs = GetWordDiffArrayInDiffBlock(nDiff);
 
@@ -230,16 +241,14 @@ void CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoin
 		if (!bReversed)
 		{
 			nDiff = m_diffList.LineToDiff(ptStart.y);
-			if (nDiff == -1)
-			{
-				m_diffList.GetNextDiff(ptStart.y, nDiff);
-				if (nDiff == -1)
-					nDiff = 0;
-			}
+			if (nDiff == -1 || !m_diffList.IsDiffSignificant(nDiff))
+				nDiff = m_diffList.NextSignificantDiffFromLine(ptStart.y);
 			else
-			{
-				nDiff = (nDiff + 1) % m_diffList.GetSize();
-			}
+				nDiff = m_diffList.NextSignificantDiff(nDiff);
+			if (nDiff == -1)
+				nDiff = m_diffList.FirstSignificantDiff();
+			if (nDiff == -1)
+				return result;
 			m_diffList.GetDiff(nDiff, di);
 			worddiffs = GetWordDiffArrayInDiffBlock(nDiff);
 			nWordDiff = 0;
@@ -247,24 +256,20 @@ void CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoin
 		else
 		{
 			nDiff = m_diffList.LineToDiff(ptStart.y);
-			if (nDiff == -1)
-			{
-				m_diffList.GetPrevDiff(ptStart.y, nDiff);
-				if (nDiff == -1)
-					nDiff = m_diffList.GetSize() - 1;
-			}
+			if (nDiff == -1 || !m_diffList.IsDiffSignificant(nDiff))
+				nDiff = m_diffList.PrevSignificantDiffFromLine(ptStart.y);
 			else
-			{
-				nDiff = (nDiff + m_diffList.GetSize() - 1) % m_diffList.GetSize();
-			}
+				nDiff = m_diffList.PrevSignificantDiff(nDiff);
+			if (nDiff == -1)
+				nDiff = m_diffList.LastSignificantDiff();
+			if (nDiff == -1)
+				return result;
 			m_diffList.GetDiff(nDiff, di);
 			worddiffs = GetWordDiffArrayInDiffBlock(nDiff);
 			nWordDiff = worddiffs.size() - 1;
 		}
 		if (worddiffs.empty())
 		{
-			if (nDiff == -1)
-				return;
 			for (file = 0; file < m_nBuffers; file++)
 			{
 				rc[file].first.x = 0;
@@ -291,11 +296,13 @@ void CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoin
 		}
 	}
 
-	m_CurWordDiff.nPane = nActivePane;
-	m_CurWordDiff.ptStart = rc[nActivePane].first;
-	m_CurWordDiff.ptEnd = rc[nActivePane].second;
-	m_CurWordDiff.nDiff = nDiff;
-	m_CurWordDiff.nWordDiff = nWordDiff;
+	result.nPane = nActivePane;
+	result.ptStart = rc[nActivePane].first;
+	result.ptEnd = rc[nActivePane].second;
+	result.nDiff = nDiff;
+	result.nWordDiff = nWordDiff;
+	result.nWordDiffCount = worddiffs.size();
+	return result;
 }
 
 void CMergeDoc::ClearWordDiffCache(int nDiff/* = -1 */)
