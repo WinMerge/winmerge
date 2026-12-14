@@ -51,7 +51,7 @@ void CMergeDoc::Showlinediff(CMergeEditView *pView, bool bReversed)
 {
 	std::pair<CEPoint, CEPoint> rc[3];
 
-	const auto& newWordDiff = Computelinediff(pView, rc, bReversed);
+	const auto newWordDiff = Computelinediff(pView, rc, bReversed);
 
 	if (std::all_of(rc, rc + m_nBuffers, [](auto& rc) { return rc.first.y == -1; }))
 	{
@@ -80,14 +80,33 @@ void CMergeDoc::AddToSubstitutionFilters(CMergeEditView* pView, bool bReversed)
 
 	std::pair<CEPoint, CEPoint> rc[3];
 
-	Computelinediff(pView, rc, bReversed);
+	auto [ptStart, ptEnd] = pView->GetSelection();
+	std::vector<WordDiff> worddiffs;
+	if (ptStart != ptEnd && EqualCurrentWordDiff(pView->m_nThisPane, ptStart, ptEnd))
+		worddiffs = GetWordDiffArrayInDiffBlock(m_CurWordDiff.nDiff);
 
-	if (std::all_of(rc, rc + m_nBuffers, [](auto& rc) { return rc.first.y == -1; }))
+	if (m_CurWordDiff.nWordDiff < worddiffs.size())
 	{
-		String caption = _("Line difference");
-		String msg = _("No differences found to add as substitution filter");
-		MessageBox(pView->GetSafeHwnd(), msg.c_str(), caption.c_str(), MB_OK);
-		return;
+		// Use the inline difference already selected, without moving to the next one
+		const WordDiff& wd = worddiffs[m_CurWordDiff.nWordDiff];
+		for (int i = 0; i < m_nBuffers; i++)
+			rc[i] = { { wd.begin[i], wd.beginline[i] },{ wd.end[i], wd.endline[i] } };
+	}
+	else
+	{
+		const auto newWordDiff = Computelinediff(pView, rc, bReversed);
+
+		if (std::all_of(rc, rc + m_nBuffers, [](auto& rc) { return rc.first.y == -1; }))
+		{
+			String caption = _("Line difference");
+			String msg = _("No differences found to add as substitution filter");
+			MessageBox(pView->GetSafeHwnd(), msg.c_str(), caption.c_str(), MB_OK);
+			return;
+		}
+
+		// Keep the status in sync, without changing the current difference
+		if (newWordDiff.nDiff == GetCurrentDiff())
+			m_CurWordDiff = newWordDiff;
 	}
 
 	// Actually display selection areas on screen in both edit panels
@@ -143,33 +162,16 @@ static inline bool IsDiffPerLine(bool bTableEditing, const DIFFRANGE& cd)
  */
 CurrentWordDiff CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoint> rc[], bool bReversed)
 {
-	/*
-	 * Algorithm overview:
-	 * 1) Initialize output rectangles to "not found" for every buffer.
-	 * 2) Validate prerequisites (diff list exists and document is in a comparable state).
-	 * 3) Resolve the active selection line and map it to a diff range.
-	 * 4) Build/locate word-level differences for the relevant line(s).
-	 * 5) Convert the selected word-diff into highlight rectangles per visible buffer.
-	 * 6) Return CurrentWordDiff metadata so callers can keep navigation state in sync.
-	 *
-	 * Notes:
-	 * - rc[file].first.y == -1 is the sentinel for "no highlight in this pane".
-	 * - Early returns intentionally preserve that sentinel state.
-	 * - bReversed controls navigation direction when selecting the next/previous word diff.
-	 */
 	CurrentWordDiff result{ -1, static_cast<size_t>(-1), -1 };
 
-	// Phase 1: initialize all output highlight rectangles to "not selected".
 	int file;
 	for (file = 0; file < m_nBuffers; file++)
 		rc[file].first.y = -1;
 
-	// Phase 2: guard conditions where line/word diff computation is not valid.
 	const int nActivePane = pView->m_nThisPane;
 	if (m_diffList.GetSize() == 0 || IsEditedAfterRescan())
 		return result;
 
-	// Phase 3: capture current selection and initialize working state.
 	auto [ptStart, ptEnd] = pView->GetSelection();
 
 	const int nLineCount = m_ptBuf[nActivePane]->GetLineCount();
