@@ -17,8 +17,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
-"POT-Creation-Date: 2026-09-05 20:56+0000\n"
-"PO-Revision-Date: 2026-11-04 10:19-0500\n"
+"POT-Creation-Date: 2026-12-13 21:33+0000\n"
+"PO-Revision-Date: 2026-12-14 10:15-0500\n"
 "Last-Translator: t3chnob0y <t3chnob0y at outlook.com>\n"
 "Language-Team: French <winmerge-translate@lists.sourceforge.net>\n"
 "Language: fr\n"
@@ -365,7 +365,7 @@ msgstr "&Tout réinitialiser"
 #. IDR_POPUP_MERGEVIEWHEADER
 #: Merge.rc:239
 msgid "E&xclude This Column from Alignment"
-msgstr ""
+msgstr "E&xclure cette colonne de l'alignement"
 
 #. IDS_FILTERMENU_FILTER_BY_THIS_COLUMN
 #: Merge.rc:247 Merge.rc:5917
@@ -839,12 +839,12 @@ msgstr "Paramètres des p&lug-ins..."
 #. IDR_MERGEDOCTYPE, ID_ALIGNER_MANUAL
 #: Merge.rc:485 Merge.rc:663 Merge.rc:983
 msgid "Ma&nual Aligner"
-msgstr ""
+msgstr "Alignement ma&nuel"
 
 #. IDR_MERGEDOCTYPE, ID_ALIGNER_AUTO
 #: Merge.rc:486 Merge.rc:664 Merge.rc:984
 msgid "A&utomatic Aligner"
-msgstr ""
+msgstr "Alignement a&utomatique"
 
 #. IDR_MERGEDOCTYPE, ID_PREDIFFER_MANUAL
 #: Merge.rc:488 Merge.rc:666 Merge.rc:986
@@ -1647,12 +1647,12 @@ msgstr "Appliquer la pré&comparaison..."
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:1004
 msgid "Ali&gner"
-msgstr ""
+msgstr "Ali&gneur"
 
 #. IDR_MERGEDOCTYPE, ID_APPLY_ALIGNER
 #: Merge.rc:1008
 msgid "Appl&y Aligner..."
-msgstr ""
+msgstr "Appliquer l'ali&gnement..."
 
 #. IDR_MERGEDOCTYPE, ID_TRANSFORM_WITH_SCRIPT
 #: Merge.rc:1014
@@ -1990,7 +1990,7 @@ msgstr "Paramètres de précomparaison"
 #. IDR_POPUP_PLUGINS_SETTINGS
 #: Merge.rc:1214
 msgid "Aligner Settings"
-msgstr ""
+msgstr "Paramètres d'alignement"
 
 #. IDR_POPUP_LOCATIONBAR, ID_LOCBAR_GOTODIFF
 #: Merge.rc:1226
@@ -2235,7 +2235,7 @@ msgstr "${SCRIPT_FILE} - Fichier de script"
 #. IDR_POPUP_PLUGIN_ADD_MENU, ID_PLUGIN_ADD_UNPACKER
 #: Merge.rc:1477
 msgid "Add &Unpacker Plugin..."
-msgstr "Ajo&uter le plug-in décompresseur..."
+msgstr "Ajo&uter le plug-in de décompression..."
 
 #. IDR_POPUP_PLUGIN_ADD_MENU, ID_PLUGIN_ADD_PREDIFFER
 #: Merge.rc:1478
@@ -2245,7 +2245,7 @@ msgstr "Ajouter le plug-in de &précomparaison..."
 #. IDR_POPUP_PLUGIN_ADD_MENU, ID_PLUGIN_ADD_ALIGNER
 #: Merge.rc:1479
 msgid "Add &Aligner Plugin..."
-msgstr ""
+msgstr "Ajouter le plug-in d'&alignement..."
 
 #. IDR_POPUP_PLUGIN_ADD_MENU, ID_PLUGIN_DUPLICATE
 #: Merge.rc:1480
@@ -3441,7 +3441,7 @@ msgstr "&Inclure les sous-dossiers"
 #. IDD_OPEN, IDC_FILES_DIRS_GROUP6
 #: Merge.rc:2371 Merge.rc:2376 Merge.rc:2381
 msgid " File: Plugin Pipeline"
-msgstr ""
+msgstr " Fichier : pipeline du plug-in"
 
 #. IDD_OPEN, IDC_SELECT_ALIGNER
 #: Merge.rc:2373 Merge.rc:2378 Merge.rc:2383
@@ -3520,7 +3520,7 @@ msgstr "&Précédent"
 #. IDD_EDIT_FIND, IDC_EDIT_MARK_ALL
 #: Merge.rc:2411
 msgid "&Mark All"
-msgstr ""
+msgstr "&Tout marquer"
 
 #. IDD_EDIT_REPLACE
 #: Merge.rc:2417
@@ -3835,7 +3835,7 @@ msgstr "Différence de mot sélectionné :"
 #. IDD_PROPPAGE_COLORS_WINMERGE, IDC_HATCH_DELETED_LINES
 #: Merge.rc:2613
 msgid "&Hatch deleted lines"
-msgstr ""
+msgstr "&Hachurer les lignes supprimées"
 
 #. IDD_INPUTBOX
 #: Merge.rc:2619 Merge.rc:2654 Merge.rc:2675 Merge.rc:3595
@@ -3921,12 +3921,12 @@ msgstr "Marge :"
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER0_COLOR_LABEL
 #: Merge.rc:2678
 msgid "Find Highlight:"
-msgstr ""
+msgstr "Surbrillance de recherche :"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER4_COLOR_LABEL
 #: Merge.rc:2679
 msgid "Double Click Highlight:"
-msgstr ""
+msgstr "Surbrillance au double-clic :"
 
 #. IDD_PROPPAGE_COLORS_MARKER, IDC_MARKER1_COLOR_LABEL
 #: Merge.rc:2680
@@ -4196,7 +4196,7 @@ msgstr "Utiliser le volet du résultat de fusion pour une fusion à 2/3 voies"
 #. IDD_PROPPAGE_EDITOR_SYNTAX, IDC_STATIC
 #: Merge.rc:2824
 msgid "&SQL dialect:"
-msgstr ""
+msgstr "Dialecte &SQL :"
 
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2833
@@ -5064,7 +5064,7 @@ msgstr "&Arguments :"
 #. IDD_PLUGINS_EDITPLUGIN, IDC_PLUGIN_AUTOMATIC
 #: Merge.rc:3414 Merge.rc:3630
 msgid "Enable &automatic unpacking/prediffing/aligning"
-msgstr ""
+msgstr "Activer la décompression/précomparaison/l'&alignement automatique"
 
 #. IDS_OPTIONSPG_SHELL
 #: Merge.rc:3428 Merge.rc:4752
@@ -5336,7 +5336,7 @@ msgstr "&Générer un script d'édition"
 #. IDD_PLUGINS_EDITPLUGIN, IDC_PLUGIN_GENERATEALIGNER
 #: Merge.rc:3635
 msgid "&Generate aligner"
-msgstr ""
+msgstr "&Générer un aligneur"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDC_PLUGIN_COMMAND_LINE_STATIC
 #: Merge.rc:3638
@@ -6066,7 +6066,7 @@ msgstr "%1 différences (%2 ign.)"
 #: Merge.rc:4926
 #, c-format
 msgid "1 Difference (%1 ign.)"
-msgstr "1 différence (%2 ign.)"
+msgstr "1 différence (%1 ign.)"
 
 #. IDS_NO_ERR_SEL_FMT
 #: Merge.rc:4927
@@ -6212,6 +6212,7 @@ msgid ""
 msgstr ""
 "Impossible de créer le fichier\n"
 "%1\n"
+"\n"
 "%2"
 
 #. IDS_ERROR_FILESOPEN
@@ -7531,17 +7532,17 @@ msgstr "Affiche un astérisque (*) si le fichier est binaire."
 #. IDS_COLDESC_UNPACKER
 #: Merge.rc:5370
 msgid "Unpacker plugin name or pipeline."
-msgstr "Nom ou pipeline du plug-in décompresseur."
+msgstr "Nom ou pipeline du plug-in de décompression."
 
 #. IDS_COLDESC_PREDIFFER
 #: Merge.rc:5371
 msgid "Prediffer plugin name or pipeline."
-msgstr "Nom ou pipeline du plug-in précomparateur."
+msgstr "Nom ou pipeline du plug-in de précomparaison."
 
 #. IDS_COLDESC_ALIGNER
 #: Merge.rc:5372
 msgid "Aligner plugin name or pipeline."
-msgstr ""
+msgstr "Nom ou pipeline du plug-in d'alignement."
 
 #. IDS_DIRECTORY_REPORT_TITLE
 #: Merge.rc:5378
@@ -8001,17 +8002,17 @@ msgstr "Nouveau modèle"
 #. IDS_MARK_ALL2
 #: Merge.rc:5538
 msgid "Mark All with Marker &2"
-msgstr ""
+msgstr "Tout marquer avec le marqueur &2"
 
 #. IDS_MARK_ALL3
 #: Merge.rc:5539
 msgid "Mark All with Marker &3"
-msgstr ""
+msgstr "Tout marquer avec le marqueur &3"
 
 #. IDS_CLEAR_HIGHLIGHTS
 #: Merge.rc:5540
 msgid "Clear &Highlights"
-msgstr ""
+msgstr "Effacer les sur&brillances"
 
 #. IDS_PLUGINSLIST_TYPE
 #: Merge.rc:5546
@@ -8373,12 +8374,12 @@ msgstr "Désactivé"
 #. IDS_AUTOCOMPLETE_FILE_SYS
 #: Merge.rc:5647
 msgid "From file system"
-msgstr "A partir du système de fichier"
+msgstr "À partir du système de fichier"
 
 #. IDS_AUTOCOMPLETE_MRU
 #: Merge.rc:5648
 msgid "From Most Recently Used list"
-msgstr "A partir de la liste des fichiers récents"
+msgstr "À partir de la liste des fichiers récents"
 
 #. IDS_COLORSCHEME_PLAIN
 #: Merge.rc:5654
@@ -8850,19 +8851,19 @@ msgstr "Plug-in introuvable ou invalide : %1"
 #: Merge.rc:5882
 #, c-format
 msgid "'%1' is not an unpacker plugin"
-msgstr "\"%1\" n'est pas un plug-in décompresseur"
+msgstr "'%1' n'est pas un plug-in de décompression"
 
 #. IDS_PLUGIN_NOT_PREDIFF
 #: Merge.rc:5883
 #, c-format
 msgid "'%1' is not a prediffer plugin"
-msgstr "\"%1\" n'est pas un plug-in précomparateur"
+msgstr "'%1' n'est pas un plug-in de précomparaison"
 
 #. IDS_PLUGIN_NOT_ALIGN
 #: Merge.rc:5884
 #, c-format
 msgid "'%1' is not an aligner plugin"
-msgstr ""
+msgstr "'%1' n'est pas un plug-in d'alignement"
 
 #: Merge.rc:5886
 #, c-format
@@ -8893,7 +8894,7 @@ msgstr "Décompresseur de fichiers ou dossiers"
 #. IDS_PLUGIN_TYPE5
 #: Merge.rc:5892
 msgid "Aligner"
-msgstr ""
+msgstr "Aligneur"
 
 #. IDS_PLUGIN_TYPE6
 #: Merge.rc:5893
@@ -8908,7 +8909,7 @@ msgstr "Alias pour le précomparateur"
 #. IDS_PLUGIN_TYPE8
 #: Merge.rc:5895
 msgid "Alias for Aligner"
-msgstr ""
+msgstr "Alias pour l'aligneur"
 
 #. IDS_PLUGIN_TYPE9
 #: Merge.rc:5896
@@ -9685,7 +9686,7 @@ msgstr "Ignorer la numérotation en début de ligne"
 #. IDS_PLUGIN_MENU_CAPTION23
 #: Strings.rc:82
 msgid "Apply Prediff Substitution Filters"
-msgstr "Appliquer les filtres de substitution pour le précomparateur"
+msgstr "Appliquer les filtres de substitution de précomparaison"
 
 #. IDS_PLUGIN_MENU_CAPTION24
 #: Strings.rc:83
@@ -9790,12 +9791,12 @@ msgstr "Décompiler Java (CFR)"
 #. IDS_PLUGIN_MENU_CAPTION44
 #: Strings.rc:107
 msgid "Ignore Accents"
-msgstr ""
+msgstr "Ignorer les accents"
 
 #. IDS_PLUGIN_MENU_CAPTION45
 #: Strings.rc:108
 msgid "Ignore All Whitespace"
-msgstr ""
+msgstr "Ignorer tous les espaces"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR5
 #: Strings.rc:109 Strings.rc:301
@@ -9805,12 +9806,12 @@ msgstr "Ignorer la casse"
 #. IDS_PLUGIN_MENU_CAPTION47
 #: Strings.rc:110
 msgid "Ignore Numbers"
-msgstr ""
+msgstr "Ignorer les nombres"
 
 #. IDS_PLUGIN_MENU_CAPTION48
 #: Strings.rc:111
 msgid "Avoid Matching Blank Lines"
-msgstr ""
+msgstr "Éviter la correspondance des lignes vides"
 
 #. IDS_PLUGIN_DESCRIPTION1
 #: Strings.rc:116
@@ -10125,6 +10126,9 @@ msgstr "Afficher le contenu textuel des fichiers MS Word"
 #: Strings.rc:188
 msgid "Ignores characters in specified columns.\r\nUsage: IgnoreColumns RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr ""
+"Ignore les caractères des colonnes spécifiées.\r\n"
+"Utilisation : IgnoreColumns PLAGES\r\n"
+"  PLAGES - plages de colonnes séparées par des virgules (p. ex. 3,10-20,32-33)."
 
 #: Strings.rc:190
 msgid "Ignore C, C++, PHP, and JavaScript comments (//... and /* ... */)."
@@ -10133,6 +10137,9 @@ msgstr "Ignorer les commentaires C, C++, PHP et JavaScript (//... et /* ... */).
 #: Strings.rc:192
 msgid "Ignores fields separated by commas.\r\nUsage: IgnoreFieldsComma RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr ""
+"Ignore les champs séparés par des virgules.\r\n"
+"Utilisation : IgnoreFieldsComma PLAGES\r\n"
+"  PLAGES - plages de colonnes séparées par des virgules (p. ex. 3,10-20,32-33)."
 
 #: Strings.rc:194
 msgid "Ignore leading line numbers (e.g., NC, BASIC)."
@@ -10141,7 +10148,7 @@ msgstr "Ignorer la numérotation en début de ligne (p. ex. : NC, BASIC)."
 #. IDS_PLUGIN_DESCRIPTION50
 #: Strings.rc:195
 msgid "Prediff Line Filter"
-msgstr "Filtre précomparateur de ligne"
+msgstr "Filtre de lignes pour la précomparaison"
 
 #. IDS_PLUGIN_DESCRIPTION51
 #: Strings.rc:196
@@ -10210,31 +10217,34 @@ msgstr ""
 #. IDS_PLUGIN_DESCRIPTION60
 #: Strings.rc:212
 msgid "Ignore accents and diacritical marks"
-msgstr ""
+msgstr "Ignorer les accents et les signes diacritiques"
 
 #. IDS_PLUGIN_DESCRIPTION61
 #: Strings.rc:213
 msgid "Ignore all whitespace characters including spaces and tabs"
-msgstr ""
+msgstr "Ignorer tous les caractères d'espacement, y compris les espaces et les tabulations"
 
 #. IDS_PLUGIN_DESCRIPTION62
 #: Strings.rc:214
 msgid "Ignore differences between uppercase and lowercase letters"
-msgstr ""
+msgstr "Ignorer les différences entre majuscules et minuscules"
 
 #. IDS_PLUGIN_DESCRIPTION63
 #: Strings.rc:215
 msgid "Avoid matching blank lines"
-msgstr ""
+msgstr "Éviter la mise en correspondance des lignes vides"
 
 #: Strings.rc:217
 msgid "Ignores fields separated by tabs.\r\nUsage: IgnoreFieldsTab RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). "
 msgstr ""
+"Ignore les champs séparés par des tabulations.\r\n"
+"Utilisation : IgnoreFieldsTab PLAGES\r\n"
+"  PLAGES - plages de colonnes séparées par des virgules (p. ex. 3,10-20,32-33). "
 
 #. IDS_PLUGIN_DESCRIPTION65
 #: Strings.rc:218
 msgid "Ignore numeric characters"
-msgstr ""
+msgstr "Ignorer les caractères numériques"
 
 #: Strings.rc:224
 msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
@@ -10299,7 +10309,7 @@ msgid ""
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
 msgstr ""
 "Impossible d'obtenir l'accès aux macros.\r\n"
-"Pour l'activer  : dans MS Office, sous \"Options/Centre de gestion de la confidentialité/Paramètres des macros\" cochez \"Accès approuvé au modèle d'objet du projet &VBA\"."
+"Pour l'activer : dans MS Office, sous \"Options/Centre de gestion de la confidentialité/Paramètres des macros\" cochez \"Accès approuvé au modèle d'objet du projet &VBA\"."
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:240
@@ -10501,4 +10511,4 @@ msgstr "(sélectionnez un préréglage pour remplir le champ ci-dessus)"
 
 #: Strings.rc:358
 msgid "Reasoning effort"
-msgstr ""
+msgstr "Effort de raisonnement"
