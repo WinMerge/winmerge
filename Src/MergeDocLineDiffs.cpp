@@ -143,16 +143,33 @@ static inline bool IsDiffPerLine(bool bTableEditing, const DIFFRANGE& cd)
  */
 CurrentWordDiff CMergeDoc::Computelinediff(CMergeEditView *pView, std::pair<CEPoint, CEPoint> rc[], bool bReversed)
 {
+	/*
+	 * Algorithm overview:
+	 * 1) Initialize output rectangles to "not found" for every buffer.
+	 * 2) Validate prerequisites (diff list exists and document is in a comparable state).
+	 * 3) Resolve the active selection line and map it to a diff range.
+	 * 4) Build/locate word-level differences for the relevant line(s).
+	 * 5) Convert the selected word-diff into highlight rectangles per visible buffer.
+	 * 6) Return CurrentWordDiff metadata so callers can keep navigation state in sync.
+	 *
+	 * Notes:
+	 * - rc[file].first.y == -1 is the sentinel for "no highlight in this pane".
+	 * - Early returns intentionally preserve that sentinel state.
+	 * - bReversed controls navigation direction when selecting the next/previous word diff.
+	 */
 	CurrentWordDiff result{ -1, static_cast<size_t>(-1), -1 };
 
+	// Phase 1: initialize all output highlight rectangles to "not selected".
 	int file;
 	for (file = 0; file < m_nBuffers; file++)
 		rc[file].first.y = -1;
 
+	// Phase 2: guard conditions where line/word diff computation is not valid.
 	const int nActivePane = pView->m_nThisPane;
 	if (m_diffList.GetSize() == 0 || IsEditedAfterRescan())
 		return result;
 
+	// Phase 3: capture current selection and initialize working state.
 	auto [ptStart, ptEnd] = pView->GetSelection();
 
 	const int nLineCount = m_ptBuf[nActivePane]->GetLineCount();
