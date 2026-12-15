@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2023-03-13 09:30-0300\n"
-"PO-Revision-Date: 2026-12-14 07:55-0300\n"
+"PO-Revision-Date: 2026-12-14 22:15-0300\n"
 "Last-Translator: Marcello <marcello.mco@gmail.com>\n"
 "Language-Team: Felipe\n"
 "Language: pt_BR\n"
@@ -5044,7 +5044,7 @@ msgstr "Filtros de arquivo:"
 #. IDD_PLUGINS_LIST, IDC_STATIC
 #: Merge.rc:3412
 msgid "&Plugin arguments:"
-msgstr ""
+msgstr "Argumentos do &Plugin:"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDC_PLUGIN_AUTOMATIC
 #: Merge.rc:3414 Merge.rc:3630
@@ -5932,7 +5932,7 @@ msgstr "Dif. %1 de %2 (%3 ign.)"
 #: Merge.rc:4923
 #, c-format
 msgid ", Word Diff. %1 of %2"
-msgstr ""
+msgstr ", Dif. Palavras %1 de %2"
 
 #. IDS_NO_DIFF_SEL_FMT
 #: Merge.rc:4924
