@@ -2401,6 +2401,9 @@ void CMainFrame::OnToolsGeneratePatch()
 			PackingInfo infoUnpacker(*pUnpacker);
 			std::vector<int> subcodes;
 			PluginPipelineContext ctx;
+			ctx.filteredFilenames = doc->GetPath(0) + _T("|") + doc->GetPath(1);
+			if (doc->GetPreparedTableProperties())
+				ctx.tableProps = *doc->GetPreparedTableProperties();
 			ctx.variables = { lfile };
 			if (infoUnpacker.Unpacking(0, &subcodes, lfile, ctx))
 				altLeft = doc->GetPath(0);
