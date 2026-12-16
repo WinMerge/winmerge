@@ -7,6 +7,7 @@
 
 #include "StdAfx.h"
 #include "PatchTool.h"
+#include "DiffList.h"
 #include "UnicodeString.h"
 #include "DiffWrapper.h"
 #include "PathContext.h"
@@ -68,7 +69,8 @@ void CPatchTool::AddFiles(const String &file1, const String &file2, const String
  * @param [in] diffStatus Icon index representing diff status (DIFFIMG_*).
  */
 void CPatchTool::AddFiles(const String &file1, const String &altPath1,
-		const String &file2, const String &altPath2, const String& title, bool checked, int diffStatus)
+		const String &file2, const String &altPath2, const String& title, bool checked, int diffStatus,
+		const PrediffingInfo* pPrediffer, const AligningInfo* pAligner)
 {
 	PATCHFILES tFiles;
 	tFiles.lfile = file1;
@@ -78,6 +80,10 @@ void CPatchTool::AddFiles(const String &file1, const String &altPath1,
 	tFiles.title = title;
 	tFiles.checked = checked;
 	tFiles.diffStatus = diffStatus;
+	if (pPrediffer != nullptr)
+		tFiles.pPrediffer = std::make_shared<PrediffingInfo>(*pPrediffer);
+	if (pAligner != nullptr)
+		tFiles.pAligner = std::make_shared<AligningInfo>(*pAligner);
 
 	// TODO: Read and add file's timestamps
 	m_fileList.push_back(tFiles);
@@ -111,9 +117,11 @@ int CPatchTool::CreatePatch()
 		}
 
 		// Select patch create -mode
+		DiffList diffList;
 		m_diffWrapper.SetCreatePatchFile(dlgPatch.m_fileResult);
 		m_diffWrapper.SetAppendFiles(dlgPatch.m_appendFile);
-		m_diffWrapper.SetPrediffer(nullptr);
+		m_diffWrapper.SetCreateDiffList(&diffList);
+		m_diffWrapper.EnablePlugins(GetOptionsMgr()->GetBool(OPT_PLUGINS_ENABLED));
 
 		size_t fileCount = dlgPatch.GetItemCount();
 
@@ -208,7 +216,8 @@ int CPatchTool::CreatePatch()
 	return retVal;
 }
 
-bool CPatchTool::CreatePatchFile(const String& outputFile)
+bool CPatchTool::CreatePatchFile(const String& outputFile, const PrediffingInfo* pPrediffer,
+	const AligningInfo* pAligner)
 {
 	if (outputFile.empty() || !paths::CreateIfNeeded(paths::GetPathOnly(outputFile)))
 		return false;
@@ -220,9 +229,13 @@ bool CPatchTool::CreatePatchFile(const String& outputFile)
 	patchOptions.nContext = GetOptionsMgr()->GetInt(OPT_PATCHCREATOR_CONTEXT_LINES);
 	patchOptions.bAddCommandline = false;
 
+	DiffList diffList;
 	m_diffWrapper.SetCreatePatchFile(outputFile);
 	m_diffWrapper.SetAppendFiles(false);
-	m_diffWrapper.SetPrediffer(nullptr);
+	m_diffWrapper.SetPrediffer(pPrediffer);
+	m_diffWrapper.SetAligner(pAligner);
+	m_diffWrapper.SetCreateDiffList(&diffList);
+	m_diffWrapper.EnablePlugins(GetOptionsMgr()->GetBool(OPT_PLUGINS_ENABLED));
 	m_diffWrapper.SetPatchOptions(&patchOptions);
 	m_diffWrapper.SetOptions(&diffOptions);
 	std::vector<PATCHFILES> patchFiles;
@@ -251,6 +264,8 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 		m_diffWrapper.SetPaths(PathContext(filename1, filename2), false);
 		m_diffWrapper.SetAlternativePaths(PathContext(item.pathLeft, item.pathRight));
 		m_diffWrapper.SetCompareFiles(PathContext(item.lfile, item.rfile));
+		m_diffWrapper.SetPrediffer(item.pPrediffer.get());
+		m_diffWrapper.SetAligner(item.pAligner.get());
 
 		if (!m_diffWrapper.RunFileDiff())
 		{

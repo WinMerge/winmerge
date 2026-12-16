@@ -2391,8 +2391,27 @@ void CMainFrame::OnToolsGeneratePatch()
 		// Determine diff status based on diff count
 		int diffStatus = (doc->GetDiffCount() == 0) ? DIFFIMG_TEXTSAME : DIFFIMG_TEXTDIFF;
 
-		patcher.AddFiles(doc->GetPath(0), _T(""), doc->GetPath(1), _T(""),
-			title, checked, diffStatus);
+		String lfile = doc->GetPath(0);
+		String rfile = doc->GetPath(1);
+		String altLeft;
+		String altRight;
+		const PackingInfo* pUnpacker = doc->GetUnpacker();
+		if (pUnpacker != nullptr && !pUnpacker->GetPluginPipeline().empty())
+		{
+			PackingInfo infoUnpacker(*pUnpacker);
+			std::vector<int> subcodes;
+			PluginPipelineContext ctx;
+			ctx.variables = { lfile };
+			if (infoUnpacker.Unpacking(0, &subcodes, lfile, ctx))
+				altLeft = doc->GetPath(0);
+			subcodes.clear();
+			ctx.variables = { rfile };
+			if (infoUnpacker.Unpacking(1, &subcodes, rfile, ctx))
+				altRight = doc->GetPath(1);
+		}
+
+		patcher.AddFiles(lfile, altLeft, rfile, altRight,
+			title, checked, diffStatus, doc->GetPrediffer(), doc->GetAligner());
 	}
 
 	if (modified)
