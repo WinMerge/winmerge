@@ -6047,7 +6047,7 @@ msgstr "第 %1 处差异（共 %2 处，已忽略 %3 处）"
 #: Merge.rc:4923
 #, c-format
 msgid ", Word Diff. %1 of %2"
-msgstr ""
+msgstr "，单词差异 %1 / %2"
 
 #. IDS_NO_DIFF_SEL_FMT
 #: Merge.rc:4924
