@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file  MergeResultStatusBar.cpp
  *
  * @brief Implementation of CMergeResultStatusBar class

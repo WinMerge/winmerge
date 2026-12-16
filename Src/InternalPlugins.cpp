@@ -581,7 +581,7 @@ protected:
 		// Push last argument
 		if (inQuotes)
 		{
-			// Unterminated quote → accept as-is
+			// Unterminated quote -> accept as-is
 			result.push_back(current);
 		}
 		else if (!current.empty() || (!arguments.empty() && arguments.back() == _T('"')))

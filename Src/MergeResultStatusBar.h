@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file  MergeResultStatusBar.h
  *
  * @brief Declaration of CMergeResultStatusBar class
