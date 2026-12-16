@@ -2378,6 +2378,8 @@ DocClass * GetMergeDocForDiff(CMultiDocTemplate *pTemplate, IDirDoc *pDirDoc, in
 void CMainFrame::OnToolsGeneratePatch()
 {
 	CPatchTool patcher;
+	std::vector<TableProps> tablePropsList;
+	std::vector<TempFile> tempUnpackedFiles;
 	bool modified = false;
 	for (auto* doc : GetAllMergeDocs())
 	{
@@ -2411,6 +2413,8 @@ void CMainFrame::OnToolsGeneratePatch()
 				return;
 			}
 			altLeft = doc->GetPath(0);
+			if (lfile != altLeft)
+				tempUnpackedFiles.emplace_back(lfile);
 			subcodes.clear();
 			ctx.variables = { rfile };
 			if (!infoUnpacker.Unpacking(1, &subcodes, rfile, ctx))
@@ -2419,10 +2423,17 @@ void CMainFrame::OnToolsGeneratePatch()
 				return;
 			}
 			altRight = doc->GetPath(1);
+			if (rfile != altRight)
+				tempUnpackedFiles.emplace_back(rfile);
 		}
 
+		TableProps leftTableProps = doc->GetCurrentTableProperties(0);
+		TableProps rightTableProps = doc->GetCurrentTableProperties(1);
+		tablePropsList.push_back(leftTableProps);
+		tablePropsList.push_back(rightTableProps);
 		patcher.AddFiles(lfile, altLeft, rfile, altRight,
-			title, checked, diffStatus, doc->GetPrediffer(), doc->GetAligner());
+			title, checked, diffStatus, doc->GetPrediffer(), doc->GetAligner(),
+			&leftTableProps, &rightTableProps);
 	}
 
 	if (modified)

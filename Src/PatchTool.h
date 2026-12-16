@@ -30,6 +30,8 @@ struct PATCHFILES
 	int diffStatus; /**< Icon index representing diff status (DIFFIMG_*) */
 	std::shared_ptr<PrediffingInfo> pPrediffer;
 	std::shared_ptr<AligningInfo> pAligner;
+	std::shared_ptr<TableProps> pTablePropsLeft;
+	std::shared_ptr<TableProps> pTablePropsRight;
 	PATCHFILES() : ltime(0), rtime(0), checked(true), diffStatus(-1) {};
 	/**
 	 * @brief Swap diff sides.
@@ -57,10 +59,10 @@ public:
 	void AddFiles(const String &file1, const String &file2, const String& title, bool checked);
 	void AddFiles(const String &file1, const String &altPath1,
 		const String &file2, const String &altPath2, const String& title, bool checked, int diffStatus,
-		const PrediffingInfo* pPrediffer = nullptr, const AligningInfo* pAligner = nullptr);
+		const PrediffingInfo* pPrediffer = nullptr, const AligningInfo* pAligner = nullptr,
+		const TableProps* pTableProps1 = nullptr, const TableProps* pTableProps2 = nullptr);
 	int CreatePatch();
-	bool CreatePatchFile(const String& outputFile, const PrediffingInfo* pPrediffer = nullptr,
-		const AligningInfo* pAligner = nullptr);
+	bool CreatePatchFile(const String& outputFile);
 	const std::vector<PATCHFILES>& GetFileList() const { return m_fileList; }
 
 protected:

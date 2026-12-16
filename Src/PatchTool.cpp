@@ -70,7 +70,8 @@ void CPatchTool::AddFiles(const String &file1, const String &file2, const String
  */
 void CPatchTool::AddFiles(const String &file1, const String &altPath1,
 		const String &file2, const String &altPath2, const String& title, bool checked, int diffStatus,
-		const PrediffingInfo* pPrediffer, const AligningInfo* pAligner)
+		const PrediffingInfo* pPrediffer, const AligningInfo* pAligner,
+		const TableProps* pTableProps1, const TableProps* pTableProps2)
 {
 	PATCHFILES tFiles;
 	tFiles.lfile = file1;
@@ -84,6 +85,10 @@ void CPatchTool::AddFiles(const String &file1, const String &altPath1,
 		tFiles.pPrediffer = std::make_shared<PrediffingInfo>(*pPrediffer);
 	if (pAligner != nullptr)
 		tFiles.pAligner = std::make_shared<AligningInfo>(*pAligner);
+	if (pTableProps1 != nullptr)
+		tFiles.pTablePropsLeft = std::make_shared<TableProps>(*pTableProps1);
+	if (pTableProps2 != nullptr)
+		tFiles.pTablePropsRight = std::make_shared<TableProps>(*pTableProps2);
 
 	// TODO: Read and add file's timestamps
 	m_fileList.push_back(tFiles);
@@ -216,8 +221,7 @@ int CPatchTool::CreatePatch()
 	return retVal;
 }
 
-bool CPatchTool::CreatePatchFile(const String& outputFile, const PrediffingInfo* pPrediffer,
-	const AligningInfo* pAligner)
+bool CPatchTool::CreatePatchFile(const String& outputFile)
 {
 	if (outputFile.empty() || !paths::CreateIfNeeded(paths::GetPathOnly(outputFile)))
 		return false;
@@ -232,8 +236,8 @@ bool CPatchTool::CreatePatchFile(const String& outputFile, const PrediffingInfo*
 	DiffList diffList;
 	m_diffWrapper.SetCreatePatchFile(outputFile);
 	m_diffWrapper.SetAppendFiles(false);
-	m_diffWrapper.SetPrediffer(pPrediffer);
-	m_diffWrapper.SetAligner(pAligner);
+	m_diffWrapper.SetPrediffer(nullptr);
+	m_diffWrapper.SetAligner(nullptr);
 	m_diffWrapper.SetCreateDiffList(&diffList);
 	m_diffWrapper.EnablePlugins(GetOptionsMgr()->GetBool(OPT_PLUGINS_ENABLED));
 	m_diffWrapper.SetPatchOptions(&patchOptions);
@@ -264,6 +268,11 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 		m_diffWrapper.SetPaths(PathContext(filename1, filename2), false);
 		m_diffWrapper.SetAlternativePaths(PathContext(item.pathLeft, item.pathRight));
 		m_diffWrapper.SetCompareFiles(PathContext(item.lfile, item.rfile));
+		m_diffWrapper.SetTextForAutomaticPrediff(item.pathLeft.empty() ? item.lfile : item.pathLeft);
+		if (item.pTablePropsLeft)
+			m_diffWrapper.SetTableProps(0, *item.pTablePropsLeft);
+		if (item.pTablePropsRight)
+			m_diffWrapper.SetTableProps(1, *item.pTablePropsRight);
 		m_diffWrapper.SetPrediffer(item.pPrediffer.get());
 		m_diffWrapper.SetAligner(item.pAligner.get());
 
