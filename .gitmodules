@@ -32,7 +32,7 @@
 	path = Externals/tree-sitter-grammars
 	url = https://github.com/WinMerge/tree-sitter-grammars
 [submodule "Docs/Manual"]
-	url = ../winmerge-manual
+	url = https://github.com/WinMerge/manual
 	path = Docs/Manual
 [submodule "ShellExtension"]
 	path = ShellExtension

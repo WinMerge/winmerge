@@ -1381,10 +1381,13 @@ BOOL CMergeDoc::SaveModified()
  */
 void CMergeDoc::SetCurrentDiff(int nDiff)
 {
+	const int nCurDiffOld = m_nCurDiff;
 	if (nDiff >= 0 && nDiff <= m_diffList.LastSignificantDiff())
 		m_nCurDiff = nDiff;
 	else
 		m_nCurDiff = -1;
+	if (nCurDiffOld != m_nCurDiff)
+		m_CurWordDiff = { m_nCurDiff, static_cast<size_t>(-1), -1 };
 }
 
 /**
@@ -1700,7 +1703,9 @@ void CMergeDoc::OnUpdateStatusRO(CCmdUI* pCmdUI)
 void CMergeDoc::OnUpdateStatusNum(CCmdUI* pCmdUI) 
 {
 	const DiffList::DiffCounts counts = m_diffList.GetDiffCounts(GetCurrentDiff());
-	const String s = MergeTextFormatter::GetDiffStatusString(counts.currentSignificantIndex, counts.significant, counts.ignored);
+	const String s = MergeTextFormatter::GetDiffStatusString(
+		counts.currentSignificantIndex, counts.significant, counts.ignored,
+		static_cast<int>(m_CurWordDiff.nWordDiff), static_cast<int>(m_CurWordDiff.nWordDiffCount));
 	pCmdUI->SetText(s.c_str());
 }
 

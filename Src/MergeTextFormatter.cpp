@@ -10,7 +10,8 @@
 #include "IDirDoc.h"
 #include "I18n.h"
 
-String MergeTextFormatter::GetDiffStatusString(int curDiffIndex, int diffCount, int ignoredDiffCount)
+String MergeTextFormatter::GetDiffStatusString(int curDiffIndex, int diffCount, int ignoredDiffCount,
+	int curWordDiff, int wordDiffCount)
 {
 	if (diffCount < 0)
 		return _("Different");
@@ -30,11 +31,17 @@ String MergeTextFormatter::GetDiffStatusString(int curDiffIndex, int diffCount, 
 			  strutils::format_string1(_("%1 Differences Found"), strutils::to_str(diffCount));
 	}
 
+	String s;
 	if (ignoredDiffCount > 0)
-		return strutils::format_string3(_("Diff. %1 of %2 (%3 ign.)"),
+		s = strutils::format_string3(_("Diff. %1 of %2 (%3 ign.)"),
 			strutils::to_str(curDiffIndex + 1), strutils::to_str(diffCount), strutils::to_str(ignoredDiffCount));
-	return strutils::format_string2(_("Difference %1 of %2"),
-		strutils::to_str(curDiffIndex + 1), strutils::to_str(diffCount));
+	else
+		s = strutils::format_string2(_("Difference %1 of %2"),
+			strutils::to_str(curDiffIndex + 1), strutils::to_str(diffCount));
+	if (curWordDiff >= 0 && wordDiffCount > 0)
+		s += strutils::format_string2(_(", Word Diff. %1 of %2"),
+			strutils::to_str(curWordDiff + 1), strutils::to_str(wordDiffCount));
+	return s;
 }
 
 String MergeTextFormatter::GetTitleStringFlags(const IMergeDoc& mergeDoc)

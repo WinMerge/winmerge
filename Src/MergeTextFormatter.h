@@ -19,7 +19,7 @@ class PathContext;
 namespace MergeTextFormatter
 {
 	String GetPluginInfoString(const PackingInfo* infoUnpacker, const PrediffingInfo* infoPrediffer, const AligningInfo* infoAligner);
-	String GetDiffStatusString(int curDiff, int diffCount, int ignoredDiffCount = 0);
+	String GetDiffStatusString(int curDiff, int diffCount, int ignoredDiffCount = 0, int curWordDiff = -1, int wordDiffCount = 0);
 	String GetTitleStringFlags(const IMergeDoc& mergeDoc);
 	String GetTitleString(const IMergeDoc& mergeDoc);
 	String GetReportTitleString(const IMergeDoc& mergeDoc, int pane);
