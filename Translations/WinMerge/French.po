@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2026-12-13 21:33+0000\n"
-"PO-Revision-Date: 2026-12-14 10:15-0500\n"
+"PO-Revision-Date: 2026-12-16 09:45-0500\n"
 "Last-Translator: t3chnob0y <t3chnob0y at outlook.com>\n"
 "Language-Team: French <winmerge-translate@lists.sourceforge.net>\n"
 "Language: fr\n"
@@ -6049,7 +6049,7 @@ msgstr "Diff. %1 sur %2 (%3 ign.)"
 #: Merge.rc:4923
 #, c-format
 msgid ", Word Diff. %1 of %2"
-msgstr ""
+msgstr ", diff. de mot %1 de %2"
 
 #. IDS_NO_DIFF_SEL_FMT
 #: Merge.rc:4924
@@ -10130,7 +10130,10 @@ msgid "Display MS Word text content"
 msgstr "Afficher le contenu textuel des fichiers MS Word"
 
 #: Strings.rc:188
-msgid "Ignores characters in specified columns.\r\nUsage: IgnoreColumns RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
+msgid ""
+"Ignores characters in specified columns.\r\n"
+"Usage: IgnoreColumns RANGES\r\n"
+"  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr ""
 "Ignore les caractères des colonnes spécifiées.\r\n"
 "Utilisation : IgnoreColumns PLAGES\r\n"
@@ -10141,7 +10144,10 @@ msgid "Ignore C, C++, PHP, and JavaScript comments (//... and /* ... */)."
 msgstr "Ignorer les commentaires C, C++, PHP et JavaScript (//... et /* ... */)."
 
 #: Strings.rc:192
-msgid "Ignores fields separated by commas.\r\nUsage: IgnoreFieldsComma RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
+msgid ""
+"Ignores fields separated by commas.\r\n"
+"Usage: IgnoreFieldsComma RANGES\r\n"
+"  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33)."
 msgstr ""
 "Ignore les champs séparés par des virgules.\r\n"
 "Utilisation : IgnoreFieldsComma PLAGES\r\n"
@@ -10241,7 +10247,10 @@ msgid "Avoid matching blank lines"
 msgstr "Éviter la mise en correspondance des lignes vides"
 
 #: Strings.rc:217
-msgid "Ignores fields separated by tabs.\r\nUsage: IgnoreFieldsTab RANGES\r\n  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). "
+msgid ""
+"Ignores fields separated by tabs.\r\n"
+"Usage: IgnoreFieldsTab RANGES\r\n"
+"  RANGES - comma-separated column ranges (e.g. 3,10-20,32-33). "
 msgstr ""
 "Ignore les champs séparés par des tabulations.\r\n"
 "Utilisation : IgnoreFieldsTab PLAGES\r\n"
