@@ -2405,12 +2405,20 @@ void CMainFrame::OnToolsGeneratePatch()
 			if (doc->GetPreparedTableProperties())
 				ctx.tableProps = *doc->GetPreparedTableProperties();
 			ctx.variables = { lfile };
-			if (infoUnpacker.Unpacking(0, &subcodes, lfile, ctx))
-				altLeft = doc->GetPath(0);
+			if (!infoUnpacker.Unpacking(0, &subcodes, lfile, ctx))
+			{
+				I18n::MessageBox(IDS_FILEERROR, MB_ICONSTOP);
+				return;
+			}
+			altLeft = doc->GetPath(0);
 			subcodes.clear();
 			ctx.variables = { rfile };
-			if (infoUnpacker.Unpacking(1, &subcodes, rfile, ctx))
-				altRight = doc->GetPath(1);
+			if (!infoUnpacker.Unpacking(1, &subcodes, rfile, ctx))
+			{
+				I18n::MessageBox(IDS_FILEERROR, MB_ICONSTOP);
+				return;
+			}
+			altRight = doc->GetPath(1);
 		}
 
 		patcher.AddFiles(lfile, altLeft, rfile, altRight,
