@@ -8,6 +8,7 @@
 
 #include "DiffWrapper.h"
 #include "DiffItem.h"
+#include "TableProps.h"
 
 class CPatchDlg;
 
@@ -30,8 +31,8 @@ struct PATCHFILES
 	int diffStatus; /**< Icon index representing diff status (DIFFIMG_*) */
 	std::shared_ptr<PrediffingInfo> pPrediffer;
 	std::shared_ptr<AligningInfo> pAligner;
-	std::shared_ptr<TableProps> pTablePropsLeft;
-	std::shared_ptr<TableProps> pTablePropsRight;
+	TableProps tablePropsLeft;
+	TableProps tablePropsRight;
 	PATCHFILES() : ltime(0), rtime(0), checked(true), diffStatus(-1) {};
 	/**
 	 * @brief Swap diff sides.
@@ -41,6 +42,7 @@ struct PATCHFILES
 		std::swap(lfile, rfile);
 		std::swap(pathLeft, pathRight);
 		std::swap(ltime, rtime);
+		std::swap(tablePropsLeft, tablePropsRight);
 	}
 };
 

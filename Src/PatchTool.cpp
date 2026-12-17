@@ -86,9 +86,9 @@ void CPatchTool::AddFiles(const String &file1, const String &altPath1,
 	if (pAligner != nullptr)
 		tFiles.pAligner = std::make_shared<AligningInfo>(*pAligner);
 	if (pTableProps1 != nullptr)
-		tFiles.pTablePropsLeft = std::make_shared<TableProps>(*pTableProps1);
+		tFiles.tablePropsLeft = *pTableProps1;
 	if (pTableProps2 != nullptr)
-		tFiles.pTablePropsRight = std::make_shared<TableProps>(*pTableProps2);
+		tFiles.tablePropsRight = *pTableProps2;
 
 	// TODO: Read and add file's timestamps
 	m_fileList.push_back(tFiles);
@@ -122,10 +122,8 @@ int CPatchTool::CreatePatch()
 		}
 
 		// Select patch create -mode
-		DiffList diffList;
 		m_diffWrapper.SetCreatePatchFile(dlgPatch.m_fileResult);
 		m_diffWrapper.SetAppendFiles(dlgPatch.m_appendFile);
-		m_diffWrapper.SetCreateDiffList(&diffList);
 		m_diffWrapper.EnablePlugins(GetOptionsMgr()->GetBool(OPT_PLUGINS_ENABLED));
 
 		size_t fileCount = dlgPatch.GetItemCount();
@@ -263,18 +261,18 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 
 	for (const PATCHFILES& item : patchFiles)
 	{
+		DiffList diffList;
 		const String filename1 = item.lfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : item.lfile;
 		const String filename2 = item.rfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : item.rfile;
 		m_diffWrapper.SetPaths(PathContext(filename1, filename2), false);
 		m_diffWrapper.SetAlternativePaths(PathContext(item.pathLeft, item.pathRight));
 		m_diffWrapper.SetCompareFiles(PathContext(item.lfile, item.rfile));
 		m_diffWrapper.SetTextForAutomaticPrediff(item.pathLeft.empty() ? item.lfile : item.pathLeft);
-		if (item.pTablePropsLeft)
-			m_diffWrapper.SetTableProps(0, *item.pTablePropsLeft);
-		if (item.pTablePropsRight)
-			m_diffWrapper.SetTableProps(1, *item.pTablePropsRight);
+		m_diffWrapper.SetTableProps(0, item.tablePropsLeft);
+		m_diffWrapper.SetTableProps(1, item.tablePropsRight);
 		m_diffWrapper.SetPrediffer(item.pPrediffer.get());
 		m_diffWrapper.SetAligner(item.pAligner.get());
+		m_diffWrapper.SetCreateDiffList(&diffList);
 
 		if (!m_diffWrapper.RunFileDiff())
 		{
