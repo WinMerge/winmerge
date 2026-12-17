@@ -62,6 +62,7 @@ Localization:
   SiderealArt <admin at siderealart.me>
   abc0922001
   love80312
+  mountaa
 
 * Corsican:
   Patriccollu di Santa Maria è Sichè
@@ -213,6 +214,7 @@ Localization:
   borjafg
   Mauricio Gracia Gutierrez
   P0rsche-911
+  mountaa
 
 * Swedish:
   Hans Eriksson <hans.ericson@bredband.net>
