@@ -10,10 +10,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WinMerge - Italian - 14.12.2026\n"
+"Project-Id-Version: WinMerge - Italian - 18.12.2026\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2025-04-17 09:05+0000\n"
-"PO-Revision-Date: 2026-12-14 15:22+0100\n"
+"PO-Revision-Date: 2026-12-18 18:22+0100\n"
 "Last-Translator: bovirus <bovirus@gmail.com>\n"
 "Language-Team: bovirus (bovirus@gmail.com)\n"
 "Language: it\n"
@@ -6065,7 +6065,7 @@ msgstr "Diff. %1 di %2 (%3 ign.)"
 #: Merge.rc:4923
 #, c-format
 msgid ", Word Diff. %1 of %2"
-msgstr ""
+msgstr ", differenza parola. %1 di %2"
 
 #. IDS_NO_DIFF_SEL_FMT
 #: Merge.rc:4924
