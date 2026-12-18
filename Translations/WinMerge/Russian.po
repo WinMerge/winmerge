@@ -6122,7 +6122,7 @@ msgstr "Файл\n%1\nне является файлом конфликтов."
 #. IDS_COMPARE_LARGE_FILES
 #: Merge.rc:4978
 msgid "Comparing large files requires significant memory.\nShow only comparison results (not file contents)?"
-msgstr "Вы собираетесь сравнить очень большие файлы.\nОтображение содержимого этих файлов требует много памяти.\nХотите увидеть только результаты сравнения, а не содержимое файлов?\n\n"
+msgstr "Для сравнения больших файлов требуется много памяти.\nПоказать только результаты сравнения (без содержимого файлов)?"
 
 #. IDS_SAVE_AS_TITLE
 #: Merge.rc:4984
@@ -9598,7 +9598,7 @@ msgstr "Сравнить верхние и нижние колонтитулы"
 
 #: Strings.rc:239 Strings.rc:259 Strings.rc:279 Strings.rc:291
 msgid "Cannot get Macros.\r\nEnable 'Trust access to Visual Basic Project' in MS Office Macro Security."
-msgstr "Не удается получить макрос.\r\n   Чтобы разрешить WinMerge сравнивать макросы, используйте MS Office для изменения настроек в Macro Security для текущего приложения.\r\n   Для использования этой функции в WinMerge необходимо включить функцию Trust access в Visual Basic Project.\r\n"
+msgstr "Не удается получить макросы.\r\nВключите параметр «Trust access to Visual Basic Project» в настройках безопасности макросов MS Office."
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:240
