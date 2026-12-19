@@ -2391,8 +2391,11 @@ void CMainFrame::OnToolsGeneratePatch()
 		// Determine diff status based on diff count
 		int diffStatus = (doc->GetDiffCount() == 0) ? DIFFIMG_TEXTSAME : DIFFIMG_TEXTDIFF;
 
+		TableProps leftTableProps = doc->GetCurrentTableProperties(0);
+		TableProps rightTableProps = doc->GetCurrentTableProperties(1);
 		patcher.AddFiles(doc->GetPath(0), _T(""), doc->GetPath(1), _T(""),
-			title, checked, diffStatus);
+			title, checked, diffStatus, doc->GetUnpacker(), doc->GetPrediffer(), doc->GetAligner(),
+			&leftTableProps, &rightTableProps);
 	}
 
 	if (modified)
