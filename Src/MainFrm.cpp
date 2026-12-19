@@ -2378,7 +2378,6 @@ DocClass * GetMergeDocForDiff(CMultiDocTemplate *pTemplate, IDirDoc *pDirDoc, in
 void CMainFrame::OnToolsGeneratePatch()
 {
 	CPatchTool patcher;
-	std::vector<TempFile> tempUnpackedFiles;
 	bool modified = false;
 	for (auto* doc : GetAllMergeDocs())
 	{
@@ -2392,44 +2391,10 @@ void CMainFrame::OnToolsGeneratePatch()
 		// Determine diff status based on diff count
 		int diffStatus = (doc->GetDiffCount() == 0) ? DIFFIMG_TEXTSAME : DIFFIMG_TEXTDIFF;
 
-		String lfile = doc->GetPath(0);
-		String rfile = doc->GetPath(1);
-		String altLeft;
-		String altRight;
-		const PackingInfo* pUnpacker = doc->GetUnpacker();
-		if (pUnpacker != nullptr && !pUnpacker->GetPluginPipeline().empty())
-		{
-			PackingInfo infoUnpacker(*pUnpacker);
-			std::vector<int> subcodes;
-			PluginPipelineContext ctx;
-			ctx.filteredFilenames = doc->GetPath(0) + _T("|") + doc->GetPath(1);
-			if (doc->GetPreparedTableProperties())
-				ctx.tableProps = *doc->GetPreparedTableProperties();
-			ctx.variables = { lfile };
-			if (!infoUnpacker.Unpacking(0, &subcodes, lfile, ctx))
-			{
-				I18n::MessageBox(IDS_FILEERROR, MB_ICONSTOP);
-				return;
-			}
-			altLeft = doc->GetPath(0);
-			if (lfile != altLeft)
-				tempUnpackedFiles.emplace_back(lfile);
-			subcodes.clear();
-			ctx.variables = { rfile };
-			if (!infoUnpacker.Unpacking(1, &subcodes, rfile, ctx))
-			{
-				I18n::MessageBox(IDS_FILEERROR, MB_ICONSTOP);
-				return;
-			}
-			altRight = doc->GetPath(1);
-			if (rfile != altRight)
-				tempUnpackedFiles.emplace_back(rfile);
-		}
-
 		TableProps leftTableProps = doc->GetCurrentTableProperties(0);
 		TableProps rightTableProps = doc->GetCurrentTableProperties(1);
-		patcher.AddFiles(lfile, altLeft, rfile, altRight,
-			title, checked, diffStatus, doc->GetPrediffer(), doc->GetAligner(),
+		patcher.AddFiles(doc->GetPath(0), _T(""), doc->GetPath(1), _T(""),
+			title, checked, diffStatus, doc->GetUnpacker(), doc->GetPrediffer(), doc->GetAligner(),
 			&leftTableProps, &rightTableProps);
 	}
 

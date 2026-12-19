@@ -8,6 +8,7 @@
 #include "StdAfx.h"
 #include "PatchTool.h"
 #include "DiffList.h"
+#include "TempFile.h"
 #include "UnicodeString.h"
 #include "DiffWrapper.h"
 #include "PathContext.h"
@@ -70,7 +71,7 @@ void CPatchTool::AddFiles(const String &file1, const String &file2, const String
  */
 void CPatchTool::AddFiles(const String &file1, const String &altPath1,
 		const String &file2, const String &altPath2, const String& title, bool checked, int diffStatus,
-		const PrediffingInfo* pPrediffer, const AligningInfo* pAligner,
+		const PackingInfo* pUnpacker, const PrediffingInfo* pPrediffer, const AligningInfo* pAligner,
 		const TableProps* pTableProps1, const TableProps* pTableProps2)
 {
 	PATCHFILES tFiles;
@@ -81,6 +82,8 @@ void CPatchTool::AddFiles(const String &file1, const String &altPath1,
 	tFiles.title = title;
 	tFiles.checked = checked;
 	tFiles.diffStatus = diffStatus;
+	if (pUnpacker != nullptr)
+		tFiles.pUnpacker = std::make_shared<PackingInfo>(*pUnpacker);
 	if (pPrediffer != nullptr)
 		tFiles.pPrediffer = std::make_shared<PrediffingInfo>(*pPrediffer);
 	if (pAligner != nullptr)
@@ -262,12 +265,59 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 	for (const PATCHFILES& item : patchFiles)
 	{
 		DiffList diffList;
-		const String filename1 = item.lfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : item.lfile;
-		const String filename2 = item.rfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : item.rfile;
+		std::vector<TempFile> tempUnpackedFiles;
+		String lfile = item.lfile;
+		String rfile = item.rfile;
+		String altLeft = item.pathLeft;
+		String altRight = item.pathRight;
+
+		if (item.pUnpacker && !item.pUnpacker->GetPluginPipeline().empty())
+		{
+			PackingInfo infoUnpacker(*item.pUnpacker);
+			std::vector<int> subcodes;
+			PluginPipelineContext ctx;
+			ctx.filteredFilenames = lfile + _T("|") + rfile;
+			ctx.tableProps = item.tablePropsLeft;
+			if (!lfile.empty())
+			{
+				ctx.variables = { lfile };
+				if (!infoUnpacker.Unpacking(0, &subcodes, lfile, ctx))
+				{
+					result.diffFailed = true;
+					break;
+				}
+				if (lfile != item.lfile)
+				{
+					tempUnpackedFiles.emplace_back(lfile);
+					if (altLeft.empty())
+						altLeft = item.lfile;
+				}
+			}
+			subcodes.clear();
+			ctx.tableProps = item.tablePropsRight;
+			if (!rfile.empty())
+			{
+				ctx.variables = { rfile };
+				if (!infoUnpacker.Unpacking(1, &subcodes, rfile, ctx))
+				{
+					result.diffFailed = true;
+					break;
+				}
+				if (rfile != item.rfile)
+				{
+					tempUnpackedFiles.emplace_back(rfile);
+					if (altRight.empty())
+						altRight = item.rfile;
+				}
+			}
+		}
+
+		const String filename1 = lfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : lfile;
+		const String filename2 = rfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : rfile;
 		m_diffWrapper.SetPaths(PathContext(filename1, filename2), false);
-		m_diffWrapper.SetAlternativePaths(PathContext(item.pathLeft, item.pathRight));
-		m_diffWrapper.SetCompareFiles(PathContext(item.lfile, item.rfile));
-		m_diffWrapper.SetTextForAutomaticPrediff(item.pathLeft.empty() ? item.lfile : item.pathLeft);
+		m_diffWrapper.SetAlternativePaths(PathContext(altLeft, altRight));
+		m_diffWrapper.SetCompareFiles(PathContext(lfile, rfile));
+		m_diffWrapper.SetTextForAutomaticPrediff(altLeft.empty() ? lfile : altLeft);
 		m_diffWrapper.SetTableProps(0, item.tablePropsLeft);
 		m_diffWrapper.SetTableProps(1, item.tablePropsRight);
 		m_diffWrapper.SetPrediffer(item.pPrediffer.get());

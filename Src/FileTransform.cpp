@@ -426,6 +426,40 @@ bool PluginForFile::Validate(String& errorMessage) const
 	return errorMessage.empty();
 }
 
+void PluginForFile::SwapPanes(int index1, int index2)
+{
+	if (index1 == index2 || index1 < 0 || index2 < 0 || index1 >= 8 || index2 >= 8)
+		return;
+	if (m_PluginPipeline.empty() || m_PluginPipeline == _T("<Automatic>"))
+		return;
+
+	String errorMessage;
+	auto list = ParsePluginPipeline(errorMessage);
+	if (!errorMessage.empty() || list.empty())
+		return;
+
+	const uint8_t mask1 = static_cast<uint8_t>(1 << index1);
+	const uint8_t mask2 = static_cast<uint8_t>(1 << index2);
+	bool changed = false;
+
+	for (auto& item : list)
+	{
+		uint8_t& targetFlags = std::visit([](auto& v) -> uint8_t& { return v.targetFlags; }, item);
+		if (targetFlags == 0xff)
+			continue;
+		const bool bit1 = (targetFlags & mask1) != 0;
+		const bool bit2 = (targetFlags & mask2) != 0;
+		if (bit1 != bit2)
+		{
+			targetFlags ^= (mask1 | mask2);
+			changed = true;
+		}
+	}
+
+	if (changed)
+		m_PluginPipeline = MakePluginPipeline(list);
+}
+
 template <typename PluginTuple, typename ExpandFunc>
 static bool ExpandPluginAliases(
 	const String& aliasEvent, std::vector<PluginTuple>& plugins, String& errorMessage, int stack, ExpandFunc&& expandFunc)
