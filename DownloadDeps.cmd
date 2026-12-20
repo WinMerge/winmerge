@@ -51,7 +51,7 @@ https://repo.msys2.org/msys/i686/gcc-libs-13.3.0-1-i686.pkg.tar.zst!Build\msys2_
 https://repo.msys2.org/msys/x86_64/msys2-runtime-3.3-3.3.6-16-x86_64.pkg.tar.zst!Build\msys2_x64 ^
 https://repo.msys2.org/msys/x86_64/patch-2.7.6-3-x86_64.pkg.tar.zst!Build\msys2_x64 ^
 https://repo.msys2.org/msys/x86_64/lemon-3.46.1-1-x86_64.pkg.tar.zst!Build\msys2_x64 ^
-https://repo.msys2.org/msys/x86_64/re2c-3.1-2-x86_64.pkg.tar.zst!Build\msys2_x64 ^
+https://repo.msys2.org/msys/x86_64/re2c-4.6-3-x86_64.pkg.tar.zst!Build\msys2_x64 ^
 https://repo.msys2.org/msys/x86_64/gcc-libs-13.3.0-1-x86_64.pkg.tar.zst!Build\msys2_x64
 pushd "%~dp0"
 mkdir "%downloadsdir%" 2> NUL
