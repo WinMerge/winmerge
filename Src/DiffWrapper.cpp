@@ -1275,7 +1275,7 @@ bool CDiffWrapper::RunFileDiff()
 
 		if (cio::tfopen_s(&outfile, path, _T("w+")) == 0)
 		{
-			print_normal_script(script);
+			print_normal_script(script, diffdata.m_inf);
 			fclose(outfile);
 			outfile = nullptr;
 		}
@@ -1375,7 +1375,9 @@ bool CDiffWrapper::RunFileDiff()
 	// Create patch file
 	if (!m_status.bBinaries && m_bCreatePatchFile && aFiles.GetSize() == 2)
 	{
-		WritePatchFile(script, &inf[0]);
+		// Check if Prediffer is applied
+		bool bPredifferApplied = (m_bPluginsEnabled && m_infoPrediffer && !m_infoPrediffer->GetPluginPipeline().empty());
+		WritePatchFile(script, &inf[0], bPredifferApplied);
 	}
 	
 	// Go through diffs adding them to WinMerge's diff list
@@ -2377,11 +2379,45 @@ void CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
  * @param [in] script list of changes.
  * @param [in] inf file_data table containing filenames
  */
-void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf)
+void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf, bool bPredifferApplied /* = false */)
 {
+	// If Prediffer is applied, load the original file data to preserve content removed by Prediffer
+	DiffFileData diffdataOriginal;
+	file_data * inf_patch_original = nullptr;
+
+	if (bPredifferApplied)
+	{
+		// Load the original files for patch output
+		// Set display paths: prefer alternative paths (from Unpacker), fall back to m_files
+		String displayPath[2] = { m_files[0], m_files[1] };
+		if (!m_alternativePaths[0].empty())
+			displayPath[0] = m_alternativePaths[0];
+		if (!m_alternativePaths[1].empty())
+			displayPath[1] = m_alternativePaths[1];
+
+		diffdataOriginal.SetDisplayFilepaths(displayPath[0], displayPath[1]);
+		if (diffdataOriginal.OpenFiles(m_files[0], m_files[1]))
+		{
+			int bin_file = 0;
+			if (read_files(diffdataOriginal.m_inf, no_details_flag & ~ignore_some_changes, &bin_file))
+			{
+				inf_patch_original = diffdataOriginal.m_inf;
+			}
+		}
+	}
+
+	// Use Prediffer's diff script with original file content via linbuf
 	file_data inf_patch[2] = { inf[0], inf[1] };
 
-	// Get paths, primarily use alternative paths, only if they are empty
+	if (inf_patch_original != nullptr)
+	{
+		// Use original file's linbuf for patch output content while keeping prediffer's diff script
+		// Adjust linbuf pointers to account for different linbuf_base between files
+		int offset0 = inf_patch_original[0].linbuf_base - inf[0].linbuf_base;
+		int offset1 = inf_patch_original[1].linbuf_base - inf[1].linbuf_base;
+		inf_patch[0].linbuf = &inf_patch_original[0].linbuf[offset0];
+		inf_patch[1].linbuf = &inf_patch_original[1].linbuf[offset1];
+	}
 	// use full filepaths
 	String path1(m_alternativePaths[0]);
 	String path2(m_alternativePaths[1]);
@@ -2450,19 +2486,19 @@ void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf)
 			switches.c_str(), inf_patch[0].name, inf_patch[1].name);
 	}
 
-	// Output patchfile
+	// Output patchfile (using modified global files array if applicable)
 	switch (output_style)
 	{
 	case OUTPUT_NORMAL:
-		print_normal_script(script);
+		print_normal_script(script, inf_patch);
 		break;
 	case OUTPUT_CONTEXT:
 		print_context_header(inf_patch, 0);
-		print_context_script(script, 0);
+		print_context_script(script, 0, inf_patch);
 		break;
 	case OUTPUT_UNIFIED:
 		print_context_header(inf_patch, 1);
-		print_context_script(script, 1);
+		print_context_script(script, 1, inf_patch);
 		break;
 #if 0
 	case OUTPUT_ED:
@@ -2483,7 +2519,7 @@ void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf)
 #endif
 	case OUTPUT_HTML:
 		print_html_diff_header(inf_patch);
-		print_html_script(script);
+		print_html_script(script, inf_patch);
 		print_html_diff_terminator();
 	}
 	
