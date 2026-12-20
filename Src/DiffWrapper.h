@@ -230,7 +230,7 @@ protected:
 	String FormatSwitchString() const;
 	struct change* BuildScriptFromAlignedScript(struct change* alignScript, const file_data* alignInf, const file_data* prediffInf);
 	std::vector<DiffRangeInfo> InsertMovedBlocks3Way();
-	void WritePatchFile(struct change * script, file_data * inf);
+	void WritePatchFile(struct change * script, file_data * inf, bool bPredifferApplied = false);
 public:
 	static bool IsIdenticalOrIgnorable(struct change* script);
 	static void FreeDiffUtilsScript(struct change * & script);

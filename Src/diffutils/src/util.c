@@ -566,6 +566,30 @@ print_script (struct change *script,
       end->link = next;
     }
 }
+
+void
+print_script_with_file_data (struct change *script,
+                             struct change *(*hunkfun) (struct change *),
+                             void (*printfun) (struct change *, struct file_data const[]),
+                             struct file_data const inf[])
+{
+  struct change *next = script;
+
+  while (next)
+    {
+      struct change *this, *end;
+
+      this = next;
+      end = (*hunkfun) (next);
+      next = end->link;
+      end->link = NULL;
+#ifdef DEBUG
+      debug_script (this);
+#endif
+      (*printfun) (this, inf);
+      end->link = next;
+    }
+}
 
 /* Print the text of a single line LINE,
    flagging it with the characters in LINE_FLAG (which say whether
@@ -750,7 +774,7 @@ translate_range (struct file_data const *file, int a, int b, int *aptr, int *bpt
    We print the translated (real) line numbers.  */
 
 void
-print_number_range (int sepchar, struct file_data *file, int a, int b)
+print_number_range (int sepchar, struct file_data const *file, int a, int b)
 {
   int trans_a, trans_b;
   translate_range (file, a, b, &trans_a, &trans_b);

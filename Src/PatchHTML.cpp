@@ -23,8 +23,8 @@ the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.  */
 #include <algorithm>
 
 static struct change *find_hunk(struct change *);
-static void mark_ignorable(struct change *);
-static void pr_unidiff_hunk(struct change *);
+static void mark_ignorable(struct change *, struct file_data const[]);
+static void pr_unidiff_hunk(struct change *, struct file_data const[]);
 static void print_1_escapedhtml(const char **line);
 static void output_1_escapedhtml(const char *text, const char *limit);
 
@@ -177,10 +177,10 @@ print_html_diff_terminator (void)
 /* Print an edit script in context format.  */
 
 void
-print_html_script (struct change *script/*, int src_codepage*/)
+print_html_script (struct change *script, struct file_data const inf[])
 {
   if (ignore_blank_lines_flag)
-    mark_ignorable (script);
+    mark_ignorable (script, inf);
   else
     {
       struct change *e;
@@ -188,7 +188,7 @@ print_html_script (struct change *script/*, int src_codepage*/)
 	e->ignore = 0;
     }
 
-  print_script (script, find_hunk, pr_unidiff_hunk);
+  print_script_with_file_data (script, find_hunk, pr_unidiff_hunk, inf);
 }
 
 /* Print a portion of an edit script in unidiff format.
@@ -199,7 +199,7 @@ print_html_script (struct change *script/*, int src_codepage*/)
    line with the appropriate flag-character.  */
 
 static void
-pr_unidiff_hunk (struct change *hunk)
+pr_unidiff_hunk (struct change *hunk, struct file_data const inf[])
 {
   int first0, last0, first1, last1, show_from, show_to, i, j, k0, k1;
   int trans_a, trans_b;
@@ -208,29 +208,29 @@ pr_unidiff_hunk (struct change *hunk)
 
   /* Determine range of line numbers involved in each file.  */
 
-  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &show_from, &show_to, files);
+  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &show_from, &show_to, inf);
 
   if (!show_from && !show_to)
     return;
 
   /* Include a context's width before and after.  */
 
-  i = - files[0].prefix_lines;
+  i = - inf[0].prefix_lines;
   first0 = (std::max) (first0 - context, i);
   first1 = (std::max) (first1 - context, i);
-  last0 = (std::min) (last0 + context, files[0].valid_lines - 1);
-  last1 = (std::min) (last1 + context, files[1].valid_lines - 1);
+  last0 = (std::min) (last0 + context, inf[0].valid_lines - 1);
+  last1 = (std::min) (last1 + context, inf[1].valid_lines - 1);
 
   out = outfile;
 
   fprintf (out, "  <tr class=\"vc_diff_chunk_header\">\n");
   fprintf (out, "    <td style=\"width:50%%;\">\n");
-  translate_range (&files[0], first0, last0, &trans_a, &trans_b);
+  translate_range (&inf[0], first0, last0, &trans_a, &trans_b);
   fprintf (out, "      <strong>Line %d</strong>&nbsp;\n", trans_a);
   fprintf (out, "      <span class=\"vc_diff_chunk_extra\"></span>\n");
   fprintf (out, "    </td>\n");
   fprintf (out, "    <td style=\"width:50%%;\">\n");
-  translate_range (&files[1], first1, last1, &trans_a, &trans_b);
+  translate_range (&inf[1], first1, last1, &trans_a, &trans_b);
   fprintf (out, "      <strong>Line %d</strong>&nbsp;\n", trans_a);
   fprintf (out, "      <span class=\"vc_diff_chunk_extra\"></span>\n");
   fprintf (out, "    </td>\n");
@@ -249,10 +249,10 @@ pr_unidiff_hunk (struct change *hunk)
 	{
 	  fprintf (out, "  <tr>\n");
 	  fprintf (out, "    <td class=\"vc_diff_nochange\">&nbsp;");
-	  print_1_escapedhtml(&files[0].linbuf[i++]);
+	  print_1_escapedhtml(&inf[0].linbuf[i++]);
 	  fprintf (out, "</td>\n");
 	  fprintf (out, "    <td class=\"vc_diff_nochange\">&nbsp;");
-	  print_1_escapedhtml(&files[1].linbuf[j++]);
+	  print_1_escapedhtml(&inf[1].linbuf[j++]);
 	  fprintf (out, "</td>\n");
 	  fprintf (out, "  </tr>\n");
 	}
@@ -268,7 +268,7 @@ pr_unidiff_hunk (struct change *hunk)
 	          if (k0 > 0)
 	            {
 	              fprintf (out, "    <td class=\"vc_diff_change\">&nbsp;");
-	               print_1_escapedhtml(&files[0].linbuf[i++]);
+	              print_1_escapedhtml(&inf[0].linbuf[i++]);
 	              fprintf (out, "</td>\n");
 	            }
 		  else
@@ -278,7 +278,7 @@ pr_unidiff_hunk (struct change *hunk)
 	          if (k1 > 0)
 	            {
 	              fprintf (out, "    <td class=\"vc_diff_change\">&nbsp;");
-	              print_1_escapedhtml(&files[1].linbuf[j++]);
+	              print_1_escapedhtml(&inf[1].linbuf[j++]);
 	              fprintf (out, "</td>\n");
 	            }
 		  else
@@ -296,7 +296,7 @@ pr_unidiff_hunk (struct change *hunk)
 	        {
 	          fprintf (out, "  <tr>\n");
 	          fprintf (out, "    <td class=\"vc_diff_remove\">&nbsp;");
-	          print_1_escapedhtml(&files[0].linbuf[i++]);
+	          print_1_escapedhtml(&inf[0].linbuf[i++]);
 	          fprintf (out, "</td>\n");
 	          fprintf (out, "    <td class=\"vc_diff_empty\">&nbsp;</td>");
 	          fprintf (out, "  </tr>\n");
@@ -309,7 +309,7 @@ pr_unidiff_hunk (struct change *hunk)
 	          fprintf (out, "  <tr>\n");
 	          fprintf (out, "    <td class=\"vc_diff_empty\">&nbsp;</td>");
 	          fprintf (out, "    <td class=\"vc_diff_add\">&nbsp;");
-	          print_1_escapedhtml(&files[1].linbuf[j++]);
+	          print_1_escapedhtml(&inf[1].linbuf[j++]);
 	          fprintf (out, "</td>\n");
 	          fprintf (out, "  </tr>\n");
 	        }
@@ -361,7 +361,7 @@ find_hunk (struct change *start)
    are ignorable lines.  */
 
 static void
-mark_ignorable (struct change *script)
+mark_ignorable (struct change *script, struct file_data const inf[])
 {
   while (script != nullptr)
     {
@@ -372,7 +372,7 @@ mark_ignorable (struct change *script)
       script->link = nullptr;
 
       /* Determine whether this change is ignorable.  */
-      analyze_hunk (script, &first0, &last0, &first1, &last1, &deletes, &inserts, files);
+      analyze_hunk (script, &first0, &last0, &first1, &last1, &deletes, &inserts, inf);
       /* Reconnect the chain as before.  */
       script->link = next;
 

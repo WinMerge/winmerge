@@ -20,15 +20,15 @@ the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.  */
 
 #include "diff.h"
 
-static void print_normal_hunk (struct change *);
+static void print_normal_hunk (struct change *, struct file_data const[]);
 
 /* Print the edit-script SCRIPT as a normal diff.
    INF points to an array of descriptions of the two files.  */
 
 void
-print_normal_script (struct change *script)
+print_normal_script (struct change *script, struct file_data const inf[])
 {
-  print_script (script, find_change, print_normal_hunk);
+  print_script_with_file_data (script, find_change, print_normal_hunk, inf);
 }
 
 /* Print a hunk of a normal diff.
@@ -36,7 +36,7 @@ print_normal_script (struct change *script)
    describing changes in consecutive lines.  */
 
 static void
-print_normal_hunk (struct change *hunk)
+print_normal_hunk (struct change *hunk, struct file_data const inf[])
 {
   int first0, last0, first1, last1, deletes, inserts;
   register int i;
@@ -44,16 +44,16 @@ print_normal_hunk (struct change *hunk)
   //int trans_c, trans_d;
 
   /* Determine range of line numbers involved in each file.  */
-  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &deletes, &inserts, files);
+  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &deletes, &inserts, inf);
   if (!deletes && !inserts)
     return;
 
   begin_output ();
 
   /* Print out the line number header for this hunk */
-  print_number_range (',', &files[0], first0, last0);
+  print_number_range (',', &inf[0], first0, last0);
   fprintf (outfile, "%c", change_letter (inserts, deletes));
-  print_number_range (',', &files[1], first1, last1);
+  print_number_range (',', &inf[1], first1, last1);
   fprintf (outfile, "\n");
 
   //translate_range (&files[0], first0, last0, &trans_a, &trans_b);
@@ -63,7 +63,7 @@ print_normal_hunk (struct change *hunk)
   /* Print the lines that the first file has. */ 
   if (deletes)
     for (i = first0; i <= last0; i++)
-      print_1_line ("<", &files[0].linbuf[i]);
+      print_1_line ("<", &inf[0].linbuf[i]);
 
   if (inserts && deletes)
     fprintf (outfile, "---\n");
@@ -71,5 +71,5 @@ print_normal_hunk (struct change *hunk)
   // Print the lines that the second file has.  
   if (inserts)
     for (i = first1; i <= last1; i++)
-      print_1_line (">", &files[1].linbuf[i]);
+      print_1_line (">", &inf[1].linbuf[i]);
 }

@@ -21,9 +21,9 @@ the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.  */
 
 static struct change *find_hunk (struct change *);
 static void find_function (struct file_data const *, int, char const HUGE **, size_t *);
-static void mark_ignorable (struct change *);
-static void pr_context_hunk (struct change *);
-static void pr_unidiff_hunk (struct change *);
+static void mark_ignorable (struct change *, struct file_data const[]);
+static void pr_context_hunk (struct change *, struct file_data const[]);
+static void pr_unidiff_hunk (struct change *, struct file_data const[]);
 static void print_context_label (char const *, struct file_data *, char const *);
 static void print_context_number_range (struct file_data const *, int, int);
 static void print_unidiff_number_range (struct file_data const *, int, int);
@@ -70,10 +70,10 @@ print_context_header(struct file_data inf[], int unidiff_flag)
 /* Print an edit script in context format.  */
 
 void
-print_context_script (struct change *script, int unidiff_flag)
+print_context_script (struct change *script, int unidiff_flag, struct file_data const inf[])
 {
   if (ignore_blank_lines_flag)
-    mark_ignorable (script);
+    mark_ignorable (script, inf);
   else
     {
       struct change *e;
@@ -81,13 +81,13 @@ print_context_script (struct change *script, int unidiff_flag)
 	e->ignore = 0;
     }
 
-  find_function_last_search = - files[0].prefix_lines;
+  find_function_last_search = - inf[0].prefix_lines;
   find_function_last_match = find_function_last_search - 1;
 
   if (unidiff_flag)
-    print_script (script, find_hunk, pr_unidiff_hunk);
+    print_script_with_file_data (script, find_hunk, pr_unidiff_hunk, inf);
   else
-    print_script (script, find_hunk, pr_context_hunk);
+    print_script_with_file_data (script, find_hunk, pr_context_hunk, inf);
 }
 
 /* Print a pair of line numbers with a comma, translated for file FILE.
@@ -119,7 +119,7 @@ print_context_number_range (struct file_data const *file, int a, int b)
    line with the appropriate flag-character.  */
 
 static void
-pr_context_hunk (struct change *hunk)
+pr_context_hunk (struct change *hunk, struct file_data const inf[])
 {
   int first0, last0, first1, last1, show_from, show_to, i;
   struct change *next;
@@ -130,18 +130,18 @@ pr_context_hunk (struct change *hunk)
 
   /* Determine range of line numbers involved in each file.  */
 
-  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &show_from, &show_to, files);
+  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &show_from, &show_to, inf);
 
   if (!show_from && !show_to)
     return;
 
   /* Include a context's width before and after.  */
 
-  i = - files[0].prefix_lines;
+  i = - inf[0].prefix_lines;
   first0 = max (first0 - context, i);
   first1 = max (first1 - context, i);
-  last0 = min (last0 + context, files[0].valid_lines - 1);
-  last1 = min (last1 + context, files[1].valid_lines - 1);
+  last0 = min (last0 + context, inf[0].valid_lines - 1);
+  last1 = min (last1 + context, inf[1].valid_lines - 1);
 
   /* If desired, find the preceding function definition line in file 0.  */
   function = NULL;
@@ -160,7 +160,7 @@ pr_context_hunk (struct change *hunk)
     }
 
   fprintf (out, "\n*** ");
-  print_context_number_range (&files[0], first0, last0);
+  print_context_number_range (&inf[0], first0, last0);
   fprintf (out, " ****\n");
 
   if (show_from)
@@ -184,12 +184,12 @@ pr_context_hunk (struct change *hunk)
 	       Otherwise it is "deleted".  */
 	    prefix = (next->inserted > 0 ? "!" : "-");
 
-	  print_1_line (prefix, &files[0].linbuf[i]);
+	  print_1_line (prefix, &inf[0].linbuf[i]);
 	}
     }
 
   fprintf (out, "--- ");
-  print_context_number_range (&files[1], first1, last1);
+  print_context_number_range (&inf[1], first1, last1);
   fprintf (out, " ----\n");
 
   if (show_to)
@@ -213,7 +213,7 @@ pr_context_hunk (struct change *hunk)
 	       Otherwise it is "inserted".  */
 	    prefix = (next->deleted > 0 ? "!" : "+");
 
-	  print_1_line (prefix, &files[1].linbuf[i]);
+	  print_1_line (prefix, &inf[1].linbuf[i]);
 	}
     }
 }
@@ -248,7 +248,7 @@ print_unidiff_number_range (struct file_data const *file, int a, int b)
    line with the appropriate flag-character.  */
 
 static void
-pr_unidiff_hunk (struct change *hunk)
+pr_unidiff_hunk (struct change *hunk, struct file_data const inf[])
 {
   int first0, last0, first1, last1, show_from, show_to, i, j, k;
   struct change *next;
@@ -258,18 +258,18 @@ pr_unidiff_hunk (struct change *hunk)
 
   /* Determine range of line numbers involved in each file.  */
 
-  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &show_from, &show_to, files);
+  analyze_hunk (hunk, &first0, &last0, &first1, &last1, &show_from, &show_to, inf);
 
   if (!show_from && !show_to)
     return;
 
   /* Include a context's width before and after.  */
 
-  i = - files[0].prefix_lines;
+  i = - inf[0].prefix_lines;
   first0 = max (first0 - context, i);
   first1 = max (first1 - context, i);
-  last0 = min (last0 + context, files[0].valid_lines - 1);
-  last1 = min (last1 + context, files[1].valid_lines - 1);
+  last0 = min (last0 + context, inf[0].valid_lines - 1);
+  last1 = min (last1 + context, inf[1].valid_lines - 1);
 
   /* If desired, find the preceding function definition line in file 0.  */
   function = NULL;
@@ -278,9 +278,9 @@ pr_unidiff_hunk (struct change *hunk)
   out = outfile;
 
   fprintf (out, "@@ -");
-  print_unidiff_number_range (&files[0], first0, last0);
+  print_unidiff_number_range (&inf[0], first0, last0);
   fprintf (out, " +");
-  print_unidiff_number_range (&files[1], first1, last1);
+  print_unidiff_number_range (&inf[1], first1, last1);
   fprintf (out, " @@");
 
   /* If we looked for and found a function this is part of,
@@ -305,7 +305,7 @@ pr_unidiff_hunk (struct change *hunk)
       if (!next || i < next->line0)
 	{
 	  putc (tab_align_flag ? '\t' : ' ', out);
-	  print_1_line (0, &files[0].linbuf[i++]);
+	  print_1_line (0, &inf[0].linbuf[i++]);
 	  j++;
 	}
       else
@@ -318,7 +318,7 @@ pr_unidiff_hunk (struct change *hunk)
 	      putc ('-', out);
 	      if (tab_align_flag)
 		putc ('\t', out);
-	      print_1_line (0, &files[0].linbuf[i++]);
+	      print_1_line (0, &inf[0].linbuf[i++]);
 	    }
 
 	  /* Then output the inserted part. */
@@ -329,7 +329,7 @@ pr_unidiff_hunk (struct change *hunk)
 	      putc ('+', out);
 	      if (tab_align_flag)
 		putc ('\t', out);
-	      print_1_line (0, &files[1].linbuf[j++]);
+	      print_1_line (0, &inf[1].linbuf[j++]);
 	    }
 
 	  /* We're done with this hunk, so on to the next! */
@@ -379,7 +379,7 @@ find_hunk (struct change *start)
    are ignorable lines.  */
 
 static void
-mark_ignorable (struct change *script)
+mark_ignorable (struct change *script, struct file_data const inf[])
 {
   while (script)
     {
@@ -390,7 +390,7 @@ mark_ignorable (struct change *script)
       script->link = NULL;
 
       /* Determine whether this change is ignorable.  */
-      analyze_hunk (script, &first0, &last0, &first1, &last1, &deletes, &inserts, files);
+      analyze_hunk (script, &first0, &last0, &first1, &last1, &deletes, &inserts, inf);
       /* Reconnect the chain as before.  */
       script->link = next;
 

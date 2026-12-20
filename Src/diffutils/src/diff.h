@@ -323,7 +323,7 @@ void moved_block_analysis(struct change ** pscript, struct file_data fd[]);
 
 /* context.c */
 void print_context_header (struct file_data[], int);
-void print_context_script (struct change *, int);
+void print_context_script (struct change *, int, struct file_data const[]);
 
 /* diff.c */
 int excluded_filename (char const *);
@@ -345,7 +345,7 @@ int sip (struct file_data *, int);
 void slurp (struct file_data *);
 
 /* normal.c */
-void print_normal_script (struct change *);
+void print_normal_script (struct change *, struct file_data const[]);
 
 /* rcs.c */
 void print_rcs_script (struct change *);
@@ -376,8 +376,9 @@ void perror_with_name (char const *);
 void pfatal_with_name (char const *);
 void print_1_line (char const *, char const HUGE * const *);
 void print_message_queue (void);
-void print_number_range (int, struct file_data *, int, int);
+void print_number_range (int, struct file_data const *, int, int);
 void print_script (struct change *, struct change * (*) (struct change *), void (*) (struct change *));
+void print_script_with_file_data (struct change *, struct change * (*) (struct change *), void (*) (struct change *, struct file_data const[]), struct file_data const[]);
 void setup_output (char const *, char const *, int);
 void translate_range (struct file_data const *, int, int, int *, int *);
 void cleanup_file_buffers(struct file_data fd[]);

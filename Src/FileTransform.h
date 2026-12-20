@@ -84,6 +84,7 @@ public:
 	static String MakeArguments(const std::vector<String>& args, const std::vector<StringView>& variables);
 	virtual ~PluginForFile() = default;
 	virtual bool Validate(String& errorMessage) const;
+	void SwapPanes(int index1, int index2);
 
 protected:
 	/// plugin name when it is defined
