@@ -251,6 +251,7 @@ bool CPatchTool::CreatePatchFile(const String& outputFile)
 	}
 	const PatchWriteResult writeResult = WritePatchFile(
 		patchFiles, patchOptions.outputStyle, false);
+	m_diffWrapper.SetCreateDiffList(nullptr);
 	return !writeResult.diffFailed && writeResult.writeFileCount > 0;
 }
 
@@ -258,13 +259,14 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 	const std::vector<PATCHFILES>& patchFiles, enum output_style outputStyle,
 	bool appendHeader)
 {
+	DiffList diffList;
 	PatchWriteResult result;
 	m_diffWrapper.WritePatchFileHeader(outputStyle, appendHeader);
 	m_diffWrapper.SetAppendFiles(true);
+	m_diffWrapper.SetCreateDiffList(&diffList);
 
 	for (const PATCHFILES& item : patchFiles)
 	{
-		DiffList diffList;
 		std::vector<TempFile> tempUnpackedFiles;
 		String lfile = item.lfile;
 		String rfile = item.rfile;
@@ -314,15 +316,16 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 
 		const String filename1 = lfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : lfile;
 		const String filename2 = rfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : rfile;
+		diffList.Clear();
 		m_diffWrapper.SetPaths(PathContext(filename1, filename2), false);
 		m_diffWrapper.SetAlternativePaths(PathContext(altLeft, altRight));
 		m_diffWrapper.SetCompareFiles(PathContext(lfile, rfile));
-		m_diffWrapper.SetTextForAutomaticPrediff(altLeft.empty() ? lfile : altLeft);
+		m_diffWrapper.SetTextForAutomaticPrediff(
+			(altLeft.empty() ? lfile : altLeft) + _T("|") + (altRight.empty() ? rfile : altRight));
 		m_diffWrapper.SetTableProps(0, item.tablePropsLeft);
 		m_diffWrapper.SetTableProps(1, item.tablePropsRight);
 		m_diffWrapper.SetPrediffer(item.pPrediffer.get());
 		m_diffWrapper.SetAligner(item.pAligner.get());
-		m_diffWrapper.SetCreateDiffList(&diffList);
 
 		if (!m_diffWrapper.RunFileDiff())
 		{
@@ -344,6 +347,7 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 	}
 
 	m_diffWrapper.WritePatchFileTerminator(outputStyle);
+	m_diffWrapper.SetCreateDiffList(nullptr);
 	return result;
 }
 

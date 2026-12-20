@@ -2409,12 +2409,19 @@ void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf, bool 
 
 	if (inf_patch_original != nullptr)
 	{
-		// Use original file's linbuf for patch output content while keeping prediffer's diff script
-		// Adjust linbuf pointers to account for different linbuf_base between files
-		int offset0 = inf_patch_original[0].linbuf_base - inf[0].linbuf_base;
-		int offset1 = inf_patch_original[1].linbuf_base - inf[1].linbuf_base;
-		inf_patch[0].linbuf = &inf_patch_original[0].linbuf[offset0];
-		inf_patch[1].linbuf = &inf_patch_original[1].linbuf[offset1];
+		int shift[2];
+		bool ok = true;
+		for (int k = 0; k < 2 && ok; ++k)
+		{
+			shift[k] = inf[k].prefix_lines - inf_patch_original[k].prefix_lines;
+			ok = inf[k].linbuf_base + shift[k] >= inf_patch_original[k].linbuf_base &&
+				inf[k].valid_lines + shift[k] <= inf_patch_original[k].valid_lines;
+		}
+		if (ok)
+			for (int k = 0; k < 2; ++k)
+				inf_patch[k].linbuf = &inf_patch_original[k].linbuf[shift[k]];
+		else
+			inf_patch_original = nullptr;
 	}
 	// use full filepaths
 	String path1(m_alternativePaths[0]);
