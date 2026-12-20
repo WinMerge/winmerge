@@ -1292,10 +1292,12 @@ DiffResult CDiffWrapper::RunFileDiff()
 		bAlignerActive = false;
 	}
 
-	struct change *script = nullptr;
-	struct change *script10 = nullptr;
-	struct change *script12 = nullptr;
-	struct change *script02 = nullptr;
+	// DiffResult owns scripts from the moment they are created, including on
+	// early returns while opening the input files.
+	struct change *&script = result.m_scripts[0];
+	struct change *&script10 = result.m_scripts[0];
+	struct change *&script12 = result.m_scripts[1];
+	struct change *&script02 = result.m_scripts[2];
 	DiffFileData diffdata, diffdata10, diffdata12, diffdata02;
 	int bin_flag = 0, bin_flag10 = 0, bin_flag12 = 0, bin_flag02 = 0;
 
@@ -1484,15 +1486,11 @@ DiffResult CDiffWrapper::RunFileDiff()
 	// keep using the result after this function returns.
 	if (aFiles.GetSize() == 2)
 	{
-		result.m_scripts[0] = script;
-		script = nullptr;
 		result.m_fileData[0] = std::make_unique<DiffFileData>(std::move(diffdata));
 		result.m_predifferApplied = m_bPluginsEnabled && m_infoPrediffer && !m_infoPrediffer->GetPluginPipeline().empty();
 	}
 	else
 	{
-		result.m_scripts = { script10, script12, script02 };
-		script10 = script12 = script02 = nullptr;
 		result.m_fileData[0] = std::make_unique<DiffFileData>(std::move(diffdata10));
 		result.m_fileData[1] = std::make_unique<DiffFileData>(std::move(diffdata12));
 		result.m_fileData[2] = std::make_unique<DiffFileData>(std::move(diffdata02));
@@ -1500,16 +1498,6 @@ DiffResult CDiffWrapper::RunFileDiff()
 	for (file = 0; file < aFiles.GetSize(); file++)
 		if (strutils::compare_nocase(aFiles[file], strFileTemp[file]) != 0)
 			result.m_tempFiles.emplace_back(strFileTemp[file]);
-	// cleanup the script
-	if (aFiles.GetSize() == 2)
-		FreeDiffUtilsScript(script);
-	else
-	{
-		FreeDiffUtilsScript(script10);
-		FreeDiffUtilsScript(script12);
-		FreeDiffUtilsScript(script02);
-	}
-
 	// DiffResult owns transformed temporary files until its backing data is released.
 	result.m_succeeded = bRet;
 	result.m_status = m_status;
