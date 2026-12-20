@@ -2399,10 +2399,8 @@ void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf, bool 
 		if (diffdataOriginal.OpenFiles(m_files[0], m_files[1]))
 		{
 			int bin_file = 0;
-			if (read_files(diffdataOriginal.m_inf, no_details_flag & ~ignore_some_changes, &bin_file))
-			{
+			if (0 == read_files(diffdataOriginal.m_inf, no_details_flag & ~ignore_some_changes, &bin_file))
 				inf_patch_original = diffdataOriginal.m_inf;
-			}
 		}
 	}
 
