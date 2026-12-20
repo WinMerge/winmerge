@@ -13,6 +13,8 @@
 #include "FileTransform.h"
 #include "unicoder.h"
 #include "DebugNew.h"
+#include <algorithm>
+#include <iterator>
 
 /**
  * @brief Simple initialization of DiffFileData
@@ -25,9 +27,22 @@ DiffFileData::DiffFileData()
 	//Reset(); //this call not needed because memset implicitly used in line 26
 }
 
+DiffFileData::DiffFileData(DiffFileData&& other) noexcept
+: m_inf(other.m_inf)
+, m_used(other.m_used)
+{
+	std::copy(std::begin(other.m_FileLocation), std::end(other.m_FileLocation), std::begin(m_FileLocation));
+	std::copy(std::begin(other.m_textStats), std::end(other.m_textStats), std::begin(m_textStats));
+	std::copy(std::begin(other.m_sDisplayFilepath), std::end(other.m_sDisplayFilepath), std::begin(m_sDisplayFilepath));
+	other.m_inf = nullptr;
+	other.m_used = false;
+}
+
 /** @brief deallocate member data */
 DiffFileData::~DiffFileData()
 {
+	if (m_inf == nullptr)
+		return;
 	Reset();
 	delete [] m_inf;
 }

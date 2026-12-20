@@ -9,6 +9,7 @@
 #pragma once
 
 #include <memory>
+#include <array>
 #include <vector>
 #include "diff.h"
 #include "FileLocation.h"
@@ -152,6 +153,31 @@ struct DIFFSTATUS
 	}
 };
 
+class DiffResult
+{
+public:
+	DiffResult();
+	DiffResult(DiffResult&& other) noexcept;
+	DiffResult& operator=(DiffResult&& other) noexcept;
+	~DiffResult();
+	DiffResult(const DiffResult&) = delete;
+	DiffResult& operator=(const DiffResult&) = delete;
+
+	bool Succeeded() const { return m_succeeded; }
+	const DIFFSTATUS& Status() const { return m_status; }
+	const struct change* Script(size_t index) const;
+	const struct file_data* FileData(size_t index) const;
+
+private:
+	friend class CDiffWrapper;
+	bool m_succeeded = false;
+	DIFFSTATUS m_status;
+	std::array<struct change*, 3> m_scripts{};
+	std::array<std::unique_ptr<DiffFileData>, 3> m_fileData;
+	bool m_predifferApplied = false;
+	std::vector<TempFile> m_tempFiles;
+};
+
 struct PostFilterContext
 {
 	std::shared_ptr<LangServices::ISyntaxParser> m_pSyntaxParser[3];
@@ -196,7 +222,8 @@ public:
 	void SetAppendFiles(bool bAppendFiles);
 	void SetPaths(const PathContext &files, bool tempPaths);
 	void SetAlternativePaths(const PathContext &altPaths);
-	bool RunFileDiff();
+	DiffResult RunFileDiff();
+	void WritePatchFile(DiffResult& result);
 	void GetDiffStatus(DIFFSTATUS *status) const;
 	void AddDiffRange(DiffList *pDiffList, unsigned begin0, unsigned end0, unsigned begin1, unsigned end1, OP_TYPE op);
 	void AddDiffRange(DiffList *pDiffList, DIFFRANGE &dr);
@@ -230,7 +257,6 @@ protected:
 	String FormatSwitchString() const;
 	struct change* BuildScriptFromAlignedScript(struct change* alignScript, const file_data* alignInf, const file_data* prediffInf);
 	std::vector<DiffRangeInfo> InsertMovedBlocks3Way();
-	void WritePatchFile(struct change * script, file_data * inf, bool bPredifferApplied = false);
 public:
 	static bool IsIdenticalOrIgnorable(struct change* script);
 	static void FreeDiffUtilsScript(struct change * & script);
@@ -256,7 +282,6 @@ private:
 	/// prediffer info are stored only for MergeDoc
 	String m_sToFindPrediffer;
 	bool m_bUseDiffList; /**< Are results returned in difflist? */
-	bool m_bCreatePatchFile; /**< Do we create a patch file? */
 	bool m_bAddCmdLine; /**< Do we add commandline to patch file? */
 	bool m_bAppendFiles; /**< Do we append to existing patch file? */
 	int m_nDiffs; /**< Difference count */

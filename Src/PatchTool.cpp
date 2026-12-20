@@ -327,11 +327,14 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 		m_diffWrapper.SetPrediffer(item.pPrediffer.get());
 		m_diffWrapper.SetAligner(item.pAligner.get());
 
-		if (!m_diffWrapper.RunFileDiff())
+		DiffResult diffResult = m_diffWrapper.RunFileDiff();
+		if (!diffResult.Succeeded())
 		{
 			result.diffFailed = true;
 			break;
 		}
+		if (!diffResult.Status().bBinaries)
+			m_diffWrapper.WritePatchFile(diffResult);
 
 		DIFFSTATUS status;
 		m_diffWrapper.GetDiffStatus(&status);

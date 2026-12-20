@@ -635,7 +635,7 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 		}
 
 		m_diffWrapper.SetCreateDiffList(&m_diffList);
-		diffSuccess = m_diffWrapper.RunFileDiff();
+		diffSuccess = m_diffWrapper.RunFileDiff().Succeeded();
 
 		// Read diff-status
 		m_diffWrapper.GetDiffStatus(&status);
@@ -660,7 +660,7 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 			DiffList templist;
 			templist.Clear();
 			m_diffWrapper.SetCreateDiffList(&templist);
-			diffSuccess = m_diffWrapper.RunFileDiff();
+			diffSuccess = m_diffWrapper.RunFileDiff().Succeeded();
 			for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 				nRealLine[nBuffer] = m_ptBuf[nBuffer]->ComputeRealLine(nStartLine[nBuffer]);
 
