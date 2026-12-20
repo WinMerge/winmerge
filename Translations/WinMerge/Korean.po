@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2022-01-22 21:51+0000\n"
-"PO-Revision-Date: 2026-12-14 21:15+0900\n"
+"PO-Revision-Date: 2026-12-19 21:01+0900\n"
 "Last-Translator: VenusGirl <venusgirl@outlook.com>\n"
 "Language-Team: VenusGirl: https://venusgirls.tistory.com/\n"
 "Language: ko\n"
@@ -6587,7 +6587,7 @@ msgstr "%2개 중 %1개의 차이점 (%3개 무시)"
 #: Merge.rc:4923
 #, c-format
 msgid ", Word Diff. %1 of %2"
-msgstr ""
+msgstr ", 단어 차이 %1 / %2"
 
 #. IDS_NO_DIFF_SEL_FMT
 #: Merge.rc:4924
