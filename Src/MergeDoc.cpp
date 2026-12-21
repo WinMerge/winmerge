@@ -603,6 +603,7 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 
 	// Set up DiffWrapper
 	m_diffWrapper.GetOptions(&diffOptions);
+	m_diffWrapper.SetCreateDiffList(true);
 
 	// Clear diff list
 	m_diffList.Clear();
@@ -634,8 +635,8 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 			SaveBuffForDiff(*m_ptBuf[nBuffer], m_tempFiles[nBuffer].GetPath());
 		}
 
-		m_diffWrapper.SetCreateDiffList(&m_diffList);
 		DiffResult diffResult = m_diffWrapper.RunFileDiff();
+		m_diffList = std::move(diffResult.Diffs());
 		diffSuccess = diffResult.Succeeded();
 
 		// Read diff-status
@@ -658,15 +659,13 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 				SaveBuffForDiff(*m_ptBuf[nBuffer], m_tempFiles[nBuffer].GetPath(), 
 					nStartLine[nBuffer], nLines[nBuffer]);
 			}
-			DiffList templist;
-			templist.Clear();
-			m_diffWrapper.SetCreateDiffList(&templist);
 			DiffResult diffResult = m_diffWrapper.RunFileDiff();
 			diffSuccess = diffResult.Succeeded();
 			for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 				nRealLine[nBuffer] = m_ptBuf[nBuffer]->ComputeRealLine(nStartLine[nBuffer]);
 
 			// Correct the comparison results made by diffutils if the first file separated by the sync point is an empty file.
+			DiffList& templist = diffResult.Diffs();
 			if (i == 0 && templist.GetSize() > 0)
 			{
 				for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
@@ -706,7 +705,6 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 				status.bBinaries = true;
 			status.MergeStatus(status_part);
 		}
-		m_diffWrapper.SetCreateDiffList(&m_diffList);
 	}
 
 	// If one file has EOL before EOF and other not...
@@ -717,7 +715,7 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 		int lineCount[3] = { 0,0,0 };
 		for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 			lineCount[nBuffer] = m_ptBuf[nBuffer]->GetLineCount();
-		m_diffWrapper.FixLastDiffRange(m_nBuffers, lineCount, status.bMissingNL, diffOptions.bIgnoreBlankLines);
+		m_diffWrapper.FixLastDiffRange(m_diffList, m_nBuffers, lineCount, status.bMissingNL, diffOptions.bIgnoreBlankLines);
 	}
 
 	// set identical/diff result as recorded by diffutils

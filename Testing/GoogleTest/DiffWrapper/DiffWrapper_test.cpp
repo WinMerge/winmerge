@@ -35,13 +35,13 @@ TEST(DiffWrapper, RunFileDiff_NoEol)
 		options.nDiffAlgorithm = algo;
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc1"));
 			TempFile right = WriteToTempFile(_T("a\nb\nc2"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -51,13 +51,13 @@ TEST(DiffWrapper, RunFileDiff_NoEol)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc1\n"));
 			TempFile right = WriteToTempFile(_T("a\nb\nc2"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -67,13 +67,13 @@ TEST(DiffWrapper, RunFileDiff_NoEol)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc1"));
 			TempFile right = WriteToTempFile(_T("a\nb\nc2\n"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -83,13 +83,13 @@ TEST(DiffWrapper, RunFileDiff_NoEol)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb1\nc"));
 			TempFile right = WriteToTempFile(_T("a\nb2\nc"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(1, dr.begin[0]);
@@ -104,7 +104,6 @@ TEST(DiffWrapper, RunFileDiff_IgnoreBlankLinesAndWhitespaceWithMovedBlocks)
 {
 	CDiffWrapper dw;
 	DIFFOPTIONS options{};
-	DiffList diffList;
 	DIFFRANGE dr;
 
 	options.nIgnoreWhitespace = 2;
@@ -114,10 +113,11 @@ TEST(DiffWrapper, RunFileDiff_IgnoreBlankLinesAndWhitespaceWithMovedBlocks)
 	const TempFile right = WriteToTempFile(_T("0\na\nbbb\n\t\t\n;"));
 
 	dw.SetDetectMovedBlocks(true);
-	dw.SetCreateDiffList(&diffList);
+	dw.SetCreateDiffList(true);
 	dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 	dw.SetOptions(&options);
-	dw.RunFileDiff();
+	DiffResult diffResult = dw.RunFileDiff();
+	const DiffList& diffList = diffResult.Diffs();
 
 	ASSERT_EQ(3, diffList.GetSize());
 	diffList.GetDiff(0, dr);
@@ -159,13 +159,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreCommentsWithMissingNewline)
 	{
 		// The filtered comment is the final sub-hunk produced by PostFilter,
 		// but a common suffix means that this sub-hunk does not reach EOF.
-		DiffList diffList;
 		const TempFile left = WriteToTempFile(_T("a\nb1\nc\n;"));
 		const TempFile right = WriteToTempFile(_T("a\nb2\n/* ignored */\nc\n;"));
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 		dw.SetOptions(&options);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		EXPECT_EQ(2, diffList.GetSize());
 		if (diffList.GetSize() == 2)
@@ -188,13 +188,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreCommentsWithMissingNewline)
 	{
 		// When the filtered comment itself reaches EOF, the missing-newline
 		// adjustment still removes it from the ignored-difference range.
-		DiffList diffList;
 		const TempFile left = WriteToTempFile(_T("a\nb1"));
 		const TempFile right = WriteToTempFile(_T("a\nb2\n/* ignored */"));
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 		dw.SetOptions(&options);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		EXPECT_EQ(1, diffList.GetSize());
 		if (diffList.GetSize() == 1)
@@ -223,13 +223,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreMissingTrailingEol)
 		options.nDiffAlgorithm = algo;
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc1"));
 			TempFile right = WriteToTempFile(_T("a\nb\nc2"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -240,13 +240,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreMissingTrailingEol)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc1\n"));
 			TempFile right = WriteToTempFile(_T("a\nb\nc2"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -257,13 +257,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreMissingTrailingEol)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc1"));
 			TempFile right = WriteToTempFile(_T("a\nb\nc2\n"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -274,13 +274,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreMissingTrailingEol)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb1\nc"));
 			TempFile right = WriteToTempFile(_T("a\nb2\nc"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(1, dr.begin[0]);
@@ -292,13 +292,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreMissingTrailingEol)
 
 		for (const auto& eol : { _T("\n"), _T("\r"), _T("\r\n") })
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc"));
 			TempFile right = WriteToTempFile(_T("a\nb\nc") + String(eol));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -310,13 +310,13 @@ TEST(DiffWrapper, RunFileDiff_IgnoreMissingTrailingEol)
 
 		for (const auto& eol : { _T("\n"), _T("\r"), _T("\r\n") })
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\nb\nc") + String(eol));
 			TempFile right = WriteToTempFile(_T("a\nb\nc"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(2, dr.begin[0]);
@@ -345,14 +345,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreLineBreaks)
 
 		options.nIgnoreWhitespace = WHITESPACE_COMPARE_ALL;
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("0\na\r\nb\rc\n"));
 			TempFile right = WriteToTempFile(_T("0\na b c\n"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(1, dr.begin[0]);
@@ -364,14 +364,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreLineBreaks)
 
 		options.nIgnoreWhitespace = WHITESPACE_IGNORE_CHANGE;
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("0\na\r\n b\r  c\n"));
 			TempFile right = WriteToTempFile(_T("0\na b c\n"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(1, dr.begin[0]);
@@ -382,14 +382,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreLineBreaks)
 		}
 		{
 			options.bFilterCommentsLines = true;
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("\r\n} // abc"));
 			TempFile right = WriteToTempFile(_T("\r\n}// def"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -398,14 +398,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreLineBreaks)
 
 		options.nIgnoreWhitespace = WHITESPACE_IGNORE_ALL;
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("0\na\r\nb\rc\n"));
 			TempFile right = WriteToTempFile(_T("0\nabc\n"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(1, dr.begin[0]);
@@ -418,14 +418,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreLineBreaks)
 		options.nIgnoreWhitespace = WHITESPACE_COMPARE_ALL;
 		options.bFilterCommentsLines = true;
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("0\na\r\n/*b*/\rc\n"));
 			TempFile right = WriteToTempFile(_T("0\na /*bb*/ c\n"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(1, dr.begin[0]);
@@ -453,14 +453,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreComments)
 		options.bFilterCommentsLines = true;
 
 		{
-			DiffList diffList;
 			TempFile left = WriteToTempFile(_T("a\n/*b1*/\nc"));
 			TempFile right = WriteToTempFile(_T("a\n/*b2*/\nc"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -471,14 +471,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreComments)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left  = WriteToTempFile(_T("a\n/*\nb1\n*/\nc"));
 			TempFile right = WriteToTempFile(_T("a\n/*\nb2\nb3\n*/\nc"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(2, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -495,14 +495,14 @@ TEST(DiffWrapper, RunFileDiff_IgnoreComments)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left  = WriteToTempFile(_T("a\n//b1\nc"));
 			TempFile right = WriteToTempFile(_T("a\n//b2\nc"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
 			dw.SetFilterCommentsSourceDef(_T("cpp"));
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -529,14 +529,14 @@ TEST(DiffWrapper, RunFileDiff_LineFilters)
 		lineFilterList.AddFilter(_T("\\d{4}-\\d{2}-\\d{2}"), true);
 
 		{
-			DiffList diffList;
 			TempFile left  = WriteToTempFile(_T("a\n# 2023-10-09\nc"));
 			TempFile right = WriteToTempFile(_T("a\n# 2023-10-08\nc"));
 			dw.SetFilterList(lineFilterList.MakeFilterList());
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -547,14 +547,14 @@ TEST(DiffWrapper, RunFileDiff_LineFilters)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left  = WriteToTempFile(_T("a\n# 2023-10-09\n# 2023-10-09\nc"));
 			TempFile right = WriteToTempFile(_T("a\n# 2023-10-08\nc"));
 			dw.SetFilterList(lineFilterList.MakeFilterList());
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -565,14 +565,14 @@ TEST(DiffWrapper, RunFileDiff_LineFilters)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left  = WriteToTempFile(_T("a\n# 2023-10-09\nb1\nc"));
 			TempFile right = WriteToTempFile(_T("a\n# 2023-10-08\nb2\nc"));
 			dw.SetFilterList(lineFilterList.MakeFilterList());
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(2, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -603,14 +603,14 @@ TEST(DiffWrapper, RunFileDiff_SubstitutionFilters)
 		substitutionFilterList.Add(_T("\\d{4}-\\d{2}-\\d{2}"), _T("XXXX-XX-XX"), true, false, false, true);
 
 		{
-			DiffList diffList;
 			TempFile left  = WriteToTempFile(_T("a\n# 2023-10-09\nc"));
 			TempFile right = WriteToTempFile(_T("a\n# 2023-10-08\nc"));
 			dw.SetSubstitutionList(substitutionFilterList.MakeSubstitutionList());
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -621,14 +621,14 @@ TEST(DiffWrapper, RunFileDiff_SubstitutionFilters)
 		}
 
 		{
-			DiffList diffList;
 			TempFile left  = WriteToTempFile(_T("a\n# 2023-10-09\nb1\nc"));
 			TempFile right = WriteToTempFile(_T("a\n# 2023-10-08\nb2\nc"));
 			dw.SetSubstitutionList(substitutionFilterList.MakeSubstitutionList());
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			EXPECT_EQ(2, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_TRIVIAL, dr.op);
@@ -669,16 +669,16 @@ TEST(DiffWrapper, RunFileDiff_3way_BothSidesAddInTheSamePlace)
 		{
 			// the left side adds more than the right side: a conflict
 			CDiffWrapper dw;
-			DiffList diffList;
 			DIFFRANGE dr;
 			TempFile left = WriteToTempFile(block0 + early + block1 + blockX + blockY + block2);
 			TempFile middle = WriteToTempFile(block0 + block1 + block2);
 			TempFile right = WriteToTempFile(block0 + block1 + blockX + block2);
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), middle.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
 			dw.SetDetectMovedBlocks(movedBlocks);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			ASSERT_EQ(2, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_1STONLY, dr.op);
@@ -693,16 +693,16 @@ TEST(DiffWrapper, RunFileDiff_3way_BothSidesAddInTheSamePlace)
 			// The left block can be at either side of the "}" line, the right
 			// block only in front of it: they are in the same place
 			CDiffWrapper dw;
-			DiffList diffList;
 			DIFFRANGE dr;
 			TempFile left = WriteToTempFile(_T("x\n}\nfoo\n}\ny\n"));
 			TempFile middle = WriteToTempFile(_T("x\n}\ny\n"));
 			TempFile right = WriteToTempFile(_T("x\nbar\n}\ny\n"));
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), middle.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
 			dw.SetDetectMovedBlocks(movedBlocks);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			ASSERT_EQ(1, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_DIFF, dr.op);
@@ -711,16 +711,16 @@ TEST(DiffWrapper, RunFileDiff_3way_BothSidesAddInTheSamePlace)
 		{
 			// both sides add the same block: not a conflict, and not two additions
 			CDiffWrapper dw;
-			DiffList diffList;
 			DIFFRANGE dr;
 			TempFile left = WriteToTempFile(block0 + early + block1 + blockX + block2);
 			TempFile middle = WriteToTempFile(block0 + block1 + block2);
 			TempFile right = WriteToTempFile(block0 + block1 + blockX + block2);
-			dw.SetCreateDiffList(&diffList);
+			dw.SetCreateDiffList(true);
 			dw.SetPaths({ left.GetPath(), middle.GetPath(), right.GetPath() }, false);
 			dw.SetOptions(&options);
 			dw.SetDetectMovedBlocks(movedBlocks);
-			dw.RunFileDiff();
+			DiffResult diffResult = dw.RunFileDiff();
+			const DiffList& diffList = diffResult.Diffs();
 			ASSERT_EQ(2, diffList.GetSize());
 			diffList.GetDiff(0, dr);
 			EXPECT_EQ(OP_1STONLY, dr.op);
@@ -774,12 +774,12 @@ TEST(DiffWrapper, RunFileDiff_Prediffer)
 	TempFile right = WriteToTempFile(rightText);
 
 	{
-		DiffList diffList;
 		dw.EnablePlugins(false);
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetOptions(&options);
 		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		ASSERT_EQ(1, diffList.GetSize());
 
@@ -791,14 +791,14 @@ TEST(DiffWrapper, RunFileDiff_Prediffer)
 	}
 
 	{
-		DiffList diffList;
 		prediffer.SetPluginPipeline(_T("le:trim(Line)"));
 		dw.EnablePlugins(true);
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetPrediffer(&prediffer);
 		dw.SetOptions(&options);
 		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		ASSERT_EQ(1, diffList.GetSize());
 
@@ -844,12 +844,12 @@ TEST(DiffWrapper, RunFileDiff_Aligner)
 	TempFile right = WriteToTempFile(rightText);
 
 	{
-		DiffList diffList;
 		dw.EnablePlugins(false);
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetOptions(&options);
 		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		ASSERT_EQ(2, diffList.GetSize());
 
@@ -869,14 +869,14 @@ TEST(DiffWrapper, RunFileDiff_Aligner)
 	initOptions();
 
 	{
-		DiffList diffList;
 		aligner.SetPluginPipeline(_T("le:trim(Line)"));
 		dw.EnablePlugins(true);
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetAligner(&aligner);
 		dw.SetOptions(&options);
 		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		ASSERT_EQ(3, diffList.GetSize());
 
@@ -919,7 +919,6 @@ TEST(DiffWrapper, RunFileDiff_Aligner_NoDiff)
 		DIFFOPTIONS options{};
 		DIFFRANGE dr;
 		AligningInfo aligner;
-		DiffList diffList;
 
 		TempFile left = WriteToTempFile(leftText);
 		TempFile right = WriteToTempFile(rightText);
@@ -928,11 +927,12 @@ TEST(DiffWrapper, RunFileDiff_Aligner_NoDiff)
 
 		// Set up the required plugin options here.
 		dw.EnablePlugins(true);
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetAligner(&aligner);
 		dw.SetOptions(&options);
 		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		ASSERT_EQ(1, diffList.GetSize());
 
@@ -969,7 +969,6 @@ TEST(DiffWrapper, RunFileDiff_Aligner_NoDiff)
 		DIFFOPTIONS options{};
 		DIFFRANGE dr;
 		AligningInfo aligner;
-		DiffList diffList;
 
 		TempFile base = WriteToTempFile(baseText);
 		TempFile left = WriteToTempFile(leftText);
@@ -979,11 +978,12 @@ TEST(DiffWrapper, RunFileDiff_Aligner_NoDiff)
 
 		// Set up the required plugin options here.
 		dw.EnablePlugins(true);
-		dw.SetCreateDiffList(&diffList);
+		dw.SetCreateDiffList(true);
 		dw.SetAligner(&aligner);
 		dw.SetOptions(&options);
 		dw.SetPaths({ base.GetPath(), left.GetPath(), right.GetPath() }, false);
-		dw.RunFileDiff();
+		DiffResult diffResult = dw.RunFileDiff();
+		const DiffList& diffList = diffResult.Diffs();
 
 		ASSERT_EQ(2, diffList.GetSize());
 

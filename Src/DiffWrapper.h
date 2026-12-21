@@ -166,6 +166,8 @@ public:
 	bool Succeeded() const { return m_succeeded; }
 	const DIFFSTATUS& Status() const { return m_status; }
 	void SetPatchFileFailed() { m_status.bPatchFileFailed = true; }
+	const DiffList& Diffs() const { return m_diffList; }
+	DiffList& Diffs() { return m_diffList; }
 	const struct change* Script(size_t index) const;
 	const struct file_data* FileData(size_t index) const;
 
@@ -173,6 +175,7 @@ private:
 	friend class CDiffWrapper;
 	bool m_succeeded = false;
 	DIFFSTATUS m_status;
+	DiffList m_diffList;
 	std::array<struct change*, 3> m_scripts{};
 	std::array<std::unique_ptr<DiffFileData>, 3> m_fileData;
 	bool m_predifferApplied = false;
@@ -207,7 +210,7 @@ public:
 	CDiffWrapper();
 	~CDiffWrapper();
 	void SetCreatePatchFile(const String &filename);
-	void SetCreateDiffList(DiffList *diffList);
+	void SetCreateDiffList(bool createDiffList);
 	void GetOptions(DIFFOPTIONS *options) const;
 	const DiffutilsOptions& GetOptions() const { return m_options; }
 	void SetOptions(const DIFFOPTIONS *options, bool setToDiffutils = false);
@@ -227,7 +230,7 @@ public:
 	void WritePatchFile(DiffResult& result);
 	void AddDiffRange(DiffList *pDiffList, unsigned begin0, unsigned end0, unsigned begin1, unsigned end1, OP_TYPE op);
 	void AddDiffRange(DiffList *pDiffList, DIFFRANGE &dr);
-	void FixLastDiffRange(int nFiles, int bufferLines[], bool bMissingNL[], bool bIgnoreBlankLines);
+	void FixLastDiffRange(DiffList& diffList, int nFiles, int bufferLines[], bool bMissingNL[], bool bIgnoreBlankLines);
 	MovedLines * GetMovedLines(int index) { return m_pMovedLines[index].get(); }
 	void SetCompareFiles(const PathContext &originalFile);
 	bool WritePatchFileHeader(enum output_style output_style, bool bAppendFiles);
@@ -248,15 +251,16 @@ public:
 	int PostFilter(PostFilterContext& ctxt, change* thisob, const file_data* file_data_ary) const;
 	bool Diff2Files(struct change ** diffs, DiffFileData *diffData,
 		int * bin_status, int * bin_file, bool detect_moved_block) const;
-	void LoadWinMergeDiffsFromDiffUtilsScript(struct change * script, const file_data * inf);
+	void LoadWinMergeDiffsFromDiffUtilsScript(DiffList& diffList, struct change * script, const file_data * inf);
 	void LoadWinMergeDiffsFromDiffUtilsScript3(
+		DiffList& diffList,
 		struct change * script10, struct change * script12, struct change * script02,
 		const file_data * inf10, const file_data * inf12, const file_data * inf02);
 
 protected:
 	String FormatSwitchString() const;
 	struct change* BuildScriptFromAlignedScript(struct change* alignScript, const file_data* alignInf, const file_data* prediffInf);
-	std::vector<DiffRangeInfo> InsertMovedBlocks3Way();
+	std::vector<DiffRangeInfo> InsertMovedBlocks3Way(DiffList& diffList);
 public:
 	static bool IsIdenticalOrIgnorable(struct change* script);
 	static void FreeDiffUtilsScript(struct change * & script);
@@ -283,8 +287,6 @@ private:
 	bool m_bUseDiffList; /**< Are results returned in difflist? */
 	bool m_bAddCmdLine; /**< Do we add commandline to patch file? */
 	bool m_bAppendFiles; /**< Do we append to existing patch file? */
-	int m_nDiffs; /**< Difference count */
-	DiffList *m_pDiffList; /**< Pointer to external DiffList */
 	std::unique_ptr<MovedLines> m_pMovedLines[3];
 	LangServices::TextDefinition *m_pFilterCommentsDef; /**< Text definition for Comments filter  */
 	bool m_bPluginsEnabled; /**< Are plugins enabled? */
