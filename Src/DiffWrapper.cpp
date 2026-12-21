@@ -1533,7 +1533,7 @@ void CDiffWrapper::AddDiffRange(DiffList *pDiffList, DIFFRANGE &dr)
  * @param [in] left on which side we have to insert
  * @param [in] bIgnoreBlankLines, if true we always add a new diff and mark as trivial
  */
-void CDiffWrapper::FixLastDiffRange(DiffList& diffList, int nFiles, int bufferLines[], bool bMissingNL[], bool bIgnoreBlankLines)
+void CDiffWrapper::FixLastDiffRange(DiffList& diffList, int nFiles, const std::array<int, 3>& bufferLines, const std::array<bool, 3>& bMissingNL, bool bIgnoreBlankLines)
 {
 	DIFFRANGE dr;
 	const int count = diffList.GetSize();
