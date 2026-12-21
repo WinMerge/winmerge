@@ -199,10 +199,9 @@ struct AlignedCopies
 /**
  * @brief Wrapper class for diffengine (diffutils and ByteComparator).
  * Diffwappre class is used to run selected diffengine. For folder compare
- * there are several methods (COMPARE_TYPE), but for file compare diffutils
- * is used always. For file compare diffutils can output results to external
- * DiffList or to patch file. Output type must be selected with member
- * functions SetCreatePatchFile() and SetCreateDiffList().
+ * there are several methods (COMPARE_TYPE), but file comparison uses
+ * diffutils. RunFileDiff returns scripts and an optional DiffList in a
+ * DiffResult. Patch output is written separately with WritePatchFile().
  */
 class CDiffWrapper
 {

@@ -2377,11 +2377,15 @@ bool CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
  * @brief Write out a patch file.
  * Writes patch file using already computed diffutils script. Converts path
  * delimiters from \ to / since we want to keep compatibility with patch-tools.
- * @param [in] script list of changes.
- * @param [in] inf file_data table containing filenames
+ * @param [in,out] result Comparison result holding the script and file data.
  */
 void CDiffWrapper::WritePatchFile(DiffResult& result)
 {
+	if (!result.m_fileData[0] || result.m_fileData[0]->m_inf == nullptr)
+	{
+		result.SetPatchFileFailed();
+		return;
+	}
 	struct change *script = result.m_scripts[0];
 	file_data *inf = result.m_fileData[0]->m_inf;
 	const bool bPredifferApplied = result.m_predifferApplied;
