@@ -130,7 +130,7 @@ enum class IDENTLEVEL {
  */
 struct DIFFSTATUS
 {
-	bool bMissingNL[3] {}; /**< file is missing EOL before EOF */
+	std::array<bool, 3> bMissingNL {}; /**< file is missing EOL before EOF */
 	bool bBinaries = false; /**< Files are binaries */
 	IDENTLEVEL Identical = IDENTLEVEL::NONE; /**< diffutils said files are identical */
 	bool bPatchFileFailed = false; /**< Creating patch file failed */
@@ -149,7 +149,7 @@ struct DIFFSTATUS
 			bPatchFileFailed = true;
 		if (other.bBinaries)
 			bBinaries = true;
-		std::copy_n(other.bMissingNL, 3, bMissingNL);
+		bMissingNL = other.bMissingNL;
 	}
 };
 
@@ -229,7 +229,7 @@ public:
 	void WritePatchFile(DiffResult& result);
 	void AddDiffRange(DiffList *pDiffList, unsigned begin0, unsigned end0, unsigned begin1, unsigned end1, OP_TYPE op);
 	void AddDiffRange(DiffList *pDiffList, DIFFRANGE &dr);
-	void FixLastDiffRange(DiffList& diffList, int nFiles, int bufferLines[], bool bMissingNL[], bool bIgnoreBlankLines);
+	void FixLastDiffRange(DiffList& diffList, int nFiles, const std::array<int, 3>& bufferLines, const std::array<bool, 3>& bMissingNL, bool bIgnoreBlankLines);
 	MovedLines * GetMovedLines(int index) { return m_pMovedLines[index].get(); }
 	void SetCompareFiles(const PathContext &originalFile);
 	bool WritePatchFileHeader(enum output_style output_style, bool bAppendFiles);

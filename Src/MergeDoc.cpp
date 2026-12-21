@@ -708,11 +708,11 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 	}
 
 	// If one file has EOL before EOF and other not...
-	if (std::count(status.bMissingNL, status.bMissingNL + m_nBuffers, status.bMissingNL[0]) < m_nBuffers)
+	if (std::count(status.bMissingNL.begin(), status.bMissingNL.begin() + m_nBuffers, status.bMissingNL[0]) < m_nBuffers)
 	{
 		// ..last DIFFRANGE of file which has EOL must be
 		// fixed to contain last line too
-		int lineCount[3] = { 0,0,0 };
+		std::array<int, 3> lineCount = { 0,0,0 };
 		for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 			lineCount[nBuffer] = m_ptBuf[nBuffer]->GetLineCount();
 		m_diffWrapper.FixLastDiffRange(m_diffList, m_nBuffers, lineCount, status.bMissingNL, diffOptions.bIgnoreBlankLines);
