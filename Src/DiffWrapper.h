@@ -165,6 +165,7 @@ public:
 
 	bool Succeeded() const { return m_succeeded; }
 	const DIFFSTATUS& Status() const { return m_status; }
+	void SetPatchFileFailed() { m_status.bPatchFileFailed = true; }
 	const struct change* Script(size_t index) const;
 	const struct file_data* FileData(size_t index) const;
 
@@ -224,14 +225,13 @@ public:
 	void SetAlternativePaths(const PathContext &altPaths);
 	DiffResult RunFileDiff();
 	void WritePatchFile(DiffResult& result);
-	void GetDiffStatus(DIFFSTATUS *status) const;
 	void AddDiffRange(DiffList *pDiffList, unsigned begin0, unsigned end0, unsigned begin1, unsigned end1, OP_TYPE op);
 	void AddDiffRange(DiffList *pDiffList, DIFFRANGE &dr);
 	void FixLastDiffRange(int nFiles, int bufferLines[], bool bMissingNL[], bool bIgnoreBlankLines);
 	MovedLines * GetMovedLines(int index) { return m_pMovedLines[index].get(); }
 	void SetCompareFiles(const PathContext &originalFile);
-	void WritePatchFileHeader(enum output_style output_style, bool bAppendFiles);
-	void WritePatchFileTerminator(enum output_style output_style);
+	bool WritePatchFileHeader(enum output_style output_style, bool bAppendFiles);
+	bool WritePatchFileTerminator(enum output_style output_style);
 	const FilterList* GetFilterList() const;
 	void SetFilterList(std::shared_ptr<FilterList> pFilterList);
 	const SubstitutionList* GetSubstitutionList() const;
@@ -265,7 +265,6 @@ public:
 private:
 	DiffutilsOptions m_options;
 	int m_xdlFlags;
-	DIFFSTATUS m_status; /**< Status of last compare */
 	std::shared_ptr<FilterList> m_pFilterList; /**< List of linefilters. */
 	std::shared_ptr<SubstitutionList> m_pSubstitutionList;
 

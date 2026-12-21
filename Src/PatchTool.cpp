@@ -261,7 +261,8 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 {
 	DiffList diffList;
 	PatchWriteResult result;
-	m_diffWrapper.WritePatchFileHeader(outputStyle, appendHeader);
+	if (!m_diffWrapper.WritePatchFileHeader(outputStyle, appendHeader))
+		result.patchFileFailed = true;
 	m_diffWrapper.SetAppendFiles(true);
 	m_diffWrapper.SetCreateDiffList(&diffList);
 
@@ -336,8 +337,7 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 		if (!diffResult.Status().bBinaries)
 			m_diffWrapper.WritePatchFile(diffResult);
 
-		DIFFSTATUS status;
-		m_diffWrapper.GetDiffStatus(&status);
+		const DIFFSTATUS& status = diffResult.Status();
 		if (status.bPatchFileFailed)
 		{
 			result.patchFileFailed = true;
@@ -349,7 +349,8 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 			++result.writeFileCount;
 	}
 
-	m_diffWrapper.WritePatchFileTerminator(outputStyle);
+	if (!m_diffWrapper.WritePatchFileTerminator(outputStyle))
+		result.patchFileFailed = true;
 	m_diffWrapper.SetCreateDiffList(nullptr);
 	return result;
 }

@@ -635,10 +635,11 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 		}
 
 		m_diffWrapper.SetCreateDiffList(&m_diffList);
-		diffSuccess = m_diffWrapper.RunFileDiff().Succeeded();
+		DiffResult diffResult = m_diffWrapper.RunFileDiff();
+		diffSuccess = diffResult.Succeeded();
 
 		// Read diff-status
-		m_diffWrapper.GetDiffStatus(&status);
+		status = diffResult.Status();
 		if (bBinary) // believe caller if we were told these are binaries
 			status.bBinaries = true;
 	}
@@ -660,7 +661,8 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 			DiffList templist;
 			templist.Clear();
 			m_diffWrapper.SetCreateDiffList(&templist);
-			diffSuccess = m_diffWrapper.RunFileDiff().Succeeded();
+			DiffResult diffResult = m_diffWrapper.RunFileDiff();
+			diffSuccess = diffResult.Succeeded();
 			for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 				nRealLine[nBuffer] = m_ptBuf[nBuffer]->ComputeRealLine(nStartLine[nBuffer]);
 
@@ -699,8 +701,7 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 				nStartLine[nBuffer] += nLines[nBuffer];
 
 			// Read diff-status
-			DIFFSTATUS status_part;
-			m_diffWrapper.GetDiffStatus(&status_part);
+			const DIFFSTATUS& status_part = diffResult.Status();
 			if (bBinary) // believe caller if we were told these are binaries
 				status.bBinaries = true;
 			status.MergeStatus(status_part);

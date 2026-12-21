@@ -84,7 +84,6 @@ CDiffWrapper::CDiffWrapper()
 , m_pFilterList(nullptr)
 , m_pSubstitutionList{nullptr}
 , m_bPluginsEnabled(false)
-, m_status()
 , m_codepage(ucr::CP_UTF_8)
 , m_xdlFlags(0)
 {
@@ -1417,16 +1416,16 @@ DiffResult CDiffWrapper::RunFileDiff()
 
 	if (aFiles.GetSize() == 2)
 	{
-		m_status.bBinaries = (bin_flag != 0);
+		result.m_status.bBinaries = (bin_flag != 0);
 	}
 	else
 	{
-		m_status.bBinaries = (bin_flag10 != 0 || bin_flag12 != 0);
+		result.m_status.bBinaries = (bin_flag10 != 0 || bin_flag12 != 0);
 	}
 
 	// Go through diffs adding them to WinMerge's diff list
 	// This is done on every WinMerge's doc rescan!
-	if (!m_status.bBinaries && m_bUseDiffList)
+	if (!result.m_status.bBinaries && m_bUseDiffList)
 	{
 		if (aFiles.GetSize() == 2)
 			LoadWinMergeDiffsFromDiffUtilsScript(script, diffdata.m_inf);
@@ -1441,45 +1440,45 @@ DiffResult CDiffWrapper::RunFileDiff()
 		if (bin_flag != 0)
 		{
 			if (bin_flag != -1)
-				m_status.Identical = IDENTLEVEL::ALL;
+				result.m_status.Identical = IDENTLEVEL::ALL;
 			else
-				m_status.Identical = IDENTLEVEL::NONE;
+				result.m_status.Identical = IDENTLEVEL::NONE;
 		}
 		else
 		{ // text files according to diffutils, so change script exists
-			m_status.Identical = (script == 0) ? IDENTLEVEL::ALL : IDENTLEVEL::NONE;
+			result.m_status.Identical = (script == 0) ? IDENTLEVEL::ALL : IDENTLEVEL::NONE;
 		}
-		m_status.bMissingNL[0] = !!inf[0].missing_newline;
-		m_status.bMissingNL[1] = !!inf[1].missing_newline;
+		result.m_status.bMissingNL[0] = !!inf[0].missing_newline;
+		result.m_status.bMissingNL[1] = !!inf[1].missing_newline;
 	}
 	else
 	{
-		m_status.Identical = IDENTLEVEL::NONE;
+		result.m_status.Identical = IDENTLEVEL::NONE;
 		if (bin_flag10 != 0 || bin_flag12 != 0)
 		{
 			if (bin_flag10 != -1 && bin_flag12 != -1)
-				m_status.Identical = IDENTLEVEL::ALL;
+				result.m_status.Identical = IDENTLEVEL::ALL;
 			else if (bin_flag10 != -1)
-				m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
 			else if (bin_flag12 != -1)
-				m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
 			else if (bin_flag02 != -1)
-				m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
 		}
 		else
 		{ // text files according to diffutils, so change script exists
 			if (IsIdenticalOrIgnorable(script10) && IsIdenticalOrIgnorable(script12))
-				m_status.Identical = IDENTLEVEL::ALL;
+				result.m_status.Identical = IDENTLEVEL::ALL;
 			else if (IsIdenticalOrIgnorable(script10))
-				m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
 			else if (IsIdenticalOrIgnorable(script12))
-				m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
 			else if (IsIdenticalOrIgnorable(script02))
-				m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
 		}
-		m_status.bMissingNL[0] = !!inf10[1].missing_newline;
-		m_status.bMissingNL[1] = !!inf12[0].missing_newline;
-		m_status.bMissingNL[2] = !!inf02[1].missing_newline;
+		result.m_status.bMissingNL[0] = !!inf10[1].missing_newline;
+		result.m_status.bMissingNL[1] = !!inf12[0].missing_newline;
+		result.m_status.bMissingNL[2] = !!inf02[1].missing_newline;
 	}
 
 	// Return the comparison scripts and their backing data so the caller can
@@ -1500,7 +1499,7 @@ DiffResult CDiffWrapper::RunFileDiff()
 			result.m_tempFiles.emplace_back(strFileTemp[file]);
 	// DiffResult owns transformed temporary files until its backing data is released.
 	result.m_succeeded = bRet;
-	result.m_status = m_status;
+	
 	return result;
 }
 
@@ -1581,14 +1580,6 @@ void CDiffWrapper::FixLastDiffRange(int nFiles, int bufferLines[], bool bMissing
 
 		AddDiffRange(m_pDiffList, dr); 
 	}
-}
-
-/**
- * @brief Returns status-data from diff-engine last run
- */
-void CDiffWrapper::GetDiffStatus(DIFFSTATUS *status) const
-{
-	std::memcpy(status, &m_status, sizeof(DIFFSTATUS));
 }
 
 /**
@@ -2317,7 +2308,7 @@ std::vector<DiffRangeInfo> CDiffWrapper::InsertMovedBlocks3Way()
 	return result;
 }
 
-void CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bAppendFiles)
+bool CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bAppendFiles)
 {
 	outfile = nullptr;
 	if (!m_sPatchFile.empty())
@@ -2329,8 +2320,7 @@ void CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bA
 
 	if (outfile == nullptr)
 	{
-		m_status.bPatchFileFailed = true;
-		return;
+		return false;
 	}
 
 	// Output patchfile
@@ -2354,9 +2344,10 @@ void CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bA
 	
 	fclose(outfile);
 	outfile = nullptr;
+	return true;
 }
 
-void CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
+bool CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
 {
 	outfile = nullptr;
 	if (!m_sPatchFile.empty())
@@ -2367,8 +2358,7 @@ void CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
 
 	if (outfile == nullptr)
 	{
-		m_status.bPatchFileFailed = true;
-		return;
+		return false;
 	}
 
 	// Output patchfile
@@ -2392,6 +2382,7 @@ void CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
 	
 	fclose(outfile);
 	outfile = nullptr;
+	return true;
 }
 
 /**
@@ -2493,8 +2484,7 @@ void CDiffWrapper::WritePatchFile(DiffResult& result)
 
 	if (outfile == nullptr)
 	{
-		m_status.bPatchFileFailed = true;
-		result.m_status.bPatchFileFailed = true;
+		result.SetPatchFileFailed();
 		return;
 	}
 
@@ -2559,7 +2549,7 @@ void CDiffWrapper::WritePatchFile(DiffResult& result)
 
 	free((void *)inf_patch[0].name);
 	free((void *)inf_patch[1].name);
-	result.m_status = m_status;
+	
 }
 
 const FilterList* CDiffWrapper::GetFilterList() const
