@@ -204,17 +204,15 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 							Ext.erase(0, PosOfDot + 1);
 
 						DiffList diffList;
-						diffList.Clear();
 						dw.SetCompareFiles(tFiles);
 						dw.SetOptions(m_pCtxt->GetOptions(), true);
 						dw.SetFilterList(m_pCtxt->m_pFilterList);
 						dw.SetSubstitutionList(m_pCtxt->m_pSubstitutionList);
 						dw.SetFilterCommentsSourceDef(Ext);
-						dw.SetCreateDiffList(&diffList);
 						if (dw.BuildAlignedScript(aligned.path[0], aligned.path[1], tFiles[0], tFiles[1],
 							diffdata, script, convScript))
 						{
-							dw.LoadWinMergeDiffsFromDiffUtilsScript(convScript, diffdata.m_inf);
+							dw.LoadWinMergeDiffsFromDiffUtilsScript(diffList, convScript, diffdata.m_inf);
 							m_ndiffs = diffList.GetSignificantDiffs();
 							m_ntrivialdiffs = diffList.GetSize() - m_ndiffs;
 						}
@@ -254,7 +252,6 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 			dw.SetFilterList(m_pCtxt->m_pFilterList);
 			dw.SetSubstitutionList(m_pCtxt->m_pSubstitutionList);
 			dw.SetFilterCommentsSourceDef(Ext);
-			dw.SetCreateDiffList(&diffList);
 			// Use the aligned scripts only for the difference counts.
 			// `code` below is still derived from the original scripts.
 			struct change* lscript10 = script10, * lscript12 = script12, * lscript02 = script02;
@@ -271,6 +268,7 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 				lscript02 = convScript02;
 			}
 			dw.LoadWinMergeDiffsFromDiffUtilsScript3(
+				diffList,
 				lscript10, lscript12, lscript02,
 				diffdata10.m_inf, diffdata12.m_inf, diffdata02.m_inf);
 			dw.FreeDiffUtilsScript(convScript10);

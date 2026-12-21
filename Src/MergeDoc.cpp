@@ -603,6 +603,7 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 
 	// Set up DiffWrapper
 	m_diffWrapper.GetOptions(&diffOptions);
+	m_diffWrapper.SetCreateDiffList(true);
 
 	// Clear diff list
 	m_diffList.Clear();
@@ -634,11 +635,12 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 			SaveBuffForDiff(*m_ptBuf[nBuffer], m_tempFiles[nBuffer].GetPath());
 		}
 
-		m_diffWrapper.SetCreateDiffList(&m_diffList);
-		diffSuccess = m_diffWrapper.RunFileDiff();
+		DiffResult diffResult = m_diffWrapper.RunFileDiff();
+		m_diffList = std::move(diffResult.Diffs());
+		diffSuccess = diffResult.Succeeded();
 
 		// Read diff-status
-		m_diffWrapper.GetDiffStatus(&status);
+		status = diffResult.Status();
 		if (bBinary) // believe caller if we were told these are binaries
 			status.bBinaries = true;
 	}
@@ -657,14 +659,13 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 				SaveBuffForDiff(*m_ptBuf[nBuffer], m_tempFiles[nBuffer].GetPath(), 
 					nStartLine[nBuffer], nLines[nBuffer]);
 			}
-			DiffList templist;
-			templist.Clear();
-			m_diffWrapper.SetCreateDiffList(&templist);
-			diffSuccess = m_diffWrapper.RunFileDiff();
+			DiffResult diffResult = m_diffWrapper.RunFileDiff();
+			diffSuccess = diffResult.Succeeded();
 			for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 				nRealLine[nBuffer] = m_ptBuf[nBuffer]->ComputeRealLine(nStartLine[nBuffer]);
 
 			// Correct the comparison results made by diffutils if the first file separated by the sync point is an empty file.
+			DiffList& templist = diffResult.Diffs();
 			if (i == 0 && templist.GetSize() > 0)
 			{
 				for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
@@ -699,24 +700,22 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 				nStartLine[nBuffer] += nLines[nBuffer];
 
 			// Read diff-status
-			DIFFSTATUS status_part;
-			m_diffWrapper.GetDiffStatus(&status_part);
+			const DIFFSTATUS& status_part = diffResult.Status();
 			if (bBinary) // believe caller if we were told these are binaries
 				status.bBinaries = true;
 			status.MergeStatus(status_part);
 		}
-		m_diffWrapper.SetCreateDiffList(&m_diffList);
 	}
 
 	// If one file has EOL before EOF and other not...
-	if (std::count(status.bMissingNL, status.bMissingNL + m_nBuffers, status.bMissingNL[0]) < m_nBuffers)
+	if (std::count(status.bMissingNL.begin(), status.bMissingNL.begin() + m_nBuffers, status.bMissingNL[0]) < m_nBuffers)
 	{
 		// ..last DIFFRANGE of file which has EOL must be
 		// fixed to contain last line too
-		int lineCount[3] = { 0,0,0 };
+		std::array<int, 3> lineCount = { 0,0,0 };
 		for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 			lineCount[nBuffer] = m_ptBuf[nBuffer]->GetLineCount();
-		m_diffWrapper.FixLastDiffRange(m_nBuffers, lineCount, status.bMissingNL, diffOptions.bIgnoreBlankLines);
+		m_diffWrapper.FixLastDiffRange(m_diffList, m_nBuffers, lineCount, status.bMissingNL, diffOptions.bIgnoreBlankLines);
 	}
 
 	// set identical/diff result as recorded by diffutils

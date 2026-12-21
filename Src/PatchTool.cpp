@@ -234,12 +234,10 @@ bool CPatchTool::CreatePatchFile(const String& outputFile)
 	patchOptions.nContext = GetOptionsMgr()->GetInt(OPT_PATCHCREATOR_CONTEXT_LINES);
 	patchOptions.bAddCommandline = false;
 
-	DiffList diffList;
 	m_diffWrapper.SetCreatePatchFile(outputFile);
 	m_diffWrapper.SetAppendFiles(false);
 	m_diffWrapper.SetPrediffer(nullptr);
 	m_diffWrapper.SetAligner(nullptr);
-	m_diffWrapper.SetCreateDiffList(&diffList);
 	m_diffWrapper.EnablePlugins(GetOptionsMgr()->GetBool(OPT_PLUGINS_ENABLED));
 	m_diffWrapper.SetPatchOptions(&patchOptions);
 	m_diffWrapper.SetOptions(&diffOptions);
@@ -251,7 +249,6 @@ bool CPatchTool::CreatePatchFile(const String& outputFile)
 	}
 	const PatchWriteResult writeResult = WritePatchFile(
 		patchFiles, patchOptions.outputStyle, false);
-	m_diffWrapper.SetCreateDiffList(nullptr);
 	return !writeResult.diffFailed && writeResult.writeFileCount > 0;
 }
 
@@ -259,11 +256,10 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 	const std::vector<PATCHFILES>& patchFiles, enum output_style outputStyle,
 	bool appendHeader)
 {
-	DiffList diffList;
 	PatchWriteResult result;
-	m_diffWrapper.WritePatchFileHeader(outputStyle, appendHeader);
+	if (!m_diffWrapper.WritePatchFileHeader(outputStyle, appendHeader))
+		result.patchFileFailed = true;
 	m_diffWrapper.SetAppendFiles(true);
-	m_diffWrapper.SetCreateDiffList(&diffList);
 
 	for (const PATCHFILES& item : patchFiles)
 	{
@@ -316,7 +312,6 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 
 		const String filename1 = lfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : lfile;
 		const String filename2 = rfile.empty() ? paths::NATIVE_NULL_DEVICE_NAME : rfile;
-		diffList.Clear();
 		m_diffWrapper.SetPaths(PathContext(filename1, filename2), false);
 		m_diffWrapper.SetAlternativePaths(PathContext(altLeft, altRight));
 		m_diffWrapper.SetCompareFiles(PathContext(lfile, rfile));
@@ -327,14 +322,16 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 		m_diffWrapper.SetPrediffer(item.pPrediffer.get());
 		m_diffWrapper.SetAligner(item.pAligner.get());
 
-		if (!m_diffWrapper.RunFileDiff())
+		DiffResult diffResult = m_diffWrapper.RunFileDiff();
+		if (!diffResult.Succeeded())
 		{
 			result.diffFailed = true;
 			break;
 		}
+		if (!diffResult.Status().bBinaries)
+			m_diffWrapper.WritePatchFile(diffResult);
 
-		DIFFSTATUS status;
-		m_diffWrapper.GetDiffStatus(&status);
+		const DIFFSTATUS& status = diffResult.Status();
 		if (status.bPatchFileFailed)
 		{
 			result.patchFileFailed = true;
@@ -346,8 +343,8 @@ CPatchTool::PatchWriteResult CPatchTool::WritePatchFile(
 			++result.writeFileCount;
 	}
 
-	m_diffWrapper.WritePatchFileTerminator(outputStyle);
-	m_diffWrapper.SetCreateDiffList(nullptr);
+	if (!m_diffWrapper.WritePatchFileTerminator(outputStyle))
+		result.patchFileFailed = true;
 	return result;
 }
 

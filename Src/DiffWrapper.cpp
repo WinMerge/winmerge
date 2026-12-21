@@ -73,24 +73,74 @@ constexpr char* FILTERED_LINE = "!" "c0d5089f" "-" "3d91" "-" "4d69" "-" "b406" 
  */
 CDiffWrapper::CDiffWrapper()
 : m_pFilterCommentsDef(nullptr)
-, m_bCreatePatchFile(false)
 , m_bUseDiffList(false)
 , m_bAddCmdLine(true)
 , m_bAppendFiles(false)
-, m_nDiffs(0)
 , m_infoPrediffer(nullptr)
 , m_infoAligner(nullptr)
-, m_pDiffList(nullptr)
 , m_bPathsAreTemp(false)
 , m_pFilterList(nullptr)
 , m_pSubstitutionList{nullptr}
 , m_bPluginsEnabled(false)
-, m_status()
 , m_codepage(ucr::CP_UTF_8)
 , m_xdlFlags(0)
 {
 	// character that ends a line.  Currently this is always `\n'
 	line_end_char = '\n';
+}
+
+DiffResult::DiffResult() = default;
+
+const struct change* DiffResult::Script(size_t index) const
+{
+	return index < m_scripts.size() ? m_scripts[index] : nullptr;
+}
+
+const struct file_data* DiffResult::FileData(size_t index) const
+{
+	return index < m_fileData.size() && m_fileData[index] ? m_fileData[index]->m_inf : nullptr;
+}
+
+DiffResult::DiffResult(DiffResult&& other) noexcept
+: m_succeeded(other.m_succeeded)
+, m_status(other.m_status)
+, m_diffList(std::move(other.m_diffList))
+, m_scripts(other.m_scripts)
+, m_fileData(std::move(other.m_fileData))
+, m_predifferApplied(other.m_predifferApplied)
+, m_tempFiles(std::move(other.m_tempFiles))
+{
+	other.m_scripts.fill(nullptr);
+	other.m_succeeded = false;
+}
+
+DiffResult& DiffResult::operator=(DiffResult&& other) noexcept
+{
+	if (this != &other)
+	{
+		for (struct change*& script : m_scripts)
+			CDiffWrapper::FreeDiffUtilsScript(script);
+		for (auto& fileData : m_fileData)
+			fileData.reset();
+		m_succeeded = other.m_succeeded;
+		m_status = other.m_status;
+		m_diffList = std::move(other.m_diffList);
+		m_scripts = other.m_scripts;
+		m_fileData = std::move(other.m_fileData);
+		m_predifferApplied = other.m_predifferApplied;
+		m_tempFiles = std::move(other.m_tempFiles);
+		other.m_scripts.fill(nullptr);
+		other.m_succeeded = false;
+	}
+	return *this;
+}
+
+DiffResult::~DiffResult()
+{
+	for (struct change*& script : m_scripts)
+		CDiffWrapper::FreeDiffUtilsScript(script);
+	for (auto& fileData : m_fileData)
+		fileData.reset();
 }
 
 /**
@@ -108,36 +158,23 @@ void CDiffWrapper::SetCreatePatchFile(const String &filename)
 {
 	if (filename.empty())
 	{
-		m_bCreatePatchFile = false;
 		m_sPatchFile.clear();
 	}
 	else
 	{
-		m_bCreatePatchFile = true;
 		m_sPatchFile = filename;
 		strutils::replace(m_sPatchFile, _T("/"), _T("\\"));
 	}
 }
 
 /**
- * @brief Enables/disabled DiffList creation ands sets DiffList.
- * This function enables or disables DiffList creation. When
- * @p diffList is `nullptr`, a difflist was not created. When valid 
- * DiffList pointer is given, compare results are stored into it.
- * @param [in] diffList Pointer to DiffList getting compare results.
+ * @brief Enables or disables DiffList creation.
+ * When enabled, RunFileDiff stores the generated differences in its DiffResult.
+ * @param [in] createDiffList If true, create a DiffList in the result.
  */
-void CDiffWrapper::SetCreateDiffList(DiffList *diffList)
+void CDiffWrapper::SetCreateDiffList(bool createDiffList)
 {
-	if (diffList == nullptr)
-	{
-		m_bUseDiffList = false;
-		m_pDiffList = nullptr;
-	}
-	else
-	{
-		m_bUseDiffList = true;
-		m_pDiffList = diffList;
-	}
+	m_bUseDiffList = createDiffList;
 }
 
 /**
@@ -1180,8 +1217,9 @@ void CDiffWrapper::SetPaths(const PathContext &tFiles,
 /**
  * @brief Runs diff-engine.
  */
-bool CDiffWrapper::RunFileDiff()
+DiffResult CDiffWrapper::RunFileDiff()
 {
+	DiffResult result;
 	PathContext aFiles = m_files;
 	int file;
 	for (file = 0; file < m_files.GetSize(); file++)
@@ -1192,9 +1230,6 @@ bool CDiffWrapper::RunFileDiff()
 	std::copy(m_files.begin(), m_files.end(), strFileTemp.begin());
 	
 	m_options.SetToDiffUtils();
-
-	if (m_bUseDiffList)
-		m_nDiffs = m_pDiffList->GetSize();
 
 	PluginPipelineContext pipelineContext;
 	pipelineContext.filteredFilenames = m_sToFindPrediffer;
@@ -1229,7 +1264,7 @@ bool CDiffWrapper::RunFileDiff()
 	// Keep the prediffed files (P) intact. Aligner plugins operate on private
 	// copies (A), which are used only for deriving line correspondence.
 	AlignedCopies aligned;
-	bool bAlignerActive = m_bPluginsEnabled && m_bUseDiffList && m_infoAligner &&
+	bool bAlignerActive = m_bPluginsEnabled && m_infoAligner &&
 		!m_infoAligner->GetPluginPipeline().empty() && PrepareAlignedCopies(*m_infoAligner, strFileTemp, aFiles.GetSize(), m_sToFindPrediffer, m_tableProps, aligned);
 	if (!bAlignerActive && aligned.failedIndex >= 0)
 	{
@@ -1242,10 +1277,12 @@ bool CDiffWrapper::RunFileDiff()
 		bAlignerActive = false;
 	}
 
-	struct change *script = nullptr;
-	struct change *script10 = nullptr;
-	struct change *script12 = nullptr;
-	struct change *script02 = nullptr;
+	// DiffResult owns scripts from the moment they are created, including on
+	// early returns while opening the input files.
+	struct change *&script = result.m_scripts[0];
+	struct change *&script10 = result.m_scripts[0];
+	struct change *&script12 = result.m_scripts[1];
+	struct change *&script02 = result.m_scripts[2];
 	DiffFileData diffdata, diffdata10, diffdata12, diffdata02;
 	int bin_flag = 0, bin_flag10 = 0, bin_flag12 = 0, bin_flag02 = 0;
 
@@ -1255,7 +1292,7 @@ bool CDiffWrapper::RunFileDiff()
 		// This opens & fstats both files (if it succeeds)
 		if (!diffdata.OpenFiles(strFileTemp[0], strFileTemp[1]))
 		{
-			return false;
+			return result;
 		}
 
 		// Compare the files, if no error was found.
@@ -1282,7 +1319,7 @@ bool CDiffWrapper::RunFileDiff()
 #endif
 
 		// Run diff on the aligned files.
-		if (bAlignerActive && m_bUseDiffList && bin_flag == 0)
+		if (bAlignerActive && bin_flag == 0)
 		{
 			struct change* convScript = nullptr;
 			bAlignerActive = BuildAlignedScript(aligned.path[0], aligned.path[1], aFiles[0], aFiles[1], diffdata, script, convScript);
@@ -1303,28 +1340,28 @@ bool CDiffWrapper::RunFileDiff()
 
 		if (!diffdata10.OpenFiles(strFileTemp[1], strFileTemp[0]))
 		{
-			return false;
+			return result;
 		}
 
 		bRet = Diff2Files(&script10, &diffdata10, &bin_flag10, nullptr, m_pMovedLines[0] != nullptr);
 
 		if (!diffdata12.OpenFiles(strFileTemp[1], strFileTemp[2]))
 		{
-			return false;
+			return result;
 		}
 
 		bRet = Diff2Files(&script12, &diffdata12, &bin_flag12, nullptr, m_pMovedLines[0] != nullptr) && bRet;
 
 		if (!diffdata02.OpenFiles(strFileTemp[0], strFileTemp[2]))
 		{
-			return false;
+			return result;
 		}
 
 		bRet = Diff2Files(&script02, &diffdata02, &bin_flag02, nullptr, m_pMovedLines[0] != nullptr) && bRet;
 
 		// 3-way comparison: run diff on the aligned files for each pair.
 		// strFileAlign[0..2] already contain the Aligner-transformed files.
-		if (bAlignerActive && m_bUseDiffList && bin_flag10 == 0 && bin_flag12 == 0)
+		if (bAlignerActive &&  bin_flag10 == 0 && bin_flag12 == 0)
 		{
 			struct change* convScript10 = nullptr, *convScript12 = nullptr, *convScript02 = nullptr;
 			bAlignerActive =
@@ -1365,29 +1402,22 @@ bool CDiffWrapper::RunFileDiff()
 
 	if (aFiles.GetSize() == 2)
 	{
-		m_status.bBinaries = (bin_flag != 0);
+		result.m_status.bBinaries = (bin_flag != 0);
 	}
 	else
 	{
-		m_status.bBinaries = (bin_flag10 != 0 || bin_flag12 != 0);
+		result.m_status.bBinaries = (bin_flag10 != 0 || bin_flag12 != 0);
 	}
 
-	// Create patch file
-	if (!m_status.bBinaries && m_bCreatePatchFile && aFiles.GetSize() == 2)
-	{
-		// Check if Prediffer is applied
-		bool bPredifferApplied = (m_bPluginsEnabled && m_infoPrediffer && !m_infoPrediffer->GetPluginPipeline().empty());
-		WritePatchFile(script, &inf[0], bPredifferApplied);
-	}
-	
 	// Go through diffs adding them to WinMerge's diff list
 	// This is done on every WinMerge's doc rescan!
-	if (!m_status.bBinaries && m_bUseDiffList)
+	if (!result.m_status.bBinaries && m_bUseDiffList)
 	{
 		if (aFiles.GetSize() == 2)
-			LoadWinMergeDiffsFromDiffUtilsScript(script, diffdata.m_inf);
+			LoadWinMergeDiffsFromDiffUtilsScript(result.m_diffList, script, diffdata.m_inf);
 		else
 			LoadWinMergeDiffsFromDiffUtilsScript3(
+				result.m_diffList,
 				script10, script12, script02,
 				diffdata10.m_inf, diffdata12.m_inf, diffdata02.m_inf);
 	}			
@@ -1397,89 +1427,67 @@ bool CDiffWrapper::RunFileDiff()
 		if (bin_flag != 0)
 		{
 			if (bin_flag != -1)
-				m_status.Identical = IDENTLEVEL::ALL;
+				result.m_status.Identical = IDENTLEVEL::ALL;
 			else
-				m_status.Identical = IDENTLEVEL::NONE;
+				result.m_status.Identical = IDENTLEVEL::NONE;
 		}
 		else
 		{ // text files according to diffutils, so change script exists
-			m_status.Identical = (script == 0) ? IDENTLEVEL::ALL : IDENTLEVEL::NONE;
+			result.m_status.Identical = (script == 0) ? IDENTLEVEL::ALL : IDENTLEVEL::NONE;
 		}
-		m_status.bMissingNL[0] = !!inf[0].missing_newline;
-		m_status.bMissingNL[1] = !!inf[1].missing_newline;
+		result.m_status.bMissingNL[0] = !!inf[0].missing_newline;
+		result.m_status.bMissingNL[1] = !!inf[1].missing_newline;
 	}
 	else
 	{
-		m_status.Identical = IDENTLEVEL::NONE;
+		result.m_status.Identical = IDENTLEVEL::NONE;
 		if (bin_flag10 != 0 || bin_flag12 != 0)
 		{
 			if (bin_flag10 != -1 && bin_flag12 != -1)
-				m_status.Identical = IDENTLEVEL::ALL;
+				result.m_status.Identical = IDENTLEVEL::ALL;
 			else if (bin_flag10 != -1)
-				m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
 			else if (bin_flag12 != -1)
-				m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
 			else if (bin_flag02 != -1)
-				m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
 		}
 		else
 		{ // text files according to diffutils, so change script exists
 			if (IsIdenticalOrIgnorable(script10) && IsIdenticalOrIgnorable(script12))
-				m_status.Identical = IDENTLEVEL::ALL;
+				result.m_status.Identical = IDENTLEVEL::ALL;
 			else if (IsIdenticalOrIgnorable(script10))
-				m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTRIGHT;
 			else if (IsIdenticalOrIgnorable(script12))
-				m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTLEFT;
 			else if (IsIdenticalOrIgnorable(script02))
-				m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
+				result.m_status.Identical = IDENTLEVEL::EXCEPTMIDDLE;
 		}
-		m_status.bMissingNL[0] = !!inf10[1].missing_newline;
-		m_status.bMissingNL[1] = !!inf12[0].missing_newline;
-		m_status.bMissingNL[2] = !!inf02[1].missing_newline;
+		result.m_status.bMissingNL[0] = !!inf10[1].missing_newline;
+		result.m_status.bMissingNL[1] = !!inf12[0].missing_newline;
+		result.m_status.bMissingNL[2] = !!inf02[1].missing_newline;
 	}
 
-	// cleanup the script
-	if (aFiles.GetSize() == 2)
-		FreeDiffUtilsScript(script);
-	else
-	{
-		FreeDiffUtilsScript(script10);
-		FreeDiffUtilsScript(script12);
-		FreeDiffUtilsScript(script02);
-	}
-
-	// Done with diffutils filedata
+	// Return the comparison scripts and their backing data so the caller can
+	// keep using the result after this function returns.
 	if (aFiles.GetSize() == 2)
 	{
-		diffdata.Close();
+		result.m_fileData[0] = std::make_unique<DiffFileData>(std::move(diffdata));
+		result.m_predifferApplied = m_bPluginsEnabled && m_infoPrediffer && !m_infoPrediffer->GetPluginPipeline().empty();
 	}
 	else
 	{
-		diffdata10.Close();
-		diffdata12.Close();
-		diffdata02.Close();
+		result.m_fileData[0] = std::make_unique<DiffFileData>(std::move(diffdata10));
+		result.m_fileData[1] = std::make_unique<DiffFileData>(std::move(diffdata12));
+		result.m_fileData[2] = std::make_unique<DiffFileData>(std::move(diffdata02));
 	}
-
-	if (m_bPluginsEnabled)
-	{
-		// Delete temp files transformation functions possibly created
-		for (file = 0; file < aFiles.GetSize(); file++)
-		{
-			if (strutils::compare_nocase(aFiles[file], strFileTemp[file]) != 0)
-			{
-				try
-				{
-					TFile(strFileTemp[file]).remove();
-				}
-				catch (Exception& e)
-				{
-					RootLogger::Error(e.displayText());
-				}
-				strFileTemp[file].erase();
-			}
-		}
-	}
-	return bRet;
+	for (file = 0; file < aFiles.GetSize(); file++)
+		if (strutils::compare_nocase(aFiles[file], strFileTemp[file]) != 0)
+			result.m_tempFiles.emplace_back(strFileTemp[file]);
+	// DiffResult owns transformed temporary files until its backing data is released.
+	result.m_succeeded = bRet;
+	
+	return result;
 }
 
 /**
@@ -1525,13 +1533,13 @@ void CDiffWrapper::AddDiffRange(DiffList *pDiffList, DIFFRANGE &dr)
  * @param [in] left on which side we have to insert
  * @param [in] bIgnoreBlankLines, if true we always add a new diff and mark as trivial
  */
-void CDiffWrapper::FixLastDiffRange(int nFiles, int bufferLines[], bool bMissingNL[], bool bIgnoreBlankLines)
+void CDiffWrapper::FixLastDiffRange(DiffList& diffList, int nFiles, const std::array<int, 3>& bufferLines, const std::array<bool, 3>& bMissingNL, bool bIgnoreBlankLines)
 {
 	DIFFRANGE dr;
-	const int count = m_pDiffList->GetSize();
+	const int count = diffList.GetSize();
 	if (count > 0)
 	{
-		m_pDiffList->GetDiff(count - 1, dr);
+		diffList.GetDiff(count - 1, dr);
 
 		for (int file = 0; file < nFiles; file++)
 		{
@@ -1539,7 +1547,7 @@ void CDiffWrapper::FixLastDiffRange(int nFiles, int bufferLines[], bool bMissing
 				dr.end[file]++;
 		}
 
-		m_pDiffList->SetDiff(count - 1, dr);
+		diffList.SetDiff(count - 1, dr);
 	}
 	else 
 	{
@@ -1557,16 +1565,8 @@ void CDiffWrapper::FixLastDiffRange(int nFiles, int bufferLines[], bool bMissing
 		if (bIgnoreBlankLines)
 			dr.op = OP_TRIVIAL;
 
-		AddDiffRange(m_pDiffList, dr); 
+		AddDiffRange(&diffList, dr); 
 	}
-}
-
-/**
- * @brief Returns status-data from diff-engine last run
- */
-void CDiffWrapper::GetDiffStatus(DIFFSTATUS *status) const
-{
-	std::memcpy(status, &m_status, sizeof(DIFFSTATUS));
 }
 
 /**
@@ -1767,7 +1767,7 @@ bool CDiffWrapper::RegExpFilter(std::string& lines) const
  * @brief Walk the diff utils change script, building the WinMerge list of diff blocks
  */
 void
-CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript(struct change * script, const file_data * file_data_ary)
+CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript(DiffList& diffList, struct change * script, const file_data * file_data_ary)
 {
 	//Logic needed for Ignore comment option
 	PostFilterContext ctxt;
@@ -1884,7 +1884,7 @@ CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript(struct change * script, const
 							}
 						}
 						if (op != OP_NONE)
-							AddDiffRange(m_pDiffList, trans_a0-1, trans_b0-1, trans_a1-1, trans_b1-1, op);
+							AddDiffRange(&diffList, trans_a0-1, trans_b0-1, trans_a1-1, trans_b1-1, op);
 
 						thisob = thisob->link;
 					}
@@ -1920,7 +1920,7 @@ CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript(struct change * script, const
 						}
 					}
 					if (op != OP_NONE)
-						AddDiffRange(m_pDiffList, trans_a0-1, trans_b0-1, trans_a1-1, trans_b1-1, op);
+						AddDiffRange(&diffList, trans_a0-1, trans_b0-1, trans_a1-1, trans_b1-1, op);
 				}
 			}
 		}
@@ -2088,6 +2088,7 @@ static void AlignInsertions(std::vector<DiffRangeInfo>& diff10, const file_data&
  */
 void
 CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript3(
+	DiffList& diffList,
 	struct change * script10, 
 	struct change * script12,  
 	struct change * script02,  
@@ -2232,21 +2233,21 @@ CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript3(
 	AlignInsertions(diff10.GetDiffRangeInfoVector(), inf10[1], bMovedBlocks ? GetMovedLines(0) : nullptr,
 		diff12.GetDiffRangeInfoVector(), inf12[1], bMovedBlocks ? GetMovedLines(2) : nullptr);
 
-	Make3wayDiff(m_pDiffList->GetDiffRangeInfoVector(), diff10.GetDiffRangeInfoVector(), diff12.GetDiffRangeInfoVector(), 
+	Make3wayDiff(diffList.GetDiffRangeInfoVector(), diff10.GetDiffRangeInfoVector(), diff12.GetDiffRangeInfoVector(), 
 		Comp02Functor(inf10, inf12), 
 		(usefilters || m_options.m_bIgnoreBlankLines));
 
 	if (GetDetectMovedBlocks())
-		m_pDiffList->GetDiffRangeInfoVector() = InsertMovedBlocks3Way();
+		diffList.GetDiffRangeInfoVector() = InsertMovedBlocks3Way(diffList);
 }
 
-std::vector<DiffRangeInfo> CDiffWrapper::InsertMovedBlocks3Way()
+std::vector<DiffRangeInfo> CDiffWrapper::InsertMovedBlocks3Way(DiffList& diffList)
 {
 	std::vector<DiffRangeInfo> result;
 	const MovedLines* pMovedLines0 = GetMovedLines(0);
 	const MovedLines* pMovedLines1 = GetMovedLines(1);
 	const MovedLines* pMovedLines2 = GetMovedLines(2);
-	const std::vector<DiffRangeInfo> diffRangeList = m_pDiffList->GetDiffRangeInfoVector();
+	const std::vector<DiffRangeInfo> diffRangeList = diffList.GetDiffRangeInfoVector();
 	for (const auto& diffInfo : diffRangeList)
 	{
 		const std::array<int, 3> elms = { diffInfo.end[0] + 1 - diffInfo.begin[0], diffInfo.end[1] + 1 - diffInfo.begin[1], diffInfo.end[2] + 1 - diffInfo.begin[2] };
@@ -2295,7 +2296,7 @@ std::vector<DiffRangeInfo> CDiffWrapper::InsertMovedBlocks3Way()
 	return result;
 }
 
-void CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bAppendFiles)
+bool CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bAppendFiles)
 {
 	outfile = nullptr;
 	if (!m_sPatchFile.empty())
@@ -2307,8 +2308,7 @@ void CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bA
 
 	if (outfile == nullptr)
 	{
-		m_status.bPatchFileFailed = true;
-		return;
+		return false;
 	}
 
 	// Output patchfile
@@ -2332,9 +2332,10 @@ void CDiffWrapper::WritePatchFileHeader(enum output_style tOutput_style, bool bA
 	
 	fclose(outfile);
 	outfile = nullptr;
+	return true;
 }
 
-void CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
+bool CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
 {
 	outfile = nullptr;
 	if (!m_sPatchFile.empty())
@@ -2345,8 +2346,7 @@ void CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
 
 	if (outfile == nullptr)
 	{
-		m_status.bPatchFileFailed = true;
-		return;
+		return false;
 	}
 
 	// Output patchfile
@@ -2370,17 +2370,25 @@ void CDiffWrapper::WritePatchFileTerminator(enum output_style tOutput_style)
 	
 	fclose(outfile);
 	outfile = nullptr;
+	return true;
 }
 
 /**
  * @brief Write out a patch file.
  * Writes patch file using already computed diffutils script. Converts path
  * delimiters from \ to / since we want to keep compatibility with patch-tools.
- * @param [in] script list of changes.
- * @param [in] inf file_data table containing filenames
+ * @param [in,out] result Comparison result holding the script and file data.
  */
-void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf, bool bPredifferApplied /* = false */)
+void CDiffWrapper::WritePatchFile(DiffResult& result)
 {
+	if (!result.m_fileData[0] || result.m_fileData[0]->m_inf == nullptr)
+	{
+		result.SetPatchFileFailed();
+		return;
+	}
+	struct change *script = result.m_scripts[0];
+	file_data *inf = result.m_fileData[0]->m_inf;
+	const bool bPredifferApplied = result.m_predifferApplied;
 	// If Prediffer is applied, load the original file data to preserve content removed by Prediffer
 	DiffFileData diffdataOriginal;
 	file_data * inf_patch_original = nullptr;
@@ -2468,7 +2476,7 @@ void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf, bool 
 
 	if (outfile == nullptr)
 	{
-		m_status.bPatchFileFailed = true;
+		result.SetPatchFileFailed();
 		return;
 	}
 
@@ -2533,6 +2541,7 @@ void CDiffWrapper::WritePatchFile(struct change * script, file_data * inf, bool 
 
 	free((void *)inf_patch[0].name);
 	free((void *)inf_patch[1].name);
+	
 }
 
 const FilterList* CDiffWrapper::GetFilterList() const
