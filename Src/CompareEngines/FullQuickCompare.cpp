@@ -209,7 +209,6 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 						dw.SetFilterList(m_pCtxt->m_pFilterList);
 						dw.SetSubstitutionList(m_pCtxt->m_pSubstitutionList);
 						dw.SetFilterCommentsSourceDef(Ext);
-						dw.SetCreateDiffList(true);
 						if (dw.BuildAlignedScript(aligned.path[0], aligned.path[1], tFiles[0], tFiles[1],
 							diffdata, script, convScript))
 						{
