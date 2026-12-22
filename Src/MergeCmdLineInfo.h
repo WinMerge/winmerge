@@ -126,6 +126,8 @@ public:
 
 	String m_sOutputpath;
 	String m_sReportFile;
+	String m_sLogFile;
+	std::optional<int> m_nLogLevel;
 
 	String m_sGroupName; /**< Group name for instance grouping */
 

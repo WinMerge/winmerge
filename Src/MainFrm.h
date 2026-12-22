@@ -306,8 +306,6 @@ protected:
 	CMDITabBar m_wndTabBar;
 	COutputBar m_wndOutputBar;
 	CWindowsManager m_wndManager;
-	Poco::Channel::Ptr m_pLogChannel;
-	int m_logging;
 
 	// Tweak MDI client window behavior
 	class CMDIClient : public CWnd
