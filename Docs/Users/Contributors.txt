@@ -28,6 +28,7 @@ Inactive/past developers:
 Localization:
 * Arabic:
   Downzen team <https://downzen.com>
+  jssrom
 
 * Azerbaijani
   Jamal Ali
