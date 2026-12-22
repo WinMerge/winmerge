@@ -93,10 +93,6 @@
 #include "PluginMenu.h"
 #include "TableProps.h"
 #include "ToolbarButtons.h"
-#include <Poco/Logger.h>
-#include <Poco/AsyncChannel.h>
-#include <Poco/SimpleFileChannel.h>
-
 #if !defined(SM_CXPADDEDBORDER)
 #define SM_CXPADDEDBORDER       92
 #endif
@@ -438,8 +434,6 @@ CMainFrame::CMainFrame()
 , m_bShowErrors(false)
 , m_pDirWatcher(new DirWatcher())
 , m_pOutputDoc(nullptr)
-, m_pLogChannel(nullptr)
-, m_logging(GetOptionsMgr()->GetInt(OPT_LOGGING))
 , m_hIconPlugin(nullptr)
 {
 	InitializeCriticalSection(&m_cs);
@@ -485,7 +479,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	if (__super::OnCreate(lpCreateStruct) == -1)
 		return -1;
 
-	Logger::Get().SetOutputFunction([this](Logger::LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg)
+	Logger::Get().AddOutputFunction([this](Logger::LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg)
 		{ OutputLog(level, tp, msg, level == Logger::LogLevel::ERR); } );
 
 	FilterExpression::SetLogger([](int level, const std::string& msg) {
@@ -3019,13 +3013,6 @@ void CMainFrame::ProcessLog()
 	if (!m_pOutputDoc)
 		m_pOutputDoc = static_cast<COutputDoc*>(theApp.GetOutputTemplate()->CreateNewDocument());
 
-	if (m_logging > 0 && !m_pLogChannel)
-	{
-		Poco::Channel::Ptr pSimpleFileChannel= new Poco::SimpleFileChannel(
-			ucr::toUTF8(paths::ConcatPath(env::GetTemporaryPath(), _T("WinMerge.log"))));
-		m_pLogChannel = new Poco::AsyncChannel(pSimpleFileChannel);
-	}
-	
 	size_t size = 0;
 	for (const auto& msg : m_logBuffer)
 		size += msg.first->text.length() + 34;
@@ -3035,12 +3022,6 @@ void CMainFrame::ProcessLog()
 	{
 		const String logline = msg.first->format(pattern, true);
 		text += logline + _T("\r\n");
-		if (m_logging > 0 && m_pLogChannel)
-		{
-			static const Poco::Message::Priority prio[] = { Poco::Message::PRIO_ERROR, Poco::Message::PRIO_WARNING, Poco::Message::PRIO_INFORMATION };
-			if (m_logging == 1 || (m_logging == 2 && msg.first->level <= Logger::LogLevel::WARN))
-				m_pLogChannel->log(Poco::Message("", ucr::toUTF8(logline), prio[static_cast<int>(msg.first->level)]));
-		}
 		delete msg.first;
 	}
 	m_logBuffer.clear();

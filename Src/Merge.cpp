@@ -79,6 +79,10 @@
 #include "7zCommon.h"
 #include "PluginMenu.h"
 #include <../src/mfc/afximpl.h>
+#include <Poco/Channel.h>
+#include <Poco/AsyncChannel.h>
+#include <Poco/Message.h>
+#include <Poco/SimpleFileChannel.h>
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -151,6 +155,29 @@ static COptionsMgr *CreateOptionManager(const MergeCmdLineInfo& cmdInfo)
 	if (paths::DoesPathExist(iniFilePath) == paths::IS_EXISTING_FILE)
 		return new CIniOptionsMgr(iniFilePath);
 	return new CRegOptionsMgr(_T("Thingamahoochie\\WinMerge\\"));
+}
+
+static void ConfigureLogger(const MergeCmdLineInfo& cmdInfo, int logging)
+{
+	if (cmdInfo.m_nLogLevel.has_value())
+		logging = *cmdInfo.m_nLogLevel;
+	else if (logging == 0 && !cmdInfo.m_sLogFile.empty())
+		logging = 1;
+	if (logging <= 0)
+		return;
+
+	const String logPath = cmdInfo.m_sLogFile.empty()
+		? paths::ConcatPath(env::GetTemporaryPath(), _T("WinMerge.log"))
+		: cmdInfo.m_sLogFile;
+	Poco::Channel::Ptr fileChannel = new Poco::AsyncChannel(
+		new Poco::SimpleFileChannel(ucr::toUTF8(logPath)));
+	static const Poco::Message::Priority priorities[] = { Poco::Message::PRIO_ERROR, Poco::Message::PRIO_WARNING, Poco::Message::PRIO_INFORMATION };
+	Logger::Get().AddOutputFunction([fileChannel, logging](Logger::LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg)
+		mutable {
+			const auto maxLogLevel = static_cast<Logger::LogLevel>(3 - logging);
+			if (level <= maxLogLevel)
+				fileChannel->log(Poco::Message("", ucr::toUTF8(LogMessage(level, tp, msg).format(_T("%Y-%m-%dT%H:%M:%S"), true)), priorities[static_cast<int>(level)]));
+		});
 }
 
 HANDLE CMergeApp::CreateMutexHandle() const
@@ -343,6 +370,7 @@ BOOL CMergeApp::InitInstance()
 
 	// Initialize temp folder
 	SetupTempPath();
+	ConfigureLogger(cmdInfo, GetOptionsMgr()->GetInt(OPT_LOGGING));
 
 	// If paths were given to commandline we consider this being an invoke from
 	// commandline (from other application, shellextension etc).

@@ -6,6 +6,8 @@
 #include <iomanip>
 #include <sstream>
 #include <ctime>
+#include <utility>
+#include <vector>
 
 class Logger
 {
@@ -19,11 +21,11 @@ public:
 	void Log(LogLevel level, const String& msg);
 	void Log(LogLevel level, const std::string& msg);
 	void SetLogLevel(LogLevel level) { m_level = level; }
-	void SetOutputFunction(std::function<void(LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg)> func) { m_func = func; }
+	void AddOutputFunction(std::function<void(LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg)> func) { m_funcs.emplace_back(std::move(func)); }
 
 private:
 	LogLevel m_level = LogLevel::INFO;
-	std::function<void(LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg)> m_func;
+	std::vector<std::function<void(LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg)>> m_funcs;
 };
 
 namespace RootLogger

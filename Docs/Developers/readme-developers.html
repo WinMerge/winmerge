@@ -414,12 +414,18 @@ And for strings, who should not appear in the PO files just add a line in the <c
 <p>Logs are a good tool for tracing errors. But logs must be first written. Its always
 a good habit to write error message to logfile also.</p>
 
+<h4>Command-line logging</h4>
+<p>Use <code>/log &lt;path&gt;</code> to write Logger output to a specified file. The file is
+opened in append mode. Use <code>/loglevel info</code>, <code>/loglevel warn</code>, or
+<code>/loglevel error</code> to select the minimum severity written. When <code>/loglevel</code>
+is omitted, the existing logging preference is used; if logging is otherwise disabled,
+<code>/log</code> enables all levels.</p>
+<pre>WinMergeU left.txt right.txt /log "C:\temp\winmerge.log" /loglevel warn</pre>
+
 <h4>Writing to log:</h4>
-<p>Simplest way to write errormessage to log is using
-<code>void LogErrorString(LPCTSTR sz)</code> defined in <code>stdafx.h</code>. Another
-way is to directly use <code>gLog</code> which is global instance of
-<code>CLogFile</code>. Log is written to users temporary directory (<code>$temp</code>) with name
-<code>WinMerge.log</code>.</p>
+<p>Use <code>RootLogger::Info</code>, <code>RootLogger::Warn</code>, or
+<code>RootLogger::Error</code> to write messages through the Logger. Without a command-line
+log path, enabled file logging writes to <code>WinMerge.log</code> in the user's temporary directory.</p>
 
 <h4>Enabling/disabling log writing</h4>
 <p>Log writing is controlled by registry value:</p>

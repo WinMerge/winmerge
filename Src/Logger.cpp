@@ -5,14 +5,17 @@
 
 void Logger::Log(LogLevel level, const String& msg)
 {
-	if (m_func)
-		m_func(level, std::chrono::system_clock::now(), msg);
+	const auto tp = std::chrono::system_clock::now();
+	for (const auto& func : m_funcs)
+		func(level, tp, msg);
 }
 
 void Logger::Log(LogLevel level, const std::string& msg)
 {
-	if (m_func)
-		m_func(level, std::chrono::system_clock::now(), ucr::toTString(msg));
+	const String text = ucr::toTString(msg);
+	const auto tp = std::chrono::system_clock::now();
+	for (const auto& func : m_funcs)
+		func(level, tp, text);
 }
 
 
