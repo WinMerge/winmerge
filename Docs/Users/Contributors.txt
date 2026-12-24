@@ -327,6 +327,7 @@ Other Contributors (code, ideas, testing..):
 * Gaurav Pasi
 * Ikkoru
 * regular-hopper-user
+* Claniel
 
 WinMerge includes code from:
 * Jared Breland <jbreland@legroom.net> (Installer's modpath script)
