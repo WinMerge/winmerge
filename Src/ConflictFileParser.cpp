@@ -180,8 +180,8 @@ bool ParseConflictFile(const String& conflictFileName,
 					line.resize(pos);
 					if (!line.empty())
 					{
-						baseRevision.WriteString(line);
-						baseRevision.WriteString(eol);
+						workingCopy.WriteString(line);
+						workingCopy.WriteString(eol);
 					}
 
 					// base revision section
