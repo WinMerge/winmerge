@@ -2830,6 +2830,22 @@ bool CMergeDoc::OpenDocs(int nFiles, const FileLocation ifileloc[],
 		m_ptBuf[nBuffer]->SetReadOnly(bRO[nBuffer]);
 	}
 
+	// A pane without a file (e.g. the missing side of a left-only or right-only item)
+	// is created empty with the default EOL style. Use the EOL style of the first
+	// loaded file for it instead, so that the check below does not complain about
+	// an empty pane, and a file saved from that pane keeps the EOL style of the original.
+	const int nFirstFileBuffer = static_cast<int>(std::find_if(m_nBufferType, m_nBufferType + m_nBuffers,
+		[](BUFFERTYPE type) { return type != BUFFERTYPE::UNNAMED; }) - m_nBufferType);
+	if (nFirstFileBuffer < m_nBuffers)
+	{
+		const CRLFSTYLE nCrlfStyle = m_ptBuf[nFirstFileBuffer]->GetCRLFMode();
+		for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
+		{
+			if (m_nBufferType[nBuffer] == BUFFERTYPE::UNNAMED)
+				m_ptBuf[nBuffer]->SetCRLFMode(nCrlfStyle);
+		}
+	}
+
 	// Check the EOL sensitivity option (do it before Rescan)
 	DIFFOPTIONS diffOptions = {0};
 	m_diffWrapper.GetOptions(&diffOptions);
