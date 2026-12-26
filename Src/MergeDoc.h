@@ -458,7 +458,7 @@ public:
 	void SetEnableTableEditing(std::optional<bool> bEnableTableEditing) { m_bEnableTableEditing = bEnableTableEditing; }
 	static TableProps MakeTablePropertiesByFileName(const String& path, const std::optional<bool>& enableTableEditing, bool showDialog = true);
 	const TableProps* GetPreparedTableProperties() const { return m_pTablePropsPrepared.get(); }
-	void SetPreparedTableProperties(const TableProps& props) { m_pTablePropsPrepared.reset(new TableProps(props)); }
+	void SetPreparedTableProperties(const TableProps& props, int pane = 0) { m_pTablePropsPrepared.reset(new TableProps(props)); m_nTablePropsPreparedPane = pane; }
 	TableProps GetCurrentTableProperties(int pane) const;
 
 	void SetTextType(int textType, int pane = -1);
@@ -513,6 +513,7 @@ protected:
 	bool m_bAutoMerged;
 	std::optional<bool> m_bEnableTableEditing;
 	std::unique_ptr<TableProps> m_pTablePropsPrepared;
+	int m_nTablePropsPreparedPane = 0;
 	std::unique_ptr<CLineFilterHelperMenu> m_pFilterMenu;
 	/**
 	 * Are automatic rescans enabled?
