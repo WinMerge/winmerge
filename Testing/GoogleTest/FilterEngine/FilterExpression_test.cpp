@@ -429,6 +429,11 @@ TEST_P(FilterExpressionTest, Literals)
 	EXPECT_TRUE(fe.Evaluate(di));
 	EXPECT_TRUE(fe.Parse("replace(array(\"TEST\", \"TeSt\"), \"test\", \"foo\") = array(\"foo\", \"foo\")"));
 	EXPECT_TRUE(fe.Evaluate(di));
+	// "$<n>" in the replacement is plain text in replace(), a capture group in regexReplace()
+	EXPECT_TRUE(fe.Parse("replace(\"price: X\", \"x\", \"$100 $0\") = \"price: $100 $0\""));
+	EXPECT_TRUE(fe.Evaluate(di));
+	EXPECT_TRUE(fe.Parse("regexReplace(\"key=value\", \"(\\w+)=(\\w+)\", \"$2=$1\") = \"value=key\""));
+	EXPECT_TRUE(fe.Evaluate(di));
 	EXPECT_TRUE(fe.Parse("at(array(\"ab\", \"cd\"), 0) == \"ab\""));
 	EXPECT_TRUE(fe.Evaluate(di));
 	EXPECT_TRUE(fe.Parse("at(array(\"ab\", \"cd\"), 1) == \"cd\""));
@@ -2661,6 +2666,7 @@ TEST_P(FilterExpressionTest, ReplaceWithList)
 		file.WriteString(L"banana\tBAN\n");
 		file.WriteString(L"# Another comment\n");
 		file.WriteString(L"grape\tGRP\n");
+		file.WriteString(L"cherry\t$10 $0\n");
 		file.Close();
 	}
 
@@ -2673,6 +2679,7 @@ TEST_P(FilterExpressionTest, ReplaceWithList)
 		file.WriteString(L"\\d+\t----\n");
 		file.WriteString(L"[a-z]+\t****\n");
 		file.WriteString(L"\\s+\t|\n");
+		file.WriteString(L"<(\\*+)>\t[$1]\n");
 		file.Close();
 	}
 
@@ -2720,6 +2727,10 @@ TEST_P(FilterExpressionTest, ReplaceWithList)
 	EXPECT_TRUE(fe.Parse("replaceWithList(array(\"APPLE\", \"GRAPE\"), \"" + ucr::toUTF8(replaceListPath) + "\") == array(\"APL\", \"GRP\")"));
 	EXPECT_TRUE(fe.Evaluate(di));
 
+	// "$<n>" in the replacement is plain text
+	EXPECT_TRUE(fe.Parse("replaceWithList(\"cherry pie\", \"" + ucr::toUTF8(replaceListPath) + "\") == \"$10 $0 pie\""));
+	EXPECT_TRUE(fe.Evaluate(di));
+
 	// Test regexReplaceWithList function
 	EXPECT_TRUE(fe.Parse("regexReplaceWithList(\"abc123def456\", \"" + ucr::toUTF8(regexReplaceListPath) + "\") == \"****----****----\""));
 	EXPECT_TRUE(fe.Evaluate(di));
@@ -2732,6 +2743,10 @@ TEST_P(FilterExpressionTest, ReplaceWithList)
 
 	// Multiple spaces
 	EXPECT_TRUE(fe.Parse("regexReplaceWithList(\"a   b\", \"" + ucr::toUTF8(regexReplaceListPath) + "\") == \"****|****\""));
+	EXPECT_TRUE(fe.Evaluate(di));
+
+	// "$<n>" in the replacement refers to a capture group
+	EXPECT_TRUE(fe.Parse("regexReplaceWithList(\"<abc>\", \"" + ucr::toUTF8(regexReplaceListPath) + "\") == \"[****]\""));
 	EXPECT_TRUE(fe.Evaluate(di));
 
 	// No match
