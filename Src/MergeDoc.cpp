@@ -2564,8 +2564,9 @@ void CMergeDoc::SetTableProperties()
 	int nTableFileIndex = -1;
 	if (m_pTablePropsPrepared)
 	{
-		nTableFileIndex = 0;
-		tableProps[0] = *m_pTablePropsPrepared;
+		const int pane = std::clamp(m_nTablePropsPreparedPane, 0, m_nBuffers - 1);
+		nTableFileIndex = pane;
+		tableProps[pane] = *m_pTablePropsPrepared;
 	}
 	else
 	{
@@ -2598,6 +2599,8 @@ void CMergeDoc::SetTableProperties()
 		}
 		m_diffWrapper.SetTableProps(nBuffer, GetCurrentTableProperties(nBuffer));
 	}
+	m_pTablePropsPrepared.reset();
+	m_nTablePropsPreparedPane = 0;
 	m_documentType = m_ptBuf[0]->GetTableEditing() ? IMergeDoc::DocumentType::Table : IMergeDoc::DocumentType::Text;
 }
 
@@ -3004,13 +3007,19 @@ bool CMergeDoc::ChangeFile(int nBuffer, const String& path, const String& descri
 	strDesc[nBuffer] = description;
 	fileloc[nBuffer].setPath(path);
 	fileloc[nBuffer].encoding = codepage_detect::Guess(path, GetOptionsMgr()->GetInt(OPT_CP_DETECT));
+	if (m_ptBuf[nBuffer]->GetTableEditing())
+		SetPreparedTableProperties(GetCurrentTableProperties(nBuffer), nBuffer);
 
 	bool filenameChanged = path != m_filePaths[nBuffer];
 	auto columnWidths = m_ptBuf[nBuffer]->GetColumnWidths();
 	int nActivePane = GetActiveMergeView()->m_nThisPane;
 	
 	if (!OpenDocs(m_nBuffers, fileloc, bRO, strDesc))
+	{
+		m_pTablePropsPrepared.reset();
+		m_nTablePropsPreparedPane = 0;
 		return false;
+	}
 	
 	// Restore column widths and active pane changed by OpenDocs to their previous state
 	if (!filenameChanged)
