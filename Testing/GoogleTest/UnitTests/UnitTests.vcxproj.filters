@@ -114,6 +114,9 @@
     <ClCompile Include="..\..\..\Src\Common\RegKey.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\Src\Common\IniOptionsMgr.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\Src\Common\RegOptionsMgr.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -184,6 +187,9 @@
       <Filter>Tests</Filter>
     </ClCompile>
     <ClCompile Include="..\ProjectFile\ProjectFile_test_SimpleRight.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OptionsMgr\IniOptionsMgr_test.cpp">
       <Filter>Tests</Filter>
     </ClCompile>
     <ClCompile Include="..\OptionsMgr\RegOptionsMgr_test.cpp">
@@ -453,6 +459,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\Src\Common\RegKey.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Src\Common\IniOptionsMgr.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\Src\Common\RegOptionsMgr.h">
