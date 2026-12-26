@@ -28,9 +28,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "pch.h"
 #include "OptionsMgr.h"
-#include "UniFile.h"
+#include "unicoder.h"
 #include <algorithm>
 #include <cassert>
+#include <vector>
 #include <windows.h>
 
 constexpr int MAX_PATH_FULL = 32767;
@@ -835,18 +836,62 @@ std::pair<String, String> COptionsMgr::SplitName(const String& strName)
 	return { strPath, strValue };
 }
 
+/**
+ * @brief Read the whole text of an ini file.
+ *
+ * The file must not be memory-mapped here. WritePrivateProfileString() rewrites
+ * the file in place and then truncates it, and Windows refuses to truncate a file
+ * while any process has it mapped, which leaves the end of the old text in the file.
+ */
+static String ReadIniText(const String& filename)
+{
+	HANDLE hFile = CreateFile(filename.c_str(), GENERIC_READ,
+		FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+		OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (hFile == INVALID_HANDLE_VALUE)
+		return {};
+
+	// WritePrivateProfileString() locks the file while rewriting it, so wait for it to finish.
+	// The lock is released when the file is closed.
+	OVERLAPPED ov{};
+	LockFileEx(hFile, 0, 0, MAXDWORD, MAXDWORD, &ov);
+
+	std::vector<unsigned char> data;
+	unsigned char buf[16384];
+	DWORD dwRead = 0;
+	while (ReadFile(hFile, buf, sizeof(buf), &dwRead, nullptr) && dwRead > 0)
+		data.insert(data.end(), buf, buf + dwRead);
+	CloseHandle(hFile);
+
+	String text;
+	bool bom = false;
+	const ucr::UNICODESET unicoding = ucr::DetermineEncoding(data.data(), data.size(), &bom);
+	if (unicoding == ucr::UCS2LE || unicoding == ucr::UCS2BE)
+	{
+		for (size_t i = 2; i + 1 < data.size(); i += 2)
+			text += static_cast<tchar_t>(ucr::get_unicode_char(&data[i], unicoding));
+	}
+	else
+	{
+		const size_t offset = bom ? 3 : 0;
+		bool lossy = false;
+		ucr::maketstring(text, reinterpret_cast<const char*>(data.data()) + offset, data.size() - offset,
+			unicoding == ucr::UTF8 ? ucr::CP_UTF_8 : ucr::getDefaultCodepage(), &lossy);
+	}
+	return text;
+}
+
 std::map<String, String> COptionsMgr::ReadIniFile(const String& filename, const String& section)
 {
 	std::map<String, String> iniFileKeyValues;
-	UniMemFile file;
-	if (!file.OpenReadOnly(filename))
-		return {};
-	file.ReadBom();
-	String line, eol;
-	bool lossy = false;
+	const String text = ReadIniText(filename);
 	bool inTargetSection = false;
-	while (file.ReadString(line, eol, &lossy))
+	for (size_t pos = 0; pos < text.length(); )
 	{
+		const size_t eol = (std::min)(text.find_first_of(_T("\r\n"), pos), text.length());
+		const String line = text.substr(pos, eol - pos);
+		pos = eol + 1;
+
 		auto itBegin = std::find_if(line.begin(), line.end(), [](int ch) {
 			return !tc::istspace(static_cast<wint_t>(ch)); });
 
@@ -873,7 +918,6 @@ std::map<String, String> COptionsMgr::ReadIniFile(const String& filename, const 
 			/* key */line.substr(itBegin - line.begin(), equalsPos - (itBegin - line.begin())),
 			/* value */ UnescapeValue(line.substr(equalsPos + 1)));
 	}
-	file.Close();
 	return iniFileKeyValues;
 }
 
