@@ -911,6 +911,8 @@ void COpenView::OnCompare(UINT nID)
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_NUMBERS, m_bIgnoreNumbers);
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_CODEPAGE, m_bIgnoreCodepage);
 	GetOptionsMgr()->SaveOption(OPT_CMP_FILTER_COMMENTLINES, m_bFilterCommentsLines);
+	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_MISSING_TRAILING_EOL, m_bIgnoreMissingTrailingEol);
+	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_LINE_BREAKS, m_bIgnoreLineBreaks);
 	GetOptionsMgr()->SaveOption(OPT_CMP_METHOD, m_nCompareMethod);
 
 	m_constraint.Persist(true, false);
