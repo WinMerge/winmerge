@@ -807,8 +807,6 @@ void CMergeDoc::CheckFileChanged(void)
 		if (IsFileChangedOnDisk(m_filePaths[nBuffer].c_str(), fileInfo, false, nBuffer)
 			 == FileChange::Changed)
 		{
-			// The changed file may be the settings file that is still being written
-			GetOptionsMgr()->FlushOptions();
 			String msg = strutils::format_string1(_("Another application updated\n%1\nsince last scan.\n\nReload?"), m_filePaths[nBuffer]);
 			if (ShowMessageBox(msg, MB_YESNO | MB_ICONWARNING | MB_DONT_ASK_AGAIN, IDS_FILECHANGED_RESCAN) == IDYES)
 			{
@@ -3281,8 +3279,10 @@ void CMergeDoc::OnFileReload()
 	if (!PromptAndSaveIfNeeded(true))
 		return;
 
-	// Loading maps the files into memory. If one of them is the settings file, pending
-	// writes to it would fail to truncate it and leave garbage at its end.
+	// FIXME: Workaround for #2685. Loading maps the files into memory. If one of
+	// them is the settings file, pending writes to it would fail to truncate it
+	// and leave garbage at its end. Remove this once INI files are saved to a
+	// temporary file and replaced with the original.
 	GetOptionsMgr()->FlushOptions();
 	
 	FileLocation fileloc[3];
