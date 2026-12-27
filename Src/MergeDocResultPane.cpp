@@ -1210,7 +1210,7 @@ bool CMergeDoc::SaveMergeResult(bool bSaveAs)
 	bool bApplyToAll = false;
 	if (CMergeApp::HandleReadonlySave(strPath, false, bApplyToAll) == IDCANCEL)
 		return false;
-	if (!CMergeApp::CreateBackup(false, strPath))
+	if (!CMergeApp::CreateBackup(false, strPath, m_filePaths))
 		return false;
 
 	PackingInfo infoTempUnpacker = m_infoUnpacker;

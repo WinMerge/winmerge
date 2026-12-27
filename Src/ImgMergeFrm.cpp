@@ -805,7 +805,7 @@ bool CImgMergeFrame::DoFileSave(int pane)
 			bool bApplyToAll = false;
 			if (CMergeApp::HandleReadonlySave(m_filePaths[pane], false, bApplyToAll) == IDCANCEL)
 				return false;
-			CMergeApp::CreateBackup(false, m_filePaths[pane]);
+			CMergeApp::CreateBackup(false, m_filePaths[pane], m_filePaths);
 			int savepoint = m_pImgMergeWindow->GetSavePoint(pane);
 			bool result = m_strSaveAsPath.empty() ? m_pImgMergeWindow->SaveImage(pane) : m_pImgMergeWindow->SaveImageAs(pane, m_strSaveAsPath.c_str());
 			if (!result)

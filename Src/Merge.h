@@ -21,6 +21,7 @@ constexpr UINT_PTR IDT_FLUSHLOG = 2;
 #include <memory>
 #include <list>
 #include "MergeCmdLineInfo.h"
+#include "PathContext.h"
 #include "resource.h"       // main symbols
 
 struct FileFilter;
@@ -86,7 +87,7 @@ public:
 	static void ShowHelp(const tchar_t* helpLocation = nullptr);
 	static void OutputConsole(const String& message);
 	static void OpenFileToExternalEditor(const String& file, int nLineNumber = 1);
-	static bool CreateBackup(bool bFolder, const String& pszPath);
+	static bool CreateBackup(bool bFolder, const String& pszPath, const PathContext& comparedPaths = PathContext());
 	static int HandleReadonlySave(String& strSavePath, bool bMultiFile, bool &bApplyToAll);
 	static String GetPackingErrorMessage(int pane, int paneCount, const String& path, const PackingInfo& plugin);
 	static std::vector<JumpList::Item> CreateUserTasks(MergeCmdLineInfo::usertasksflags_t flags);

@@ -15,6 +15,7 @@
 #pragma once
 
 #include "UnicodeString.h"
+#include "PathContext.h"
 
 class PackingInfo;
 
@@ -42,6 +43,7 @@ namespace FileSaveHelper
 		String globalFolder;    ///< Global backup folder path
 		bool addBakExtension;   ///< Add .bak extension
 		bool addTimestamp;      ///< Add timestamp to filename
+		PathContext comparedPaths; ///< Files being compared, never overwritten by a backup
 	};
 
 	/**

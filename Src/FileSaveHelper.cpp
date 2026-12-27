@@ -26,6 +26,23 @@ namespace FileSaveHelper
 static const tchar_t BACKUP_FILE_EXT[] = _T("bak");
 
 /**
+ * @brief Checks if path is one of the compared files
+ * @param [in] path Full path to check
+ * @param [in] comparedPaths Paths of the files being compared
+ * @return true if path is one of the compared files
+ */
+static bool IsComparedFile(const String& path, const PathContext& comparedPaths)
+{
+	const String longPath = paths::GetLongPath(path, false);
+	for (const String& comparedPath : comparedPaths)
+	{
+		if (strutils::compare_nocase(longPath, paths::GetLongPath(comparedPath, false)) == 0)
+			return true;
+	}
+	return false;
+}
+
+/**
  * @brief Creates backup of a file
  * @param [in] sourcePath Full path to file to backup
  * @param [in] options Backup options
@@ -101,8 +118,11 @@ BackupResult CreateBackup(const String& sourcePath, const BackupOptions& options
 		ext += BACKUP_FILE_EXT;
 	}
 
-	// Append time to filename if wanted
-	if (options.addTimestamp)
+	// Append time to filename if wanted, or if the backup would otherwise
+	// overwrite one of the compared files (e.g. comparing a.txt and a.txt.bak)
+	if (options.addTimestamp || IsComparedFile(
+		paths::ConcatPath(bakPath, ext.empty() ? filename : filename + _T(".") + ext),
+		options.comparedPaths))
 	{
 		struct tm tm;
 		time_t curtime = 0;

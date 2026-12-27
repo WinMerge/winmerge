@@ -248,7 +248,7 @@ bool CHexMergeDoc::DoFileSave(int nBuffer)
 				return false;
 			strSavePath = strPath.c_str();
 			// Take a chance to create a backup
-			if (!CMergeApp::CreateBackup(false, strSavePath))
+			if (!CMergeApp::CreateBackup(false, strSavePath, m_filePaths))
 				return false;
 			HRESULT hr = m_pView[nBuffer]->SaveFile(strSavePath.c_str());
 			if (Try(hr) == IDCANCEL)

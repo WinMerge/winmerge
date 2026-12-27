@@ -1173,7 +1173,7 @@ bool CMergeDoc::DoSave(const tchar_t* szPath, bool &bSaveSuccess, int nBuffer)
 	if (nRetVal == IDCANCEL)
 		return false;
 
-	if (!CMergeApp::CreateBackup(false, strSavePath))
+	if (!CMergeApp::CreateBackup(false, strSavePath, m_filePaths))
 		return false;
 
 	// false as long as the user is not satisfied
