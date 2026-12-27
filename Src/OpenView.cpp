@@ -325,8 +325,8 @@ void COpenView::OnInitialUpdate()
 		for (const auto& str : { _("Auto"), _("&Text"), _("T&able"), _("&Binary"), _("&Image"), _("&Webpage"), _("&Folder"), _("A&rchive") })
 			pCompareTab->InsertItem(pCompareTab->GetItemCount(),
 				strutils::strip_hot_key(str).c_str());
-		pCompareTab->SetCurSel(0);
 	}
+	SetCompareTypeTabFromWindowType(GetDocument()->m_nWindowType);
 
 	CTabCtrl* pTab = static_cast<CTabCtrl*>(GetDlgItem(IDC_FILE_PLUGINS_TAB));
 	if (pTab && pTab->GetItemCount() == 0)
@@ -1210,8 +1210,22 @@ void COpenView::OnSaveProject()
 		if (!m_strAlignerPipeline.empty())
 			projItem.SetAligner(m_strAlignerPipeline);
 	}
-	if (GetDocument()->m_nWindowType != -1)
-		projItem.SetWindowType(GetDocument()->m_nWindowType);
+	static const int tabToWindowType[] = {
+		-1,
+		MergeCmdLineInfo::TEXT,
+		MergeCmdLineInfo::TABLE,
+		MergeCmdLineInfo::BINARY,
+		MergeCmdLineInfo::IMAGE,
+		MergeCmdLineInfo::WEBPAGE,
+		MergeCmdLineInfo::FOLDER,
+		MergeCmdLineInfo::FOLDER,
+	};
+	const int sel = m_ctlCompareTypeTab.GetCurSel();
+	const int windowType = (sel > 0 && sel < static_cast<int>(std::size(tabToWindowType)))
+		? tabToWindowType[sel]
+		: GetDocument()->m_nWindowType;
+	if (windowType != -1)
+		projItem.SetWindowType(windowType);
 	if (GetDocument()->m_nWindowType == 2 /* table */)
 	{
 		projItem.SetTableDelimiter(GetDocument()->m_cTableDelimiter);
