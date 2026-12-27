@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2025-08-24 14:39+0000\n"
-"PO-Revision-Date: 2026-12-15 17:18+0300\n"
+"PO-Revision-Date: 2026-12-27 16:44+0300\n"
 "Last-Translator: Ahmet Murat Özhan <ozhanmurat@gmail.com>\n"
 "Language-Team: Turkish <winmerge-translate@lists.sourceforge.net>\n"
 "Language: tr\n"
@@ -6187,7 +6187,7 @@ msgstr "Komut satırı"
 #. IDS_TAB_AUTO
 #: Merge.rc:4969
 msgid "Auto"
-msgstr ""
+msgstr "Otomatik"
 
 #. IDS_ERROR_FILE_NOT_FOUND
 #: Merge.rc:4975
