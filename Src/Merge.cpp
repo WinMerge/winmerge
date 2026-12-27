@@ -1330,9 +1330,10 @@ void CMergeApp::ShowHelp(const tchar_t* helpLocation /*= nullptr*/)
  * succeeded or failed.
  * @param [in] bFolder Are we creating backup in folder compare?
  * @param [in] pszPath Full path to file to backup.
+ * @param [in] comparedPaths Files being compared. The backup never overwrites them.
  * @return `true` if backup succeeds, or isn't just done.
  */
-bool CMergeApp::CreateBackup(bool bFolder, const String& pszPath)
+bool CMergeApp::CreateBackup(bool bFolder, const String& pszPath, const PathContext& comparedPaths)
 {
 	// Prepare backup options from registry settings
 	FileSaveHelper::BackupOptions options;
@@ -1343,6 +1344,7 @@ bool CMergeApp::CreateBackup(bool bFolder, const String& pszPath)
 	options.globalFolder = GetOptionsMgr()->GetString(OPT_BACKUP_GLOBALFOLDER);
 	options.addBakExtension = GetOptionsMgr()->GetBool(OPT_BACKUP_ADD_BAK);
 	options.addTimestamp = GetOptionsMgr()->GetBool(OPT_BACKUP_ADD_TIME);
+	options.comparedPaths = comparedPaths;
 
 	// Perform the backup
 	FileSaveHelper::BackupResult result = FileSaveHelper::CreateBackup(pszPath, options);
