@@ -134,7 +134,7 @@ HRESULT STDMETHODCALLTYPE MergeAppCOMClass::MsgBox(BSTR prompt, VARIANT varButto
 		varTitle2.vt = VT_BSTR;
 		varTitle2.bstrVal = SysAllocString(L"");
 	}
-	int ans = MessageBox(reinterpret_cast<HWND>(AppGetMainHWND()), prompt, varTitle2.bstrVal, varButtons2.intVal);
+	int ans = MessageBox(reinterpret_cast<HWND>(AppGetMainHWND()), prompt, varTitle2.bstrVal, varButtons2.intVal | MB_SETFOREGROUND);
 	VariantClear(&varButtons2);
 	VariantClear(&varTitle2);
 	*pRet = ans;

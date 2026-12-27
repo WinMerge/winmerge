@@ -47,7 +47,8 @@
 */
 
 
-var REGKEY_PATH = "Plugins\\CompareMSWordFiles.sct/";
+var PLUGIN_NAME = "CompareMSWordFiles.sct";
+var REGKEY_PATH = "Plugins\\" + PLUGIN_NAME + "/";
 var MsgCannotGetMacros = "${Cannot get Macros.\r\n" + 
   "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security.}";
 var wdFormatFilteredHTML = 10;
@@ -175,14 +176,39 @@ function PluginOnEvent(eventType, obj) {
   mergeApp = obj;
 }
 
+function showPluginError(message) {
+  mergeApp.MsgBox(message, 16, translate("${Error}") + " : " + PLUGIN_NAME);
+}
+
+function showMissingShortcutTarget(shortcut, target) {
+  showPluginError("The shortcut target was not found.\r\n\r\n" +
+    "Shortcut: " + shortcut + "\r\nTarget: " + target);
+}
+
+function startWord() {
+  try {
+    return new ActiveXObject("Word.Application");
+  } catch (e) {
+    var message = "";
+    try {
+      wsh.RegRead("HKEY_CLASSES_ROOT\\Word.Application\\CLSID\\");
+    } catch (regError) {
+      var code = regError.number >>> 0;
+      if (code === 0x80070002 || code === 0x80070003) {
+        message = translate("${%1 is not installed.}").replace("%1", "Word") + "\r\n\r\n";
+      }
+    }
+    var hex = (e.number >>> 0).toString(16).toUpperCase();
+    showPluginError(message + (e.description || e.message || String(e)) + "\r\n(0x" + ("00000000" + hex).slice(-8) + ")");
+    return null;
+  }
+}
+
 function UnpackFile(fileSrc, fileDst, pbChanged, pSubcode) {
   var fo = fso.CreateTextFile(fileDst, true, true);
-  var wd;
-  try {
-    wd = new ActiveXObject("Word.Application");
-  } catch (e) {}
+  var wd = startWord();
   if (!wd) {
-    throw new Error(30001, translate("${%1 is not installed.}").replace("%1", "Word"));
+    return false;
   }
   wd.DisplayAlerts = false;
 
@@ -190,7 +216,8 @@ function UnpackFile(fileSrc, fileDst, pbChanged, pSubcode) {
   if (fso.GetExtensionName(fileSrc2) === "lnk") {
     fileSrc2 = wsh.CreateShortcut(fileSrc2).TargetPath;
     if (!fso.FileExists(fileSrc2)) {
-      throw new Error(30001, "CompareMSWordFiles.sct: " + fileSrc + ": Target file '" + fileSrc2 + "' not found");
+      showMissingShortcutTarget(fileSrc, fileSrc2);
+      return false;
     } 
   }
   var doc = wd.Documents.Open(fileSrc2, 0, -1);
@@ -266,12 +293,9 @@ function IsFolder(file) {
 
 function UnpackFolder(fileSrc, folderDst, pbChanged, pSubcode) {
   if (!fso.FolderExists(folderDst)) { fso.CreateFolder(folderDst); }
-  var wd;
-  try {
-    wd = new ActiveXObject("Word.Application");
-  } catch (e) {}
+  var wd = startWord();
   if (!wd) {
-    throw new Error(30001, translate("${%1 is not installed.}").replace("%1", "Word"));
+    return false;
   }
   wd.DisplayAlerts = false;
 
@@ -279,7 +303,8 @@ function UnpackFolder(fileSrc, folderDst, pbChanged, pSubcode) {
   if (fso.GetExtensionName(fileSrc2) === "lnk") {
     fileSrc2 = wsh.CreateShortcut(fileSrc2).TargetPath;
     if (!fso.FileExists(fileSrc2)) {
-      throw new Error(30001, "CompareMSWordFiles.sct: " + fileSrc + ": Target file '" + fileSrc2 + "' not found");
+      showMissingShortcutTarget(fileSrc, fileSrc2);
+      return false;
     } 
   }
   var doc = wd.Documents.Open(fileSrc2, 0, -1);
@@ -366,7 +391,7 @@ function ShowSettingsDialog() {
   var tname = fso.BuildPath(fso.GetSpecialFolder(2), fso.GetTempName() + ".hta");
   var xmlfile = fso.BuildPath(fso.GetSpecialFolder(2), fso.GetTempName() + ".xml");
   var tfile = fso.CreateTextFile(tname, true, true);
-  tfile.Write(translate(getResource("dialog1")));
+  tfile.Write(translate(getResource("dialog1")).replace("%PLUGIN_NAME%", PLUGIN_NAME));
   tfile.Close();
   exportSettingsToXMLFile(xmlfile);
   var mshta = wsh.ExpandEnvironmentStrings("%SystemRoot%\\System32\\mshta.exe");
@@ -448,7 +473,7 @@ function importSettingsFromXMLFile(filepath) {
     .btn-cancel:hover { background-color: #ccc; }
     </style>
     <script type="text/javascript">
-      var REGKEY_PATH = "Plugins\\CompareMSWordFiles.sct/";
+      var REGKEY_PATH = "Plugins\\%PLUGIN_NAME%/";
       var xmlFilePath;
       var settings = {};
 
