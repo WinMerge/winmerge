@@ -263,6 +263,7 @@
 #define IDC_PATH0_COMBO                 1004
 #define IDC_PATH1_COMBO                 1005
 #define IDC_PATH2_COMBO                 1006
+#define IDC_COMPARE_TYPE_TAB            1007
 #define IDC_EXT_COMBO                   1009
 #define IDC_SCROLL_CHECK                1012
 #define IDC_SCROLL_TO_FIRST_INLINE_DIFF_CHECK 1013
@@ -1851,6 +1852,7 @@
 #define IDS_OPEN_UNPACKERDISABLED       41211
 #define IDS_OPEN_MISMATCH               41212
 #define IDS_OPEN_RIGHTINVALID3          41213
+#define IDS_TAB_AUTO                    41214
 #define IDS_ERROR_FILE_NOT_FOUND        41216
 #define IDS_ERROR_FILE_NOT_UNPACKED     41217
 #define IDS_ERROR_FOLDER_NOT_FOUND      41218
