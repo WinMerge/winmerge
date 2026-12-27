@@ -16,7 +16,6 @@
 // COpenView window
 #include "SuperComboBox.h"
 #include "PathContext.h"
-#include "CMoveConstraint.h"
 #include "TrDialogs.h"
 #include "ValidatingEdit.h"
 #include "FileFilterHelperMenu.h"
@@ -89,7 +88,6 @@ private:
 	CWinThread *m_pUpdateButtonStatusThread;
 	ATL::CImage m_image; /**< Image loader/viewer for logo image */
 	CSize m_sizeOrig;
-	prdlg::CMoveConstraint m_constraint;
 	CFont m_fontSwapButton;
 	HICON const m_hIconRotate;
 	HCURSOR const m_hCursorNo;
@@ -107,7 +105,6 @@ private:
 	bool m_bIgnoreLineBreaks; /**< The value of the "Ignore line breaks (treat as spaces)" setting */
 	int m_nCompareMethod; /**< The value of the "Compare method" setting */
 	UINT m_nLastDropDownButton; /**< ID of last browse button that showed dropdown */
-	HTHEME m_hTheme; /**< Theme used for size grip on Vista and greater */
 	std::vector<ClipboardHistory::Item> m_cachedClipboardItems; /**< Cached clipboard items for menu consistency */
 	std::vector<MruHelper::RecentCompare> m_recentCompares; /**< Entries shown in m_ctlRecentCompares, same order */
 	bool m_bRecentComparesShown; /**< The recent comparison list is expanded (OPT_SHOW_RECENT_COMPARES) */
@@ -125,6 +122,7 @@ protected:
 public:
 	virtual ~COpenView();
 	int GetFormHeight() const;
+	int GetFormMinWidth() const { return m_sizeOrig.cx; }
 
 protected:
 	void SetStatus(UINT msgID);
@@ -196,11 +194,9 @@ protected:
 	afx_msg void OnDropFiles(const std::vector<String>& files);
 	afx_msg LRESULT OnUpdateStatus(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnPaint();
-	afx_msg LRESULT OnThemeChanged();
 	afx_msg void OnSettingChange(UINT uFlags, LPCTSTR lpszSection);
 	afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
 	afx_msg void OnMouseMove(UINT nFlags, CPoint point);
-	afx_msg LRESULT OnNcHitTest(CPoint point);
 	afx_msg void OnWindowPosChanging(WINDOWPOS* lpwndpos);
 	afx_msg void OnWindowPosChanged(WINDOWPOS* lpwndpos);
 	afx_msg void OnDestroy();

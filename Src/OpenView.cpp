@@ -131,13 +131,11 @@ BEGIN_MESSAGE_MAP(COpenView, CFormView)
 	ON_COMMAND_RANGE(ID_OPEN_WITH_UNPACKER, ID_OPEN_WITH_UNPACKER, OnCompare)
 	ON_MESSAGE(WM_USER + 1, OnUpdateStatus)
 	ON_WM_PAINT()
-	ON_WM_THEMECHANGED()
 	ON_WM_SETTINGCHANGE()
 	ON_WM_LBUTTONUP()
 	ON_WM_MOUSEMOVE()
 	ON_WM_WINDOWPOSCHANGING()
 	ON_WM_WINDOWPOSCHANGED()
-	ON_WM_NCHITTEST()
 	ON_WM_DESTROY()
 	ON_WM_SIZE()
 	ON_BN_CLICKED(IDC_RECENT_COMPARES_SHOW, OnRecentComparesShow)
@@ -170,7 +168,6 @@ COpenView::COpenView()
 	, m_bIgnoreLineBreaks(false)
 	, m_nCompareMethod(0)
 	, m_nLastDropDownButton(0)
-	, m_hTheme(nullptr)
 	, m_bRecentComparesShown(false)
 	, m_nRecentComparesHeight(0)
 {
@@ -273,18 +270,7 @@ void COpenView::OnInitialUpdate()
 	const bool bShowRecentCompares = GetOptionsMgr()->GetBool(OPT_SHOW_RECENT_COMPARES);
 	CheckDlgButton(IDC_RECENT_COMPARES_SHOW, bShowRecentCompares ? BST_CHECKED : BST_UNCHECKED);
 
-	m_constraint.InitializeCurrentSize(this);
-	m_constraint.InitializeSpecificSize(this, m_sizeOrig.cx, m_sizeOrig.cy);
-	m_constraint.SetMaxSizePixels(-1, m_sizeOrig.cy);
-	m_constraint.SetScrollScale(this, 1.0, 1.0);
-	m_constraint.SetSizeGrip(prdlg::CMoveConstraint::SG_NONE);
-	m_constraint.DisallowHeightGrowth();
-	//m_constraint.SubclassWnd(); // install subclassing
-
 	ShowRecentCompares(bShowRecentCompares);
-
-	m_constraint.LoadPosition(_T("ResizeableDialogs"), _T("OpenView"), false); // persist size via registry
-	m_constraint.UpdateSizes();
 
 	COpenDoc* pDoc = GetDocument();
 	pDoc->SetTitle(_("Select Files or Folders").c_str());
@@ -506,23 +492,6 @@ void COpenView::OnPaint()
 	if (!DarkMode::isExperimentalActive())
 		dc.PatBlt(rcImage.Width(), 0, rc.Width() - rcImage.Width(), rcImage.Height(), PATCOPY);
 
-	// Draw the resize gripper in the Lower Right corner.
-	CRect rcGrip = rc;
-	rcGrip.left = rc.right - GetSystemMetrics(SM_CXVSCROLL);
-	rcGrip.top = rc.bottom - GetSystemMetrics(SM_CYHSCROLL);
-	if (IsVista_OrGreater() && m_hTheme == nullptr && IsThemeActive())
-	{
-		m_hTheme = OpenThemeData(m_hWnd, WC_SCROLLBAR);
-	}
-	if (m_hTheme != nullptr)
-	{
-		DrawThemeBackground(m_hTheme, dc.m_hDC, SBP_SIZEBOX, 0, &rcGrip, nullptr);
-	}
-	else
-	{
-		dc.DrawFrameControl(&rcGrip, DFC_SCROLL, DFCS_SCROLLSIZEGRIP);
-	}
-
 	// Draw a line to separate the Status Line
 	CPen newPen(PS_SOLID, 1, RGB(208, 208, 208));	// a very light gray
 	CPen* oldpen = (CPen*)dc.SelectObject(&newPen);
@@ -535,20 +504,6 @@ void COpenView::OnPaint()
 	dc.SelectObject(oldpen);
 
 	__super::OnPaint();
-}
-
-LRESULT COpenView::OnThemeChanged()
-{
-	if (m_hTheme != nullptr)
-	{
-		CloseThemeData(m_hTheme);
-		m_hTheme = nullptr;
-	}
-	if (m_hTheme == nullptr && IsThemeActive())
-	{
-		m_hTheme = OpenThemeData(m_hWnd, WC_SCROLLBAR);
-	}
-	return 0;
 }
 
 void COpenView::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
@@ -664,7 +619,7 @@ void COpenView::OnWindowPosChanging(WINDOWPOS* lpwndpos)
 			}
 			else if (pFrameWnd->IsZoomed())
 			{
-				lpwndpos->cx = m_totalLog.cx;
+				lpwndpos->cx = rc.Width() * 2 / 3;
 				lpwndpos->y = (rc.bottom - lpwndpos->cy) / 2;
 				if (lpwndpos->y < 0)
 					lpwndpos->y = 0;
@@ -684,11 +639,9 @@ void COpenView::OnWindowPosChanged(WINDOWPOS* lpwndpos)
 {
 	if (lpwndpos->flags & SWP_FRAMECHANGED)
 	{
-		m_constraint.UpdateSizes();
 		CFrameWnd *const pFrameWnd = GetParentFrame();
 		if (pFrameWnd == GetTopLevelFrame()->GetActiveFrame())
 		{
-			m_constraint.Persist(true, false);
 			if (!pFrameWnd->IsZoomed())
 			{
 				WINDOWPLACEMENT wp = { sizeof wp };
@@ -710,27 +663,7 @@ void COpenView::OnDestroy()
 	if (m_pDropHandler != nullptr)
 		RevokeDragDrop(m_hWnd);
 
-	if (m_hTheme != nullptr)
-	{
-		CloseThemeData(m_hTheme);
-		m_hTheme = nullptr;
-	}
-
 	__super::OnDestroy();
-}
-
-LRESULT COpenView::OnNcHitTest(CPoint point)
-{
-	if (GetParentFrame()->IsZoomed())
-	{
-		CRect rc;
-		GetWindowRect(&rc);
-		rc.left = rc.right - GetSystemMetrics(SM_CXVSCROLL);
-		rc.top = rc.bottom - GetSystemMetrics(SM_CYHSCROLL);
-		if (PtInRect(&rc, point))
-			return HTRIGHT;
-	}
-	return __super::OnNcHitTest(point);
 }
 
 /** 
@@ -914,8 +847,6 @@ void COpenView::OnCompare(UINT nID)
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_MISSING_TRAILING_EOL, m_bIgnoreMissingTrailingEol);
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_LINE_BREAKS, m_bIgnoreLineBreaks);
 	GetOptionsMgr()->SaveOption(OPT_CMP_METHOD, m_nCompareMethod);
-
-	m_constraint.Persist(true, false);
 
 	COpenDoc *pDoc = GetDocument();
 	pDoc->m_files = m_files;
