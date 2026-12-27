@@ -20,7 +20,6 @@ IMPLEMENT_DYNCREATE(COpenFrame, CMergeFrameCommon)
 BEGIN_MESSAGE_MAP(COpenFrame, CMergeFrameCommon)
 	//{{AFX_MSG_MAP(COpenFrame)
 	ON_WM_ERASEBKGND()
-	ON_WM_NCHITTEST()
 	ON_WM_WINDOWPOSCHANGING()
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
@@ -55,24 +54,6 @@ BOOL COpenFrame::OnEraseBkgnd(CDC* pDC)
 	return TRUE;
 }
 
-LRESULT COpenFrame::OnNcHitTest(CPoint point)
-{
-	switch (LRESULT const ht = CMDIChildWnd::OnNcHitTest(point))
-	{
-	case HTTOP:
-	case HTBOTTOM:
-	case HTLEFT:
-	case HTTOPLEFT:
-	case HTBOTTOMLEFT:
-		return HTCAPTION;
-	case HTTOPRIGHT:
-	case HTBOTTOMRIGHT:
-		return HTRIGHT;
-	default:
-		return ht;
-	}
-}
-
 void COpenFrame::ResizeToView()
 {
 	if (!IsZoomed())
@@ -101,7 +82,6 @@ void COpenFrame::OnWindowPosChanging(WINDOWPOS* lpwndpos)
 			pView->GetWindowRect(&rc);
 			rc.bottom = rc.top + pView->GetFormHeight();
 			CalcWindowRect(&rc, CWnd::adjustOutside);
-			lpwndpos->cx = rc.Width();
 			lpwndpos->cy = rc.Height();
 		}
 	}
@@ -119,6 +99,8 @@ void COpenFrame::ActivateFrame(int nCmdShow)
 			CRect rc;
 			pView->GetWindowRect(&rc);
 			rc.bottom = rc.top + pView->GetFormHeight();
+			if (rc.Width() < pView->GetFormMinWidth())
+				rc.right = rc.left + pView->GetFormMinWidth();
 			CalcWindowRect(&rc, CWnd::adjustOutside);
 			wp.rcNormalPosition.right = wp.rcNormalPosition.left + rc.Width();
 			wp.rcNormalPosition.bottom = wp.rcNormalPosition.top + rc.Height();
