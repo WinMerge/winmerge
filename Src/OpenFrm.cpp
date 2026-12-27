@@ -99,6 +99,8 @@ void COpenFrame::ActivateFrame(int nCmdShow)
 			CRect rc;
 			pView->GetWindowRect(&rc);
 			rc.bottom = rc.top + pView->GetFormHeight();
+			if (rc.Width() < pView->GetFormMinWidth())
+				rc.right = rc.left + pView->GetFormMinWidth();
 			CalcWindowRect(&rc, CWnd::adjustOutside);
 			wp.rcNormalPosition.right = wp.rcNormalPosition.left + rc.Width();
 			wp.rcNormalPosition.bottom = wp.rcNormalPosition.top + rc.Height();
