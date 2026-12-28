@@ -10535,3 +10535,8 @@ msgstr "（选择一个预设来填充上面的字段）"
 #: Strings.rc:358
 msgid "Reasoning effort"
 msgstr "推理预算"
+
+#: Strings.rc:360
+#, c-format
+msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
+msgstr ""

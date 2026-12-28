@@ -10397,3 +10397,8 @@ msgstr "(per compilare il campo sopra scegli un profilo)"
 #: Strings.rc:358
 msgid "Reasoning effort"
 msgstr "Sforzo ragionamento"
+
+#: Strings.rc:360
+#, c-format
+msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
+msgstr ""

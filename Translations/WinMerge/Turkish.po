@@ -10532,3 +10532,8 @@ msgstr "(yukarıdaki alanı doldurmak için bir ön ayar seçin)"
 #: Strings.rc:358
 msgid "Reasoning effort"
 msgstr "Akıl yürütme düzeyi"
+
+#: Strings.rc:360
+#, c-format
+msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
+msgstr ""

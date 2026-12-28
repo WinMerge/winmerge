@@ -10552,3 +10552,8 @@ msgstr "(kies een voorinstelling om het bovenstaande veld in te vullen)"
 #: Strings.rc:358
 msgid "Reasoning effort"
 msgstr "Redeneringsinspanning"
+
+#: Strings.rc:360
+#, c-format
+msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
+msgstr ""

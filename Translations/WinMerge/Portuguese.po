@@ -10388,3 +10388,8 @@ msgstr "(escolha uma predefinição para preencher o campo acima)"
 #: Strings.rc:358
 msgid "Reasoning effort"
 msgstr "Esforço de raciocínio"
+
+#: Strings.rc:360
+#, c-format
+msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
+msgstr ""

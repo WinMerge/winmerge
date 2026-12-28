@@ -10522,3 +10522,9 @@ msgstr "(上のフィールドに設定するプリセットを選択)"
 #: Strings.rc:358
 msgid "Reasoning effort"
 msgstr "推論レベル"
+
+#: Strings.rc:360
+#, c-format
+#, c-format
+msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
+msgstr "ショートカットのリンク先が見つかりません。\r\n\r\nショートカット: %1\r\nリンク先: %2"

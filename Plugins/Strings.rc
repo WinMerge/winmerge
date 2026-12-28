@@ -356,6 +356,8 @@ BEGIN
                             "(pick a preset to fill in the field above)"
     IDS_PLUGIN_EDITORADDIN_STR13
                             "Reasoning effort"
+    IDS_PLUGIN_SHORTCUT_TARGET_NOT_FOUND
+                            "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
 END
 
 #endif    // English (United States) resources

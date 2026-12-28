@@ -473,9 +473,15 @@ function showPluginError(message) {
   mergeApp.MsgBox(message, 16, translate("${Error}") + " : " + PLUGIN_NAME);
 }
 
+function fmt(formatString, args) {
+  for (var i = 0; i < args.length; i++) {
+    formatString = formatString.replace("%" + (i + 1), args[i]);
+  }
+  return formatString;
+}
+
 function showMissingShortcutTarget(shortcut, target) {
-  showPluginError("The shortcut target was not found.\r\n\r\n" +
-    "Shortcut: " + shortcut + "\r\nTarget: " + target);
+  showPluginError(fmt(translate("${The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2}"), [shortcut, target]));
 }
 
 function startExcel() {
