@@ -15,6 +15,7 @@
 #include <vector>
 #include <Poco/Exception.h>
 #include <Poco/Mutex.h>
+#include <Poco/URI.h>
 #include "Plugins.h"
 #include "multiformatText.h"
 #include "Environment.h"
@@ -35,6 +36,24 @@
 using Poco::Exception;
 
 static Poco::FastMutex g_mutex;
+
+static String GetSourceFileExtension(const String& filepath)
+{
+	if (!paths::IsURL(filepath))
+		return paths::FindExtension(filepath);
+
+	try
+	{
+		const std::string path = Poco::URI(ucr::toUTF8(filepath)).getPath();
+		const String name = ucr::toTString(path.substr(path.find_last_of("/\\") + 1));
+		const String extension = paths::FindExtension(name);
+		return extension.find_first_of(_T("<>:\"|?*")) == String::npos ? extension : String();
+	}
+	catch (const Exception&)
+	{
+		return String();
+	}
+}
 
 static std::pair<String, uint8_t> parseNameAndTargetFlags(const String& token)
 {
@@ -1231,7 +1250,7 @@ bool PackingInfo::Unpacking(int target, std::vector<int>* handlerSubcodes, Strin
 		if (bWithFile)
 		{
 			// use a temporary dest name
-			bufferData.SetDestFileExtension(!plugin->m_ext.empty() ? plugin->m_ext : paths::FindExtension(filepath));
+			bufferData.SetDestFileExtension(!plugin->m_ext.empty() ? plugin->m_ext : GetSourceFileExtension(filepath));
 			String srcFileName = bufferData.GetDataFile(); // <-Call order is important
 			String dstFileName = bufferData.GetDestFileName(); // <-Call order is important
 			bHandled = plugin::InvokeUnpackFile(srcFileName,
