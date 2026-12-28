@@ -19,13 +19,13 @@ jobs:
     - name: Configure Git for long paths
       run: git config --global core.longpaths true
 
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v6.1.0
       with:
         submodules: 'recursive'
         persist-credentials: false
 
     - name: Cache
-      uses: actions/cache@v5
+      uses: actions/cache@v5.1.0
       with:
         path: Build/WinMergeDownloadDeps
         key: WinMergeDownloadDeps
@@ -36,13 +36,13 @@ jobs:
         .\BuildAll.cmd x64 -ci
 
     - name: Upload zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: WinMerge-x64.zip
         path: Build/Releases/*.zip
 
     - name: Upload installer
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: WinMerge-x64-Setup-x64.exe
         path: Build/Releases/*.exe
