@@ -17,6 +17,7 @@ class CSegmentedControl : public CTabCtrl
 public:
 	afx_msg void OnPaint();
 	afx_msg BOOL OnEraseBkgnd(CDC* pDC);
+	afx_msg void OnEnable(BOOL bEnable);
 	void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct) override;
 	DECLARE_MESSAGE_MAP()
 private:

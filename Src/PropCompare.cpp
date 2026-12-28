@@ -70,8 +70,6 @@ END_MESSAGE_MAP()
 
 /** 
  * @brief Called before propertysheet is drawn.
-	m_ctlColorMode.SubclassDlgItem(IDC_COLOR_MODE, this);
-	m_ctlColorMode.SetItems({ _("Light"), _("Dark"), _("Follow system") });
  */
 BOOL PropCompare::OnInitDialog()
 {

@@ -18,6 +18,7 @@
 BEGIN_MESSAGE_MAP(CSegmentedControl, CTabCtrl)
 	ON_WM_PAINT()
 	ON_WM_ERASEBKGND()
+	ON_WM_ENABLE()
 END_MESSAGE_MAP()
 
 BOOL CSegmentedControl::OnEraseBkgnd(CDC* pDC)
@@ -73,6 +74,12 @@ void CSegmentedControl::OnPaint()
 
 	if (pOldFont)
 		dc.SelectObject(pOldFont);
+}
+
+void CSegmentedControl::OnEnable(BOOL bEnable)
+{
+	CTabCtrl::OnEnable(bEnable);
+	Invalidate();
 }
 
 void CSegmentedControl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
