@@ -32,6 +32,10 @@
 #include "../ccrystaltextmarkers.h"
 #include "darkmodelib.h"
 
+#ifndef BCN_DROPDOWN
+#define BCN_DROPDOWN (BCN_FIRST + 0x0002)
+#endif
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #endif

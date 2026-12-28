@@ -174,7 +174,7 @@ CSize CBasicFlatStatusBar::CalcFixedLayout(BOOL bStretch, BOOL bHorz)
 	CSize size = CStatusBar::CalcFixedLayout(bStretch, bHorz);
 
 	const int dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSY);
-	if (dpi > USER_DEFAULT_SCREEN_DPI)
+	if (dpi > 96)
 		size.cy += MulDiv(3, dpi, 96);
 
 	return size;
