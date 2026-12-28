@@ -6190,7 +6190,7 @@ msgstr "命令行"
 #. IDS_TAB_AUTO
 #: Merge.rc:4969
 msgid "Auto"
-msgstr ""
+msgstr "自动"
 
 #. IDS_ERROR_FILE_NOT_FOUND
 #: Merge.rc:4975
@@ -10538,5 +10538,13 @@ msgstr "推理预算"
 
 #: Strings.rc:360
 #, c-format
-msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
+msgid ""
+"The shortcut target was not found.\r\n"
+"\r\n"
+"Shortcut: %1\r\n"
+"Target: %2"
 msgstr ""
+"未找到快捷方式的目标。\r\n"
+"\r\n"
+"快捷方式：%1\r\n"
+"目标：%2"
