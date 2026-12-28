@@ -46,7 +46,7 @@ PropCompare::PropCompare(COptionsMgr *optionsMgr)
 	BindOption(OPT_CMP_IGNORE_LINE_BREAKS, m_bIgnoreLineBreaks, IDC_IGNLBRKS_CHECK, DDX_Check);
 	BindOption(OPT_CMP_MOVED_BLOCKS, m_bMovedBlocks, IDC_MOVED_BLOCKS, DDX_Check);
 	BindOption(OPT_CMP_ALIGN_SIMILAR_LINES, m_bAlignSimilarLines, IDC_ALIGN_SIMILAR_LINES, DDX_Check);
-	BindOption(OPT_CMP_DIFF_ALGORITHM, m_nDiffAlgorithm, IDC_DIFF_ALGORITHM, DDX_CBIndex);
+	BindOption(OPT_CMP_DIFF_ALGORITHM, m_nDiffAlgorithm, IDC_DIFF_ALGORITHM, DDX_TabIndex);
 	BindOption(OPT_CMP_INDENT_HEURISTIC, m_bIndentHeuristic, IDC_INDENT_HEURISTIC, DDX_Check);
 	BindOption(OPT_CMP_COMPLETELY_BLANK_OUT_IGNORED_CHANGES, m_bCompleteBlankOutIgnoredChanges, IDC_COMPLETELY_BLANK_OUT_IGNORED_DIFFERENCES, DDX_Check);
 }
@@ -64,30 +64,35 @@ void PropCompare::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(PropCompare, OptionsPanel)
 	//{{AFX_MSG_MAP(PropCompare)
 	ON_BN_CLICKED(IDC_COMPARE_DEFAULTS, OnDefaults)
-	ON_CBN_SELCHANGE(IDC_DIFF_ALGORITHM, OnCbnSelchangeDiffAlgorithm)
+	ON_NOTIFY(TCN_SELCHANGE, IDC_DIFF_ALGORITHM, OnTcnSelchangeDiffAlgorithm)
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
 /** 
  * @brief Called before propertysheet is drawn.
+	m_ctlColorMode.SubclassDlgItem(IDC_COLOR_MODE, this);
+	m_ctlColorMode.SetItems({ _("Light"), _("Dark"), _("Follow system") });
  */
 BOOL PropCompare::OnInitDialog()
 {
-	SetDlgItemComboBoxList(IDC_DIFF_ALGORITHM,
+	SetDlgItemTabList(IDC_DIFF_ALGORITHM,
 		{ _("default"), _("minimal"), _("patience"), _("histogram"), _("none") });
 
 	OptionsPanel::OnInitDialog();
+
+	m_ctlDiffAlgorithm.SubclassDlgItem(IDC_DIFF_ALGORITHM, this);
 	return TRUE;  // return TRUE unless you set the focus to a control
 }
 
-void PropCompare::OnCbnSelchangeDiffAlgorithm()
+void PropCompare::OnTcnSelchangeDiffAlgorithm(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	UpdateControls();
+	*pResult = 0;
 }
 
 void PropCompare::UpdateControls()
 {
-	CComboBox * pCombo = (CComboBox*)GetDlgItem(IDC_DIFF_ALGORITHM);
-	int cursel = pCombo->GetCurSel();
+	CTabCtrl * pTab = (CTabCtrl*)GetDlgItem(IDC_DIFF_ALGORITHM);
+	int cursel = pTab->GetCurSel();
 	EnableDlgItem(IDC_INDENT_HEURISTIC, cursel != 0/*default*/ && cursel != 4/*none*/);
 }

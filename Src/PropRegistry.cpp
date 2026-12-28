@@ -29,7 +29,7 @@ PropRegistry::PropRegistry(COptionsMgr *optionsMgr)
 	auto writeconv = +[](String v) { return strutils::trim_ws(v); };
 	BindOptionCustom(OPT_EXT_EDITOR_CMD, m_strEditorPath, IDC_EXT_EDITOR_PATH, DDX_Text, readconv, writeconv);
 	BindOption(OPT_USE_RECYCLE_BIN, m_bUseRecycleBin, IDC_USE_RECYCLE_BIN, DDX_Check);
-	BindOption(OPT_USERDATA_LOCATION, m_nUserDataLocation, IDC_USERDATA_LOCATION, DDX_CBIndex);
+	BindOption(OPT_USERDATA_LOCATION, m_nUserDataLocation, IDC_USERDATA_LOCATION, DDX_TabIndex);
 	BindOptionCustom(OPT_FILTER_USERPATH, m_strUserFilterPath, IDC_FILTER_USER_PATH, DDX_Text, readconv, writeconv);
 	BindOptionCustom(OPT_CUSTOM_TEMP_PATH, m_tempFolder, IDC_TMPFOLDER_NAME, DDX_Text, readconv, writeconv);
 	BindOptionCustom<int, bool>(OPT_USE_SYSTEM_TEMP_PATH, m_tempFolderType, IDC_TMPFOLDER_SYSTEM, DDX_Radio,
@@ -58,8 +58,9 @@ void PropRegistry::WriteOptions()
 
 BOOL PropRegistry::OnInitDialog()
 {
-	SetDlgItemComboBoxList(IDC_USERDATA_LOCATION, { _("AppData (Roaming) folder"), _("Documents folder") });
+	SetDlgItemTabList(IDC_USERDATA_LOCATION, { _("AppData (Roaming) folder"), _("Documents folder") });
 	OptionsPanel::OnInitDialog();
+	m_ctlUserDataLocation.SubclassDlgItem(IDC_USERDATA_LOCATION, this);
 	m_tooltips.Create(this);
 	m_tooltips.SetMaxTipWidth(600);
 	m_tooltips.AddTool(GetDlgItem(IDC_EXT_EDITOR_PATH), 

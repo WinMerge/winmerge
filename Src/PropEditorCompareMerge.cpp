@@ -28,7 +28,7 @@ PropEditorCompareMerge::PropEditorCompareMerge(COptionsMgr *optionsMgr)
 , m_bMergeResultPaneEnabled(false)
 {
 	BindOption(OPT_AUTOMATIC_RESCAN, m_bAutomaticRescan, IDC_AUTOMRESCAN_CHECK, DDX_Check);
-	BindOption(OPT_COPY_GRANULARITY, m_nCopyGranularity, IDC_COPY_GRANULARITY, DDX_CBIndex);
+	BindOption(OPT_COPY_GRANULARITY, m_nCopyGranularity, IDC_COPY_GRANULARITY, DDX_TabIndex);
 	BindOption(OPT_WORDDIFF_HIGHLIGHT, m_bViewLineDifferences, IDC_VIEW_LINE_DIFFERENCES, DDX_Check);
 	BindOption(OPT_BREAK_ON_WORDS, m_bBreakOnWords, IDC_EDITOR_CHARLEVEL, DDX_Radio);
 	BindOption(OPT_BREAK_TYPE, m_nBreakType, IDC_BREAK_TYPE, DDX_CBIndex);
@@ -56,6 +56,8 @@ BOOL PropEditorCompareMerge::OnInitDialog()
 	UpdateDataToWindow();
 	UpdateLineDiffControls();
 
+	m_ctlCopyGranularity.SubclassDlgItem(IDC_COPY_GRANULARITY, this);
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	              // EXCEPTION: OCX Property Pages should return FALSE
 }
@@ -67,7 +69,7 @@ void PropEditorCompareMerge::LoadComboBoxStrings()
 {
 	SetDlgItemComboBoxList(IDC_BREAK_TYPE,
 		{ _("Break at whitespace"), _("Break at whitespace or punctuation") });
-	SetDlgItemComboBoxList(IDC_COPY_GRANULARITY,
+	SetDlgItemTabList(IDC_COPY_GRANULARITY,
 		{ _("Diff hunk"), _("Inline diff"), _("Line"), _("Character") });
 }
 

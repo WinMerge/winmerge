@@ -6,6 +6,7 @@
 #pragma once
 
 #include "OptionsPanel.h"
+#include "SegmentedControl.h"
 
 class COptionsMgr;
 
@@ -26,6 +27,7 @@ public:
 // Dialog Data
 	//{{AFX_DATA(PropCompare)
 	enum { IDD = IDD_PROPPAGE_COMPARE };
+	CSegmentedControl m_ctlDiffAlgorithm;
 	bool    m_bIgnoreCodepage;
 	bool    m_bIgnoreEol;
 	bool    m_bIgnoreCase;
@@ -55,7 +57,7 @@ protected:
 	// Generated message map functions
 	//{{AFX_MSG(PropCompare)
 	afx_msg BOOL OnInitDialog() override;
-	afx_msg void OnCbnSelchangeDiffAlgorithm();
+	afx_msg void OnTcnSelchangeDiffAlgorithm(NMHDR* pNMHDR, LRESULT* pResult);
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
