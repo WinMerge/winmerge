@@ -431,7 +431,6 @@ HRESULT CHexMergeDoc::LoadOneFile(int index, const tchar_t* filename, bool readO
 		if (Try(m_pView[index]->LoadFile(filename), MB_ICONSTOP) != 0)
 			return E_FAIL;
 		m_pView[index]->SetReadOnly(readOnly);
-		m_filePaths.SetPath(index, filename, false);
 		ASSERT(m_nBufferType[index] == BUFFERTYPE::NORMAL); // should have been initialized to BUFFERTYPE::NORMAL in constructor
 		if (!strDesc.empty())
 		{
@@ -463,6 +462,12 @@ bool CHexMergeDoc::OpenDocs(int nFiles, const FileLocation fileloc[], const bool
 	bool bSucceeded = true;
 	int nNormalBuffer = 0;
 	int nBuffer;
+	for (nBuffer = 0; nBuffer < nFiles; nBuffer++)
+	{
+		const auto& filename = fileloc[nBuffer].filepath;
+		if (filename[0] && !paths::IsNullDeviceName(filename))
+			m_filePaths.SetPath(nBuffer, filename, false);
+	}
 	for (nBuffer = 0; nBuffer < nFiles; nBuffer++)
 	{
 		if (FAILED(LoadOneFile(nBuffer, fileloc[nBuffer].filepath.c_str(), bRO[nBuffer], strDesc ? strDesc[nBuffer] : _T(""))))
