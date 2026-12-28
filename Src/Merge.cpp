@@ -377,6 +377,9 @@ BOOL CMergeApp::InitInstance()
 	// Initialize i18n (multiple language) support
 	m_pLangDlg->InitializeLanguage((WORD)GetOptionsMgr()->GetInt(OPT_SELECTED_LANGUAGE));
 
+	if (m_pSyntaxColors != nullptr)
+		Options::SyntaxColors::Init(GetOptionsMgr(), m_pSyntaxColors.get());
+
 #if !defined(_M_ARM)
 	if (IsWin10_OrGreater())
 	{
@@ -390,7 +393,8 @@ BOOL CMergeApp::InitInstance()
 		{
 			const String path = ColorSchemes::GetColorSchemePath( 
 				GetOptionsMgr()->GetString(dmType == DarkMode::DarkModeType::dark ? OPT_COLOR_SCHEME_DARK : OPT_COLOR_SCHEME));
-			GetOptionsMgr()->ImportOptions(path);
+			if (GetOptionsMgr()->ImportOptions(path) == COption::OPT_OK && m_pSyntaxColors != nullptr)
+				Options::SyntaxColors::Load(GetOptionsMgr(), m_pSyntaxColors.get());
 			GetOptionsMgr()->SaveOption(OPT_COLOR_MODE_EFFECTIVE, dmType == DarkMode::DarkModeType::dark ? 1 : 0);
 		}
 		DarkMode::initDarkMode();
@@ -427,9 +431,6 @@ BOOL CMergeApp::InitInstance()
 			wcscpy_s(ncm.lfMenuFont.lfFaceName, L"Meiryo UI");
 		m_fontGUI.CreateFontIndirect(&ncm.lfMenuFont);
 	}
-
-	if (m_pSyntaxColors != nullptr)
-		Options::SyntaxColors::Init(GetOptionsMgr(), m_pSyntaxColors.get());
 
 	if (m_pMarkers != nullptr)
 		m_pMarkers->LoadFromRegistry();
