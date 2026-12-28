@@ -6,6 +6,7 @@
 #pragma once
 
 #include "OptionsPanel.h"
+#include "SegmentedControl.h"
 #include "UnicodeString.h"
 
 class COptionsMgr;
@@ -22,6 +23,7 @@ public:
 // Dialog Data
 	//{{AFX_DATA(PropCompareWebPage)
 	enum { IDD = IDD_PROPPAGE_COMPARE_WEBPAGE };
+	CSegmentedControl m_ctlUserDataFolderType;
 	bool m_bUserDataFolderPerPane;
 	int  m_nUserDataFolderType;
 	String m_sURLPatternToInclude;

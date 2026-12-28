@@ -654,6 +654,9 @@
     <ClCompile Include="OpenView.cpp">
       <Filter>MFCGui\MDIChild\SelectFilesOrFolders\Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Common\SegmentedControl.cpp">
+      <Filter>MFCGui\MDIChild\SelectFilesOrFolders\Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="OpenDoc.cpp">
       <Filter>MFCGui\MDIChild\SelectFilesOrFolders\Source Files</Filter>
     </ClCompile>
@@ -1434,6 +1437,9 @@
       <Filter>MFCGui\MDIChild\SelectFilesOrFolders\Header Files</Filter>
     </ClInclude>
     <ClInclude Include="OpenView.h">
+      <Filter>MFCGui\MDIChild\SelectFilesOrFolders\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\SegmentedControl.h">
       <Filter>MFCGui\MDIChild\SelectFilesOrFolders\Header Files</Filter>
     </ClInclude>
     <ClInclude Include="heksedit.h">

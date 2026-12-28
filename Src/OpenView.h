@@ -22,6 +22,7 @@
 #include "ClipboardHistory.h"
 #include "MruHelper.h"
 #include "TransStatic.h"
+#include "SegmentedControl.h"
 #include <array>
 
 class ProjectFile;
@@ -37,17 +38,6 @@ class DropHandler;
  * The dialog shows also a status of the selected paths (found/not found),
  * if enabled in the options (enabled by default).
  */
-class CCompareTypeTabCtrl : public CTabCtrl
-{
-public:
-	afx_msg void OnPaint();
-	afx_msg BOOL OnEraseBkgnd(CDC* pDC);
-	void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct) override;
-	DECLARE_MESSAGE_MAP()
-private:
-	CFont m_font;
-};
-
 class COpenView : public CFormView, public DlgUtils<COpenView>
 {
 protected: // create from serialization only
@@ -70,7 +60,7 @@ public:
 	CListCtrl	m_ctlRecentCompares; /**< Recent comparisons (MruHelper::GetRecentCompares), newest first */
 	CTransStatic m_ctlTransLabel[3];
 	CFileFilterHelperMenu m_menu;
-	CCompareTypeTabCtrl m_ctlCompareTypeTab;
+	CSegmentedControl m_ctlCompareTypeTab;
 	String m_strPath[3];
 	bool m_bReadOnly[3];
 	PathContext m_files;

@@ -8,6 +8,7 @@
 
 #include "OptionsPanel.h"
 #include "UnicodeString.h"
+#include "SegmentedControl.h"
 
 class COptionsMgr;
 
@@ -33,6 +34,7 @@ public:
 	String  m_strEditorPath;
 	bool    m_bUseRecycleBin;
 	int     m_nUserDataLocation;
+	CSegmentedControl m_ctlUserDataLocation;
 	String  m_strUserFilterPath;
 	int     m_tempFolderType;
 	String  m_tempFolder;

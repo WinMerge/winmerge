@@ -457,6 +457,8 @@ void COpenView::OnInitialUpdate()
 
 	m_pDropHandler = new DropHandler(std::bind(&COpenView::OnDropFiles, this, std::placeholders::_1));
 	RegisterDragDrop(m_hWnd, m_pDropHandler);
+
+	m_ctlPath[0].SetFocus();
 }
 
 void COpenView::OnUpdate(CView* pSender, LPARAM lHint, CObject* pHint)
@@ -2356,94 +2358,5 @@ void COpenView::UpdatePluginTabControls()
 	ShowDlgItem(IDC_FILES_DIRS_GROUP6, curSel == 2);
 	ShowDlgItem(IDC_ALIGNER_COMBO, curSel == 2);
 	ShowDlgItem(IDC_SELECT_ALIGNER, curSel == 2);
-}
-
-BEGIN_MESSAGE_MAP(CCompareTypeTabCtrl, CTabCtrl)
-	ON_WM_PAINT()
-	ON_WM_ERASEBKGND()
-END_MESSAGE_MAP()
-
-BOOL CCompareTypeTabCtrl::OnEraseBkgnd(CDC* pDC)
-{
-	return TRUE;
-}
-
-void CCompareTypeTabCtrl::OnPaint()
-{
-	CPaintDC dc(this);
-	CRect rcClient;
-	GetClientRect(&rcClient);
-	dc.FillSolidRect(&rcClient, DarkMode::isExperimentalActive() ?
-			DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_3DFACE));
-
-	CFont* pFont = m_font.GetSafeHandle() ? &m_font : GetFont();
-	CFont* pOldFont = pFont ? dc.SelectObject(pFont) : nullptr;
-
-	const int count = GetItemCount();
-	const int curSel = GetCurSel();
-	if (count > 0)
-	{
-		CRect rcFirst, rcLast;
-		GetItemRect(0, &rcFirst);
-		GetItemRect(count - 1, &rcLast);
-		CRect rcGroup(rcFirst.left, rcFirst.top, rcLast.right, rcLast.bottom);
-		const int lpx = dc.GetDeviceCaps(LOGPIXELSX);
-		const int radius = MulDiv(6, lpx, 72);
-		DrawRoundedRect(dc.GetSafeHdc(), rcGroup.left, rcGroup.top, rcGroup.Width(), rcGroup.Height(),
-			radius, GetSysColor(COLOR_WINDOW), GetSysColor(COLOR_3DFACE));
-	}
-
-	for (int i = 0; i < count; ++i)
-	{
-		DRAWITEMSTRUCT dis{};
-		dis.CtlType = ODT_TAB;
-		dis.CtlID = GetDlgCtrlID();
-		dis.itemID = static_cast<UINT>(i);
-		dis.itemAction = ODA_DRAWENTIRE;
-		dis.itemState = (i == curSel) ? ODS_SELECTED : 0;
-		dis.hwndItem = m_hWnd;
-		dis.hDC = dc.GetSafeHdc();
-		GetItemRect(i, &dis.rcItem);
-		DrawItem(&dis);
-	}
-
-	if (pOldFont)
-		dc.SelectObject(pOldFont);
-}
-
-void CCompareTypeTabCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
-{
-	TCHAR szBuf[128]{};
-	TCITEM item{};
-	item.mask = TCIF_TEXT;
-	item.pszText = szBuf;
-	item.cchTextMax = static_cast<int>(std::size(szBuf));
-	GetItem(lpDrawItemStruct->itemID, &item);
-
-	CDC* pDC = CDC::FromHandle(lpDrawItemStruct->hDC);
-	CRect rc = lpDrawItemStruct->rcItem;
-	const bool bSelected = (lpDrawItemStruct->itemState & ODS_SELECTED) != 0;
-
-	const bool bDark = DarkMode::isEnabled();
-	const COLORREF clrGroupBg = bDark ? DarkMode::getBackgroundColor() : GetSysColor(COLOR_WINDOW);
-	const COLORREF clrText = bDark ? DarkMode::getDarkerTextColor() : GetSysColor(COLOR_WINDOWTEXT);
-
-	if (bSelected)
-	{
-		CRect rcBtn = rc;
-		rcBtn.DeflateRect(2, 2);
-		const int lpx = pDC->GetDeviceCaps(LOGPIXELSX);
-		const int radius = MulDiv(4, lpx, 72);
-		DrawRoundedRect(lpDrawItemStruct->hDC, rcBtn.left, rcBtn.top, rcBtn.Width(), rcBtn.Height(),
-			radius, GetSysColor(COLOR_HIGHLIGHT), clrGroupBg);
-		pDC->SetTextColor(GetSysColor(COLOR_HIGHLIGHTTEXT));
-	}
-	else
-	{
-		pDC->SetTextColor(clrText);
-	}
-
-	pDC->SetBkMode(TRANSPARENT);
-	pDC->DrawText(szBuf, &rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 }
 

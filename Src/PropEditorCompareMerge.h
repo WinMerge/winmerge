@@ -7,6 +7,7 @@
 #pragma once
 
 #include "OptionsPanel.h"
+#include "SegmentedControl.h"
 #include "UnicodeString.h"
 
 class COptionsMgr;
@@ -26,6 +27,7 @@ public:
 // Dialog Data
 	//{{AFX_DATA(PropEditorCompareMerge)
 	enum { IDD = IDD_PROPPAGE_EDITOR_COMPAREMERGE };
+	CSegmentedControl m_ctlCopyGranularity;
 	bool    m_bAutomaticRescan;
 	int     m_nCopyGranularity;
 	bool    m_bViewLineDifferences;
