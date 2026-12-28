@@ -46,11 +46,11 @@ PropGeneral::PropGeneral(COptionsMgr *optionsMgr)
 	BindOption(OPT_VERIFY_OPEN_PATHS, m_bVerifyPaths, IDC_VERIFY_OPEN_PATHS, DDX_Check);
 	BindOption(OPT_CLOSE_WITH_ESC, m_nCloseWindowWithEsc, IDC_ESC_CLOSES_WINDOW, DDX_CBIndex);
 	BindOption(OPT_ASK_MULTIWINDOW_CLOSE, m_bAskMultiWindowClose, IDC_ASK_MULTIWINDOW_CLOSE, DDX_Check);
-	BindOption(OPT_AUTO_COMPLETE_SOURCE, m_nAutoCompleteSource, IDC_AUTO_COMPLETE_SOURCE, DDX_CBIndex);
+	BindOption(OPT_AUTO_COMPLETE_SOURCE, m_nAutoCompleteSource, IDC_AUTO_COMPLETE_SOURCE, DDX_TabIndex);
 	BindOption(OPT_PRESERVE_FILETIMES, m_bPreserveFiletime, IDC_PRESERVE_FILETIME, DDX_Check);
 	BindOption(OPT_SHOW_SELECT_FILES_AT_STARTUP, m_bShowSelectFolderOnStartup, IDC_STARTUP_FOLDER_SELECT, DDX_Check);
 	BindOption(OPT_CLOSE_WITH_OK, m_bCloseWithOK, IDC_CLOSE_WITH_OK, DDX_Check);
-	BindOption(OPT_AUTO_RELOAD_MODIFIED_FILES, m_nFileReloadMode, IDC_AUTO_RELOAD_MODIFIED_FILES, DDX_CBIndex);
+	BindOption(OPT_AUTO_RELOAD_MODIFIED_FILES, m_nFileReloadMode, IDC_AUTO_RELOAD_MODIFIED_FILES, DDX_TabIndex);
 }
 
 PropGeneral::~PropGeneral()
@@ -59,16 +59,18 @@ PropGeneral::~PropGeneral()
 
 BOOL PropGeneral::OnInitDialog()
 {
-	SetDlgItemComboBoxList(IDC_AUTO_COMPLETE_SOURCE,
+	SetDlgItemTabList(IDC_AUTO_COMPLETE_SOURCE,
 		{ I18n::tr("Options dialog|General|Open dialog Auto completion","Disabled"), _("From file system"), _("From Most Recently Used list") });
 	SetDlgItemComboBoxList(IDC_ESC_CLOSES_WINDOW,
 		{ I18n::tr("Options dialog|General|Close windows with Esc","Disabled"), _("MDI child window or main window"), _("MDI child window only"), _("Close main window if only one MDI child window") });
 	SetDlgItemComboBoxList(IDC_SINGLE_INSTANCE,
 		{ I18n::tr("Options dialog|General|Single instance mode","Disabled"), _("Allow only one instance to run"), _("Allow only one instance; wait for termination") });
-	SetDlgItemComboBoxList(IDC_AUTO_RELOAD_MODIFIED_FILES,
+	SetDlgItemTabList(IDC_AUTO_RELOAD_MODIFIED_FILES,
 		{ I18n::tr("Options dialog|General|Auto-reload modified files","Disabled"), _("Only on window activated"), _("Immediately") });
 
 	OptionsPanel::OnInitDialog();
+	m_ctlAutoCompleteSource.SubclassDlgItem(IDC_AUTO_COMPLETE_SOURCE, this);
+	m_ctlFileReloadMode.SubclassDlgItem(IDC_AUTO_RELOAD_MODIFIED_FILES, this);
 
 	m_ctlLangList.SetDroppedWidth(600);
 	m_ctlLangList.EnableWindow(FALSE);

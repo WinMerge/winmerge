@@ -6,6 +6,7 @@
 #pragma once
 
 #include "OptionsPanel.h"
+#include "SegmentedControl.h"
 #include "SuperComboBox.h"
 #include "ValidatingEdit.h"
 #include "FilterEngine/FilterExpression.h"
@@ -40,6 +41,8 @@ public:
 	std::unique_ptr<FilterExpression> m_pAdditionalCompareCondition;
 	CSuperComboBox m_ctlRenameMoveKey;
 	CValidatingEdit m_ctlRenameMoveKeyEdit;
+	CSegmentedControl m_ctlRenameMoveDetection;
+	CSegmentedControl m_ctlRenameMoveMergeMode;
 	std::unique_ptr<FilterExpression> m_pRenameMoveKey;
 
 // Dialog Data
@@ -78,7 +81,7 @@ protected:
 	afx_msg void OnDefaults() override;
 	afx_msg void OnCbnSelchangeComparemethodcombo();
 	afx_msg void OnBnClickedRecursCheck();
-	afx_msg void OnCbnSelchangeRenameMoveDetection();
+	afx_msg void OnTcnSelchangeRenameMoveDetection(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnEditChangeAdditionalCompareCondition();
 	afx_msg void OnBnClickedAdditionalCompareConditionMenu();
 	afx_msg void OnEditChangeRenameMoveKey();

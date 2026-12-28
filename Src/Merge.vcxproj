@@ -1355,6 +1355,7 @@
     <ClCompile Include="OpenDoc.cpp" />
     <ClCompile Include="OpenFrm.cpp" />
     <ClCompile Include="OpenView.cpp" />
+    <ClCompile Include="Common\SegmentedControl.cpp" />
     <ClCompile Include="OptionsDiffColors.cpp">
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -1736,6 +1737,7 @@
     <ClInclude Include="OpenDoc.h" />
     <ClInclude Include="OpenFrm.h" />
     <ClInclude Include="OpenView.h" />
+    <ClInclude Include="Common\SegmentedControl.h" />
     <ClInclude Include="OptionsDef.h" />
     <ClInclude Include="common\OptionsMgr.h" />
     <ClInclude Include="OptionsDiffColors.h" />

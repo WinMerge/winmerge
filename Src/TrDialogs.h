@@ -53,6 +53,19 @@ public:
 		return cbo->GetItemDataPtr(cbo->GetCurSel());
 	}
 
+	void SetDlgItemTabList(unsigned id, const std::initializer_list<String>& list)
+	{
+		CTabCtrl* tab = (CTabCtrl*)dlg()->GetDlgItem(id);
+		if (!tab)
+			return;
+		tab->SetRedraw(false);
+		tab->DeleteAllItems();
+		int index = 0;
+		for (const auto& item : list)
+			tab->InsertItem(index++, item.c_str());
+		tab->SetRedraw(true);
+	}
+
 	void SetDlgItemComboBoxList(unsigned id, const std::initializer_list<String>& list)
 	{
 		CComboBox * cbo = (CComboBox *)dlg()->GetDlgItem(id);

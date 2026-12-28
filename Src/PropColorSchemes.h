@@ -7,6 +7,7 @@
 #pragma once
 
 #include "OptionsPanel.h"
+#include "SegmentedControl.h"
 #include <array>
 
 class COptionsMgr;
@@ -27,6 +28,7 @@ public:
 private:
 	//{{AFX_DATA(PropColorSchemes)
 	enum { IDD = IDD_PROPPAGE_COLOR_SCHEMES };
+	CSegmentedControl m_ctlColorMode;
 	int m_nColorMode;
 	String m_sColorScheme;
 	String m_sColorSchemeDark;
@@ -48,7 +50,7 @@ protected:
 	// Generated message map functions
 	//{{AFX_MSG(PropColorSchemes)
 	afx_msg BOOL OnInitDialog() override;
-	afx_msg void OnCbnSelchangeColorMode();
+	afx_msg void OnTcnSelchangeColorMode(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnCbnSelchangeColorScheme();
 	afx_msg void OnSaveCurrentScheme();
 	afx_msg void OnDeleteCurrentScheme();

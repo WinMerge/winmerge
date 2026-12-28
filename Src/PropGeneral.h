@@ -7,6 +7,7 @@
 
 #include "OptionsPanel.h"
 #include "Concurrent.h"
+#include "SegmentedControl.h"
 
 class COptionsMgr;
 
@@ -26,6 +27,8 @@ public:
 // Dialog Data
 	//{{AFX_DATA(PropGeneral)
 	enum { IDD = IDD_PROPPAGE_GENERAL };
+	CSegmentedControl m_ctlAutoCompleteSource;
+	CSegmentedControl m_ctlFileReloadMode;
 	bool  m_bScroll;
 	bool  m_bScrollToFirstInlineDiff;
 	int   m_nSingleInstance;

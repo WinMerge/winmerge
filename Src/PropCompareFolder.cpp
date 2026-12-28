@@ -264,9 +264,9 @@ PropCompareFolder::PropCompareFolder(COptionsMgr *optionsMgr)
 	BindOptionCustom<unsigned, int>(OPT_CMP_BINARY_LIMIT, m_nBinaryCompareLimit, IDC_COMPARE_BINARYC_LIMIT, DDX_Text, readconv, writeconv);
 	BindOption(OPT_CMP_COMPARE_THREADS, m_nCompareThreads, IDC_COMPARE_THREAD_COUNT, DDX_Text);
 	BindOption(OPT_CMP_ADDITIONAL_CONDITION, m_sAdditionalCompareCondition, IDC_ADDTIONAL_COMPARE_CONDITION, DDX_CBStringExact);
-	BindOption(OPT_CMP_RENAME_MOVE_DETECTION, m_nRenameMoveDetection, IDC_RENAME_MOVE_DETECTION, DDX_CBIndex);
+	BindOption(OPT_CMP_RENAME_MOVE_DETECTION, m_nRenameMoveDetection, IDC_RENAME_MOVE_DETECTION, DDX_TabIndex);
 	BindOption(OPT_CMP_RENAME_MOVE_KEY, m_sRenameMoveKey, IDC_RENAME_MOVE_KEY, DDX_CBStringExact);
-	BindOption(OPT_CMP_RENAME_MOVE_MERGE_MODE, m_nRenameMoveMergeMode, IDC_RENAME_MOVE_MERGE_MODE, DDX_CBIndex);
+	BindOption(OPT_CMP_RENAME_MOVE_MERGE_MODE, m_nRenameMoveMergeMode, IDC_RENAME_MOVE_MERGE_MODE, DDX_TabIndex);
 }
 
 void PropCompareFolder::DoDataExchange(CDataExchange* pDX)
@@ -290,7 +290,7 @@ BEGIN_MESSAGE_MAP(PropCompareFolder, OptionsPanel)
 	ON_CBN_EDITCHANGE(IDC_ADDTIONAL_COMPARE_CONDITION, OnEditChangeAdditionalCompareCondition)
 	ON_CBN_SELCHANGE(IDC_ADDTIONAL_COMPARE_CONDITION, OnEditChangeAdditionalCompareCondition)
 	ON_BN_CLICKED(IDC_ADDTIONAL_COMPARE_CONDITION_MENU, OnBnClickedAdditionalCompareConditionMenu)
-	ON_CBN_SELCHANGE(IDC_RENAME_MOVE_DETECTION, OnCbnSelchangeRenameMoveDetection)
+	ON_NOTIFY(TCN_SELCHANGE, IDC_RENAME_MOVE_DETECTION, OnTcnSelchangeRenameMoveDetection)
 	ON_CBN_EDITCHANGE(IDC_RENAME_MOVE_KEY, OnEditChangeRenameMoveKey)
 	ON_CBN_SELCHANGE(IDC_RENAME_MOVE_KEY, OnEditChangeRenameMoveKey)
 	ON_BN_CLICKED(IDC_RENAME_MOVE_KEY_MENU, OnBnClickedRenameMoveKeyMenu)
@@ -338,12 +338,16 @@ BOOL PropCompareFolder::OnInitDialog()
 		{ _("Full Contents"), _("Quick Contents"), _("Binary Contents"), _("Modified Date"), _("Modified Date and Size"), _("Size"), _("Existence")});
 	SetDlgItemComboBoxList(IDC_EXPAND_SUBDIRS,
 		{ _("Do not expand"), _("Expand all subfolders"), _("Expand different subfolders"), _("Expand identical subfolders") });
-	SetDlgItemComboBoxList(IDC_RENAME_MOVE_DETECTION,
+
+	SetDlgItemTabList(IDC_RENAME_MOVE_DETECTION,
 		{ I18n::tr("Options dialog|Compare|Folder|Detect renames and moves","Disabled"), _("Detect renames"), _("Detect renames and moves") });
-	SetDlgItemComboBoxList(IDC_RENAME_MOVE_MERGE_MODE,
+	SetDlgItemTabList(IDC_RENAME_MOVE_MERGE_MODE,
 		{ I18n::tr("Options dialog|Compare|Folder|Detect renames and moves","Disabled"), _("Merge renames"), _("Merge renames and moves") });
 
 	OptionsPanel::OnInitDialog();
+
+	m_ctlRenameMoveDetection.SubclassDlgItem(IDC_RENAME_MOVE_DETECTION, this);
+	m_ctlRenameMoveMergeMode.SubclassDlgItem(IDC_RENAME_MOVE_MERGE_MODE, this);
 	
 	m_ctlAdditionalCompareCondition.LoadState(_T("Files\\AdditionalCompareCondition"));
 	m_ctlAdditionalCompareCondition.SetWindowText(m_sAdditionalCompareCondition.c_str());
@@ -411,9 +415,10 @@ void PropCompareFolder::OnBnClickedRecursCheck()
 	UpdateControls();
 }
 
-void PropCompareFolder::OnCbnSelchangeRenameMoveDetection()
+void PropCompareFolder::OnTcnSelchangeRenameMoveDetection(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	UpdateControls();
+	*pResult = 0;
 }
 
 void PropCompareFolder::OnEditChangeAdditionalCompareCondition()
@@ -460,8 +465,8 @@ void PropCompareFolder::UpdateControls()
 {
 	CComboBox * pCombo = (CComboBox*)GetDlgItem(IDC_COMPAREMETHODCOMBO);
 	const int sel = pCombo->GetCurSel();
-	CComboBox * pComboRenameMoveDetection = (CComboBox*)GetDlgItem(IDC_RENAME_MOVE_DETECTION);
-	const int selRenameMoveDetection = pComboRenameMoveDetection->GetCurSel();
+	CTabCtrl * pTabRenameMoveDetection = (CTabCtrl*)GetDlgItem(IDC_RENAME_MOVE_DETECTION);
+	const int selRenameMoveDetection = pTabRenameMoveDetection->GetCurSel();
 	EnableDlgItem(IDC_COMPARE_STOPFIRST, sel == 1);
 	EnableDlgItem(IDC_IGNORE_SMALLTIMEDIFF, sel == 3 || sel == 4);
 	EnableDlgItem(IDC_COMPARE_WALKSUBDIRS, IsDlgButtonChecked(IDC_RECURS_CHECK) == 1);

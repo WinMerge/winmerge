@@ -25,7 +25,7 @@ PropCompareWebPage::PropCompareWebPage(COptionsMgr *optionsMgr)
 {
 	BindOption(OPT_CMP_WEB_URL_PATTERN_TO_INCLUDE, m_sURLPatternToInclude, IDC_COMPAREWEBPAGE_URLPATTERNTOINCLUDE, DDX_Text);
 	BindOption(OPT_CMP_WEB_URL_PATTERN_TO_EXCLUDE, m_sURLPatternToExclude, IDC_COMPAREWEBPAGE_URLPATTERNTOEXCLUDE, DDX_Text);
-	BindOption(OPT_CMP_WEB_USERDATAFOLDER_TYPE, m_nUserDataFolderType, IDC_COMPAREWEBPAGE_USERDATAFOLDER_TYPE, DDX_CBIndex);
+	BindOption(OPT_CMP_WEB_USERDATAFOLDER_TYPE, m_nUserDataFolderType, IDC_COMPAREWEBPAGE_USERDATAFOLDER_TYPE, DDX_TabIndex);
 	BindOption(OPT_CMP_WEB_USERDATAFOLDER_PERPANE, m_bUserDataFolderPerPane, IDC_COMPAREWEBPAGE_USERDATAFOLDER_PERPANE, DDX_Check);
 }
 
@@ -40,9 +40,11 @@ END_MESSAGE_MAP()
  */
 BOOL PropCompareWebPage::OnInitDialog()
 {
-	SetDlgItemComboBoxList(IDC_COMPAREWEBPAGE_USERDATAFOLDER_TYPE,
+	SetDlgItemTabList(IDC_COMPAREWEBPAGE_USERDATAFOLDER_TYPE,
 		{ _("AppData (Roaming) folder"), _("Install folder") });
 
 	OptionsPanel::OnInitDialog();
+
+	m_ctlUserDataFolderType.SubclassDlgItem(IDC_COMPAREWEBPAGE_USERDATAFOLDER_TYPE, this);
 	return TRUE;  // return TRUE unless you set the focus to a control
 }

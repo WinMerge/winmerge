@@ -44,6 +44,8 @@ namespace DarkMode
 	inline COLORREF DummyGetDarkerTextColor() { return RGB(0,0,0); }
 	inline COLORREF DummyGetDlgBackgroundColor() { return RGB(255,255,255); }
 	inline COLORREF DummyGetBackgroundColor() { return RGB(255,255,255); }
+	inline COLORREF DummyGetCtrlBackgroundColor() { return RGB(255,255,255); }
+	inline COLORREF DummyGetHighlightColor() { return RGB(0,120,215); }
 	inline HBRUSH DummyGetDlgBackgroundBrush() { return nullptr; }
 	inline UINT_PTR CALLBACK DummyHookDlgProc(HWND, UINT, WPARAM, LPARAM) { return 0; }
 
@@ -74,6 +76,8 @@ namespace DarkMode
 	inline COLORREF (*getDarkerTextColor)() = DummyGetDarkerTextColor;
 	inline COLORREF (*getDlgBackgroundColor)() = DummyGetDlgBackgroundColor;
 	inline COLORREF (*getBackgroundColor)() = DummyGetBackgroundColor;
+	inline COLORREF (*getCtrlBackgroundColor)() = DummyGetCtrlBackgroundColor;
+	inline COLORREF (*getHighlightColor)() = DummyGetHighlightColor;
 	inline HBRUSH (*getDlgBackgroundBrush)() = DummyGetDlgBackgroundBrush;
 	inline LPCCHOOKPROC HookDlgProc = DummyHookDlgProc;
 
@@ -111,6 +115,8 @@ namespace DarkMode
 		LOAD_FN(getDarkerTextColor);
 		LOAD_FN(getDlgBackgroundColor);
 		LOAD_FN(getBackgroundColor);
+		LOAD_FN(getCtrlBackgroundColor);
+		LOAD_FN(getHighlightColor);
 		LOAD_FN(getDlgBackgroundBrush);
 		LOAD_FN(HookDlgProc);
 		WinMergeDarkMode::LoadFunc(hDll);

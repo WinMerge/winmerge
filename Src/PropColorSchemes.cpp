@@ -32,14 +32,14 @@ PropColorSchemes::PropColorSchemes(COptionsMgr *optionsMgr)
  : OptionsPanel(optionsMgr, PropColorSchemes::IDD)
  , m_nColorMode(0)
 {
-	BindOption(OPT_COLOR_MODE, m_nColorMode, IDC_COLOR_MODE, DDX_CBIndex);
+	BindOption(OPT_COLOR_MODE, m_nColorMode, IDC_COLOR_MODE, DDX_TabIndex);
 	BindOption(OPT_COLOR_SCHEME, m_sColorScheme, IDC_COLOR_SCHEME_LIGHT, DDX_CBString);
 	BindOption(OPT_COLOR_SCHEME_DARK, m_sColorSchemeDark, IDC_COLOR_SCHEME_DARK, DDX_CBString);
 }
 
 BEGIN_MESSAGE_MAP(PropColorSchemes, OptionsPanel)
 	//{{AFX_MSG_MAP(PropColorSchemes)
-	ON_CBN_SELCHANGE(IDC_COLOR_MODE, OnCbnSelchangeColorMode)
+	ON_NOTIFY(TCN_SELCHANGE, IDC_COLOR_MODE, OnTcnSelchangeColorMode)
 	ON_CBN_SELCHANGE(IDC_COLOR_SCHEME_LIGHT, OnCbnSelchangeColorScheme)
 	ON_CBN_SELCHANGE(IDC_COLOR_SCHEME_DARK, OnCbnSelchangeColorScheme)
 	ON_BN_CLICKED(IDC_COLOR_SCHEME_SAVE, OnSaveCurrentScheme)
@@ -72,12 +72,14 @@ void PropColorSchemes::WriteOptions()
  */
 BOOL PropColorSchemes::OnInitDialog()
 {
-	SetDlgItemComboBoxList(IDC_COLOR_MODE, { _("Light"), _("Dark"), _("Follow system") });
+	SetDlgItemTabList(IDC_COLOR_MODE, { _("Light"), _("Dark"), _("Follow system") });
 
 	ReloadColorSchemes();
 	UpdateControls();
 
 	OptionsPanel::OnInitDialog();
+
+	m_ctlColorMode.SubclassDlgItem(IDC_COLOR_MODE, this);
 	return TRUE;  // return TRUE unless you set the focus to a control
 }
 
@@ -125,11 +127,12 @@ void PropColorSchemes::UpdateColorScheme()
 	GetParent()->GetParent()->PostMessage(WM_APP + IDC_COLOR_SCHEMES);
 }
 
-void PropColorSchemes::OnCbnSelchangeColorMode()
+void PropColorSchemes::OnTcnSelchangeColorMode(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	UpdateData(TRUE);
 	UpdateControls();
 	UpdateColorScheme();
+	*pResult = 0;
 }
 
 void PropColorSchemes::OnCbnSelchangeColorScheme()
