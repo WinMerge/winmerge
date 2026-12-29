@@ -59,6 +59,11 @@ To contribute code:
 3. Follow the existing coding style (use [Allman indentation](https://en.wikipedia.org/wiki/Indentation_style#Allman_style))
 4. Submit a [Pull Request](https://github.com/WinMerge/winmerge/pulls) describing your changes
 
+### Changing a GitHub Actions Workflow
+
+The actions used in `.github/workflows` are locked to exact commits in `actions.lock`, which has to match the `uses:` lines.  
+After changing a `uses:` line, run `gh actions-lock` and commit the updated lockfile with the workflow. It is an extension of the [GitHub CLI](https://cli.github.com/), installed once with `gh extension install github/gh-actions-lock`.
+
 ---
 
 ## Folder Structure

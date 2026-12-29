@@ -10,19 +10,23 @@ jobs:
   analyze:
     name: Analyze
     runs-on: windows-latest
+    permissions:
+      contents: read
+      security-events: write # upload the CodeQL results
     steps:
       - name: Configure Git for long paths
         run: git config --global core.longpaths true
 
       - name: Checkout repository
         id: checkout_repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
         with:
           submodules: 'recursive'
+          persist-credentials: false
 
       - name: Initialize CodeQL
         id: init_codeql
-        uses: github/codeql-action/init@v4
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: cpp
           queries: security-and-quality
@@ -37,6 +41,6 @@ jobs:
 
       - name: Perform CodeQL Analysis
         id: analyze_codeql
-        uses: github/codeql-action/analyze@v4
+        uses: github/codeql-action/analyze@v4.39.7
 
 # Built with ❤ by [Pipeline Foundation](https://pipeline.foundation)
