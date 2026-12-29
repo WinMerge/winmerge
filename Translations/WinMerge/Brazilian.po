@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: WinMerge\n"
 "Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
 "POT-Creation-Date: 2023-03-13 09:30-0300\n"
-"PO-Revision-Date: 2026-12-14 22:15-0300\n"
+"PO-Revision-Date: 2026-12-28 21:45-0300\n"
 "Last-Translator: Marcello <marcello.mco@gmail.com>\n"
 "Language-Team: Felipe\n"
 "Language: pt_BR\n"
@@ -6075,7 +6075,7 @@ msgstr "Linha de comando"
 #. IDS_TAB_AUTO
 #: Merge.rc:4971
 msgid "Auto"
-msgstr ""
+msgstr "Automático"
 
 #. IDS_ERROR_FILE_NOT_FOUND
 #: Merge.rc:4977
@@ -9799,4 +9799,4 @@ msgstr "Esforço de raciocínio"
 #: Strings.rc:360
 #, c-format
 msgid "The shortcut target was not found.\r\n\r\nShortcut: %1\r\nTarget: %2"
-msgstr ""
+msgstr "O alvo do atalho não foi encontrado.\r\n\r\nAtalho: %1\r\nAlvo: %2"
