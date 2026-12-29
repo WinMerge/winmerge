@@ -1,0 +1,18 @@
+# What differs from Plumber's defaults for .github/workflows/plumber.yml:
+# https://github.com/getplumber/plumber/blob/main/defaultConfig/.plumber.yaml
+extends: plumber:default
+version: "2.0"
+
+github:
+  controls:
+    # Both checks read repository settings that only an administrator can change
+    # (Settings > Rules > Rulesets). Delete each block once its ruleset exists.
+
+    # A ruleset on master that blocks force pushes and deletions. Direct pushes
+    # can stay allowed.
+    branchMustBeProtected:
+      enabled: false
+
+    # A ruleset on all tags that restricts creations, updates and deletions.
+    tagMustBeProtected:
+      enabled: false
