@@ -29,9 +29,7 @@ void CSegmentedControl::OnPaint()
 	const bool bDark = DarkMode::isEnabled();
 	const bool bEnabled = IsWindowEnabled() != FALSE;
 	const COLORREF clrDlgBg = bDark ? DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_3DFACE);
-	const COLORREF clrGroupBg = bEnabled
-		? (bDark ? DarkMode::getCtrlBackgroundColor() : GetSysColor(COLOR_WINDOW))
-		: clrDlgBg;
+	const COLORREF clrTrack = bDark ? DarkMode::getCtrlBackgroundColor() : RGB(225, 225, 225);
 
 	dc.FillSolidRect(&rcClient, clrDlgBg);
 
@@ -49,7 +47,7 @@ void CSegmentedControl::OnPaint()
 		const int lpx = dc.GetDeviceCaps(LOGPIXELSX);
 		const int radius = MulDiv(6, lpx, 72);
 		DrawRoundedRect(dc.GetSafeHdc(), rcGroup.left, rcGroup.top, rcGroup.Width(), rcGroup.Height(),
-			radius, clrGroupBg, clrDlgBg);
+			radius, clrTrack, clrDlgBg);
 	}
 
 	const bool bFocused = (GetFocus() == this);
@@ -93,9 +91,6 @@ void CSegmentedControl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	const bool bEnabled = IsWindowEnabled() != FALSE;
 
 	const bool bDark = DarkMode::isEnabled();
-	const COLORREF clrGroupBg = bEnabled
-		? (bDark ? DarkMode::getCtrlBackgroundColor() : GetSysColor(COLOR_WINDOW))
-		: (bDark ? DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_3DFACE));
 	const COLORREF clrText = bEnabled
 		? (bDark ? DarkMode::getDarkerTextColor() : GetSysColor(COLOR_WINDOWTEXT))
 		: GetSysColor(COLOR_GRAYTEXT);
@@ -106,17 +101,12 @@ void CSegmentedControl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 		rcBtn.DeflateRect(2, 2);
 		const int lpx = pDC->GetDeviceCaps(LOGPIXELSX);
 		const int radius = MulDiv(4, lpx, 72);
-		const COLORREF clrSelBg = bEnabled
-			? (bDark ? DarkMode::getHighlightColor() : GetSysColor(COLOR_HIGHLIGHT))
-			: GetSysColor(COLOR_BTNSHADOW);
+		const COLORREF clrTrack = bDark ? DarkMode::getCtrlBackgroundColor() : RGB(225, 225, 225);
+		const COLORREF clrSelBg = bDark ? DarkMode::getBackgroundColor() : GetSysColor(COLOR_WINDOW);
 		DrawRoundedRect(lpDrawItemStruct->hDC, rcBtn.left, rcBtn.top, rcBtn.Width(), rcBtn.Height(),
-			radius, clrSelBg, clrGroupBg);
-		pDC->SetTextColor(bEnabled ? (bDark ? DarkMode::getBackgroundColor() : GetSysColor(COLOR_HIGHLIGHTTEXT)) : GetSysColor(COLOR_GRAYTEXT));
+			radius, clrSelBg, clrTrack);
 	}
-	else
-	{
-		pDC->SetTextColor(clrText);
-	}
+	pDC->SetTextColor(clrText);
 
 	pDC->SetBkMode(TRANSPARENT);
 	pDC->DrawText(szBuf, &rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
