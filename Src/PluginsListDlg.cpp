@@ -35,7 +35,7 @@ BEGIN_MESSAGE_MAP(PluginsListDlg, CTrDialog)
 	ON_BN_CLICKED(IDC_PLUGIN_DEFAULTS, OnBnClickedFileFiltesDefaults)
 	ON_CBN_DROPDOWN(IDC_PLUGIN_FILEFILTERS, OnDropDownPatterns)
 	ON_CBN_CLOSEUP(IDC_PLUGIN_FILEFILTERS, OnCloseUpPatterns)
-	ON_CBN_SELCHANGE(IDC_PLUGIN_TYPE, OnSelchangePluginType)
+	ON_NOTIFY(TCN_SELCHANGE, IDC_PLUGIN_TYPE, OnSelchangePluginType)
 	ON_NOTIFY(NM_DBLCLK, IDC_PLUGINSLIST_LIST, OnNMDblclkList)
 	ON_NOTIFY(LVN_ITEMCHANGING, IDC_PLUGINSLIST_LIST, OnLVNItemChanging)
 	ON_NOTIFY(LVN_ITEMCHANGED, IDC_PLUGINSLIST_LIST, OnLVNItemChanged)
@@ -60,7 +60,7 @@ PluginsListDlg::~PluginsListDlg()
 void PluginsListDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CTrDialog::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_PLUGIN_TYPE, m_comboType);
+	DDX_Control(pDX, IDC_PLUGIN_TYPE, m_ctlType);
 	DDX_Control(pDX, IDC_PLUGINSLIST_LIST, m_list);
 	DDX_Control(pDX, IDC_PLUGIN_FILEFILTERS, m_comboPatterns);
 }
@@ -80,8 +80,8 @@ BOOL PluginsListDlg::OnInitDialog()
 
 	
 	InitList();
-	SetDlgItemComboBoxList(IDC_PLUGIN_TYPE, { _("Unpacker"), _("Prediffer"), _("Aligner"), _("Editor script") });
-	m_comboType.SetCurSel(0);
+	SetDlgItemTabList(IDC_PLUGIN_TYPE, { _("Unpacker"), _("Prediffer"), _("Aligner"), _("Editor script") });
+	m_ctlType.SetCurSel(0);
 	SetPlugins(0);
 	m_list.SetItemState(0, LVIS_SELECTED, LVIS_SELECTED);
 
@@ -205,7 +205,7 @@ void PluginsListDlg::RefreshList()
 	auto pos = m_list.GetFirstSelectedItemPosition();
 	if (pos)
 		index = m_list.GetNextSelectedItem(pos);
-	SetPlugins(m_comboType.GetCurSel());
+	SetPlugins(m_ctlType.GetCurSel());
 	if (index >= m_list.GetItemCount())
 		index = m_list.GetItemCount() - 1;
 	if (index > 0)
@@ -231,7 +231,7 @@ void PluginsListDlg::AddPlugin(unsigned id)
 		String errmsg;
 		if (internal_plugin::AddPlugin(*info, errmsg))
 		{
-			m_comboType.SetCurSel(id - ID_PLUGIN_ADD_UNPACKER);
+			m_ctlType.SetCurSel(id - ID_PLUGIN_ADD_UNPACKER);
 			break;
 		}
 		AfxMessageBox(errmsg.c_str(), MB_OK | MB_ICONEXCLAMATION);
@@ -443,9 +443,10 @@ void PluginsListDlg::OnLVNItemChanged(NMHDR *pNMHDR, LRESULT *pResult)
 /**
  * @brief Prepares multi-selection drop list 
  */
-void PluginsListDlg::OnSelchangePluginType()
+void PluginsListDlg::OnSelchangePluginType(NMHDR* pNMHDR, LRESULT* pResult)
 {
-	SetPlugins(m_comboType.GetCurSel());
+	SetPlugins(m_ctlType.GetCurSel());
+	*pResult = 0;
 }
 
 /**

@@ -6,6 +6,7 @@
 #pragma once
 
 #include "TrDialogs.h"
+#include "SegmentedControl.h"
 #include "UnicodeString.h"
 #include "CMoveConstraint.h"
 
@@ -56,13 +57,13 @@ protected:
 	afx_msg void OnNMDblclkList(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnDropDownPatterns();
 	afx_msg void OnCloseUpPatterns();
-	afx_msg void OnSelchangePluginType();
+	afx_msg void OnSelchangePluginType(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnHelp();
 	DECLARE_MESSAGE_MAP()
 
 public:
 	CComboBox m_comboPatterns;
-	CComboBox m_comboType;
+	CSegmentedControl m_ctlType;
 	CListCtrl m_list; /**< A list control for plugins. */	
 	prdlg::CMoveConstraint m_constraint; /**< Resizes dialog controls when dialog resized */
 };
