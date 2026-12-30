@@ -204,89 +204,125 @@ function startWord() {
         message = translate("${%1 is not installed.}").replace("%1", "Word") + "\r\n\r\n";
       }
     }
-    var hex = (e.number >>> 0).toString(16).toUpperCase();
-    showPluginError(message + (e.description || e.message || String(e)) + "\r\n(0x" + ("00000000" + hex).slice(-8) + ")");
+    showPluginError(message + formatException(e));
     return null;
   }
 }
 
-function UnpackFile(fileSrc, fileDst, pbChanged, pSubcode) {
-  var fo = fso.CreateTextFile(fileDst, true, true);
-  var wd = startWord();
-  if (!wd) {
-    return false;
+function formatException(e) {
+  var message = (e && (e.description || e.message)) || String(e);
+  if (e && typeof e.number === "number") {
+    var hex = (e.number >>> 0).toString(16).toUpperCase();
+    message += "\r\n(0x" + ("00000000" + hex).slice(-8) + ")";
   }
-  wd.DisplayAlerts = false;
+  return message;
+}
 
-  var fileSrc2 = fileSrc;
-  if (fso.GetExtensionName(fileSrc2) === "lnk") {
-    fileSrc2 = wsh.CreateShortcut(fileSrc2).TargetPath;
-    if (!fso.FileExists(fileSrc2)) {
-      showMissingShortcutTarget(fileSrc, fileSrc2);
-      return false;
-    } 
-  }
-  var doc = wd.Documents.Open(fileSrc2, 0, -1);
-
-  if (regRead(REGKEY_PATH + "CompareDocumentProperties", false)) {
-    fo.WriteLine("[Document Properties]");
-    writeObjectProperties(fo, doc.BuiltinDocumentProperties);
-    fo.WriteLine("");
-  }
-
-  if (regRead(REGKEY_PATH + "CompareBookmarks", true)) {
-    fo.WriteLine("[Bookmarks]");
-    writeBookmarks(fo, doc.Bookmarks);
-    fo.WriteLine("");
-  }
-
-  if (regRead(REGKEY_PATH + "CompareTextContents", true)) {
-    fo.WriteLine("[Text Contents]");
-    fo.Write(doc.Content.Text);
-    fo.WriteLine("");
-  }
-
-  if (regRead(REGKEY_PATH + "CompareTextsInShapes", true)) {
-    fo.WriteLine("[Shapes]");
-    ungroupShapes(doc);
-    writeTextsInShapes(fo, doc);
-    fo.WriteLine("");
-  }
-
-  if (regRead(REGKEY_PATH + "CompareVBAMacros", true)) {
-    if (!isAccessibleVBAProject(doc)) {
-      fo.WriteLine(translate(MsgCannotGetMacros));
-    } else {
-      for (var it = new Enumerator(doc.VBProject.VBComponents); !it.atEnd(); it.moveNext()) {
-        var cmp = it.item();
-        fo.WriteLine("[CodeModule." + cmp.Name + "]");
-        if (cmp.CodeModule.CountOfLines > 0) {
-          fo.WriteLine(cmp.CodeModule.Lines(1, cmp.CodeModule.CountOfLines));
-        }
-        fo.WriteLine("");
+function runCleanup(actions, preserveError) {
+  var cleanupFailed = false;
+  var firstError;
+  for (var i = 0; i < actions.length; i++) {
+    try {
+      actions[i]();
+    } catch (e) {
+      if (!cleanupFailed) {
+        firstError = e;
+        cleanupFailed = true;
       }
     }
   }
+  if (cleanupFailed && !preserveError) {
+    throw firstError;
+  }
+}
 
-  doc.Saved = true;
-  doc.Close();
-  doc = null;
-  wd.Quit();
-  wd = null;
+function UnpackFile(fileSrc, fileDst, pbChanged, pSubcode) {
+  try {
+    var fileSrc2 = fileSrc;
+    if (fso.GetExtensionName(fileSrc2) === "lnk") {
+      fileSrc2 = wsh.CreateShortcut(fileSrc2).TargetPath;
+      if (!fso.FileExists(fileSrc2)) {
+        showMissingShortcutTarget(fileSrc, fileSrc2);
+        return false;
+      }
+    }
 
-  fo.Close();
-  fo = null;
+    var preserveError = false;
+    try {
+      var wd = startWord();
+      if (!wd) {
+        return false;
+      }
+      var fo = fso.CreateTextFile(fileDst, true, true);
+      wd.DisplayAlerts = false;
 
-  pbChanged = true;
-  pSubcode = 0;
-  
-  CollectGarbage();
+      var doc = wd.Documents.Open(fileSrc2, 0, -1);
 
-  var result = new ActiveXObject("Scripting.Dictionary");
-  result.Add(0, true);
-  result.Add(1, pbChanged);
-  result.Add(2, pSubcode);
-  return result.Items();
+      if (regRead(REGKEY_PATH + "CompareDocumentProperties", false)) {
+        fo.WriteLine("[Document Properties]");
+        writeObjectProperties(fo, doc.BuiltinDocumentProperties);
+        fo.WriteLine("");
+      }
+
+      if (regRead(REGKEY_PATH + "CompareBookmarks", true)) {
+        fo.WriteLine("[Bookmarks]");
+        writeBookmarks(fo, doc.Bookmarks);
+        fo.WriteLine("");
+      }
+
+      if (regRead(REGKEY_PATH + "CompareTextContents", true)) {
+        fo.WriteLine("[Text Contents]");
+        fo.Write(doc.Content.Text);
+        fo.WriteLine("");
+      }
+
+      if (regRead(REGKEY_PATH + "CompareTextsInShapes", true)) {
+        fo.WriteLine("[Shapes]");
+        ungroupShapes(doc);
+        writeTextsInShapes(fo, doc);
+        fo.WriteLine("");
+      }
+
+      if (regRead(REGKEY_PATH + "CompareVBAMacros", true)) {
+        if (!isAccessibleVBAProject(doc)) {
+          fo.WriteLine(translate(MsgCannotGetMacros));
+        } else {
+          for (var it = new Enumerator(doc.VBProject.VBComponents); !it.atEnd(); it.moveNext()) {
+            var cmp = it.item();
+            fo.WriteLine("[CodeModule." + cmp.Name + "]");
+            if (cmp.CodeModule.CountOfLines > 0) {
+              fo.WriteLine(cmp.CodeModule.Lines(1, cmp.CodeModule.CountOfLines));
+            }
+            fo.WriteLine("");
+          }
+        }
+      }
+    } catch (e) {
+      preserveError = true;
+      throw e;
+    } finally {
+      runCleanup([
+        function () { if (fo) fo.Close(); },
+        function () { if (doc) doc.Close(0); },
+        function () { if (wd) wd.Quit(0); },
+        function () { doc = null; fo = null; wd = null; }
+      ], preserveError);
+    }
+
+    pbChanged = true;
+    pSubcode = 0;
+
+    CollectGarbage();
+
+    var result = new ActiveXObject("Scripting.Dictionary");
+    result.Add(0, true);
+    result.Add(1, pbChanged);
+    result.Add(2, pSubcode);
+    return result.Items();
+  } catch (e) {
+    showPluginError(formatException(e));
+    return false;
+  }
 }
 
 function PackFile(fileSrc, fileDst, pbChanged, pSubcode) {
@@ -298,86 +334,99 @@ function IsFolder(file) {
 }
 
 function UnpackFolder(fileSrc, folderDst, pbChanged, pSubcode) {
-  if (!fso.FolderExists(folderDst)) { fso.CreateFolder(folderDst); }
-  var wd = startWord();
-  if (!wd) {
-    return false;
-  }
-  wd.DisplayAlerts = false;
-
-  var fileSrc2 = fileSrc;
-  if (fso.GetExtensionName(fileSrc2) === "lnk") {
-    fileSrc2 = wsh.CreateShortcut(fileSrc2).TargetPath;
-    if (!fso.FileExists(fileSrc2)) {
-      showMissingShortcutTarget(fileSrc, fileSrc2);
-      return false;
-    } 
-  }
-  var doc = wd.Documents.Open(fileSrc2, 0, -1);
-
-  if (regRead(REGKEY_PATH + "CompareDocumentProperties", false)) {
-    var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "(0)DocumentProperties.txt"), true, true);
-    writeObjectProperties(fo, doc.BuiltinDocumentProperties);
-    fo.Close();
-    fo = null;
-  }
-
-  if (regRead(REGKEY_PATH + "CompareBookmarks", true)) {
-    var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "(0)Bookmarks.txt"), true, true);
-    writeBookmarks(fo, doc.Bookmarks);
-    fo.Close();
-    fo = null;
-  }
-
-  if (regRead(REGKEY_PATH + "CompareTextContents", true)) {
-    var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "Document.txt"), true, true);
-    fo.Write(doc.Content.Text);
-    fo.Close();
-    fo = null;
-  }
-
-  if (regRead(REGKEY_PATH + "CompareTextsInShapes", true)) {
-    var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "Shapes.txt"), true, true);
-    ungroupShapes(doc);
-    writeTextsInShapes(fo, doc);
-    fo.Close();
-    fo = null;
-  }
-
-  if (regRead(REGKEY_PATH + "CompareDocumentsAsHTML", true)) {
-    doc.SaveAs(fso.BuildPath(folderDst, "Document.htm"), wdFormatFilteredHTML);
-  }
-  if (regRead(REGKEY_PATH + "CompareVBAMacros", true)) {
-    if (!isAccessibleVBAProject(doc)) {
-      var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "CannotGetMacros.bas"), true, true);
-      fo.WriteLine(translate(MsgCannotGetMacros));
-      fo.Close();
-      fo = null;
-    } else {
-      for (var it = new Enumerator(doc.VBProject.VBComponents); !it.atEnd(); it.moveNext()) {
-        var cmp = it.item();
-        cmp.Export(fso.BuildPath(folderDst, cmp.Name + getModuleExtension(cmp)));
-        cmp = null;
+  try {
+    var fileSrc2 = fileSrc;
+    if (fso.GetExtensionName(fileSrc2) === "lnk") {
+      fileSrc2 = wsh.CreateShortcut(fileSrc2).TargetPath;
+      if (!fso.FileExists(fileSrc2)) {
+        showMissingShortcutTarget(fileSrc, fileSrc2);
+        return false;
       }
     }
+
+    var preserveError = false;
+    try {
+      if (!fso.FolderExists(folderDst)) { fso.CreateFolder(folderDst); }
+      var wd = startWord();
+      if (!wd) {
+        return false;
+      }
+      wd.DisplayAlerts = false;
+
+      var doc = wd.Documents.Open(fileSrc2, 0, -1);
+
+      if (regRead(REGKEY_PATH + "CompareDocumentProperties", false)) {
+        var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "(0)DocumentProperties.txt"), true, true);
+        writeObjectProperties(fo, doc.BuiltinDocumentProperties);
+        fo.Close();
+        fo = null;
+      }
+
+      if (regRead(REGKEY_PATH + "CompareBookmarks", true)) {
+        var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "(0)Bookmarks.txt"), true, true);
+        writeBookmarks(fo, doc.Bookmarks);
+        fo.Close();
+        fo = null;
+      }
+
+      if (regRead(REGKEY_PATH + "CompareTextContents", true)) {
+        var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "Document.txt"), true, true);
+        fo.Write(doc.Content.Text);
+        fo.Close();
+        fo = null;
+      }
+
+      if (regRead(REGKEY_PATH + "CompareTextsInShapes", true)) {
+        var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "Shapes.txt"), true, true);
+        ungroupShapes(doc);
+        writeTextsInShapes(fo, doc);
+        fo.Close();
+        fo = null;
+      }
+
+      if (regRead(REGKEY_PATH + "CompareDocumentsAsHTML", true)) {
+        doc.SaveAs(fso.BuildPath(folderDst, "Document.htm"), wdFormatFilteredHTML);
+      }
+      if (regRead(REGKEY_PATH + "CompareVBAMacros", true)) {
+        if (!isAccessibleVBAProject(doc)) {
+          var fo = fso.CreateTextFile(fso.BuildPath(folderDst, "CannotGetMacros.bas"), true, true);
+          fo.WriteLine(translate(MsgCannotGetMacros));
+          fo.Close();
+          fo = null;
+        } else {
+          for (var it = new Enumerator(doc.VBProject.VBComponents); !it.atEnd(); it.moveNext()) {
+            var cmp = it.item();
+            cmp.Export(fso.BuildPath(folderDst, cmp.Name + getModuleExtension(cmp)));
+            cmp = null;
+          }
+        }
+      }
+    } catch (e) {
+      preserveError = true;
+      throw e;
+    } finally {
+      runCleanup([
+        function () { if (fo) fo.Close(); },
+        function () { if (doc) doc.Close(0); },
+        function () { if (wd) wd.Quit(0); },
+        function () { doc = null; fo = null; wd = null; }
+      ], preserveError);
+    }
+
+    pbChanged = true;
+    pSubcode = 0;
+
+    CollectGarbage();
+
+    var result = new ActiveXObject("Scripting.Dictionary");
+    result.Add(0, true);
+    result.Add(1, pbChanged);
+    result.Add(2, pSubcode);
+    return result.Items();
+  } catch (e) {
+    showPluginError(formatException(e));
+    return false;
   }
-
-  doc.Saved = true;
-  doc.Close();
-  doc = null;
-  wd.Quit();
-  wd = null;
-
-  pbChanged = true;
-  pSubcode = 0;
-
-  CollectGarbage();
-
-  var result = new ActiveXObject("Scripting.Dictionary");
-  result.Add(0, true);
-  result.Add(1, pbChanged);
-  result.Add(2, pSubcode);
-  return result.Items();
 }
 
 function PackFolder(folderSrc, fileDst, pbChanged, pSubcode) {
