@@ -1,9 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
-//    WinMerge:  an interactive diff/merge utility
-//    Copyright (C) 1997-2000  Thingamahoochie Software
-//    Author: Dean Grimm
-//    SPDX-License-Identifier: GPL-2.0-or-later
-/////////////////////////////////////////////////////////////////////////////
+// SPDX-License-Identifier: BSL-1.0
 /**
  * @file  SegmentedControl.cpp
  *
