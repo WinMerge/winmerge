@@ -267,7 +267,8 @@ msgid "&Scripts"
 msgstr "&Skripte"
 
 #. IDS_NO_EDIT_SCRIPTS
-#: Merge.rc:205 Merge.rc:446 Merge.rc:560 Merge.rc:775 Merge.rc:780 Merge.rc:994 Merge.rc:1012 Merge.rc:1019 Merge.rc:1078 Merge.rc:1332
+#: Merge.rc:205 Merge.rc:446 Merge.rc:560 Merge.rc:775 Merge.rc:780
+#: Merge.rc:994 Merge.rc:1012 Merge.rc:1019 Merge.rc:1078 Merge.rc:1332
 #: Merge.rc:5633
 msgid "< Empty >"
 msgstr "< Leer >"
@@ -403,7 +404,8 @@ msgid "Ins&ertion/Deletion Detection"
 msgstr "&Einfügen/Löschen-Erkennung"
 
 #. IDR_MERGEDOCTYPE, ID_TOOLBAR_NONE
-#: Merge.rc:282 Merge.rc:315 Merge.rc:322 Merge.rc:466 Merge.rc:620 Merge.rc:873
+#: Merge.rc:282 Merge.rc:315 Merge.rc:322 Merge.rc:466 Merge.rc:620
+#: Merge.rc:873
 msgid "&None"
 msgstr "K&eine"
 
@@ -653,34 +655,40 @@ msgid "&New"
 msgstr "&Neu"
 
 #. IDR_POPUP_LINEFILTERMENU
-#: Merge.rc:420 Merge.rc:429 Merge.rc:526 Merge.rc:535 Merge.rc:706 Merge.rc:715 Merge.rc:769 Merge.rc:1072 Merge.rc:1306 Merge.rc:1319
+#: Merge.rc:420 Merge.rc:429 Merge.rc:526 Merge.rc:535 Merge.rc:706
+#: Merge.rc:715 Merge.rc:769 Merge.rc:1072 Merge.rc:1306 Merge.rc:1319
 #: Merge.rc:2060
 msgid "&Text"
 msgstr "&Text"
 
 #. IDR_POPUP_COMPARE, ID_MERGE_COMPARE_TABLE
-#: Merge.rc:421 Merge.rc:430 Merge.rc:527 Merge.rc:536 Merge.rc:707 Merge.rc:716 Merge.rc:770 Merge.rc:1073 Merge.rc:1307 Merge.rc:1320
+#: Merge.rc:421 Merge.rc:430 Merge.rc:527 Merge.rc:536 Merge.rc:707
+#: Merge.rc:716 Merge.rc:770 Merge.rc:1073 Merge.rc:1307 Merge.rc:1320
 msgid "T&able"
 msgstr "T&abelle"
 
 #. IDR_POPUP_COMPARE, ID_MERGE_COMPARE_HEX
-#: Merge.rc:422 Merge.rc:431 Merge.rc:528 Merge.rc:537 Merge.rc:708 Merge.rc:717 Merge.rc:771 Merge.rc:1074 Merge.rc:1308 Merge.rc:1321
+#: Merge.rc:422 Merge.rc:431 Merge.rc:528 Merge.rc:537 Merge.rc:708
+#: Merge.rc:717 Merge.rc:771 Merge.rc:1074 Merge.rc:1308 Merge.rc:1321
 msgid "&Binary"
 msgstr "&Binär"
 
 #. IDS_IMAGE_MENU
-#: Merge.rc:423 Merge.rc:432 Merge.rc:529 Merge.rc:538 Merge.rc:709 Merge.rc:718 Merge.rc:772 Merge.rc:1075 Merge.rc:1309 Merge.rc:1322
+#: Merge.rc:423 Merge.rc:432 Merge.rc:529 Merge.rc:538 Merge.rc:709
+#: Merge.rc:718 Merge.rc:772 Merge.rc:1075 Merge.rc:1309 Merge.rc:1322
 #: Merge.rc:5751
 msgid "&Image"
 msgstr "Bil&d"
 
 #. IDR_POPUP_COMPARE, ID_MERGE_COMPARE_WEBPAGE
-#: Merge.rc:424 Merge.rc:433 Merge.rc:530 Merge.rc:539 Merge.rc:710 Merge.rc:719 Merge.rc:773 Merge.rc:1076 Merge.rc:1310 Merge.rc:1323
+#: Merge.rc:424 Merge.rc:433 Merge.rc:530 Merge.rc:539 Merge.rc:710
+#: Merge.rc:719 Merge.rc:773 Merge.rc:1076 Merge.rc:1310 Merge.rc:1323
 msgid "&Webpage"
 msgstr "&Webseite"
 
 #. IDR_POPUP_NEW, ID_FILE_NEW_FOLDER
-#: Merge.rc:425 Merge.rc:434 Merge.rc:531 Merge.rc:540 Merge.rc:711 Merge.rc:720 Merge.rc:1311
+#: Merge.rc:425 Merge.rc:434 Merge.rc:531 Merge.rc:540 Merge.rc:711
+#: Merge.rc:720 Merge.rc:1311
 msgid "&Folder"
 msgstr "&Ordner"
 
@@ -1525,12 +1533,14 @@ msgid "Copy from &Left to"
 msgstr "Von &links kopieren nach"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_AFFECTS_MIDDLE_BTN
-#: Merge.rc:923 Merge.rc:934 Merge.rc:939 Merge.rc:950 Merge.rc:1108 Merge.rc:2982 Merge.rc:3314
+#: Merge.rc:923 Merge.rc:934 Merge.rc:939 Merge.rc:950 Merge.rc:1108
+#: Merge.rc:2982 Merge.rc:3314
 msgid "&Middle"
 msgstr "&Mitte"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_AFFECTS_RIGHT_BTN
-#: Merge.rc:924 Merge.rc:929 Merge.rc:940 Merge.rc:945 Merge.rc:1109 Merge.rc:2983 Merge.rc:3316
+#: Merge.rc:924 Merge.rc:929 Merge.rc:940 Merge.rc:945 Merge.rc:1109
+#: Merge.rc:2983 Merge.rc:3316
 msgid "&Right"
 msgstr "&Rechts"
 
@@ -1540,7 +1550,8 @@ msgid "Copy from &Middle to"
 msgstr "Von der &Mitte kopieren nach"
 
 #. IDD_LOAD_SAVE_CODEPAGE, IDC_AFFECTS_LEFT_BTN
-#: Merge.rc:928 Merge.rc:933 Merge.rc:944 Merge.rc:949 Merge.rc:1107 Merge.rc:2981 Merge.rc:3312
+#: Merge.rc:928 Merge.rc:933 Merge.rc:944 Merge.rc:949 Merge.rc:1107
+#: Merge.rc:2981 Merge.rc:3312
 msgid "&Left"
 msgstr "&Links"
 
@@ -1952,7 +1963,8 @@ msgid "Unpacker Settings"
 msgstr "Entpackereinstellungen"
 
 #. IDS_USERCHOICE_NONE
-#: Merge.rc:1204 Merge.rc:1210 Merge.rc:1216 Merge.rc:1961 Merge.rc:1965 Merge.rc:2156 Merge.rc:2160 Merge.rc:5635
+#: Merge.rc:1204 Merge.rc:1210 Merge.rc:1216 Merge.rc:1961 Merge.rc:1965
+#: Merge.rc:2156 Merge.rc:2160 Merge.rc:5635
 msgid "<None>"
 msgstr "<Keine>"
 
@@ -2387,7 +2399,8 @@ msgid "1GB or more"
 msgstr "1GB oder mehr"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_RANGE
-#: Merge.rc:1548 Merge.rc:1625 Merge.rc:1677 Merge.rc:1683 Merge.rc:1700 Merge.rc:1726 Merge.rc:1747 Merge.rc:1815 Merge.rc:1881 Merge.rc:1906
+#: Merge.rc:1548 Merge.rc:1625 Merge.rc:1677 Merge.rc:1683 Merge.rc:1700
+#: Merge.rc:1726 Merge.rc:1747 Merge.rc:1815 Merge.rc:1881 Merge.rc:1906
 #: Merge.rc:2109
 msgid "Custom Range..."
 msgstr "Benutzerdefinierter Bereich..."
@@ -2758,34 +2771,40 @@ msgid "Add &Difference Condition"
 msgstr "&Differenzbedingung hinzufügen"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_EOL_EQUAL
-#: Merge.rc:1713 Merge.rc:1730 Merge.rc:1751 Merge.rc:1868 Merge.rc:1889 Merge.rc:1914 Merge.rc:2055 Merge.rc:2062 Merge.rc:2067 Merge.rc:2076
+#: Merge.rc:1713 Merge.rc:1730 Merge.rc:1751 Merge.rc:1868 Merge.rc:1889
+#: Merge.rc:1914 Merge.rc:2055 Merge.rc:2062 Merge.rc:2067 Merge.rc:2076
 #: Merge.rc:2096 Merge.rc:2119
 msgid "Equal"
 msgstr "Gleich"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_EOL_NOT_EQUAL
-#: Merge.rc:1714 Merge.rc:1731 Merge.rc:1752 Merge.rc:1869 Merge.rc:1890 Merge.rc:1915 Merge.rc:2056 Merge.rc:2063 Merge.rc:2068 Merge.rc:2077
+#: Merge.rc:1714 Merge.rc:1731 Merge.rc:1752 Merge.rc:1869 Merge.rc:1890
+#: Merge.rc:1915 Merge.rc:2056 Merge.rc:2063 Merge.rc:2068 Merge.rc:2077
 #: Merge.rc:2097 Merge.rc:2120
 msgid "Not Equal"
 msgstr "Nicht gleich"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_LESS
-#: Merge.rc:1715 Merge.rc:1732 Merge.rc:1870 Merge.rc:1891 Merge.rc:1916 Merge.rc:2069 Merge.rc:2078 Merge.rc:2098
+#: Merge.rc:1715 Merge.rc:1732 Merge.rc:1870 Merge.rc:1891 Merge.rc:1916
+#: Merge.rc:2069 Merge.rc:2078 Merge.rc:2098
 msgid "Less Than"
 msgstr "Weniger als"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_LESS_EQUAL
-#: Merge.rc:1716 Merge.rc:1733 Merge.rc:1871 Merge.rc:1892 Merge.rc:1917 Merge.rc:2070 Merge.rc:2079 Merge.rc:2099
+#: Merge.rc:1716 Merge.rc:1733 Merge.rc:1871 Merge.rc:1892 Merge.rc:1917
+#: Merge.rc:2070 Merge.rc:2079 Merge.rc:2099
 msgid "Less Than or Equal to"
 msgstr "Gleich oder kleiner als"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_GREATER
-#: Merge.rc:1717 Merge.rc:1734 Merge.rc:1872 Merge.rc:1893 Merge.rc:1918 Merge.rc:2071 Merge.rc:2080 Merge.rc:2100
+#: Merge.rc:1717 Merge.rc:1734 Merge.rc:1872 Merge.rc:1893 Merge.rc:1918
+#: Merge.rc:2071 Merge.rc:2080 Merge.rc:2100
 msgid "Greater Than"
 msgstr "Größer als"
 
 #. IDR_POPUP_LINEFILTERMENU, ID_FILTERMENU_DIFF_LINE_LENGTH_GREATER_EQUAL
-#: Merge.rc:1718 Merge.rc:1735 Merge.rc:1873 Merge.rc:1894 Merge.rc:1919 Merge.rc:2072 Merge.rc:2081 Merge.rc:2101
+#: Merge.rc:1718 Merge.rc:1735 Merge.rc:1873 Merge.rc:1894 Merge.rc:1919
+#: Merge.rc:2072 Merge.rc:2081 Merge.rc:2101
 msgid "Greater Than or Equal to"
 msgstr "Größer als oder gleich wie"
 
@@ -3005,7 +3024,8 @@ msgid "Open Regex Replace Lists Folder..."
 msgstr "Ordner für Regex-Ersetzungslisten öffnen..."
 
 #. IDD_FILTERS_CONDITION, IDC_CONDITION_MATCHCASE
-#: Merge.rc:1971 Merge.rc:2199 Merge.rc:2408 Merge.rc:2428 Merge.rc:2456 Merge.rc:3022
+#: Merge.rc:1971 Merge.rc:2199 Merge.rc:2408 Merge.rc:2428 Merge.rc:2456
+#: Merge.rc:3022
 msgid "Match &case"
 msgstr "&Groß-/Kleinschreibung beachten"
 
@@ -3165,12 +3185,14 @@ msgid "Line &Status"
 msgstr "Zeilen&status"
 
 #. IDS_DIFFERENT
-#: Merge.rc:2029 Merge.rc:2113 Merge.rc:3038 Merge.rc:3211 Merge.rc:3252 Merge.rc:5282
+#: Merge.rc:2029 Merge.rc:2113 Merge.rc:3038 Merge.rc:3211 Merge.rc:3252
+#: Merge.rc:5282
 msgid "Different"
 msgstr "Unterschiedlich"
 
 #. IDS_IDENTICAL
-#: Merge.rc:2030 Merge.rc:2114 Merge.rc:3037 Merge.rc:3230 Merge.rc:3291 Merge.rc:5272
+#: Merge.rc:2030 Merge.rc:2114 Merge.rc:3037 Merge.rc:3230 Merge.rc:3291
+#: Merge.rc:5272
 msgid "Identical"
 msgstr "Identisch"
 
@@ -3330,8 +3352,10 @@ msgid "Visit the WinMerge Homepage!"
 msgstr "Besuchen Sie die WinMerge-Homepage!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
-#: Merge.rc:2327 Merge.rc:2505 Merge.rc:2868 Merge.rc:2892 Merge.rc:2906 Merge.rc:2934 Merge.rc:3025 Merge.rc:3054 Merge.rc:3070 Merge.rc:3131
-#: Merge.rc:3150 Merge.rc:3170 Merge.rc:3188 Merge.rc:3200 Merge.rc:3364 Merge.rc:3424 Merge.rc:3561 Merge.rc:3603 Merge.rc:3648 Merge.rc:3697
+#: Merge.rc:2327 Merge.rc:2505 Merge.rc:2868 Merge.rc:2892 Merge.rc:2906
+#: Merge.rc:2934 Merge.rc:3025 Merge.rc:3054 Merge.rc:3070 Merge.rc:3131
+#: Merge.rc:3150 Merge.rc:3170 Merge.rc:3188 Merge.rc:3200 Merge.rc:3364
+#: Merge.rc:3424 Merge.rc:3561 Merge.rc:3603 Merge.rc:3648 Merge.rc:3697
 msgid "OK"
 msgstr "OK"
 
@@ -3426,8 +3450,10 @@ msgid "Show recent &comparisons"
 msgstr "Letzte &Vergleiche anzeigen"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDCANCEL
-#: Merge.rc:2394 Merge.rc:2415 Merge.rc:2439 Merge.rc:2460 Merge.rc:2471 Merge.rc:2506 Merge.rc:2869 Merge.rc:2893 Merge.rc:2907 Merge.rc:2935
-#: Merge.rc:2988 Merge.rc:3026 Merge.rc:3055 Merge.rc:3071 Merge.rc:3132 Merge.rc:3151 Merge.rc:3171 Merge.rc:3189 Merge.rc:3201 Merge.rc:3365
+#: Merge.rc:2394 Merge.rc:2415 Merge.rc:2439 Merge.rc:2460 Merge.rc:2471
+#: Merge.rc:2506 Merge.rc:2869 Merge.rc:2893 Merge.rc:2907 Merge.rc:2935
+#: Merge.rc:2988 Merge.rc:3026 Merge.rc:3055 Merge.rc:3071 Merge.rc:3132
+#: Merge.rc:3151 Merge.rc:3171 Merge.rc:3189 Merge.rc:3201 Merge.rc:3365
 #: Merge.rc:3425 Merge.rc:3586 Merge.rc:3604 Merge.rc:3649 Merge.rc:3698
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -3700,8 +3726,10 @@ msgid "Language:"
 msgstr "&Sprache:"
 
 #. IDD_PROPPAGE_COMPARE_WEBPAGE, IDC_COMPARE_DEFAULTS
-#: Merge.rc:2544 Merge.rc:2728 Merge.rc:2750 Merge.rc:2781 Merge.rc:2800 Merge.rc:2819 Merge.rc:2829 Merge.rc:2867 Merge.rc:2891 Merge.rc:3090
-#: Merge.rc:3101 Merge.rc:3110 Merge.rc:3384 Merge.rc:3419 Merge.rc:3482 Merge.rc:3507 Merge.rc:3521 Merge.rc:3537 Merge.rc:3553
+#: Merge.rc:2544 Merge.rc:2728 Merge.rc:2750 Merge.rc:2781 Merge.rc:2800
+#: Merge.rc:2819 Merge.rc:2829 Merge.rc:2867 Merge.rc:2891 Merge.rc:3090
+#: Merge.rc:3101 Merge.rc:3110 Merge.rc:3384 Merge.rc:3419 Merge.rc:3482
+#: Merge.rc:3507 Merge.rc:3521 Merge.rc:3537 Merge.rc:3553
 msgid "Defaults"
 msgstr "Vorgaben"
 
@@ -3858,7 +3886,8 @@ msgid "User 2:"
 msgstr "Benutzer 2:"
 
 #. IDD_PROPPAGE_COLORS_SYNTAX, IDC_SCOLOR_USER2_BOLD
-#: Merge.rc:2636 Merge.rc:2638 Merge.rc:2640 Merge.rc:2642 Merge.rc:2644 Merge.rc:2646 Merge.rc:2648 Merge.rc:2650 Merge.rc:2652
+#: Merge.rc:2636 Merge.rc:2638 Merge.rc:2640 Merge.rc:2642 Merge.rc:2644
+#: Merge.rc:2646 Merge.rc:2648 Merge.rc:2650 Merge.rc:2652
 msgid "Bold"
 msgstr "Fett"
 
