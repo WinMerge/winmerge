@@ -315,6 +315,7 @@ HRESULT CHexMergeView::LoadFile(const tchar_t* path)
 
 /**
  * @brief Save file
+ * @return S_FALSE if packing failed and the document should offer to save the unpacked file.
  */
 HRESULT CHexMergeView::SaveFile(const tchar_t* path, bool packing)
 {
@@ -354,14 +355,8 @@ HRESULT CHexMergeView::SaveFile(const tchar_t* path, bool packing)
 		pipelineContext.variables = { path };
 		if (!pDoc->GetUnpacker()->Packing(m_nThisPane, sIntermediateFilename, path, m_unpackerSubcodes, pipelineContext))
 		{
-			String str = CMergeApp::GetPackingErrorMessage(m_nThisPane, pDoc->m_nBuffers, path, *pDoc->GetUnpacker());
-			int answer = AfxMessageBox(str.c_str(), MB_OKCANCEL | MB_ICONWARNING);
-			if (answer == IDOK)
-			{
-				pDoc->SaveAs(m_nThisPane, false);
-				return S_OK;
-			}
-			return S_OK;
+			DeleteFile(sIntermediateFilename.c_str());
+			return S_FALSE;
 		}
 	}
 	else

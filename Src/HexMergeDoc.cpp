@@ -251,6 +251,8 @@ bool CHexMergeDoc::DoFileSave(int nBuffer)
 			if (!CMergeApp::CreateBackup(false, strSavePath, m_filePaths))
 				return false;
 			HRESULT hr = m_pView[nBuffer]->SaveFile(strSavePath.c_str());
+			if (hr == S_FALSE)
+				return PromptSaveUnpacked(nBuffer, strSavePath);
 			if (Try(hr) == IDCANCEL)
 				return false;
 			if (FAILED(hr))
@@ -276,6 +278,14 @@ bool CHexMergeDoc::DoFileSave(int nBuffer)
 	return result;
 }
 
+bool CHexMergeDoc::PromptSaveUnpacked(int nBuffer, const String& path)
+{
+	const String msg = CMergeApp::GetPackingErrorMessage(nBuffer, m_nBuffers, path, m_infoUnpacker);
+	if (AfxMessageBox(msg.c_str(), MB_OKCANCEL | MB_ICONWARNING) == IDOK)
+		return DoFileSaveAs(nBuffer, false);
+	return false;
+}
+
 bool CHexMergeDoc::DoFileSaveAs(int nBuffer, bool packing)
 {
 	const String &path = m_filePaths.GetPath(nBuffer);
@@ -289,7 +299,9 @@ bool CHexMergeDoc::DoFileSaveAs(int nBuffer, bool packing)
 		title = _("Save Middle File As");
 	if (SelectFile(AfxGetMainWnd()->GetSafeHwnd(), strPath, false, path.c_str(), title))
 	{
-		HRESULT hr = m_pView[nBuffer]->SaveFile(strPath.c_str());
+		HRESULT hr = m_pView[nBuffer]->SaveFile(strPath.c_str(), packing);
+		if (hr == S_FALSE)
+			return PromptSaveUnpacked(nBuffer, strPath);
 		if (Try(hr) == IDCANCEL)
 			return false;
 		if (FAILED(hr))
