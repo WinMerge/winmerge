@@ -101,13 +101,13 @@ public:
 				m_nBufferType[pane] = BUFFERTYPE::NORMAL_NAMED;
 		}
 	}
-	void SaveAs(int nBuffer, bool packing = true) { DoFileSaveAs(nBuffer, packing); }
 	const String& GetSaveAsPath() const { return m_strSaveAsPath; }
 	void SetSaveAsPath(const String& strSaveAsPath) { m_strSaveAsPath = strSaveAsPath; }
 	bool IsModified() const;
 
 private:
 	bool DoFileSave(int nBuffer);
+	bool PromptSaveUnpacked(int nBuffer, const String& path);
 	bool DoFileSaveAs(int nBuffer, bool packing = true);
 	HRESULT LoadOneFile(int index, const tchar_t* filename, bool readOnly, const String& strDesc);
 	void RecompareAs(UINT id);
