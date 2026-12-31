@@ -19,7 +19,7 @@
 #include "HexMergeDoc.h"
 #include "OptionsDef.h"
 #include "OptionsMgr.h"
-#include "Environment.h"
+#include "TempFile.h"
 #include "Constants.h"
 #include "Logger.h"
 
@@ -320,8 +320,8 @@ HRESULT CHexMergeView::LoadFile(const tchar_t* path)
 HRESULT CHexMergeView::SaveFile(const tchar_t* path, bool packing)
 {
 	// Write data to an intermediate file
-	String tempPath = env::GetTemporaryPath();
-	String sIntermediateFilename = env::GetTemporaryFileName(tempPath, _T("MRG_"), 0);
+	TempFile intermediateFile;
+	const String sIntermediateFilename = intermediateFile.Create(_T("MRG_"));
 	if (sIntermediateFilename.empty())
 		return E_FAIL; //Nothing to do if even tempfile name fails
 	HANDLE h = CreateFile(sIntermediateFilename.c_str(), GENERIC_WRITE, FILE_SHARE_READ,
@@ -354,10 +354,7 @@ HRESULT CHexMergeView::SaveFile(const tchar_t* path, bool packing)
 		PluginPipelineContext pipelineContext;
 		pipelineContext.variables = { path };
 		if (!pDoc->GetUnpacker()->Packing(m_nThisPane, sIntermediateFilename, path, m_unpackerSubcodes, pipelineContext))
-		{
-			DeleteFile(sIntermediateFilename.c_str());
 			return S_FALSE;
-		}
 	}
 	else
 	{
@@ -368,7 +365,7 @@ HRESULT CHexMergeView::SaveFile(const tchar_t* path, bool packing)
 
 	m_fileInfo.Update(path);
 	SetSavePoint();
-	hr = SE(DeleteFile(sIntermediateFilename.c_str()));
+	hr = SE(intermediateFile.Delete());
 	if (hr != S_OK)
 	{
 		RootLogger::Error(strutils::format(_T("DeleteFile(%s) failed: %s"),
