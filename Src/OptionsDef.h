@@ -262,6 +262,7 @@ inline const String OPT_CMP_IMG_BLINKDIFFERENCES {_T("Settings/ImageBlinkDiffere
 inline const String OPT_CMP_IMG_OVERLAYMODE {_T("Settings/ImageOverlayMode"s)};
 inline const String OPT_CMP_IMG_OVERLAYALPHA {_T("Settings/ImageOverlayAlpha"s)};
 inline const String OPT_CMP_IMG_DRAGGING_MODE {_T("Settings/ImageDraggingMode"s)};
+inline const String OPT_CMP_IMG_SCALING_MODE {_T("Settings/ImageScalingMode"s)};
 inline const String OPT_CMP_IMG_ZOOM {_T("Settings/ImageZoom"s)};
 inline const String OPT_CMP_IMG_USEBACKCOLOR {_T("Settings/ImageUseBackColor"s)};
 inline const String OPT_CMP_IMG_BACKCOLOR {_T("Settings/ImageBackColor"s)};

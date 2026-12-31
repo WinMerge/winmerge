@@ -326,6 +326,13 @@ BEGIN
             MENUITEM "&Horizontal Wipe",            ID_IMG_DRAGGINGMODE_HORIZONTAL_WIPE
             MENUITEM "Rectangle &Select",           ID_IMG_DRAGGINGMODE_RECTANGLE_SELECT
         END
+        POPUP "Size Mat&ching"
+        BEGIN
+            MENUITEM "&None",                       ID_IMG_SCALING_NONE
+            MENUITEM "&Enlarge by Whole Number (Nearest Neighbor)", ID_IMG_SCALING_UP_NEAREST_INTEGER
+            MENUITEM "Enlarge to &Largest (Matched Filter)", ID_IMG_SCALING_UP_SMOOTH
+            MENUITEM "&Shrink to Smallest (Matched Filter)", ID_IMG_SCALING_DOWN_MATCHED
+        END
         MENUITEM "&Set Background Color",       ID_IMG_USEBACKCOLOR
         POPUP "&Vector Image Scaling"
         BEGIN
@@ -5825,6 +5832,11 @@ BEGIN
     IDS_OVERLAY_MODE_ALPHA_ANIMATION NC_("ImgMergeFrame|LocationPane", "Alpha Animation")
     IDS_ZOOM                NC_("ImgMergeFrame|LocationPane", "Zoom")
     IDS_PAGE                NC_("ImgMergeFrame|LocationPane", "Page:")
+    IDS_SIZE_MATCHING_GROUP NC_("ImgMergeFrame|LocationPane", "Size Matching")
+    IDS_SIZE_MATCHING_MODE_NONE NC_("ImgMergeFrame|LocationPane", "None")
+    IDS_SIZE_MATCHING_MODE_UP_NEAREST_INTEGER NC_("ImgMergeFrame|LocationPane", "Enlarge (Nearest)")
+    IDS_SIZE_MATCHING_MODE_UP_SMOOTH NC_("ImgMergeFrame|LocationPane", "Enlarge (Matched)")
+    IDS_SIZE_MATCHING_MODE_DOWN_MATCHED NC_("ImgMergeFrame|LocationPane", "Shrink (Matched)")
     IDS_IMGCMP_STATUS_PT_RGBA_FMT "Pt: (%d, %d)  RGBA: (%d, %d, %d, %d)  "
     IDS_IMGCMP_STATUS_DIST1_FMT "Dist: %g  "
     IDS_IMGCMP_STATUS_DIST2_FMT "Dist: %g, %g  "

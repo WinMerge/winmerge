@@ -144,6 +144,8 @@ BEGIN_MESSAGE_MAP(CImgMergeFrame, CMergeFrameCommon)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_IMG_OVERLAY_NONE, ID_IMG_OVERLAY_ALPHABLEND_ANIM, OnUpdateImgOverlayMode)
 	ON_COMMAND_RANGE(ID_IMG_DRAGGINGMODE_NONE, ID_IMG_DRAGGINGMODE_RECTANGLE_SELECT, OnImgDraggingMode)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_IMG_DRAGGINGMODE_NONE, ID_IMG_DRAGGINGMODE_RECTANGLE_SELECT, OnUpdateImgDraggingMode)
+	ON_COMMAND_RANGE(ID_IMG_SCALING_NONE, ID_IMG_SCALING_DOWN_MATCHED, OnImgScalingMode)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_IMG_SCALING_NONE, ID_IMG_SCALING_DOWN_MATCHED, OnUpdateImgScalingMode)
 	ON_COMMAND_RANGE(ID_IMG_DIFFBLOCKSIZE_1, ID_IMG_DIFFBLOCKSIZE_32, OnImgDiffBlockSize)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_IMG_DIFFBLOCKSIZE_1, ID_IMG_DIFFBLOCKSIZE_32, OnUpdateImgDiffBlockSize)
 	ON_COMMAND_RANGE(ID_IMG_THRESHOLD_0, ID_IMG_THRESHOLD_64, OnImgThreshold)
@@ -676,6 +678,7 @@ void CImgMergeFrame::LoadOptions()
 	m_pImgMergeWindow->SetOverlayMode(static_cast<IImgMergeWindow::OVERLAY_MODE>(GetOptionsMgr()->GetInt(OPT_CMP_IMG_OVERLAYMODE)));
 	m_pImgMergeWindow->SetOverlayAlpha(GetOptionsMgr()->GetInt(OPT_CMP_IMG_OVERLAYALPHA) / 100.0);
 	m_pImgMergeWindow->SetDraggingMode(static_cast<IImgMergeWindow::DRAGGING_MODE>(GetOptionsMgr()->GetInt(OPT_CMP_IMG_DRAGGING_MODE)));
+	m_pImgMergeWindow->SetImageScalingMode(static_cast<IImgMergeWindow::IMAGE_SCALING_MODE>(GetOptionsMgr()->GetInt(OPT_CMP_IMG_SCALING_MODE)));
 	m_pImgMergeWindow->SetZoom(GetOptionsMgr()->GetInt(OPT_CMP_IMG_ZOOM) / 1000.0);
 	m_pImgMergeWindow->SetUseBackColor(GetOptionsMgr()->GetBool(OPT_CMP_IMG_USEBACKCOLOR));
 	COLORREF clrBackColor = GetOptionsMgr()->GetInt(OPT_CMP_IMG_BACKCOLOR);
@@ -701,6 +704,7 @@ void CImgMergeFrame::SaveOptions()
 	GetOptionsMgr()->SaveOption(OPT_CMP_IMG_OVERLAYMODE, m_pImgMergeWindow->GetOverlayMode());
 	GetOptionsMgr()->SaveOption(OPT_CMP_IMG_OVERLAYALPHA, static_cast<int>(m_pImgMergeWindow->GetOverlayAlpha() * 100));
 	GetOptionsMgr()->SaveOption(OPT_CMP_IMG_DRAGGING_MODE, static_cast<int>(m_pImgMergeWindow->GetDraggingMode()));
+	GetOptionsMgr()->SaveOption(OPT_CMP_IMG_SCALING_MODE, static_cast<int>(m_pImgMergeWindow->GetImageScalingMode()));
 	GetOptionsMgr()->SaveOption(OPT_CMP_IMG_ZOOM, static_cast<int>(m_pImgMergeWindow->GetZoom() * 1000));
 	GetOptionsMgr()->SaveOption(OPT_CMP_IMG_USEBACKCOLOR, m_pImgMergeWindow->GetUseBackColor());
 	RGBQUAD backColor = m_pImgMergeWindow->GetBackColor();
@@ -2086,6 +2090,17 @@ void CImgMergeFrame::OnImgDraggingMode(UINT nId)
 void CImgMergeFrame::OnUpdateImgDraggingMode(CCmdUI* pCmdUI)
 {
 	pCmdUI->SetRadio(static_cast<IImgMergeWindow::DRAGGING_MODE>(pCmdUI->m_nID - ID_IMG_DRAGGINGMODE_NONE) == m_pImgMergeWindow->GetDraggingMode());
+}
+
+void CImgMergeFrame::OnImgScalingMode(UINT nId)
+{
+	m_pImgMergeWindow->SetImageScalingMode(static_cast<IImgMergeWindow::IMAGE_SCALING_MODE>(nId - ID_IMG_SCALING_NONE));
+	SaveOptions();
+}
+
+void CImgMergeFrame::OnUpdateImgScalingMode(CCmdUI* pCmdUI)
+{
+	pCmdUI->SetRadio(static_cast<IImgMergeWindow::IMAGE_SCALING_MODE>(pCmdUI->m_nID - ID_IMG_SCALING_NONE) == m_pImgMergeWindow->GetImageScalingMode());
 }
 
 void CImgMergeFrame::OnImgDiffBlockSize(UINT nId)
