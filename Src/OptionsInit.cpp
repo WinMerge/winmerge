@@ -184,6 +184,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_CMP_IMG_OVERLAYMODE, 0, 0, 3);
 	pOptions->InitOption(OPT_CMP_IMG_OVERLAYALPHA, 30, 0, 100);
 	pOptions->InitOption(OPT_CMP_IMG_DRAGGING_MODE, 1, 0, 5);
+	pOptions->InitOption(OPT_CMP_IMG_SCALING_MODE, 0, 0, 3);
 	pOptions->InitOption(OPT_CMP_IMG_ZOOM, 1000, 1, 8000);
 	pOptions->InitOption(OPT_CMP_IMG_USEBACKCOLOR, true);
 	pOptions->InitOption(OPT_CMP_IMG_BACKCOLOR, 0xFFFFFF);

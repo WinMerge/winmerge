@@ -236,6 +236,7 @@ namespace
 		{ OPT_CMP_IMG_OVERLAYMODE, varprop::VT_INT, {0, 1, 2, 3}, {}},
 		{ OPT_CMP_IMG_OVERLAYALPHA, varprop::VT_INT, {0, 3000, 7000, 10000}, {}},
 		{ OPT_CMP_IMG_DRAGGING_MODE, varprop::VT_INT, {0, 1, 2, 3, 4, 5}, {}},
+		{ OPT_CMP_IMG_SCALING_MODE, varprop::VT_INT, {0, 1, 2, 3}, {}},
 		{ OPT_CMP_IMG_ZOOM, varprop::VT_INT, {1, 50000, 100000, 200000, 800000}, {}},
 		{ OPT_CMP_IMG_USEBACKCOLOR, varprop::VT_BOOL, {}, {}},
 		{ OPT_CMP_IMG_BACKCOLOR, varprop::VT_INT, {0, 0xffffff}, {}},

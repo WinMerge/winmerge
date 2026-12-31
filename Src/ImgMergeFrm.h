@@ -227,6 +227,8 @@ protected:
 	afx_msg void OnUpdateImgOverlayMode(CCmdUI* pCmdUI);
 	afx_msg void OnImgDraggingMode(UINT nId);
 	afx_msg void OnUpdateImgDraggingMode(CCmdUI* pCmdUI);
+	afx_msg void OnImgScalingMode(UINT nId);
+	afx_msg void OnUpdateImgScalingMode(CCmdUI* pCmdUI);
 	afx_msg void OnImgDiffBlockSize(UINT nId);
 	afx_msg void OnUpdateImgDiffBlockSize(CCmdUI* pCmdUI);
 	afx_msg void OnImgThreshold(UINT nId);
