@@ -754,17 +754,19 @@ void CImgMergeFrame::OnClose()
 	if (m_bInOnClose)
 		return;
 
-	struct OnCloseGuard
 	{
-		bool &m_flag;
-		explicit OnCloseGuard(bool &flag) : m_flag(flag) { m_flag = true; }
-		~OnCloseGuard() { m_flag = false; }
-	} guard(m_bInOnClose);
+		struct OnCloseGuard
+		{
+			bool &m_flag;
+			explicit OnCloseGuard(bool &flag) : m_flag(flag) { m_flag = true; }
+			~OnCloseGuard() { m_flag = false; }
+		} guard(m_bInOnClose);
 
-	// Allow user to cancel closing
-	if (!PromptAndSaveIfNeeded(true))
-	{
-		return;
+		// Allow user to cancel closing
+		if (!PromptAndSaveIfNeeded(true))
+		{
+			return;
+		}
 	}
 
 	// clean up pointers.
