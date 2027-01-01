@@ -726,19 +726,17 @@ void FileFilterHelper::ReloadUpdatedFilters()
 {
 	DirItem fileInfo;
 	std::vector<FileFilterInfo> filters = GetFileFilters();
-	std::vector<FileFilterInfo>::const_iterator iter = filters.begin();
-	while (iter != filters.end())
+	for (const auto& filter : filters)
 	{
-		String path = (*iter).fullpath;
+		String path = filter.fullpath;
 
 		fileInfo.Update(path);
-		if (fileInfo.mtime != (*iter).fileinfo.mtime ||
-			fileInfo.size != (*iter).fileinfo.size)
+		if (fileInfo.mtime != filter.fileinfo.mtime ||
+			fileInfo.size != filter.fileinfo.size)
 		{
 			// Reload filter after changing it
 			m_fileFilterMgr->ReloadFilterFromDisk(path);
 		}
-		++iter;
 	}
 }
 

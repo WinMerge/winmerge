@@ -94,13 +94,14 @@ int FileActionScript::CreateOperationsScripts()
 	if (m_bUseRecycleBin)
 		operFlags |= FOF_ALLOWUNDO;
 
-	vector<FileActionItem>::const_iterator iter = m_actions.begin();
-	while (iter != m_actions.end() && bContinue)
+	for (const auto& action : m_actions)
 	{
+		if (!bContinue)
+			break;
 		bool bSkip = false;
-		if ((*iter).atype == FileAction::ACT_COPY && !(*iter).dirflag)
+		if (action.atype == FileAction::ACT_COPY && !action.dirflag)
 		{
-			if (!CMergeApp::CreateBackup(true, (*iter).dest))
+			if (!CMergeApp::CreateBackup(true, action.dest))
 			{
 				String strErr = _("Error backing up file");
 				AfxMessageBox(strErr.c_str(), MB_OK | MB_ICONERROR);
@@ -108,13 +109,12 @@ int FileActionScript::CreateOperationsScripts()
 			}
 		}
 
-		if ((*iter).atype == FileAction::ACT_COPY &&
+		if (action.atype == FileAction::ACT_COPY &&
 			!bSkip && bContinue)
 		{
-			m_pCopyOperations->AddSourceAndDestination((*iter).src, (*iter).dest);
+			m_pCopyOperations->AddSourceAndDestination(action.src, action.dest);
 			m_bHasCopyOperations = true;
 		}
-		++iter;
 	}
 	if (!bContinue)
 	{
@@ -132,34 +132,30 @@ int FileActionScript::CreateOperationsScripts()
 	if (m_bUseRecycleBin)
 		operFlags |= FOF_ALLOWUNDO;
 
-	iter = m_actions.begin();
-	while (iter != m_actions.end())
+	for (const auto& action : m_actions)
 	{
-		if ((*iter).atype == FileAction::ACT_MOVE)
+		if (action.atype == FileAction::ACT_MOVE)
 		{
-			m_pMoveOperations->AddSourceAndDestination((*iter).src, (*iter).dest);
+			m_pMoveOperations->AddSourceAndDestination(action.src, action.dest);
 			m_bHasMoveOperations = true;
 		}
-		++iter;
 	}
 	if (m_bHasMoveOperations)
 		m_pMoveOperations->SetOperation(operation, operFlags,  m_hParentWindow);
 
-	// Rename operations nextbbbb
+	// Rename operations next
 	operation = FO_RENAME;
 	operFlags = FOF_MULTIDESTFILES;
 	if (m_bUseRecycleBin)
 		operFlags |= FOF_ALLOWUNDO;
 
-	iter = m_actions.begin();
-	while (iter != m_actions.end())
+	for (const auto& action : m_actions)
 	{
-		if ((*iter).atype == FileAction::ACT_RENAME)
+		if (action.atype == FileAction::ACT_RENAME)
 		{
-			m_pRenameOperations->AddSourceAndDestination((*iter).src, (*iter).dest);
+			m_pRenameOperations->AddSourceAndDestination(action.src, action.dest);
 			m_bHasRenameOperations = true;
 		}
-		++iter;
 	}
 	if (m_bHasRenameOperations)
 		m_pRenameOperations->SetOperation(operation, operFlags, m_hParentWindow);
@@ -170,17 +166,15 @@ int FileActionScript::CreateOperationsScripts()
 	if (m_bUseRecycleBin)
 		operFlags |= FOF_ALLOWUNDO;
 
-	iter = m_actions.begin();
-	while (iter != m_actions.end())
+	for (const auto& action : m_actions)
 	{
-		if ((*iter).atype == FileAction::ACT_DEL)
+		if (action.atype == FileAction::ACT_DEL)
 		{
-			m_pDelOperations->AddSource((*iter).src);
-			if (!(*iter).dest.empty())
-				m_pDelOperations->AddSource((*iter).dest);
+			m_pDelOperations->AddSource(action.src);
+			if (!action.dest.empty())
+				m_pDelOperations->AddSource(action.dest);
 			m_bHasDelOperations = true;
 		}
-		++iter;
 	}
 	if (m_bHasDelOperations)
 		m_pDelOperations->SetOperation(operation, operFlags, m_hParentWindow);
@@ -223,12 +217,10 @@ bool FileActionScript::Run()
 
 	if (m_bHasCopyOperations)
 	{
-		vector<FileActionItem>::const_iterator iter = m_actions.begin();
-		while (iter != m_actions.end())
+		for (const auto& action : m_actions)
 		{
-			if ((*iter).dirflag)
-				paths::CreateIfNeeded((*iter).dest);
-			++iter;
+			if (action.dirflag)
+				paths::CreateIfNeeded(action.dest);
 		}
 		bFileOpSucceed = RunOp(m_pCopyOperations.get(), bUserCancelled);
 	}

@@ -89,15 +89,13 @@ void FileFilterMgr::LoadFromDirectory(const String& dir, const String& szPattern
 void FileFilterMgr::RemoveFilter(const String& szFilterFile)
 {
 	// Note that m_filters.GetSize can change during loop
-	vector<FileFilterPtr>::iterator iter = m_filters.begin();
-	while (iter != m_filters.end())
+	for (auto iter = m_filters.begin(); iter != m_filters.end(); ++iter)
 	{
 		if (strutils::compare_nocase((*iter)->fullpath, szFilterFile) == 0)
 		{
 			m_filters.erase(iter);
 			break;
 		}
-		++iter;
 	}
 }
 
@@ -304,12 +302,10 @@ FileFilter * FileFilterMgr::LoadFilterFile(const String& szFilepath, int & error
  */
 FileFilter * FileFilterMgr::GetFilterByPath(const String& szFilterPath)
 {
-	vector<FileFilterPtr>::const_iterator iter = m_filters.begin();
-	while (iter != m_filters.end())
+	for (const auto& filter : m_filters)
 	{
-		if (strutils::compare_nocase((*iter)->fullpath, szFilterPath) == 0)
-			return (*iter).get();
-		++iter;
+		if (strutils::compare_nocase(filter->fullpath, szFilterPath) == 0)
+			return filter.get();
 	}
 	return 0;
 }
@@ -348,8 +344,7 @@ int FileFilterMgr::ReloadFilterFromDisk(FileFilter * pfilter)
 		return errorcode;
 	}
 
-	vector<FileFilterPtr>::iterator iter = m_filters.begin();
-	while (iter != m_filters.end())
+	for (auto iter = m_filters.begin(); iter != m_filters.end(); ++iter)
 	{
 		if (pfilter == (*iter).get())
 		{

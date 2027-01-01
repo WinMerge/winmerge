@@ -53,20 +53,18 @@ const DIFFITEM *CompareStats::GetCurDiffItem()
 		return nullptr;
 	int nHitCountMax = 0;
 	const DIFFITEM *cdi = m_rgThreadState.front().m_pDiffItem;
-	std::vector<ThreadState>::iterator it = m_rgThreadState.begin();
-	while (it != m_rgThreadState.end())
+	for (auto& state : m_rgThreadState)
 	{
-		const DIFFITEM *di = it->m_pDiffItem;
+		const DIFFITEM *di = state.m_pDiffItem;
 		if (di != nullptr && (di->diffcode.diffcode & DIFFCODE::COMPAREFLAGS) == DIFFCODE::NOCMP)
 		{
-			int nHitCount = it->m_nHitCount++;
+			int nHitCount = state.m_nHitCount++;
 			if (nHitCountMax < nHitCount)
 			{
 				nHitCountMax = nHitCount;
 				cdi = di;
 			}
 		}
-		++it;
 	}
 	return cdi;
 }

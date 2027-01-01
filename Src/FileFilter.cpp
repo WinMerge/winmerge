@@ -191,23 +191,20 @@ bool TestAgainstRegList(const vector<FileFilterElementPtr>* filterList, const St
 
 	std::string compString, compStringFileName;
 	ucr::toUTF8(szTest, compString);
-	vector<FileFilterElementPtr>::const_iterator iter = filterList->begin();
-	while (iter != filterList->end())
+	for (const auto& element : *filterList)
 	{
 		Poco::RegularExpression::Match match;
 		try
 		{
-			if ((*iter)->_fileNameOnly && compStringFileName.empty())
+			if (element->_fileNameOnly && compStringFileName.empty())
 				ucr::toUTF8(paths::FindFileName(szTest), compStringFileName);
-			if ((*iter)->regexp.match((*iter)->_fileNameOnly ? compStringFileName : compString, 0, match) > 0)
+			if (element->regexp.match(element->_fileNameOnly ? compStringFileName : compString, 0, match) > 0)
 				return true;
 		}
 		catch (...)
 		{
 			// TODO:
 		}
-
-		++iter;
 	}
 	return false;
 }
@@ -237,23 +234,20 @@ bool FileFilter::TestAgainstRegList(const vector<FileFilterElementPtr>* filterLi
 	const String& szTest = (di.diffFileInfo[i].IsDirectory() ? _T("\\") : _T("")) + paths::ConcatPath(di.diffFileInfo[i].path, di.diffFileInfo[i].filename);
 	std::string compString, compStringFileName;
 	ucr::toUTF8(szTest, compString);
-	vector<FileFilterElementPtr>::const_iterator iter = filterList->begin();
-	while (iter != filterList->end())
+	for (const auto& element : *filterList)
 	{
 		Poco::RegularExpression::Match match;
 		try
 		{
-			if ((*iter)->_fileNameOnly && compStringFileName.empty())
+			if (element->_fileNameOnly && compStringFileName.empty())
 				ucr::toUTF8(paths::FindFileName(szTest), compStringFileName);
-			if ((*iter)->regexp.match((*iter)->_fileNameOnly ? compStringFileName : compString, 0, match) > 0)
+			if (element->regexp.match(element->_fileNameOnly ? compStringFileName : compString, 0, match) > 0)
 				return true;
 		}
 		catch (...)
 		{
 			// TODO:
 		}
-
-		++iter;
 	}
 	return false;
 }

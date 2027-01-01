@@ -523,13 +523,8 @@ void CPatchDlg::OnEditchangeFile2()
  */
 void CPatchDlg::Swap()
 {
-	std::vector<PATCHFILES>::iterator iter = m_fileList.begin();
-	std::vector<PATCHFILES>::const_iterator iterEnd = m_fileList.end();
-	while (iter != iterEnd)
-	{
-		(*iter).swap_sides();
-		++iter;
-	}
+	for (auto& file : m_fileList)
+		file.swap_sides();
 }
 
 /**
