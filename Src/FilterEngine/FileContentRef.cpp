@@ -72,7 +72,7 @@ bool FileContentRef::Contains(const std::string& str, bool caseSensitive) const
 	String searchStr = ucr::toTString(str);
 
 	if (!caseSensitive)
-		strutils::makelower(searchStr);
+		searchStr = strutils::makelower(searchStr);
 
 	std::boyer_moore_horspool_searcher<String::const_iterator> searcher(searchStr.begin(), searchStr.end());
 
@@ -84,7 +84,7 @@ bool FileContentRef::Contains(const std::string& str, bool caseSensitive) const
 		linesToRead = file.ReadString(line, eol, &lossy);
 
 		if (!caseSensitive)
-			strutils::makelower(line);
+			line = strutils::makelower(line);
 
 		std::pair<String::const_iterator, String::const_iterator> result = searcher(line.begin(), line.end());
 		if (result.first != result.second)
