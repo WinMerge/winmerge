@@ -47,6 +47,9 @@ TEST(diffutils, line_cmp)
 	ignore_numbers_flag = true;
 	ignore_all_space_flag = true;
 	EXPECT_EQ(0, line_cmp(sl("1234a  "), sl("  2345a ")));
+	EXPECT_EQ(0, line_cmp(sl("cost=1\t234 USD"), sl("cost=9USD")));
+	EXPECT_EQ(0, line_cmp(sl("x"), sl("x12 3\t4")));
+	EXPECT_EQ(1, line_cmp(sl("x12 3\t4!"), sl("x")));
 	EXPECT_EQ(0, line_cmp(sl("1234a  \n"), sl("  2345a \n")));
 	EXPECT_EQ(1, line_cmp(sl("1234b  "), sl("  2345a ")));
 	EXPECT_EQ(1, line_cmp(sl("1234  \n"), sl("2345a \r")));
