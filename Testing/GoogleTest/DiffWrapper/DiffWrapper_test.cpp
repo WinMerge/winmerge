@@ -100,6 +100,34 @@ TEST(DiffWrapper, RunFileDiff_NoEol)
 	}
 }
 
+TEST(DiffWrapper, RunFileDiff_IgnoreNumbersWithDifferentLengths)
+{
+	const TempFile left = WriteToTempFile(_T("build 9\nitem 1 234 ms\nred\n"));
+	const TempFile right = WriteToTempFile(_T("build 10\nitem 9 ms\nblue\n"));
+
+	for (auto whitespace : { WHITESPACE_COMPARE_ALL, WHITESPACE_IGNORE_ALL })
+	{
+		CDiffWrapper dw;
+		DIFFOPTIONS options{};
+		options.bIgnoreNumbers = true;
+		options.nIgnoreWhitespace = whitespace;
+		dw.SetCreateDiffList(true);
+		dw.SetPaths({ left.GetPath(), right.GetPath() }, false);
+		dw.SetOptions(&options);
+		DiffResult result = dw.RunFileDiff();
+
+		// The second line still differs in whitespace unless we ignore all spaces.
+		ASSERT_EQ(1, result.Diffs().GetSize());
+		DIFFRANGE dr;
+		result.Diffs().GetDiff(0, dr);
+		EXPECT_EQ(OP_DIFF, dr.op);
+		EXPECT_EQ(whitespace == WHITESPACE_COMPARE_ALL ? 1 : 2, dr.begin[0]);
+		EXPECT_EQ(dr.begin[0], dr.begin[1]);
+		EXPECT_EQ(2, dr.end[0]);
+		EXPECT_EQ(2, dr.end[1]);
+	}
+}
+
 TEST(DiffWrapper, RunFileDiff_IgnoreBlankLinesAndWhitespaceWithMovedBlocks)
 {
 	CDiffWrapper dw;

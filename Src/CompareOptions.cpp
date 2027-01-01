@@ -158,8 +158,8 @@ void DiffutilsOptions::SetToDiffUtils()
 	ignore_case_flag = m_bIgnoreCase;
 	ignore_numbers_flag = m_bIgnoreNumbers;
 	ignore_eol_diff = m_bIgnoreEOLDifference;
-	ignore_some_changes = (m_ignoreWhitespace != WHITESPACE_COMPARE_ALL || m_bIgnoreCase ||	m_bIgnoreBlankLines || m_bIgnoreEOLDifference);
-	length_varies = (m_ignoreWhitespace != WHITESPACE_COMPARE_ALL);
+	length_varies = (m_ignoreWhitespace != WHITESPACE_COMPARE_ALL || m_bIgnoreNumbers);
+	ignore_some_changes = (length_varies || m_bIgnoreCase || m_bIgnoreBlankLines || m_bIgnoreEOLDifference);
 
 	// We have no interest changing these values, hard-code them.
 	always_text_flag = 0; // diffutils needs to detect binary files

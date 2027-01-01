@@ -451,8 +451,8 @@ line_cmp (char const *s1, size_t len1, char const *s2, size_t len2)
 
 		if (ignore_numbers_flag)
 		{
-			/* For ..., just skip past any numbers.  */
-			while (isdigit(c1))
+			/* Ignored digits and horizontal whitespace may alternate.  */
+			while (isdigit(c1) || (ignore_all_space_flag && ISWSPACE(c1)))
 			{
 				if (t1 - (unsigned char*)s1 < (int)len1)
 				{
@@ -464,7 +464,7 @@ line_cmp (char const *s1, size_t len1, char const *s2, size_t len2)
 					break;
 				}
 			}
-			while (isdigit(c2))
+			while (isdigit(c2) || (ignore_all_space_flag && ISWSPACE(c2)))
 			{
 				if (t2 - (unsigned char*)s2 < (int)len2)
 				{
