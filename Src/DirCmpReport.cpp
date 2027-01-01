@@ -527,7 +527,7 @@ void DirCmpReport::GenerateXmlHtmlContent(bool xml)
 			if (currCol == 0 && !sLinkPath.empty())
 			{
 				WriteString(_T("<a href=\""));
-				WriteString(sRelDestDir);
+				WriteString(paths::urlEncodeFileName(sRelDestDir));
 				WriteString(_T("/"));
 				WriteString(paths::urlEncodeFileName(sLinkPath));
 				WriteString(_T("\">"));
