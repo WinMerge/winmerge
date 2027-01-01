@@ -552,22 +552,22 @@ msgstr "Kijelölő téglalap"
 #. IDR_POPUP_IMGMERGEVIEW
 #: Merge.rc:329
 msgid "Size Mat&ching"
-msgstr ""
+msgstr "Méret&egyeztetés"
 
 #. IDR_POPUP_IMGMERGEVIEW, ID_IMG_SCALING_UP_NEAREST_INTEGER
 #: Merge.rc:332
 msgid "&Enlarge by Whole Number (Nearest Neighbor)"
-msgstr ""
+msgstr "&Nagyítás egész számmal (legközelebbi szomszéd)"
 
 #. IDR_POPUP_IMGMERGEVIEW, ID_IMG_SCALING_UP_SMOOTH
 #: Merge.rc:333
 msgid "Enlarge to &Largest (Matched Filter)"
-msgstr ""
+msgstr "Nagyítás &legnagyobbra (Egyező szűrő)"
 
 #. IDR_POPUP_IMGMERGEVIEW, ID_IMG_SCALING_DOWN_MATCHED
 #: Merge.rc:334
 msgid "&Shrink to Smallest (Matched Filter)"
-msgstr ""
+msgstr "Kicsinyítés &legkisebbre (Egyező szűrő)"
 
 #. IDR_POPUP_IMGMERGEVIEW, ID_IMG_USEBACKCOLOR
 #: Merge.rc:336
