@@ -1505,6 +1505,8 @@ TEST_P(FilterExpressionTest, Content1)
 	EXPECT_FALSE(fe.Evaluate(di));
 	EXPECT_TRUE(fe.Parse("RightContent contains \"UTF-8\""));
 	EXPECT_TRUE(fe.Evaluate(di));
+	EXPECT_TRUE(fe.Parse("RightContent contains \"utf-8\""));
+	EXPECT_TRUE(fe.Evaluate(di));
 	EXPECT_TRUE(fe.Parse("LeftContent contains \"UTF-8\""));
 	EXPECT_FALSE(fe.Evaluate(di));
 	EXPECT_TRUE(fe.Parse("RightContent recontains \"xml.*UTF-8\""));
@@ -1524,6 +1526,8 @@ TEST_P(FilterExpressionTest, Content1)
 	EXPECT_TRUE(fe.Parse("sublines(RightContent, -1, -1) contains \"</project>\""));
 	EXPECT_TRUE(fe.Evaluate(di));
 	EXPECT_TRUE(fe.Parse("sublines(RightContent, -1, -2) contains \"</project>\""));
+	EXPECT_FALSE(fe.Evaluate(di));
+	EXPECT_TRUE(fe.Parse("@cs RightContent contains \"utf-8\""));
 	EXPECT_FALSE(fe.Evaluate(di));
 }
 
