@@ -384,7 +384,8 @@ CopyRevisionNumbers(int nStartLine, int nEndLine) const
 void CGhostTextBuffer::			/* virtual override */
 RestoreRevisionNumbers(int nStartLine, std::vector<uint32_t> *paSavedRevisionNumbers)
 {
-	for (int i = 0, j = 0; i < static_cast<int>(paSavedRevisionNumbers->size()); j++)
+	// There may be only ghost lines left after nStartLine
+	for (int i = 0, j = 0; i < static_cast<int>(paSavedRevisionNumbers->size()) && nStartLine + j < GetLineCount(); j++)
 	{
 		if ((GetLineFlags(nStartLine + j) & LF_GHOST) == 0)
 		{
@@ -827,8 +828,9 @@ AddUndoRecord(bool bInsert, const CEPoint & ptStartPos,
 	int nLastLineLength, nEol;
 	CountEolAndLastLineLength(ptStartPos, pszText, cchText, nLastLineLength, nEol);
 	CEPoint real_ptEndPos(ptEndPos.x, real_ptStartPos.y + nEol);
-	if (ptEndPos.x == 0 && cchText > 0 && !LineInfo::IsEol(pszText[cchText - 1]))
-		real_ptEndPos.x = nLastLineLength;
+	// If ptEndPos is in a ghost line, use the end of the text instead
+	if (ptEndPos.x == 0 && (cchText == 0 || !LineInfo::IsEol(pszText[cchText - 1])))
+		real_ptEndPos.x = nLastLineLength + (nEol == 0 ? ptStartPos.x : 0);
 	CCrystalTextBuffer::AddUndoRecord(bInsert, real_ptStartPos, real_ptEndPos, pszText,
 		cchText, nActionType, paSavedRevisionNumbers);
 }
