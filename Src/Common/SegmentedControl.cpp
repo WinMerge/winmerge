@@ -111,6 +111,14 @@ void CSegmentedControl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	pDC->SetBkMode(TRANSPARENT);
 	pDC->DrawText(szBuf, &rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
+	if (!bSelected && lpDrawItemStruct->itemID + 1 < static_cast<UINT>(GetItemCount())
+		&& static_cast<int>(lpDrawItemStruct->itemID + 1) != GetCurSel())
+	{
+		const COLORREF clrSeparator = bDark ? RGB(72, 72, 72) : RGB(200, 200, 200);
+		const int inset = MulDiv(4, pDC->GetDeviceCaps(LOGPIXELSX), 72);
+		pDC->FillSolidRect(rc.right - 1, rc.top + inset, 1, rc.Height() - 2 * inset, clrSeparator);
+	}
+
 	if (bSelected && bFocused)
 	{
 		CRect rcFocus = rc;
