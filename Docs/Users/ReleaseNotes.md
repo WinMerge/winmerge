@@ -29,7 +29,9 @@ Please submit bug reports to our bug-tracker.
 ### Appearance
 
 * Add an option to draw a hatch pattern on deleted (ghost) lines, also
-  reflected in HTML reports (PR #3810)
+  reflected in HTML reports. To hide the hatch pattern, clear the "Hatch
+  deleted lines" checkbox on the Colors/Differences page in the Options
+  window (PR #3810)
 
 * Replace several selection combo boxes with segmented controls in the Select
   Files or Folders view and the Options dialog (PR #3867)
@@ -57,6 +59,9 @@ Please submit bug reports to our bug-tracker.
 
 * BugFix: Fix binary comparison of files specified by URL (PR #3870)
 
+* BugFix: Preserve changes when cancelling a hex edit save after a plugin
+  failure, and remove temporary files when the save fails (PR #3879, PR #3883)
+
 * Highlight the double-clicked word, and add a Mark All split button to the
   Find dialog (PR #3706, PR #3826)
 
@@ -81,6 +86,24 @@ Please submit bug reports to our bug-tracker.
 
 * BugFix: Preserve the current table properties when changing a file in Table
   mode, so that the Table dialog does not appear again (PR #3858)
+
+### Image compare
+
+* BugFix: Keep delete and paste operations within the displayed image when it
+  is rotated (winmerge/winimerge PR #45)
+
+* BugFix: Fix copying image differences in three-way comparisons with inserted
+  or deleted lines (winmerge/winimerge PR #46)
+
+* BugFix: Fix a crash when closing the image compare window (PR #3880)
+
+* Add options to match image sizes using nearest-neighbor or smooth
+  interpolation (winmerge/winimerge PR #49, PR #50)
+
+* Improve the performance of refreshing and drawing image differences
+  (winmerge/winimerge PR #47)
+
+* Move the active image pane with the arrow keys (winmerge/winimerge PR #51)
 
 ### Folder compare
 
@@ -148,13 +171,14 @@ Please submit bug reports to our bug-tracker.
 
 * Add MiniMax M4 effort settings to the AI editor plugin (PR #3808)
 
-* Improve error reporting in the Microsoft Office unpacker plugins (PR #3863)
+* Improve error handling and resource cleanup in the Microsoft Office unpacker
+  plugins (PR #3863, PR #3875)
 
 ### Translations
 
 * Translation updates:
   * Arabic (PR #3851)
-  * Brazilian (PR #3766, PR #3809, PR #3830, PR #3836, PR #3874)
+  * Brazilian (PR #3766, PR #3809, PR #3830, PR #3836, PR #3874, PR #3884)
   * Chinese Simplified (PR #3765, PR #3838, PR #3868)
   * Chinese Traditional (PR #3772, PR #3844)
   * Dutch (PR #3812)
