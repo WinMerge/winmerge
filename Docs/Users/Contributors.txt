@@ -328,6 +328,12 @@ Other Contributors (code, ideas, testing..):
 * Ikkoru
 * regular-hopper-user
 * Claniel
+* Totara-thib
+* xmorvay
+* HaseebUllahButt
+* NNFall
+* 123yoshi
+* thw316
 
 WinMerge includes code from:
 * Jared Breland <jbreland@legroom.net> (Installer's modpath script)
