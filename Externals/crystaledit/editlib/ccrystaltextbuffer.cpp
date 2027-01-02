@@ -1445,6 +1445,11 @@ Undo (CCrystalTextView * pSource, CEPoint & ptCursorPos)
             }
           // ptCursorPos = apparent_ptStartPos;
         }
+      else if (ur.GetTextLength() == 0 && ur.m_paSavedRevisionNumbers->empty ())
+        {
+          // Only ghost lines were deleted. Inserting a text would turn one of them into a real line
+          ptCursorPos = apparent_ptStartPos;
+        }
       else
         {
           int nEndLine, nEndChar;

@@ -507,6 +507,77 @@ bool PutToClipboard2(const String& text, HWND hwnd)
 	return result;
 }
 
+TEST(FileCompare, UndoRedoNextToGhostLines)
+{
+	CMessageBoxDialog dlg(nullptr, IDS_FILESSAME, 0U, 0U, IDS_FILESSAME);
+	const int nPrevFormerResult = dlg.SetFormerResult(IDOK);
+	EXPECT_TRUE(GetMainFrame()->DoFileNew(ID_MERGE_COMPARE_TEXT, 2));
+	CFrameWnd* pFrame = GetMainFrame()->GetActiveFrame();
+	EXPECT_NE(nullptr, pFrame);
+	if (pFrame == nullptr)
+		return;
+	CMergeDoc* pDoc = dynamic_cast<CMergeDoc *>(pFrame->GetActiveDocument());
+	EXPECT_NE(nullptr, pDoc);
+	if (pDoc == nullptr)
+		return;
+	CMergeEditView *pView = pDoc->GetView(0, 0);
+	auto insert = [&](int nPane, int nLine, const String& text, bool bHistory)
+	{
+		int nEndLine, nEndChar;
+		EXPECT_TRUE(pDoc->m_ptBuf[nPane]->InsertText(pDoc->GetView(0, nPane), nLine, 0, text.c_str(), text.length(), nEndLine, nEndChar, CE_ACTION_UNKNOWN, bHistory));
+	};
+	const String text = _T("aaa\r\nabcdefg");
+	insert(0, 0, text, false);
+	insert(1, 0, text + _T("\r\nbbb\r\nccc\r\n"), false);
+	auto select = [&](CEPoint ptStart, CEPoint ptEnd)
+	{
+		pView->SendMessage(WM_COMMAND, ID_REFRESH);
+		EXPECT_NE(0u, pDoc->m_ptBuf[0]->GetLineFlags(2) & LF_GHOST);
+		pView->SetCursorPos(ptEnd);
+		pView->SetNewAnchor(ptStart);
+		pView->SetNewSelection(ptStart, ptEnd);
+	};
+	auto getText = [&]()
+	{
+		const int nLastLine = pView->GetLineCount() - 1;
+		CString str;
+		pView->GetTextWithoutEmptys(0, 0, nLastLine, pView->GetLineLength(nLastLine), str);
+		return String(str);
+	};
+	// Delete from the last line of the file to the ghost line below it
+	for (int x : { 7, 4, 2, 0 })
+	{
+		select({ x, 1 }, { 0, 2 });
+		pView->SendMessage(WM_COMMAND, ID_EDIT_DELETE);
+		EXPECT_EQ(text.substr(0, 5 + x), getText());
+		pView->SendMessage(WM_COMMAND, ID_EDIT_UNDO);
+		EXPECT_EQ(text, getText());
+		pView->SendMessage(WM_COMMAND, ID_EDIT_REDO);
+		EXPECT_EQ(text.substr(0, 5 + x), getText()) << "x=" << x;
+		pView->SendMessage(WM_COMMAND, ID_EDIT_UNDO);
+	}
+	// Edit the last line, then press Delete in a ghost line
+	select({ 7, 1 }, { 7, 1 });
+	pView->SendMessage(WM_CHAR, 'x');
+	select({ 0, 3 }, { 0, 3 });
+	pView->SendMessage(WM_COMMAND, ID_EDIT_DELETE);
+	pView->SendMessage(WM_COMMAND, ID_EDIT_UNDO);
+	EXPECT_EQ(text + _T("x"), getText());
+	pView->SendMessage(WM_COMMAND, ID_EDIT_UNDO);
+	EXPECT_EQ(text, getText());
+	// Insert a line into a ghost line. After the undo, only ghost lines are left below
+	select({ 0, 2 }, { 0, 2 });
+	insert(0, 2, _T("bbb\r\n"), true);
+	EXPECT_EQ(text + _T("\r\nbbb\r\n"), getText());
+	pView->SendMessage(WM_COMMAND, ID_EDIT_UNDO);
+	EXPECT_EQ(text, getText());
+
+	for (int pane = 0; pane < 2; ++pane)
+		pDoc->m_ptBuf[pane]->SetModified(false);
+	pFrame->PostMessage(WM_CLOSE);
+	dlg.SetFormerResult(nPrevFormerResult);
+}
+
 TEST(FileCompare, Issue2702)
 {
 	CMessageBoxDialog dlg(nullptr, IDS_FILESSAME, 0U, 0U, IDS_FILESSAME);
