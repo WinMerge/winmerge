@@ -21,7 +21,6 @@
 #include "FileFilterHelperMenu.h"
 #include "ClipboardHistory.h"
 #include "MruHelper.h"
-#include "TransStatic.h"
 #include "SegmentedControl.h"
 #include <array>
 
@@ -58,9 +57,9 @@ public:
 	CSuperComboBox	m_ctlAlignerPipeline;
 	CValidatingEdit	m_ctlAlignerPipelineEdit;
 	CListCtrl	m_ctlRecentCompares; /**< Recent comparisons (MruHelper::GetRecentCompares), newest first */
-	CTransStatic m_ctlTransLabel[3];
 	CFileFilterHelperMenu m_menu;
 	CSegmentedControl m_ctlCompareTypeTab;
+	CSegmentedControl m_ctlPluginTypeTab;
 	String m_strPath[3];
 	bool m_bReadOnly[3];
 	PathContext m_files;

@@ -313,8 +313,6 @@
 #define IDC_FILES_DIRS_GROUP2           1084
 #define IDC_FILES_DIRS_GROUP3           1085
 #define IDC_FILES_DIRS_GROUP4           1086
-#define IDC_FILES_DIRS_GROUP5           1087
-#define IDC_FILES_DIRS_GROUP6           1088
 #define IDC_FILE_PLUGINS_TAB            1095
 #define IDC_UNPACKER_COMBO              1096
 #define IDC_PREDIFFER_COMBO             1097

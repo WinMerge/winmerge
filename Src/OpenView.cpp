@@ -195,6 +195,7 @@ void COpenView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_PREDIFFER_COMBO, m_ctlPredifferPipeline);
 	DDX_Control(pDX, IDC_ALIGNER_COMBO, m_ctlAlignerPipeline);
 	DDX_Control(pDX, IDC_COMPARE_TYPE_TAB, m_ctlCompareTypeTab);
+	DDX_Control(pDX, IDC_FILE_PLUGINS_TAB, m_ctlPluginTypeTab);
 	DDX_Control(pDX, IDC_RECENT_COMPARES_LIST, m_ctlRecentCompares);
 	DDX_CBStringExact(pDX, IDC_PATH0_COMBO, m_strPath[0]);
 	DDX_CBStringExact(pDX, IDC_PATH1_COMBO, m_strPath[1]);
@@ -207,9 +208,6 @@ void COpenView::DoDataExchange(CDataExchange* pDX)
 	DDX_CBStringExact(pDX, IDC_UNPACKER_COMBO, m_strUnpackerPipeline);
 	DDX_CBStringExact(pDX, IDC_PREDIFFER_COMBO, m_strPredifferPipeline);
 	DDX_CBStringExact(pDX, IDC_ALIGNER_COMBO, m_strAlignerPipeline);
-	DDX_Control(pDX, IDC_FILES_DIRS_GROUP4, m_ctlTransLabel[0]);
-	DDX_Control(pDX, IDC_FILES_DIRS_GROUP5, m_ctlTransLabel[1]);
-	DDX_Control(pDX, IDC_FILES_DIRS_GROUP6, m_ctlTransLabel[2]);
 	//}}AFX_DATA_MAP
 }
 
@@ -245,7 +243,6 @@ void COpenView::OnInitialUpdate()
 		DarkMode::setWindowCtlColorSubclass(hSelf);
 		DarkMode::setChildCtrlsSubclassAndThemeEx(hSelf, true, true);
 	}
-
 	if (DarkMode::isExperimentalActive())
 		WinMergeDarkMode::InvertLightness(m_image);
 
@@ -1802,9 +1799,9 @@ LRESULT COpenView::OnUpdateStatus(WPARAM wParam, LPARAM lParam)
 		UpdatePluginTabControls();
 
 		for (auto nID : {
-			IDC_FILES_DIRS_GROUP4, IDC_UNPACKER_COMBO, IDC_SELECT_UNPACKER,
-			IDC_FILES_DIRS_GROUP5, IDC_PREDIFFER_COMBO, IDC_SELECT_PREDIFFER,
-			IDC_FILES_DIRS_GROUP6, IDC_ALIGNER_COMBO, IDC_SELECT_ALIGNER })
+			IDC_UNPACKER_COMBO, IDC_SELECT_UNPACKER,
+			IDC_PREDIFFER_COMBO, IDC_SELECT_PREDIFFER,
+			IDC_ALIGNER_COMBO, IDC_SELECT_ALIGNER })
 		{
 			EnableDlgItem(nID, bEnablePlugins);
 		}
@@ -2347,15 +2344,12 @@ void COpenView::UpdatePluginTabControls()
 
 	int curSel = pTab->GetCurSel();
 
-	ShowDlgItem(IDC_FILES_DIRS_GROUP4, curSel == 0);
 	ShowDlgItem(IDC_UNPACKER_COMBO, curSel == 0);
 	ShowDlgItem(IDC_SELECT_UNPACKER, curSel == 0);
 
-	ShowDlgItem(IDC_FILES_DIRS_GROUP5, curSel == 1);
 	ShowDlgItem(IDC_PREDIFFER_COMBO, curSel == 1);
 	ShowDlgItem(IDC_SELECT_PREDIFFER, curSel == 1);
 
-	ShowDlgItem(IDC_FILES_DIRS_GROUP6, curSel == 2);
 	ShowDlgItem(IDC_ALIGNER_COMBO, curSel == 2);
 	ShowDlgItem(IDC_SELECT_ALIGNER, curSel == 2);
 }
